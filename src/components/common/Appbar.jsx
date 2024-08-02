@@ -11,11 +11,8 @@ const Appbar = () => {
 
 
   return (
-    <styles.styledElements.FlexContainer bgc="#1A3636" color="#fff" jc="space-between" p="10px 40px">
-      <div>
-        <h1>SKYMAT</h1>
-      </div>
-      <styles.styledElements.FlexContainer gap="20px">
+    <styles.styledElements.FlexContainer bgc="#1A3636" color="#fff" fldir="row" jc="flex-end" p="10px 40px">
+      <styles.styledElements.FlexContainer gap="20px" jc="flex-end">
         <FaFacebookF style={styles.iconStyle.iconDefaultStyle} />
         <FaInstagram style={styles.iconStyle.iconDefaultStyle} />
         <FaWhatsapp style={styles.iconStyle.iconDefaultStyle} />

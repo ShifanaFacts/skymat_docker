@@ -1,60 +1,7 @@
+import { color } from "framer-motion";
 import styled from "styled-components";
 
-// styled components global
-const FlexContainer = styled.div`
-  display: flex;
-  flex-direction: ${({ fldir = "row" }) => fldir};
-  justify-content: ${({ jc = "flex-start" }) => jc};
-  align-items: ${({ ai = "stretch" }) => ai};
-  gap: ${({ gap = "0" }) => gap};
-  padding: ${({ p = "0" }) => p};
-  margin: ${({ m = "0" }) => m};
-  width: ${({ width = "100%" }) => width};
-  height: ${({ height = "auto" }) => height};
-  background-color: ${({ bgc = "transparent" }) => bgc};
-  color: ${({ color = "inherit" }) => color};
-  border: ${({ border = "none" }) => border};
-  border-radius: ${({ br = "0" }) => br};
-  box-shadow: ${({ shadow = "none" }) => shadow};
-  transition: ${({ transition = "none" }) => transition};
-  z-index: ${({ zIndex = "auto" }) => zIndex};
-  overflow: ${({ overflow = "visible" }) => overflow};
-  position: ${({ position = "static" }) => position};
-`;
-const StyledButton = styled.button`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  background-color: ${(props) => props.bg};
-  color: ${(props) => props.color};
-  font-size: ${(props) => props.fontSize};
-  padding: ${(props) => props.padding};
-  border: none;
-  border-radius: ${(props) => props.borderRadius};
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-  &:hover {
-    background-color: ${(props) => props.hoverBg};
-  }
-  &:active {
-    background-color: ${(props) => props.activeBg};
-  }
-  &:focus {
-    outline: none;
-  }
-  &:disabled {
-    background-color: ${(props) => props.disabledBg};
-    cursor: not-allowed;
-  }
-`;
-// styled object
-const iconDefaultStyle = {
-    fontSize: "20px",
-};
-
 // colors
-
 const colors = {
     black: {
         100: "#f0f0f0", // Lightest shade
@@ -165,6 +112,18 @@ const colors = {
         info3: "#779ECB",       // Light Steel Blue
         info4: "#C5CBE1",       // Light Periwinkle
         info5: "#C1C8E4",       // Lavender Blue
+    },
+    dark: {
+        darkGreen: '#004d00', // Dark Green
+        darkBlue: '#003366',  // Dark Blue
+        darkRed: '#660000',   // Dark Red
+        darkPurple: '#3c003c', // Dark Purple
+        darkTeal: '#004d4d',  // Dark Teal
+        darkGray: '#333333',  // Dark Gray
+        darkBrown: '#3b2a1a', // Dark Brown
+        darkOrange: '#cc5500', // Dark Orange
+        darkCyan: '#004d4d',  // Dark Cyan
+        darkMagenta: '#4d004d' // Dark Magenta
     }
 };
 
@@ -192,13 +151,14 @@ const textStyles = {
         color: colors.black[500],
     },
     subHeadingStyles: {
-        fontSize: "16px",
+        fontSize: "18px",
         fontWeight: "bold",
+        color: colors.black[500],
         lineHeight: "1.5",
         marginBottom: "10px",
     },
     paragraphStyles: {
-        fontSize: "16px",
+        fontSize: "14px",
         lineHeight: "1.5",
         marginBottom: "20px",
     },
@@ -221,6 +181,81 @@ const textStyles = {
     },
 };
 
+// radius
+
+const radius = {
+    small: "5px",
+    medium: "10px",
+    large: "20px",
+};
+
+// shadows
+
+const shadows = {
+   primary:"rgba(0, 0, 0, 0.16) 0px 1px 4px"
+};
+
+// styled components global
+const FlexContainer = styled.div`
+  display: flex;
+  flex-direction: ${({ fldir = "row" }) => fldir};
+  justify-content: ${({ jc = "flex-start" }) => jc};
+  align-items: ${({ ai = "stretch" }) => ai};
+  gap: ${({ gap = "0" }) => gap};
+  padding: ${({ p = "0" }) => p};
+  margin: ${({ m = "0" }) => m};
+  width: ${({ width = "100%" }) => width};
+  height: ${({ height = "auto" }) => height};
+  background-color: ${({ bgc = "transparent" }) => bgc};
+  color: ${({ color = "inherit" }) => color};
+  border: ${({ border = "none" }) => border};
+  border-radius: ${({ br = "0" }) => br};
+  box-shadow: ${({ shadow = "none" }) => shadow};
+  transition: ${({ transition = "none" }) => transition};
+  z-index: ${({ zIndex = "auto" }) => zIndex};
+  overflow: ${({ overflow = "visible" }) => overflow};
+  position: ${({ position = "static" }) => position};
+  top: ${({ top = "auto" }) => top};
+`;
+const StyledButton = styled.button`
+  display: flex;
+  align-items: center;
+  width: ${({ width = "100%" }) => width};
+  justify-content: center;
+  gap: 10px;
+  background-color: ${(props) => props.bg};
+  color: ${(props) => props.color};
+  font-size: ${(props) => props.fontSize};
+  padding: ${(props) => props.padding};
+  border: none;
+  border-radius: ${(props) => props.borderRadius};
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  &:hover {
+    background-color: ${(props) => props.hoverBg};
+  }
+  &:active {
+    background-color: ${(props) => props.activeBg};
+  }
+  &:focus {
+    outline: none;
+  }
+  &:disabled {
+    background-color: ${(props) => props.disabledBg};
+    cursor: not-allowed;
+  }
+`;
+// styled object
+const iconDefaultStyle = {
+    fontSize: "22px",
+    cursor: "pointer",
+};
+const headerIconsStyle = {
+    fontSize: "30px",
+    cursor: "pointer",
+    color: colors.black[500]
+}
+
 const styles = {
     styledElements: {
         FlexContainer,
@@ -228,11 +263,14 @@ const styles = {
     },
     iconStyle: {
         iconDefaultStyle,
+        headerIconsStyle
     },
     colors,
     paddings,
     logostyle,
     textStyles,
+    radius,
+    shadows
 };
 
 export default styles;

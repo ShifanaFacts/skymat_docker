@@ -12,16 +12,14 @@ import {
     DrawerContent,
     DrawerHeader,
     DrawerOverlay,
-    Button,
     Link,
-    position,
 } from "@chakra-ui/react";
 import { FaBars } from "react-icons/fa";
 import { RiArrowDropDownLine } from "react-icons/ri";
-import { FaCartShopping } from "react-icons/fa6";
-import { FaUserAlt } from "react-icons/fa";
+import { CiShoppingCart } from "react-icons/ci";
+import { HiOutlineUserCircle } from "react-icons/hi2";
 import styles from "@/styles/styles";
-import { color } from "framer-motion";
+import { useRouter } from "next/navigation";
 
 const iconStyle = {
     display: "flex",
@@ -29,34 +27,49 @@ const iconStyle = {
     gap: "10px",
 };
 
-const headerIcons = {
-    fontSize: "20px",
-    cursor: "pointer",
-    color: styles.colors.black[500]
-}
-
 const headerStyle = {
     borderBottom: "1px solid #cecece",
     position: "sticky",
-    top: 0
+    top: 0,
 };
 
 const ResponsiveHeader = () => {
     const { isOpen, onOpen, onClose } = useDisclosure();
     const isDesktop = useBreakpointValue({ base: false, md: true });
+    const router = useRouter();
+
+
+    // functions
+    const handleNavClick = (e) => {
+        e.preventDefault();
+        const theRoute = e.target.innerText;
+        router.push(theRoute?.toLowerCase())
+    };
 
     return (
-        <Box as="header" bg="#fff" color="#000" py={4} px={styles.paddings.xlarge} style={headerStyle}>
+        <Box
+            as="header"
+            bg="#fff"
+            color="#000"
+            py={4}
+            px={styles.paddings.xlarge}
+            style={headerStyle}
+        >
             <Flex align="center" justify="space-between">
                 {isDesktop ? (
                     <>
-                        <styles.styledElements.FlexContainer>
-                            <img src="/assets/images/logo/logo.png" style={styles.logostyle}/>
+                        <styles.styledElements.FlexContainer width="fit-content">
+                            <img
+                                src="/assets/images/logo/logo.png"
+                                style={styles.logostyle}
+                            />
                         </styles.styledElements.FlexContainer>
                         <Flex align="center" gap={14}>
                             <Link
                                 style={iconStyle}
-                                href="/"
+                                onClick={(e) => {
+                                    handleNavClick(e)
+                                }}
                                 _hover={{ textDecoration: "none", color: "teal.300" }}
                             >
                                 Home
@@ -64,7 +77,9 @@ const ResponsiveHeader = () => {
                             </Link>
                             <Link
                                 style={iconStyle}
-                                href="/about"
+                                onClick={(e) => {
+                                    handleNavClick(e)
+                                }}
                                 _hover={{ textDecoration: "none", color: "teal.300" }}
                             >
                                 Categories
@@ -72,7 +87,9 @@ const ResponsiveHeader = () => {
                             </Link>
                             <Link
                                 style={iconStyle}
-                                href="/services"
+                                onClick={(e) => {
+                                    handleNavClick(e)
+                                }}
                                 _hover={{ textDecoration: "none", color: "teal.300" }}
                             >
                                 Subcategories
@@ -80,16 +97,20 @@ const ResponsiveHeader = () => {
                             </Link>
                             <Link
                                 style={iconStyle}
-                                href="/contact"
+                                onClick={(e) => {
+                                    handleNavClick(e)
+                                }}
                                 _hover={{ textDecoration: "none", color: "teal.300" }}
                             >
                                 Dummy
                                 <RiArrowDropDownLine />
                             </Link>
                         </Flex>
-                        <Flex align="center" gap={8}>
-                            <FaUserAlt style={headerIcons} />
-                            <FaCartShopping style={headerIcons} />
+                        <Flex align="center" gap={3}>
+                            <HiOutlineUserCircle style={styles.iconStyle.headerIconsStyle} />
+
+                            <CiShoppingCart style={styles.iconStyle.headerIconsStyle} onClick={() => router.push('/cart')} />
+
                         </Flex>
                     </>
                 ) : (
@@ -109,16 +130,16 @@ const ResponsiveHeader = () => {
                                 <DrawerHeader>Menu</DrawerHeader>
                                 <DrawerBody>
                                     <Stack spacing={4}>
-                                        <Link href="/" onClick={onClose}>
+                                        <Link>
                                             Home
                                         </Link>
-                                        <Link href="/about" onClick={onClose}>
+                                        <Link onClick={onClose}>
                                             About
                                         </Link>
-                                        <Link href="/services" onClick={onClose}>
+                                        <Link onClick={onClose}>
                                             Services
                                         </Link>
-                                        <Link href="/contact" onClick={onClose}>
+                                        <Link onClick={onClose}>
                                             Contact
                                         </Link>
                                     </Stack>
@@ -128,7 +149,7 @@ const ResponsiveHeader = () => {
                     </>
                 )}
             </Flex>
-        </Box>
+        </Box >
     );
 };
 

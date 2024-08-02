@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useRef, useEffect } from "react";
 import styles from "@/styles/styles";
 import ProductCard from "@/components/common/ProductCard";
 import styled from "styled-components";
@@ -8,9 +8,58 @@ const CardsContainer = styled.div`
   display: flex;
   gap: 20px;
   overflow-x:scroll;
+  
+ -ms-overflow-style: none;  
+  scrollbar-width: none;  
+ 
+
 `;
 
 const ProductsSection = () => {
+  const containerRef = useRef(null);
+
+  // effects that loads when the component mounts
+  useEffect(() => {
+    const container = containerRef.current;
+    let scrollAmount = 0;
+    const scrollSpeed = 1;  // Speed of scrolling
+    const delay = 10;       // Delay between scroll steps
+    const maxScroll = container.scrollWidth - container.clientWidth;
+
+    const scrollStep = () => {
+      scrollAmount += scrollSpeed;
+      if (scrollAmount >= maxScroll) {
+        scrollAmount = maxScroll; // Ensure it doesn't exceed max scroll
+        clearInterval(scrollInterval);
+        // Change direction after reaching end
+        setTimeout(() => {
+          scrollInterval = setInterval(scrollBackStep, delay);
+        }, 2000); // Pause at end before scrolling back
+      } else {
+        container.scrollLeft = scrollAmount;
+      }
+    };
+
+    const scrollBackStep = () => {
+      scrollAmount -= scrollSpeed;
+      if (scrollAmount <= 0) {
+        scrollAmount = 0; // Ensure it doesn't go below 0
+        clearInterval(scrollInterval);
+        // Change direction after reaching start
+        setTimeout(() => {
+          scrollInterval = setInterval(scrollStep, delay);
+        }, 2000); // Pause at start before scrolling forward
+      } else {
+        container.scrollLeft = scrollAmount;
+      }
+    };
+
+    let scrollInterval = setInterval(scrollStep, delay); // Start scrolling forward
+
+    return () => clearInterval(scrollInterval); // Cleanup on component unmount
+  }, []);
+
+  // products array
   const products = [
     {
       imageUrl:
@@ -33,6 +82,48 @@ const ProductsSection = () => {
       description: "This is a description for product 3.",
       price: "200",
     },
+    {
+      imageUrl:
+        "https://images.unsplash.com/photo-1523275335684-37898b6baf30?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cHJvZHVjdHxlbnwwfHwwfHx8MA%3D%3D",
+      title: "Product 3",
+      description: "This is a description for product 3.",
+      price: "200",
+    },
+    {
+      imageUrl:
+        "https://images.unsplash.com/photo-1523275335684-37898b6baf30?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cHJvZHVjdHxlbnwwfHwwfHx8MA%3D%3D",
+      title: "Product 3",
+      description: "This is a description for product 3.",
+      price: "200",
+    },
+    {
+      imageUrl:
+        "https://images.unsplash.com/photo-1523275335684-37898b6baf30?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cHJvZHVjdHxlbnwwfHwwfHx8MA%3D%3D",
+      title: "Product 3",
+      description: "This is a description for product 3.",
+      price: "200",
+    },
+    {
+      imageUrl:
+        "https://images.unsplash.com/photo-1523275335684-37898b6baf30?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cHJvZHVjdHxlbnwwfHwwfHx8MA%3D%3D",
+      title: "Product 3",
+      description: "This is a description for product 3.",
+      price: "200",
+    },
+    {
+      imageUrl:
+        "https://images.unsplash.com/photo-1523275335684-37898b6baf30?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cHJvZHVjdHxlbnwwfHwwfHx8MA%3D%3D",
+      title: "Product 3",
+      description: "This is a description for product 3.",
+      price: "200",
+    },
+    {
+      imageUrl:
+        "https://images.unsplash.com/photo-1523275335684-37898b6baf30?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cHJvZHVjdHxlbnwwfHwwfHx8MA%3D%3D",
+      title: "Product 3",
+      description: "This is a description for product 3.",
+      price: "200",
+    },
   ];
 
   return (
@@ -45,7 +136,7 @@ const ProductsSection = () => {
         <div>
           <h2 style={styles.textStyles.headingStyles}>NEWLY LAUNCHED</h2>
         </div>
-        <CardsContainer>
+        <CardsContainer ref={containerRef}>
           {products?.map((item, index) => {
             return (
               <ProductCard

@@ -47,6 +47,7 @@ const ProductCard = ({ imageUrl, title, description, price }) => {
             borderRadius="6px"
             padding={styles.paddings.small}
             hoverBg={styles.colors.special.info}
+            width="120px"
           >
             Add to cart
             <MdAddShoppingCart style={styles.iconStyle.iconDefaultStyle} />
@@ -58,8 +59,9 @@ const ProductCard = ({ imageUrl, title, description, price }) => {
             borderRadius="6px"
             padding={styles.paddings.small}
             hoverBg={styles.colors.special.info}
+            width="150px"
           >
-            View specifications
+            Specifications
             <IoDocumentTextOutline style={styles.iconStyle.iconDefaultStyle} />
           </styles.styledElements.StyledButton>
         </styles.styledElements.FlexContainer>

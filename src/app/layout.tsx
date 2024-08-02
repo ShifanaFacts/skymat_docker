@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Inter, Open_Sans } from "next/font/google";
 import "./globals.css";
 import { Provider } from "./chakraProvider";
-
+import Appbar from "@/components/common/Appbar";
+import Header from "@/components/common/Header";
 
 
 const inter = Inter({ subsets: ["latin"] });
@@ -24,6 +25,8 @@ export default function RootLayout({
     <html lang="en">
       <body className={inter.className}>
         <Provider>
+        <Appbar />
+        <Header />
           {children}
         </Provider>
       </body>
