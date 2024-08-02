@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { Box, Flex, Image, Heading, Text, Button } from "@chakra-ui/react";
+import { Image } from "@chakra-ui/react";
 import styled from "styled-components";
 import styles from "@/styles/styles";
 import { MdAddShoppingCart } from "react-icons/md";

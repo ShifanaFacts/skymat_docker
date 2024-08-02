@@ -31,6 +31,7 @@ const headerStyle = {
     borderBottom: "1px solid #cecece",
     position: "sticky",
     top: 0,
+    zIndex:1000
 };
 
 const ResponsiveHeader = () => {

@@ -7,6 +7,10 @@ export default function Home() {
     <>
       <Banner />
       <ProductsSection />
+      <ProductsSection />
+      <ProductsSection />
+      <ProductsSection />
+      <ProductsSection />
     </>
   );
 }
