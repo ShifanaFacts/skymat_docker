@@ -1,3 +1,4 @@
+'use client'
 import type { Metadata } from "next";
 import { Inter, Open_Sans } from "next/font/google";
 import "./globals.css";
@@ -11,10 +12,10 @@ const OpenSans = Open_Sans({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "SKYMAT",
-  description: "E-commerce application",
-};
+// export const metadata: Metadata = {
+//   title: "SKYMAT",
+//   description: "E-commerce application",
+// };
 
 export default function RootLayout({
   children,
@@ -28,7 +29,7 @@ export default function RootLayout({
           <Appbar />
           <Header />
           {children}
-          <Footer />
+          {/* <Footer /> */}
         </Provider>
       </body>
     </html>

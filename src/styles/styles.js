@@ -150,6 +150,10 @@ const textStyles = {
         marginBottom: "10px",
         color: colors.black[500],
     },
+    cardHeadings:{
+        fontSize: "18px",
+        fontWeight: "600",
+    },
     subHeadingStyles: {
         fontSize: "18px",
         fontWeight: "bold",
@@ -169,7 +173,7 @@ const textStyles = {
         cursor: "pointer",
     },
     gradientButtonStyle: {
-        color:"#fff",
+        color: "#fff",
         background: "rgb(8,113,184)",
         background: "linear-gradient(90deg, rgba(8,113,184,0.9052871148459384) 40%, rgba(86,61,145,1) 97%)"
     },
@@ -197,7 +201,10 @@ const radius = {
 // shadows
 
 const shadows = {
-    primary: "rgba(0, 0, 0, 0.16) 0px 1px 4px"
+    primary: "rgba(0, 0, 0, 0.16) 0px 1px 4px",
+    secondary: "rgba(0, 0, 0, 0.06) 0px 2px 4px 0px inset",
+    tertiary: " rgba(17, 17, 26, 0.1) 0px 1px 0px;",
+
 };
 
 // styled components global
@@ -255,6 +262,13 @@ const iconDefaultStyle = {
     fontSize: "22px",
     cursor: "pointer",
 };
+
+const cardIcons={
+    fontSize: "18px",
+    color:colors.gray[500]
+
+
+};
 const headerIconsStyle = {
     fontSize: "30px",
     cursor: "pointer",
@@ -268,7 +282,8 @@ const styles = {
     },
     iconStyle: {
         iconDefaultStyle,
-        headerIconsStyle
+        headerIconsStyle,
+        cardIcons
     },
     colors,
     paddings,

@@ -42,7 +42,6 @@ const ResponsiveHeader = () => {
 
     const router = useRouter();
 
-
     // functions
     const handleNavClick = (e) => {
         e.preventDefault();

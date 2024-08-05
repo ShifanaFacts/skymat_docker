@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React ,{useState}from "react";
 import { Flex, Image } from "@chakra-ui/react";
 import styled from "styled-components";
 import styles from "@/styles/styles";
@@ -46,7 +46,7 @@ const DescriptionContainer = styled.div`
 const CartProductCard = ({ imageUrl, title, price }) => {
     const [isLargerThan576] = useMediaQuery('(min-width: 576px)')
 
-    const [value, setValue] = React.useState(0)
+    const [value, setValue] = useState(0)
     const handleChange = (value) => setValue(value)
     return (
         <CardWrapper>

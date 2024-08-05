@@ -5,7 +5,6 @@ import { FaInstagram } from "react-icons/fa";
 import { FaWhatsapp } from "react-icons/fa";
 // styles
 import styles from '@/styles/styles';
-
 import { useMediaQuery } from '@chakra-ui/react';
 
 const Appbar = () => {
