@@ -1,74 +1,115 @@
-// components/Footer.js
-import React from 'react';
-import { Box, Flex, Text, Link, IconButton, VStack, HStack, Divider } from '@chakra-ui/react';
-import { FaFacebookF, FaTwitter, FaInstagram, FaLinkedinIn } from 'react-icons/fa';
+"use client";
+import React from "react";
+import {
+  FaFacebookF,
+  FaTwitter,
+  FaInstagram,
+  FaLinkedinIn,
+} from "react-icons/fa";
+import styles from "@/styles/styles";
+import { useMediaQuery } from "@chakra-ui/react";
+
+// custom styles
+const footerLogoStyle = {
+  width: "200px",
+};
+
+const footerContainerStyle = {
+  borderTop: `1px solid ${styles.colors.black[100]}`,
+  bottom:0
+};
+
+const footerParaStyles = {
+  color: styles.colors.black[400],
+  fontWeight: "500",
+  fontSize: "14px",
+};
+
+const footerHeadingStyle = {
+  color: styles.colors.black[400],
+};
 
 const Footer = () => {
+  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+
   return (
-    <Box as="footer" bg="#1a3636" color="white" py={8} style={{
-      marginTop: "auto"
-    }}>
-      <Flex
-        direction={{ base: 'column', md: 'row' }}
-        align="center"
-        justify="space-between"
-        maxW="1200px"
-        mx="auto"
-        px={4}
-      >
-        <VStack spacing={4} align="start" mb={{ base: 6, md: 0 }}>
-          <Text fontSize="lg" fontWeight="bold">SKYMAT</Text>
-          <Text>© {new Date().getFullYear()} SKYMAT. All rights reserved.</Text>
-        </VStack>
-        <HStack spacing={6} mb={{ base: 6, md: 0 }}>
-          <Link href="#about" _hover={{ textDecoration: 'underline' }}>About Us</Link>
-          <Link href="#services" _hover={{ textDecoration: 'underline' }}>Services</Link>
-          <Link href="#contact" _hover={{ textDecoration: 'underline' }}>Contact</Link>
-          <Link href="#privacy" _hover={{ textDecoration: 'underline' }}>Privacy Policy</Link>
-        </HStack>
-        <HStack spacing={4}>
-          <IconButton
-            as="a"
-            href="https://facebook.com"
-            aria-label="Facebook"
-            icon={<FaFacebookF />}
-            variant="outline"
-            colorScheme="whiteAlpha"
-          />
-          <IconButton
-            as="a"
-            href="https://twitter.com"
-            aria-label="Twitter"
-            icon={<FaTwitter />}
-            variant="outline"
-            colorScheme="whiteAlpha"
-          />
-          <IconButton
-            as="a"
-            href="https://instagram.com"
-            aria-label="Instagram"
-            icon={<FaInstagram />}
-            variant="outline"
-            colorScheme="whiteAlpha"
-          />
-          <IconButton
-            as="a"
-            href="https://linkedin.com"
-            aria-label="LinkedIn"
-            icon={<FaLinkedinIn />}
-            variant="outline"
-            colorScheme="whiteAlpha"
-          />
-        </HStack>
-      </Flex>
-      <Divider borderColor="gray.600" my={6} />
-      <Box textAlign="center">
-        <Text fontSize="sm">
-          Designed and developed by <Link href="https://yourwebsite.com" isExternal color="teal.300">FACTS</Link>
-        </Text>
-      </Box>
-    </Box>
+    <styles.styledElements.FlexContainer
+      p={isLargerThan576 ? styles.paddings.xlarge : styles.paddings.large}
+      fldir={isLargerThan576 ? "row" : "column"}
+      jc="space-between"
+      style={footerContainerStyle}
+      gap={isLargerThan576 ? "0px" : "20px"}
+      
+    >
+      <styles.styledElements.FlexContainer fldir="column">
+        <img src="/assets/images/logo/logo.png" style={{ ...footerLogoStyle, border: "1px solid lightgrey", borderRadius: "5px" }} />
+        <p
+          style={{ ...styles.textStyles.paragraphStyles, ...footerParaStyles }}
+        >
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Auctor libero
+          id et, in gravida. Sit diam duis mauris nulla cursus. Erat et lectus
+          vel ut sollicitudin elit at amet.
+        </p>
+      </styles.styledElements.FlexContainer>
+      <styles.styledElements.FlexContainer>
+        <FooterColumns />
+      </styles.styledElements.FlexContainer>
+    </styles.styledElements.FlexContainer>
   );
 };
 
 export default Footer;
+
+const FooterColumns = () => {
+  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+
+  return (
+    <styles.styledElements.FlexContainer>
+      <styles.styledElements.FlexContainer fldir="column" style={{ gap: isLargerThan576 ? "0px" : "20px" }}>
+        <h4
+          style={{
+            ...styles.textStyles.subHeadingStyles,
+            ...footerHeadingStyle,
+          }}
+        >
+          About Us
+        </h4>
+        <ul style={footerParaStyles}>
+          <li>Press</li>
+          <li>Careers</li>
+        </ul>
+      </styles.styledElements.FlexContainer>
+      <styles.styledElements.FlexContainer fldir="column">
+        <h4
+          style={{
+            ...styles.textStyles.subHeadingStyles,
+            ...footerHeadingStyle,
+          }}
+        >
+          Customer Care
+        </h4>
+        <ul style={footerParaStyles}>
+          <li>FAQ</li>
+          <li>Returns</li>
+          <li>Shipping</li>
+        </ul>
+      </styles.styledElements.FlexContainer>
+      <styles.styledElements.FlexContainer fldir="column">
+        <h4
+          style={{
+            ...styles.textStyles.subHeadingStyles,
+            ...footerHeadingStyle,
+          }}
+        >
+          Contact Us
+        </h4>
+        <ul style={footerParaStyles}>
+          <li>Facebook</li>
+          <li>Twitter</li>
+          <li>Instagram</li>
+          <li>LinkedIn</li>
+        </ul>
+      </styles.styledElements.FlexContainer>
+    </styles.styledElements.FlexContainer>
+  );
+};

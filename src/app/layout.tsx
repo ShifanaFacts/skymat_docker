@@ -4,13 +4,12 @@ import "./globals.css";
 import { Provider } from "./chakraProvider";
 import Appbar from "@/components/common/Appbar";
 import Header from "@/components/common/Header";
-import Footer from '@/components/common/Footer';
-
+import Footer from "@/components/common/Footer";
 
 const inter = Inter({ subsets: ["latin"] });
 const OpenSans = Open_Sans({
-  subsets: ['latin'],
-})
+  subsets: ["latin"],
+});
 
 export const metadata: Metadata = {
   title: "SKYMAT",
@@ -26,8 +25,8 @@ export default function RootLayout({
     <html lang="en">
       <body className={inter.className}>
         <Provider>
-        <Appbar />
-        <Header />
+          <Appbar />
+          <Header />
           {children}
           <Footer />
         </Provider>

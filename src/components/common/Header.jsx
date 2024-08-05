@@ -20,6 +20,7 @@ import { CiShoppingCart } from "react-icons/ci";
 import { HiOutlineUserCircle } from "react-icons/hi2";
 import styles from "@/styles/styles";
 import { useRouter } from "next/navigation";
+import { useMediaQuery } from "@chakra-ui/react";
 
 const iconStyle = {
     display: "flex",
@@ -30,13 +31,15 @@ const iconStyle = {
 const headerStyle = {
     borderBottom: "1px solid #cecece",
     position: "sticky",
-    top: 0,
-    zIndex:1000
+    top: -1,
+    zIndex: 1000
 };
 
 const ResponsiveHeader = () => {
     const { isOpen, onOpen, onClose } = useDisclosure();
     const isDesktop = useBreakpointValue({ base: false, md: true });
+    const [isLargerThan576] = useMediaQuery('(min-width: 576px)');
+
     const router = useRouter();
 
 
@@ -53,7 +56,7 @@ const ResponsiveHeader = () => {
             bg="#fff"
             color="#000"
             py={4}
-            px={styles.paddings.xlarge}
+            px={isLargerThan576 ? styles.paddings.xlarge : "10px"}
             style={headerStyle}
         >
             <Flex align="center" justify="space-between">
@@ -124,7 +127,7 @@ const ResponsiveHeader = () => {
                             colorScheme="teal"
                         />
 
-                        <Drawer placement="top" onClose={onClose} isOpen={isOpen}>
+                        <Drawer placement="left" onClose={onClose} isOpen={isOpen}>
                             <DrawerOverlay />
                             <DrawerContent>
                                 <DrawerCloseButton />

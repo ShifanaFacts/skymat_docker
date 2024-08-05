@@ -16,6 +16,12 @@ const BannerCard = styled.div`
   padding: ${styles.paddings.large};
   display: flex;
   align-items: center;
+
+    /* Small devices (phones) */
+@media (max-width: 576px) {
+  margin: 10px;
+  border-radius: 10px;
+}
 `;
 
 const Banner = () => {

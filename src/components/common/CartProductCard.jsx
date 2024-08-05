@@ -19,6 +19,7 @@ import {
     SliderFilledTrack,
     SliderThumb,
 } from '@chakra-ui/react'
+import { useMediaQuery } from "@chakra-ui/react";
 
 
 const CardWrapper = styled.div`
@@ -26,6 +27,15 @@ const CardWrapper = styled.div`
   flex-direction: row;
   box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
   padding: 10px;
+  
+  /* Small devices (phones) */
+@media (max-width: 576px) {
+  flex-direction: column;
+  align-items: start;
+  border-radius: 10px;
+  min-width:100%;
+  gap:20px
+}
 `;
 const DescriptionContainer = styled.div`
   display: flex;
@@ -34,6 +44,8 @@ const DescriptionContainer = styled.div`
   min-width: 500px;
 `;
 const CartProductCard = ({ imageUrl, title, price }) => {
+    const [isLargerThan576] = useMediaQuery('(min-width: 576px)')
+
     const [value, setValue] = React.useState(0)
     const handleChange = (value) => setValue(value)
     return (
@@ -95,8 +107,9 @@ const CartProductCard = ({ imageUrl, title, price }) => {
             </DescriptionContainer>
             <styles.styledElements.FlexContainer
                 fldir="column"
-                ai="end"
+                ai={isLargerThan576 ? "end" : "start"}
                 jc="flex-start"
+
             >
                 <styles.styledElements.StyledButton
                     bg={styles.colors.red[600]}
@@ -104,7 +117,7 @@ const CartProductCard = ({ imageUrl, title, price }) => {
                     fontSize={styles.textStyles.font.small}
                     borderRadius="6px"
                     padding={styles.paddings.small}
-                    hoverBg={styles.colors.red[800]}
+                    hoverbg={styles.colors.red[800]}
                     width="150px"
                 >
                     <MdDelete style={styles.iconStyle.iconDefaultStyle} />

@@ -160,7 +160,7 @@ const textStyles = {
     paragraphStyles: {
         fontSize: "14px",
         lineHeight: "1.5",
-        marginBottom: "20px",
+        color: colors.black[500],
     },
     buttonStyles: {
         fontSize: "12px",
@@ -168,9 +168,14 @@ const textStyles = {
         borderRadius: "5px",
         cursor: "pointer",
     },
+    gradientButtonStyle: {
+        color:"#fff",
+        background: "rgb(8,113,184)",
+        background: "linear-gradient(90deg, rgba(8,113,184,0.9052871148459384) 40%, rgba(86,61,145,1) 97%)"
+    },
     font: {
         small: "12px",
-        medium: "16px",
+        medium: "14px",
         large: "20px",
         xlarge: "24px",
         xxlarge: "32px",
@@ -192,7 +197,7 @@ const radius = {
 // shadows
 
 const shadows = {
-   primary:"rgba(0, 0, 0, 0.16) 0px 1px 4px"
+    primary: "rgba(0, 0, 0, 0.16) 0px 1px 4px"
 };
 
 // styled components global
@@ -232,7 +237,7 @@ const StyledButton = styled.button`
   cursor: pointer;
   transition: background-color 0.3s ease;
   &:hover {
-    background-color: ${(props) => props.hoverBg};
+    background-color: ${(props) => props.hoverbg};
   }
   &:active {
     background-color: ${(props) => props.activeBg};

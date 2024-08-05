@@ -9,26 +9,68 @@ import { IoDocumentTextOutline } from "react-icons/io5";
 const CardWrapper = styled.div`
   display: flex;
   flex-direction: row;
-  box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+  box-shadow:${styles.shadows.primary};
   padding: 10px;
+  min-width:600px;
+  gap: 20px;
+  border-radius:10px;
+
+  /* Small devices (phones) */
+@media (max-width: 576px) {
+  flex-direction: column;
+  align-items: start;
+  border-radius: 10px;
+  min-width:100%;
+}
+/* Medium devices (tablets) */
+@media (min-width: 768px) {
+}
+/* Large devices (desktops) */
+@media (min-width: 992px) {
+}
+/* Extra large devices (large desktops) */
+@media (min-width: 1200px) {
+}
+/* XXL devices (extra large desktops) */
+@media (min-width: 1400px) {
+}
 `;
+
+const StyledImage = styled.img`
+  width: 100%;
+  object-fit: cover;
+  height: 200px;
+  border-radius: 10px;
+
+
+  @media (max-width: 576px) {
+  flex-direction: column;
+  align-items: start;
+  border-radius: 10px;
+}
+`;
+
+
 const DescriptionContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap:20px;
   min-width: 500px;
+    /* Small devices (phones) */
+@media (max-width: 576px) {
+  min-width: 300px;
+}
+
 `;
 const ProductCard = ({ imageUrl, title, description, price }) => {
   return (
     <CardWrapper>
-      <Image
+      <StyledImage
         src={imageUrl}
         alt={title}
-        boxSize={{ base: "100%", md: "200px" }}
-        objectFit="cover"
-        borderRadius="md"
-        mr={{ base: 0, md: 4 }}
-        mb={{ base: 4, md: 0 }}
+
+
+
       />
       <DescriptionContainer>
         <styles.styledElements.FlexContainer fldir="column" gap="10px">
@@ -46,7 +88,7 @@ const ProductCard = ({ imageUrl, title, description, price }) => {
             fontSize={styles.textStyles.font.small}
             borderRadius="6px"
             padding={styles.paddings.small}
-            hoverBg={styles.colors.special.info}
+            hoverbg={styles.colors.special.info}
             width="120px"
           >
             Add to cart
@@ -58,7 +100,7 @@ const ProductCard = ({ imageUrl, title, description, price }) => {
             fontSize={styles.textStyles.font.small}
             borderRadius="6px"
             padding={styles.paddings.small}
-            hoverBg={styles.colors.special.info}
+            hoverbg={styles.colors.special.info}
             width="150px"
           >
             Specifications

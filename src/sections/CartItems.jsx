@@ -2,8 +2,11 @@
 import React from "react";
 import styles from "@/styles/styles";
 import CartProductCard from "@/components/common/CartProductCard";
+import { useMediaQuery } from "@chakra-ui/react";
 
 const CartItems = () => {
+  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+
   const products = [
     {
       imageUrl:
@@ -73,8 +76,8 @@ const CartItems = () => {
     <styles.styledElements.FlexContainer
       shadow={styles.shadows.primary}
       fldir="column"
-      width="80%"
-      p={styles.paddings.medium}
+      width={isLargerThan576 ? "80%" : "100%"}
+      p={isLargerThan576 ? styles.paddings.medium : styles.paddings.small}
       overflow="hidden"
       br={styles.radius.small}
     >

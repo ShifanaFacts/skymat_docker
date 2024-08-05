@@ -3,19 +3,40 @@ import React, { useRef, useEffect } from "react";
 import styles from "@/styles/styles";
 import ProductCard from "@/components/common/ProductCard";
 import styled from "styled-components";
+import { useMediaQuery } from "@chakra-ui/react";
+
+
+
 
 const CardsContainer = styled.div`
   display: flex;
   gap: 20px;
   overflow-x:scroll;
-  
+  padding: ${styles.paddings.small};
+
  -ms-overflow-style: none;  
   scrollbar-width: none;  
- 
 
+  /* Small devices (phones) */
+@media (max-width: 576px) {
+  gap: 10px;
+}
+/* Medium devices (tablets) */
+@media (min-width: 768px) {
+}
+/* Large devices (desktops) */
+@media (min-width: 992px) {
+}
+/* Extra large devices (large desktops) */
+@media (min-width: 1200px) {
+}
+/* XXL devices (extra large desktops) */
+@media (min-width: 1400px) {
+}
 `;
 
 const ProductsSection = () => {
+  const [isLargerThan576] = useMediaQuery('(min-width: 576px)')
   const containerRef = useRef(null);
 
   // effects that loads when the component mounts
@@ -53,10 +74,12 @@ const ProductsSection = () => {
         container.scrollLeft = scrollAmount;
       }
     };
+    if (isLargerThan576) {
+      let scrollInterval = setInterval(scrollStep, delay); // Start scrolling forward
 
-    let scrollInterval = setInterval(scrollStep, delay); // Start scrolling forward
+      return () => clearInterval(scrollInterval); // Cleanup on component unmount
+    }
 
-    return () => clearInterval(scrollInterval); // Cleanup on component unmount
   }, []);
 
   // products array
@@ -129,12 +152,12 @@ const ProductsSection = () => {
   return (
     <>
       <styles.styledElements.FlexContainer
-        p={styles.paddings.large}
-        gap="20px"
+        p={isLargerThan576 ? styles.paddings.large : styles.paddings.small}
+        gap={isLargerThan576 ? "20px" : "10px"}
         fldir="column"
       >
         <div>
-          <h2 style={styles.textStyles.headingStyles}>NEWLY LAUNCHED</h2>
+          <h2 style={{ ...styles.textStyles.headingStyles, marginTop: isLargerThan576 ? "0px" : "20px" }}>NEWLY LAUNCHED</h2>
         </div>
         <CardsContainer ref={containerRef}>
           {products?.map((item, index) => {
