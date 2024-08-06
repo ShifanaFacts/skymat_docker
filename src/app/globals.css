@@ -8,9 +8,13 @@
 }
 
 ::-webkit-scrollbar {
-  height: 2px;
+  height: 0px;
   width: 8px;
 
+}
+::-webkit-scrollbar {
+  width: thin;
+  height: thin;
 }
 
 ::-webkit-scrollbar-track {
@@ -27,7 +31,6 @@
 }
 
 body {
-  
   scrollbar-width: thin;
   scrollbar-color: #9ae585 #f1f1f1;
 }

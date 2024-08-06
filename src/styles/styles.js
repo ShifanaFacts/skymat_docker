@@ -143,6 +143,13 @@ const logostyle = {
 // text styles
 
 const textStyles = {
+    productDetailsTitle: {
+        fontSize: "24px",
+        fontWeight: "bold",
+        lineHeight: "1.5",
+        marginBottom: "10px",
+        color: colors.black[500],
+    },
     headingStyles: {
         fontSize: "20px",
         fontWeight: "bold",
@@ -150,7 +157,7 @@ const textStyles = {
         marginBottom: "10px",
         color: colors.black[500],
     },
-    cardHeadings:{
+    cardHeadings: {
         fontSize: "18px",
         fontWeight: "600",
     },
@@ -164,11 +171,18 @@ const textStyles = {
     paragraphStyles: {
         fontSize: "14px",
         lineHeight: "1.5",
+        color: colors.black[500]
+    },
+    homeParagraphStyle: {
+        fontSize: "18px",
+        lineHeight: "1.5",
+        marginBottom: "20px",
         color: colors.black[500],
     },
+
     buttonStyles: {
         fontSize: "12px",
-        padding: "10px 20px",
+        padding: "10px 40px",
         borderRadius: "5px",
         cursor: "pointer",
     },
@@ -263,9 +277,9 @@ const iconDefaultStyle = {
     cursor: "pointer",
 };
 
-const cardIcons={
+const cardIcons = {
     fontSize: "18px",
-    color:colors.gray[500]
+    color: colors.gray[500]
 
 
 };

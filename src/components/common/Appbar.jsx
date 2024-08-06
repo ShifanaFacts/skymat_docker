@@ -12,7 +12,7 @@ const Appbar = () => {
 
 
   return (
-    <styles.styledElements.FlexContainer bgc="#1A3636" color="#fff" fldir="row" jc="flex-end" p={isLargerThan576 ? "10px 40px" : "10px 10px"}>
+    <styles.styledElements.FlexContainer bgc="#ccf5ff" color="#000" fldir="row" jc="flex-end" p={isLargerThan576 ? "10px 40px" : "10px 10px"}>
       <styles.styledElements.FlexContainer gap="20px" jc="flex-end">
         <FaFacebookF style={styles.iconStyle.iconDefaultStyle} />
         <FaInstagram style={styles.iconStyle.iconDefaultStyle} />

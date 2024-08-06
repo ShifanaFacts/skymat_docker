@@ -46,7 +46,8 @@ const ResponsiveHeader = () => {
     const handleNavClick = (e) => {
         e.preventDefault();
         const theRoute = e.target.innerText;
-        router.push(theRoute?.toLowerCase())
+        theRoute !== "Home" ? router.push(theRoute?.toLowerCase()) : router.push('/')
+
     };
 
     return (
@@ -110,7 +111,7 @@ const ResponsiveHeader = () => {
                             </Link>
                         </Flex>
                         <Flex align="center" gap={3}>
-                            <HiOutlineUserCircle style={styles.iconStyle.headerIconsStyle} />
+                            <HiOutlineUserCircle style={styles.iconStyle.headerIconsStyle} onClick={() => router.push('/user-profile')} />
 
                             <CiShoppingCart style={styles.iconStyle.headerIconsStyle} onClick={() => router.push('/cart')} />
 
@@ -133,17 +134,26 @@ const ResponsiveHeader = () => {
                                 <DrawerHeader>Menu</DrawerHeader>
                                 <DrawerBody>
                                     <Stack spacing={4}>
-                                        <Link>
+                                        <Link onClick={() => {
+                                            onClose();
+                                            router.push('/');
+                                        }}>
                                             Home
                                         </Link>
                                         <Link onClick={onClose}>
                                             About
                                         </Link>
-                                        <Link onClick={onClose}>
-                                            Services
+                                        <Link onClick={() => {
+                                            onClose();
+                                            router.push('/user-profile');
+                                        }}>
+                                            Profile
                                         </Link>
-                                        <Link onClick={onClose}>
-                                            Contact
+                                        <Link onClick={() => {
+                                            onClose();
+                                            router.push('/cart');
+                                        }}>
+                                            Cart
                                         </Link>
                                     </Stack>
                                 </DrawerBody>
