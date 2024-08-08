@@ -1,79 +1,130 @@
 "use client";
 import React from "react";
-import styles from "@/styles/styles";
 import styled from "styled-components";
 import { MdShoppingCartCheckout } from "react-icons/md";
 import { VscDebugContinueSmall } from "react-icons/vsc";
-import { useMediaQuery } from "@chakra-ui/react";
+import { useMediaQuery, Text, Box, Button } from "@chakra-ui/react";
+import styles from "@/styles/styles";
 
+// Styled components
+const OverviewContainer = styled(Box)`
+  width: 100%;
+  height:fit-content;
+  max-width: 400px;
+  padding: ${() => styles.paddings.medium};
+  border-radius: ${() => styles.radius.small};
+  box-shadow: ${() => styles.shadows.primary};
+  position: sticky;
+  top: 100px;
+  background: ${() => styles.colors.white[100]};
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  @media (max-width: 576px) {
+    width: 100%;
+  }
+
+  &:hover {
+    box-shadow: ${() => styles.shadows.primary};
+  }
+`;
+
+const SummarySection = styled(Box)`
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 10px;
+`;
+
+const ButtonContainer = styled(Box)`
+  display: flex;
+  flex-direction: column;
+  gap:20px;
+`;
+
+const StyledButton = styled.button`
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-size: 14px;
+  border-radius: 5px;
+  outline: none;
+  border: none;
+  padding: 10px 20px;
+  transition: background-color 0.5s ease-in-out;
+  background: rgb(8, 113, 184);
+  background: linear-gradient(
+    90deg,
+    rgba(8, 113, 184, 0.9052871148459384) 40%,
+    rgba(86, 61, 145, 0.9248949579831933) 61%
+  );
+
+  &:hover {
+    background: rgb(86, 61, 145);
+    background: linear-gradient(
+      90deg,
+      rgba(86, 61, 145, 1) 21%,
+      rgba(8, 113, 184, 0.9052871148459384) 73%
+    );
+  }
+`;
+const StyledButton1 = styled.button`
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-size: 14px;
+  border-radius: 5px;
+  outline: none;
+  border: none;
+  padding: 10px 20px;
+  transition: background-color 0.5s ease-in-out;
+  background: rgb(34,193,195);
+  background: linear-gradient(90deg, rgba(34,193,195,1) 0%, rgba(253,187,45,1) 100%);
+  &:hover {
+    background: rgb(34,193,195);
+    background: linear-gradient(270deg, rgba(34,193,195,1) 0%, rgba(253,187,45,1) 100%);
+  }
+`;
 
 const CartOverview = () => {
-    const [isLargerThan576] = useMediaQuery('(min-width: 576px)')
+    const [isLargerThan576] = useMediaQuery('(min-width: 576px)');
 
     return (
-        <styles.styledElements.FlexContainer
-            width="400px"
-            height={isLargerThan576 ? "fit-content" : "auto"}
-            br={styles.radius.small}
-            fldir="column"
-            gap="20px"
-            shadow={styles.shadows.primary}
-            p={isLargerThan576 ? styles.paddings.medium : styles.paddings.medium}
-            position="sticky"
-            top="100px"
-            jc="space-between"
+        <OverviewContainer>
+            <SummarySection>
+                <Text fontSize="lg" fontWeight="bold" mb={2}>CART TOTALS</Text>
+                <Box display="flex" justifyContent="space-between" py={1}>
+                    <Text fontSize="sm">Items:</Text>
+                    <Text fontSize="sm">2</Text>
+                </Box>
+                <Box display="flex" justifyContent="space-between" py={1}>
+                    <Text fontSize="sm">Subtotal:</Text>
+                    <Text fontSize="sm">$100.00</Text>
+                </Box>
+                <Box display="flex" justifyContent="space-between" py={1}>
+                    <Text fontSize="sm">Tax:</Text>
+                    <Text fontSize="sm">$20.00</Text>
+                </Box>
+                <Box display="flex" justifyContent="space-between" py={1}>
+                    <Text fontSize="sm" fontWeight="bold">Total:</Text>
+                    <Text fontSize="sm" fontWeight="bold">$120.00</Text>
+                </Box>
+            </SummarySection>
 
-        >
-
-            <div>
-                <h4 style={styles.textStyles.subHeadingStyles}>Summary</h4>
-                <styles.styledElements.FlexContainer jc="space-between">
-                    <p style={styles.textStyles.paragraphStyles}>Items:</p>
-                    <p style={styles.textStyles.paragraphStyles}>2</p>
-                </styles.styledElements.FlexContainer>
-                <styles.styledElements.FlexContainer jc="space-between">
-                    <p style={styles.textStyles.paragraphStyles}>Subtotal: </p>
-                    <p style={styles.textStyles.paragraphStyles}>$100.00</p>
-                </styles.styledElements.FlexContainer>
-                <styles.styledElements.FlexContainer jc="space-between">
-                    <p style={styles.textStyles.paragraphStyles}>Tax: </p>
-                    <p style={styles.textStyles.paragraphStyles}>$20.00</p>
-                </styles.styledElements.FlexContainer>
-                <styles.styledElements.FlexContainer jc="space-between">
-                    <p style={styles.textStyles.paragraphStyles}>Total: </p>
-                    <p style={styles.textStyles.paragraphStyles}>$120.00</p>
-                </styles.styledElements.FlexContainer>
-
-            </div>
-
-            <styles.styledElements.FlexContainer fldir="column" gap="10px">
-
-                <styles.styledElements.StyledButton
-                    bg={styles.colors.special.primary}
-                    color={styles.colors.white[100]}
-                    fontSize={styles.textStyles.font.medium}
-                    borderRadius="6px"
-                    padding={styles.paddings.small}
-                    hoverbg={styles.colors.green[400]}
-                >
+            <ButtonContainer>
+                <StyledButton>
                     Cart Checkout
-                    <MdShoppingCartCheckout />
-
-                </styles.styledElements.StyledButton>
-                <styles.styledElements.StyledButton
-                    bg={styles.colors.yellow[800]}
-                    color={styles.colors.white[100]}
-                    fontSize={styles.textStyles.font.medium}
-                    borderRadius="6px"
-                    padding={styles.paddings.small}
-                    hoverbg={styles.colors.yellow[700]}
-                >
+                    <MdShoppingCartCheckout style={{ fontSize: "20px" }} />
+                </StyledButton>
+                <StyledButton1>
                     Continue Shopping
-                    <VscDebugContinueSmall />
-
-                </styles.styledElements.StyledButton>
-            </styles.styledElements.FlexContainer>
-        </styles.styledElements.FlexContainer>
+                    <VscDebugContinueSmall style={{ fontSize: "20px" }} />
+                </StyledButton1>
+            </ButtonContainer>
+        </OverviewContainer>
     );
 };
 

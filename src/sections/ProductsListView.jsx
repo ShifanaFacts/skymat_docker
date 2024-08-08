@@ -4,6 +4,7 @@ import styles from "@/styles/styles";
 import ItemCard from "@/components/common/ItemCard";
 import { SimpleGrid } from "@chakra-ui/react";
 import Filter from '@/components/common/Filter';
+import ProductCard from '@/components/common/CardNew';;
 
 const ProductsListView = () => {
 
@@ -37,15 +38,111 @@ const ProductsListView = () => {
             image: "/assets/images/product/product1.jpg",
         },
     ];
+
+    const sampleProducts = [
+        {
+            id: 1,
+            name: "Premium Sealent",
+            description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec feugiat orci in felis lobortis conse",
+            price: 199.99,
+            image: "/assets/images/product/product3.jpg",
+        },
+        {
+            id: 1,
+            name: "Premium Sealent",
+            description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec feugiat orci in felis lobortis conse",
+            price: 199.99,
+            image: "/assets/images/product/product3.jpg",
+        },
+        {
+            id: 1,
+            name: "Premium Sealent",
+            description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec feugiat orci in felis lobortis conse",
+            price: 199.99,
+            image: "/assets/images/product/product3.jpg",
+        },
+        {
+            id: 1,
+            name: "Premium Sealent",
+            description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec feugiat orci in felis lobortis conse",
+            price: 199.99,
+            image: "/assets/images/product/product3.jpg",
+        },
+        {
+            id: 1,
+            name: "Premium Sealent",
+            description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec feugiat orci in felis lobortis conse",
+            price: 199.99,
+            image: "/assets/images/product/product3.jpg",
+        },
+        {
+            id: 1,
+            name: "Premium Sealent",
+            description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec feugiat orci in felis lobortis conse",
+            price: 199.99,
+            image: "/assets/images/product/product3.jpg",
+        },
+        {
+            id: 1,
+            name: "Premium Sealent",
+            description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec feugiat orci in felis lobortis conse",
+            price: 199.99,
+            image: "/assets/images/product/product3.jpg",
+        },
+        {
+            id: 1,
+            name: "Premium Sealent",
+            description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec feugiat orci in felis lobortis conse",
+            price: 199.99,
+            image: "/assets/images/product/product3.jpg",
+        },
+        {
+            id: 1,
+            name: "Premium Sealent",
+            description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec feugiat orci in felis lobortis conse",
+            price: 199.99,
+            image: "/assets/images/product/product3.jpg",
+        },
+        {
+            id: 1,
+            name: "Premium Sealent",
+            description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec feugiat orci in felis lobortis conse",
+            price: 199.99,
+            image: "/assets/images/product/product3.jpg",
+        },
+        {
+            id: 1,
+            name: "Premium Sealent",
+            description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec feugiat orci in felis lobortis conse",
+            price: 199.99,
+            image: "/assets/images/product/product3.jpg",
+        },
+        {
+            id: 1,
+            name: "Premium Sealent",
+            description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec feugiat orci in felis lobortis conse",
+            price: 199.99,
+            image: "/assets/images/product/product3.jpg",
+        },
+        
+      
+    ];
     return (
         <styles.styledElements.FlexContainer p={styles.paddings.large} gap="40px">
             {/* filter */}
             <Filter />
             {/* productslist */}
             <styles.styledElements.FlexContainer>
-                <SimpleGrid columns={[1, 2, 3]} spacing="40px">
+                {/* <SimpleGrid columns={[1, 2, 3]} spacing="40px">
+                    <ProductCard />
                     {categories.map((category) => (
                         <ItemCard key={category.name} category={category} />
+                    ))}
+                </SimpleGrid> */}
+
+                <SimpleGrid columns={[1, 2, 3]} spacing="40px">
+                    {sampleProducts.map((product) => (
+                        <ProductCard key={product.id} product={product} />
                     ))}
                 </SimpleGrid>
             </styles.styledElements.FlexContainer>

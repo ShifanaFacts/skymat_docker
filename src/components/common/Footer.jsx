@@ -18,6 +18,11 @@ import styles from "@/styles/styles";
 import { FaFacebookF } from "react-icons/fa";
 import { FaInstagram } from "react-icons/fa";
 import { FaWhatsapp } from "react-icons/fa";
+import { TfiEmail } from "react-icons/tfi";
+import { IoLocationOutline } from "react-icons/io5";
+import { MdLocalPhone } from "react-icons/md";
+import { IoIosLink } from "react-icons/io";
+
 
 const footerLogoStyle = {
   width: "200px",
@@ -68,20 +73,20 @@ const Footer = () => {
         align="flex-start"
         px={isLargerThan576 ? "24px" : "16px"}
         // py="24px"
-        gap={isLargerThan576 ? "0" : "40px"}
+        gap={isLargerThan576 ? "20px" : "40px"}
       >
         <Flex direction="column" alignItems="start" gap="20px">
           <Image src="/assets/images/logo/logo.png" style={footerLogoStyle} />
-          <Text style={{
+          {/* <Text style={{
             fontSize: "14px",
             color: styles.colors.black[400],
             lineHeight: "24px",
+            textAlign: "justify"
           }}>
             SKYMAT is the sole agent and stockist marketing channel for Tritosil
             Sealants for the regions covering Africa, Middle East and Southeast
-            Asia. SKYMAT is also into conversion of Double sided adhesive tapes,
-            Masking Tapes, BOPP tapes and other DIY tapes in the region.
-          </Text>
+            Asia.
+          </Text> */}
         </Flex>
         <FooterColumns isLargerThan576={isLargerThan576} />
       </Flex>
@@ -102,6 +107,58 @@ const FooterColumns = ({ isLargerThan576 }) => {
       // marginTop={isLargerThan576 ? "40px" : "20px"}
       style={footerBottonStyle}
     >
+      <VStack
+        align="flex-start"
+        spacing={2}
+        minW="250px"
+        style={footerCardStyle}
+      >
+        <Heading style={footerHeadingStyle}>USEFUL LINKS</Heading>
+        <List style={footerParaStyles}>
+          <ListItem>
+            <Link style={{ display: "flex", gap: "10px", alignItems: "center",color:"#6482AD" }} href="https://www.youtube.com/watch?v=5v2uiYLLQLw" isExternal>
+              <IoIosLink style={{ color: "#5F6F65" }} />
+              Triton Middle East LLC. Cover
+            </Link>
+          </ListItem>
+          <ListItem>
+            <Link style={{ display: "flex", gap: "10px", alignItems: "center",color:"#6482AD" }} href="https://www.youtube.com/watch?v=A7iQUlAOEXU" isExternal>
+              <IoIosLink style={{ color: "#5F6F65" }} />
+              Triton Middle East LLC.
+            </Link>
+          </ListItem>
+        </List>
+      </VStack>
+      <VStack
+        align="flex-start"
+        spacing={2}
+        minW="250px"
+        style={footerCardStyle}
+      >
+        <Heading style={footerHeadingStyle}>CONTACT INFO</Heading>
+        <List style={footerParaStyles}>
+          <ListItem>
+            <Link style={{ display: "flex", gap: "10px", alignItems: "center" }} href="https://maps.app.goo.gl/nvphCSwccnJZfH6i9" isExternal>
+              <IoLocationOutline style={{ color: "#387F39" }} />
+              UMM AL QUWAIN
+            </Link>
+          </ListItem>
+          <ListItem>
+            <Link style={{ display: "flex", gap: "10px", alignItems: "center" }} href="" isExternal>
+              <MdLocalPhone style={{ color: "#5F6F65" }} />
+              06 76 72327
+            </Link>
+          </ListItem>
+          <ListItem>
+            <Link style={{ display: "flex", gap: "10px", alignItems: "center" }} href="mailto:" isExternal>
+              <TfiEmail style={{
+                color: "#522258"
+              }} />
+              info@skymat.co
+            </Link>
+          </ListItem>
+        </List>
+      </VStack>
       <VStack
         align="flex-start"
         spacing={2}
