@@ -1,115 +1,143 @@
 "use client";
 import React from "react";
 import {
-  FaFacebookF,
-  FaTwitter,
-  FaInstagram,
-  FaLinkedinIn,
-} from "react-icons/fa";
-import styles from "@/styles/styles";
-import { useMediaQuery } from "@chakra-ui/react";
+  Box,
+  Flex,
+  Image,
+  Text,
+  Heading,
+  useMediaQuery,
+  VStack,
+  List,
+  ListItem,
+  Link,
+  textDecoration,
+} from "@chakra-ui/react";
 
-// custom styles
+import styles from "@/styles/styles";
+import { FaFacebookF } from "react-icons/fa";
+import { FaInstagram } from "react-icons/fa";
+import { FaWhatsapp } from "react-icons/fa";
+
 const footerLogoStyle = {
   width: "200px",
+  border: "1px solid lightgrey",
+  borderRadius: "5px",
 };
 
 const footerContainerStyle = {
   borderTop: `1px solid ${styles.colors.black[100]}`,
-  bottom:0
+  padding: "40px 0",
+  backgroundColor: styles.colors.gray[50],
 };
 
 const footerParaStyles = {
   color: styles.colors.black[400],
   fontWeight: "500",
   fontSize: "14px",
+  display: "flex",
+  flexDirection: "column",
+  gap: "20px"
 };
 
 const footerHeadingStyle = {
   color: styles.colors.black[400],
+  fontWeight: "500",
+  fontSize: "20px",
+  marginBottom: "10px",
+  textDecoration: "none",
+  textUnderlineOffset: "4px",
+  textDecorationColor: styles.colors.blue[200],
+  letterSpacing: "1px",
+};
+
+const footerCardStyle = {
+  // boxShadow: "rgba(0, 0, 0, 0.16) 0px 1px 4px",
+  padding: styles.paddings.small,
+  borderRadius: styles.radius.small,
 };
 
 const Footer = () => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
   return (
-    <styles.styledElements.FlexContainer
-      p={isLargerThan576 ? styles.paddings.xlarge : styles.paddings.large}
-      fldir={isLargerThan576 ? "row" : "column"}
-      jc="space-between"
-      style={footerContainerStyle}
-      gap={isLargerThan576 ? "0px" : "20px"}
-      
+    <Box style={footerContainerStyle}>
+      <Flex
+        direction="row"
+        justify="space-between"
+        align="flex-start"
+        px={isLargerThan576 ? "24px" : "16px"}
+        // py="24px"
+        gap={isLargerThan576 ? "0" : "40px"}
+      >
+        <Flex direction="column" alignItems="start" gap="20px">
+          <Image src="/assets/images/logo/logo.png" style={footerLogoStyle} />
+          <Text style={{
+            fontSize: "14px",
+            color: styles.colors.black[400],
+            lineHeight: "24px",
+          }}>
+            SKYMAT is the sole agent and stockist marketing channel for Tritosil
+            Sealants for the regions covering Africa, Middle East and Southeast
+            Asia. SKYMAT is also into conversion of Double sided adhesive tapes,
+            Masking Tapes, BOPP tapes and other DIY tapes in the region.
+          </Text>
+        </Flex>
+        <FooterColumns isLargerThan576={isLargerThan576} />
+      </Flex>
+    </Box>
+  );
+};
+
+const FooterColumns = ({ isLargerThan576 }) => {
+  const footerBottonStyle = {};
+
+  return (
+    <Flex
+      direction={isLargerThan576 ? "row" : "column"}
+      justify="space-between"
+      flex="2"
+      gap="40px"
+      width="100%"
+      // marginTop={isLargerThan576 ? "40px" : "20px"}
+      style={footerBottonStyle}
     >
-      <styles.styledElements.FlexContainer fldir="column">
-        <img src="/assets/images/logo/logo.png" style={{ ...footerLogoStyle, border: "1px solid lightgrey", borderRadius: "5px" }} />
-        <p
-          style={{ ...styles.textStyles.paragraphStyles, ...footerParaStyles }}
-        >
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Auctor libero
-          id et, in gravida. Sit diam duis mauris nulla cursus. Erat et lectus
-          vel ut sollicitudin elit at amet.
-        </p>
-      </styles.styledElements.FlexContainer>
-      <styles.styledElements.FlexContainer>
-        <FooterColumns />
-      </styles.styledElements.FlexContainer>
-    </styles.styledElements.FlexContainer>
+      <VStack
+        align="flex-start"
+        spacing={2}
+        minW="250px"
+        style={footerCardStyle}
+      >
+        <Heading style={footerHeadingStyle}>CONNECT WITH US</Heading>
+        <List style={footerParaStyles}>
+          <ListItem>
+            <Link style={{ display: "flex", gap: "10px", alignItems: "center" }} href="https://www.facebook.com" isExternal>
+              <FaFacebookF style={{ color: "#1877F2" }} />
+              Facebook
+            </Link>
+          </ListItem>
+          <ListItem>
+            <Link style={{ display: "flex", gap: "10px", alignItems: "center" }} href="whatsapp://" isExternal>
+              <FaWhatsapp style={{ color: "#25D366" }} />
+              WhatsApp
+            </Link>
+          </ListItem>
+          <ListItem>
+            <Link style={{ display: "flex", gap: "10px", alignItems: "center" }} href="https://www.instagram.com" isExternal>
+              <FaInstagram style={{
+                color: "#fff",
+                borderRadius: '2px',
+                background: "rgb(249,206,52)",
+                background: "linear-gradient(84deg, rgba(249,206,52,1) 0%, rgba(239,52,119,1) 55%, rgba(98,40,215,1) 100%)"
+
+              }} />
+              Instagram
+            </Link>
+          </ListItem>
+        </List>
+      </VStack>
+    </Flex>
   );
 };
 
 export default Footer;
-
-const FooterColumns = () => {
-  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
-
-  return (
-    <styles.styledElements.FlexContainer>
-      <styles.styledElements.FlexContainer fldir="column" style={{ gap: isLargerThan576 ? "0px" : "20px" }}>
-        <h4
-          style={{
-            ...styles.textStyles.subHeadingStyles,
-            ...footerHeadingStyle,
-          }}
-        >
-          About Us
-        </h4>
-        <ul style={footerParaStyles}>
-          <li>Press</li>
-          <li>Careers</li>
-        </ul>
-      </styles.styledElements.FlexContainer>
-      <styles.styledElements.FlexContainer fldir="column">
-        <h4
-          style={{
-            ...styles.textStyles.subHeadingStyles,
-            ...footerHeadingStyle,
-          }}
-        >
-          Customer Care
-        </h4>
-        <ul style={footerParaStyles}>
-          <li>FAQ</li>
-          <li>Returns</li>
-          <li>Shipping</li>
-        </ul>
-      </styles.styledElements.FlexContainer>
-      <styles.styledElements.FlexContainer fldir="column">
-        <h4
-          style={{
-            ...styles.textStyles.subHeadingStyles,
-            ...footerHeadingStyle,
-          }}
-        >
-          Contact Us
-        </h4>
-        <ul style={footerParaStyles}>
-          <li>Facebook</li>
-          <li>Twitter</li>
-          <li>Instagram</li>
-          <li>LinkedIn</li>
-        </ul>
-      </styles.styledElements.FlexContainer>
-    </styles.styledElements.FlexContainer>
-  );
-};

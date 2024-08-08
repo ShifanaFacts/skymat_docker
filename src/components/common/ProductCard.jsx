@@ -13,7 +13,7 @@ const CardWrapper = styled.div`
   box-shadow: ${styles.shadows.primary};
   padding: 10px;
   min-width:600px;
-  gap: 20px;
+  gap: 40px;
   border-radius: 10px;
   cursor: pointer;
 
@@ -72,7 +72,7 @@ const ProductCard = ({ imageUrl, title, description, price }) => {
       </styles.styledElements.FlexContainer>
 
       <DescriptionContainer>
-        <styles.styledElements.FlexContainer fldir="column" gap="10px">
+        <styles.styledElements.FlexContainer fldir="column" gap="15px">
           <h2
             style={{
               fontWeight: "500",

@@ -1,11 +1,11 @@
 "use client";
-import Image from "next/image";
-import Banner from "@/components/common/Banner";
+import GradientCard from '@/components/common/GradientCard';
 import ProductsSection from "@/sections/ProductsListing";
 import AboutSection from '@/sections/HomeAbout';
 import AuthPopup from "@/components/auth/AuthPopup";
 import { useState } from "react";
 import Head from "next/head";
+import HomeCarousel from '@/components/common/HomeCarousel';
 
 export default function Home() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -24,11 +24,10 @@ export default function Home() {
           setIsLoggedIn(false);
         }}
       />
-      <Banner />
+      <HomeCarousel />
       <AboutSection />
-      <ProductsSection />
-
-
+      <GradientCard />
+      {/* <ProductsSection /> */}
     </>
   );
 }

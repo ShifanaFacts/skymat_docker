@@ -37,51 +37,10 @@ const CardsContainer = styled.div`
 
 const ProductsSection = () => {
   const [isLargerThan576] = useMediaQuery('(min-width: 576px)')
-  const containerRef = useRef(null);
+  
 
   // effects that loads when the component mounts
-  useEffect(() => {
-    const container = containerRef.current;
-    let scrollAmount = 0;
-    const scrollSpeed = 1;  // Speed of scrolling
-    const delay = 10;       // Delay between scroll steps
-    const maxScroll = container.scrollWidth - container.clientWidth;
-
-    const scrollStep = () => {
-      scrollAmount += scrollSpeed;
-      if (scrollAmount >= maxScroll) {
-        scrollAmount = maxScroll; // Ensure it doesn't exceed max scroll
-        clearInterval(scrollInterval);
-        // Change direction after reaching end
-        setTimeout(() => {
-          scrollInterval = setInterval(scrollBackStep, delay);
-        }, 2000); // Pause at end before scrolling back
-      } else {
-        container.scrollLeft = scrollAmount;
-      }
-    };
-
-    const scrollBackStep = () => {
-      scrollAmount -= scrollSpeed;
-      if (scrollAmount <= 0) {
-        scrollAmount = 0; // Ensure it doesn't go below 0
-        clearInterval(scrollInterval);
-        // Change direction after reaching start
-        setTimeout(() => {
-          scrollInterval = setInterval(scrollStep, delay);
-        }, 2000); // Pause at start before scrolling forward
-      } else {
-        container.scrollLeft = scrollAmount;
-      }
-    };
-    if (isLargerThan576) {
-      let scrollInterval = setInterval(scrollStep, delay); // Start scrolling forward
-
-      return () => clearInterval(scrollInterval); // Cleanup on component unmount
-    }
-
-  }, []);
-
+ 
   // products array
   const products = [
     {
@@ -159,7 +118,7 @@ const ProductsSection = () => {
         <div>
           <h2 style={{ ...styles.textStyles.headingStyles, marginTop: isLargerThan576 ? "0px" : "20px" }}>NEWLY LAUNCHED</h2>
         </div>
-        <CardsContainer ref={containerRef}>
+        <CardsContainer >
           {products?.map((item, index) => {
             return (
               <ProductCard

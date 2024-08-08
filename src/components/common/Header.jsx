@@ -18,7 +18,7 @@ import {
 } from "@chakra-ui/react";
 import { FaBars } from "react-icons/fa";
 import { RiArrowDropDownLine } from "react-icons/ri";
-import { CiShoppingCart } from "react-icons/ci";
+import { IoMdCart } from "react-icons/io";
 import { HiOutlineUserCircle } from "react-icons/hi2";
 import styles from "@/styles/styles";
 import { useRouter } from "next/navigation";
@@ -31,7 +31,6 @@ const iconStyle = {
     gap: "10px",
     fontSize: "13px"
 };
-
 const headerStyle = {
     borderBottom: "1px solid #cecece",
     position: "sticky",
@@ -52,12 +51,11 @@ const ResponsiveHeader = () => {
         e.preventDefault();
         const theRoute = e.target.innerText;
         theRoute !== "Home" ? router.push(theRoute?.toLowerCase()) : router.push('/')
-
     };
 
     return (
         <>
-        {showDropDown && <HeaderDrop/>}
+            {showDropDown && <HeaderDrop />}
             <Box
                 as="header"
                 bg="#fff"
@@ -123,10 +121,42 @@ const ResponsiveHeader = () => {
                                     <RiArrowDropDownLine />
                                 </Link>
                             </Flex>
-                            <Flex align="center" gap={3}>
-                                <HiOutlineUserCircle style={styles.iconStyle.headerIconsStyle} onClick={() => router.push('/user-profile')} />
+                            <Flex align="center" gap={2}>
+                                <Box
+                                    as="button"
+                                    onClick={() => router.push('/cart')}
+                                    sx={{
+                                        display: 'inline-flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        padding: '8px',
+                                        borderRadius: 'md',
+                                        transition: 'background-color 0.2s',
+                                        _hover: {
+                                            backgroundColor: 'gray.200',
+                                        },
+                                    }}
+                                >
+                                    <IoMdCart style={styles.iconStyle.headerIconsStyle} />
 
-                                <CiShoppingCart style={styles.iconStyle.headerIconsStyle} onClick={() => router.push('/cart')} />
+                                </Box>
+                                <Box
+                                    as="button"
+                                    onClick={() => router.push('/user-profile')}
+                                    sx={{
+                                        display: 'inline-flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        padding: '8px',
+                                        borderRadius: 'md',
+                                        transition: 'background-color 0.2s',
+                                        _hover: {
+                                            backgroundColor: 'gray.200',
+                                        },
+                                    }}
+                                >
+                                    <HiOutlineUserCircle style={styles.iconStyle.headerIconsStyle} />
+                                </Box>
 
                             </Flex>
 
@@ -195,8 +225,6 @@ const ResponsiveHeader = () => {
                     )}
                 </Flex>
             </Box >
-           
-
         </>
     );
 };

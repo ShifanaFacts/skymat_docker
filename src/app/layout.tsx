@@ -29,7 +29,7 @@ export default function RootLayout({
           <Appbar />
           <Header />
           {children}
-          {/* <Footer /> */}
+          <Footer />
         </Provider>
       </body>
     </html>
