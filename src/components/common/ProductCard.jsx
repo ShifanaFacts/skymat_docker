@@ -15,6 +15,7 @@ const CardWrapper = styled(Box)`
   display: flex;
   flex-direction: column;
   min-width: 330px;
+  max-width: 330px;
   box-shadow: ${() => styles.shadows.primary};
   padding: ${() => styles.paddings.medium};
   border-radius: ${() => styles.radius.medium};

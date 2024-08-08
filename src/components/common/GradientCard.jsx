@@ -81,47 +81,66 @@ const GradientCard = () => {
 
   const products = [
     {
-      imageUrl: "/assets/images/product/product1.png",
+      imageUrl: "/assets/images/product/product2.jpg",
       title: "Silicone Sealent",
       description: "Introducing SikaFlex Universal Sealant, your ultimate so.....",
       price: "100",
     },
     {
-      imageUrl: "/assets/images/product/product1.png",
+      imageUrl: "/assets/images/product/product2.jpg",
       title: "Silicone Sealent",
       description: "Introducing SikaFlex Universal Sealant, your ultimate so.....",
       price: "100",
     },
     {
-      imageUrl: "/assets/images/product/product1.png",
+      imageUrl: "/assets/images/product/product2.jpg",
       title: "Silicone Sealent",
       description: "Introducing SikaFlex Universal Sealant, your ultimate so.....",
       price: "100",
     },
     {
-      imageUrl: "/assets/images/product/product1.png",
+      imageUrl: "/assets/images/product/product2.jpg",
       title: "Silicone Sealent",
       description: "Introducing SikaFlex Universal Sealant, your ultimate so.....",
       price: "100",
     },
     {
-      imageUrl: "/assets/images/product/product1.png",
+      imageUrl: "/assets/images/product/product2.jpg",
       title: "Silicone Sealent",
       description: "Introducing SikaFlex Universal Sealant, your ultimate so.....",
       price: "100",
     },
     {
-      imageUrl: "/assets/images/product/product1.png",
+      imageUrl: "/assets/images/product/product2.jpg",
       title: "Silicone Sealent",
       description: "Introducing SikaFlex Universal Sealant, your ultimate so.....",
       price: "100",
     },
     {
-      imageUrl: "/assets/images/product/product1.png",
+      imageUrl: "/assets/images/product/product2.jpg",
       title: "Silicone Sealent",
       description: "Introducing SikaFlex Universal Sealant, your ultimate so.....",
       price: "100",
     },
+    {
+      imageUrl: "/assets/images/product/product2.jpg",
+      title: "Silicone Sealent",
+      description: "Introducing SikaFlex Universal Sealant, your ultimate so.....",
+      price: "100",
+    },
+    {
+      imageUrl: "/assets/images/product/product2.jpg",
+      title: "Silicone Sealent",
+      description: "Introducing SikaFlex Universal Sealant, your ultimate so.....",
+      price: "100",
+    },
+    {
+      imageUrl: "/assets/images/product/product2.jpg",
+      title: "Silicone Sealent",
+      description: "Introducing SikaFlex Universal Sealant, your ultimate so.....",
+      price: "100",
+    },
+   
 
   ];
 
