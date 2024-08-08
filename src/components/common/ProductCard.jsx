@@ -1,140 +1,136 @@
 "use client";
 import React from "react";
-import { Image } from "@chakra-ui/react";
+import { useRouter } from "next/navigation";
 import styled from "styled-components";
 import styles from "@/styles/styles";
 import { MdAddShoppingCart } from "react-icons/md";
 import { IoDocumentTextOutline } from "react-icons/io5";
-import { useRouter } from "next/navigation";
+import { Box, Text, Button, useMediaQuery } from "@chakra-ui/react";
+import { FaRegMoneyBillAlt } from "react-icons/fa";
+import { BsInboxes } from "react-icons/bs";
 
-const CardWrapper = styled.div`
+
+// Styled components
+const CardWrapper = styled(Box)`
   display: flex;
-  flex-direction: row;
-  box-shadow: ${styles.shadows.primary};
-  padding: 10px;
-  min-width:600px;
-  gap: 40px;
-  border-radius: 10px;
+  flex-direction: column;
+  min-width: 330px;
+  box-shadow: ${() => styles.shadows.primary};
+  padding: ${() => styles.paddings.medium};
+  border-radius: ${() => styles.radius.medium};
   cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 
-  /* Small devices (phones) */
+  &:hover {
+    ${'' /* transform: scale(1.02); */}
+    box-shadow: ${() => styles.shadows.primary};
+  }
+
   @media (max-width: 576px) {
     flex-direction: column;
     align-items: start;
-    border-radius: 10px;
     min-width: 100%;
-  }
-  /* Medium devices (tablets) */
-  @media (min-width: 768px) {
-  }
-  /* Large devices (desktops) */
-  @media (min-width: 992px) {
-  }
-  /* Extra large devices (large desktops) */
-  @media (min-width: 1200px) {
-  }
-  /* XXL devices (extra large desktops) */
-  @media (min-width: 1400px) {
   }
 `;
 
 const StyledImage = styled.img`
-  width: 200px;
-  object-fit: cover;
+  width: 250px;
   height: auto;
-  border-radius: 10px;
+  border-radius: ${() => styles.radius.medium};
+  object-fit: cover;
 
   @media (max-width: 576px) {
-    flex-direction: column;
-    align-items: start;
-    border-radius: 10px;
+    width: 100%;
   }
 `;
 
-const DescriptionContainer = styled.div`
+const DescriptionContainer = styled(Box)`
   display: flex;
   flex-direction: column;
   gap: 20px;
-  /* Small devices (phones) */
+  flex: 1;
+
   @media (max-width: 576px) {
-    min-width: 100%;
+    padding-left: 0;
   }
 `;
+
+const DetailBox = styled(Box)`
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  background: #fff;
+  padding: ${() => styles.paddings.medium};
+  border-radius: ${() => styles.radius.medium};
+  box-shadow: ${() => styles.shadows.primary};
+  font-size: 14px;
+  font-weight:600;
+`;
+
+const DynamicButton = styled.button`
+  color: #fff;
+  align-items: center;
+  font-size: 12px;
+  display: flex;
+  gap: 10px;
+  border-radius: 5px;
+  outline: none;
+  border: none;
+  padding: 10px 20px;
+  transition: background-color 0.5s ease-in-out;
+  background: ${(props) => props.bgc};
+  &:hover {
+    background: ${(props) => props.hvc};
+  }
+`;
+
 const ProductCard = ({ imageUrl, title, description, price }) => {
   const router = useRouter();
+  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+
   const handleClick = () => {
     router.push(`/product-details`);
   };
+
   return (
     <CardWrapper onClick={handleClick}>
       <styles.styledElements.FlexContainer jc="center">
         <StyledImage src={imageUrl} alt={title} />
       </styles.styledElements.FlexContainer>
-
       <DescriptionContainer>
-        <styles.styledElements.FlexContainer fldir="column" gap="15px">
-          <h2
-            style={{
-              fontWeight: "500",
-              fontSize: "22px",
-            }}
-          >
-            {title}
-          </h2>
-          <h4 mb={4} style={{ ...styles.textStyles.paragraphStyles }}>
-            {description}
-          </h4>
-          <styles.styledElements.FlexContainer gap="20px">
-            <styles.styledElements.FlexContainer
-              shadow={styles.shadows.primary}
-              width="fit-content"
-              p={styles.paddings.small}
-              br={styles.radius.small}
-            >
-              {" "}
-              <h6 style={styles.textStyles.paragraphStyles}>
-                Price - ${price}
-              </h6>
-            </styles.styledElements.FlexContainer>
-            <styles.styledElements.FlexContainer
-              shadow={styles.shadows.primary}
-              width="fit-content"
-              p={styles.paddings.small}
-              br={styles.radius.small}
-            >
-              <h6 style={styles.textStyles.paragraphStyles}>
-                Stock - 899
-              </h6>
-            </styles.styledElements.FlexContainer>
-          </styles.styledElements.FlexContainer>
-        </styles.styledElements.FlexContainer>
+        <Text fontSize={isLargerThan576 ? "lg" : "md"} fontWeight="bold">
+          {title}
+        </Text>
+        <Text fontSize="sm" color="gray.600">
+          {description}
+        </Text>
+        <Box display="flex" flexDirection="column" gap="10px">
+          <DetailBox>
 
-        <styles.styledElements.FlexContainer jc="flex-start" gap="20px">
-          <styles.styledElements.StyledButton
-            bg={styles.colors.pastelColors.info3}
-            color={styles.colors.white[100]}
-            fontSize={styles.textStyles.font.small}
-            borderRadius="6px"
-            padding={styles.paddings.small}
-            hoverbg={styles.colors.special.info}
-            width="120px"
-          >
+            <Text style={{ display: "flex", gap: "5px",alignItems:"center" }}>  <FaRegMoneyBillAlt />Price:</Text>
+            <Text>${price}</Text>
+          </DetailBox>
+          <DetailBox>
+
+            <Text style={{ display: "flex", gap: "5px",alignItems:"center" }}> <BsInboxes />Stock:</Text>
+            <Text>899</Text>
+          </DetailBox>
+        </Box>
+        <Box
+          display="flex"
+          flexDirection={isLargerThan576 ? "row" : "column"}
+          gap="10px"
+          mt="10px"
+        >
+          <DynamicButton bgc="#38a1db" hvc="#218bc5">
             Add to cart
-            <MdAddShoppingCart style={styles.iconStyle.iconDefaultStyle} />
-          </styles.styledElements.StyledButton>
-          <styles.styledElements.StyledButton
-            bg={styles.colors.pastelColors.primary3}
-            color={styles.colors.white[100]}
-            fontSize={styles.textStyles.font.small}
-            borderRadius="6px"
-            padding={styles.paddings.small}
-            hoverbg={styles.colors.special.info}
-            width="150px"
-          >
+            <MdAddShoppingCart size="18px" />
+          </DynamicButton>
+          <DynamicButton bgc="#5b4595" hvc="#5538a1">
             Specifications
-            <IoDocumentTextOutline style={styles.iconStyle.iconDefaultStyle} />
-          </styles.styledElements.StyledButton>
-        </styles.styledElements.FlexContainer>
+            <IoDocumentTextOutline size="18px" />
+          </DynamicButton>
+        </Box>
       </DescriptionContainer>
     </CardWrapper>
   );

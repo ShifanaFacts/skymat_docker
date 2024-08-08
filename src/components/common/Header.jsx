@@ -42,7 +42,7 @@ const ResponsiveHeader = () => {
     const { isOpen, onOpen, onClose } = useDisclosure();
     const isDesktop = useBreakpointValue({ base: false, md: true });
     const [isLargerThan576] = useMediaQuery('(min-width: 576px)');
-    const [showDropDown, setShowDropDown] = useState(false);
+    // const [showDropDown, setShowDropDown] = useState(false);
 
     const router = useRouter();
 
@@ -55,7 +55,7 @@ const ResponsiveHeader = () => {
 
     return (
         <>
-            {showDropDown && <HeaderDrop />}
+            {/* {showDropDown && <HeaderDrop />} */}
             <Box
                 as="header"
                 bg="#fff"
@@ -82,17 +82,17 @@ const ResponsiveHeader = () => {
                                     _hover={{ textDecoration: "none", color: "teal.300" }}
                                 >
                                     HOME
-                                    <RiArrowDropDownLine />
+                                    {/* <RiArrowDropDownLine /> */}
                                 </Link>
                                 <Link
                                     style={iconStyle}
                                     onClick={(e) => {
-                                        setShowDropDown(true)
+                                        console.log('clicked')
                                     }}
                                     _hover={{ textDecoration: "none", color: "teal.300" }}
                                 >
                                     PRODUCTS (ONLINE)
-                                    <RiArrowDropDownLine />
+                                    {/* <RiArrowDropDownLine /> */}
                                 </Link>
                                 <Link
                                     style={iconStyle}
@@ -100,7 +100,7 @@ const ResponsiveHeader = () => {
                                     _hover={{ textDecoration: "none", color: "teal.300" }}
                                 >
                                     PRODUCTS (ON REQUEST)
-                                    <RiArrowDropDownLine />
+                                    {/* <RiArrowDropDownLine /> */}
                                 </Link>
                                 <Link
                                     style={iconStyle}
@@ -108,7 +108,7 @@ const ResponsiveHeader = () => {
                                     _hover={{ textDecoration: "none", color: "teal.300" }}
                                 >
                                     ABOUT US
-                                    <RiArrowDropDownLine />
+                                    {/* <RiArrowDropDownLine /> */}
                                 </Link>
                                 <Link
                                     style={iconStyle}
@@ -118,7 +118,7 @@ const ResponsiveHeader = () => {
                                     _hover={{ textDecoration: "none", color: "teal.300" }}
                                 >
                                     CONTACT US
-                                    <RiArrowDropDownLine />
+                                    {/* <RiArrowDropDownLine /> */}
                                 </Link>
                             </Flex>
                             <Flex align="center" gap={2}>

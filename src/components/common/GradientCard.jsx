@@ -12,13 +12,14 @@ const Gradient = styled.div`
   margin: 20px;
   gap:20px;
   border-radius: ${styles.radius.small};
-  background: rgb(255, 255, 255);
+  background:#fff;
+  ${'' /* background: rgb(255, 255, 255);
   background: linear-gradient(
     90deg,
     rgba(255, 255, 255, 0.9893207282913166) 0%,
     rgba(197, 244, 255, 1) 49%,
     rgba(255, 255, 255, 1) 100%
-  );
+  ); */}
   ${'' /* height: 500px; */}
   padding: ${styles.paddings.large};
   display: flex;
@@ -37,7 +38,7 @@ const GradientCard = () => {
   useEffect(() => {
     const container = containerRef.current;
     let scrollAmount = 0;
-    const scrollSpeed = 1;  // Speed of scrolling
+    const scrollSpeed = .4;  // Speed of scrolling
     const delay = 10;       // Delay between scroll steps
     let scrollInterval;
     const maxScroll = container.scrollWidth - container.clientWidth;
@@ -80,68 +81,48 @@ const GradientCard = () => {
 
   const products = [
     {
-      imageUrl:
-        "/assets/images/product/product1.png",
-      title: "Product 1",
-      description: "Introducing SikaFlex Universal Sealant, your ultimate solution for all sealing and bonding needs. Engineered with advanced polymer technology, SikaFlex offers unparalleled performance, dura.....",
+      imageUrl: "/assets/images/product/product1.png",
+      title: "Silicone Sealent",
+      description: "Introducing SikaFlex Universal Sealant, your ultimate so.....",
       price: "100",
     },
     {
-      imageUrl:
-        "/assets/images/product/product1.png",
-      title: "Product 2",
-      description: "Introducing SikaFlex Universal Sealant, your ultimate solution for all sealing and bonding needs. Engineered with advanced polymer technology, SikaFlex offers unparalleled performance, dura.....",
-      price: "150",
+      imageUrl: "/assets/images/product/product1.png",
+      title: "Silicone Sealent",
+      description: "Introducing SikaFlex Universal Sealant, your ultimate so.....",
+      price: "100",
     },
     {
-      imageUrl:
-        "/assets/images/product/product1.png",
-      title: "Product 3",
-      description: "Introducing SikaFlex Universal Sealant, your ultimate solution for all sealing and bonding needs. Engineered with advanced polymer technology, SikaFlex offers unparalleled performance, dura.....",
-      price: "200",
+      imageUrl: "/assets/images/product/product1.png",
+      title: "Silicone Sealent",
+      description: "Introducing SikaFlex Universal Sealant, your ultimate so.....",
+      price: "100",
     },
     {
-      imageUrl:
-        "/assets/images/product/product1.png",
-      title: "Product 3",
-      description: "Introducing SikaFlex Universal Sealant, your ultimate solution for all sealing and bonding needs. Engineered with advanced polymer technology, SikaFlex offers unparalleled performance, dura.....",
-      price: "200",
+      imageUrl: "/assets/images/product/product1.png",
+      title: "Silicone Sealent",
+      description: "Introducing SikaFlex Universal Sealant, your ultimate so.....",
+      price: "100",
     },
     {
-      imageUrl:
-        "/assets/images/product/product1.png",
-      title: "Product 3",
-      description: "Introducing SikaFlex Universal Sealant, your ultimate solution for all sealing and bonding needs. Engineered with advanced polymer technology, SikaFlex offers unparalleled performance, dura.....",
-      price: "200",
+      imageUrl: "/assets/images/product/product1.png",
+      title: "Silicone Sealent",
+      description: "Introducing SikaFlex Universal Sealant, your ultimate so.....",
+      price: "100",
     },
     {
-      imageUrl:
-        "/assets/images/product/product1.png",
-      title: "Product 3",
-      description: "Introducing SikaFlex Universal Sealant, your ultimate solution for all sealing and bonding needs. Engineered with advanced polymer technology, SikaFlex offers unparalleled performance, dura.....",
-      price: "200",
+      imageUrl: "/assets/images/product/product1.png",
+      title: "Silicone Sealent",
+      description: "Introducing SikaFlex Universal Sealant, your ultimate so.....",
+      price: "100",
     },
     {
-      imageUrl:
-        "/assets/images/product/product1.png",
-      title: "Product 3",
-      description: "Introducing SikaFlex Universal Sealant, your ultimate solution for all sealing and bonding needs. Engineered with advanced polymer technology, SikaFlex offers unparalleled performance, dura.....",
-      price: "200",
+      imageUrl: "/assets/images/product/product1.png",
+      title: "Silicone Sealent",
+      description: "Introducing SikaFlex Universal Sealant, your ultimate so.....",
+      price: "100",
     },
-    {
-      imageUrl:
-        "/assets/images/product/product1.png",
-      title: "Product 3",
-      description: "Introducing SikaFlex Universal Sealant, your ultimate solution for all sealing and bonding needs. Engineered with advanced polymer technology, SikaFlex offers unparalleled performance, dura.....",
-      price: "200",
-    },
-    {
-      imageUrl:
-        "/assets/images/product/product1.png",
-      title: "Product 3",
-      description: "Introducing SikaFlex Universal Sealant, your ultimate solution for all sealing and bonding needs. Engineered with advanced polymer technology, SikaFlex offers unparalleled performance, dura.....",
-      price: "200",
-    },
+
   ];
 
 
