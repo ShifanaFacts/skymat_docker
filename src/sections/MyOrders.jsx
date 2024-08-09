@@ -7,6 +7,8 @@ import { FaRegCalendarAlt } from "react-icons/fa";
 
 const MyOrders = () => {
   return (
+    <styles.styledElements.FlexContainer fldir="column">
+    <h2 style={styles.textStyles.headingStyles}>Order History</h2>
     <styles.styledElements.FlexContainer
       fldir="column"
       gap="10px"
@@ -14,27 +16,6 @@ const MyOrders = () => {
       p={styles.paddings.small}
       br={styles.radius.medium}
     >
-      <styles.styledElements.FlexContainer
-        ai="center"
-        gap="10px"
-        p={styles.paddings.small}
-        br={styles.radius.small}
-        width="100%"
-        shadow={styles.shadows.primary}
-        jc="center"
-      >
-        <span
-          style={{
-            ...styles.textStyles.cardHeadings,
-            margin: 0,
-            color: styles.colors.black[300],
-          }}
-        >
-          Orders history
-        </span>
-
-        <FaRegCalendarAlt style={{...styles.iconStyle.cardIcons}} />
-      </styles.styledElements.FlexContainer>
 
       <styles.styledElements.FlexContainer
         fldir="column"
@@ -51,6 +32,7 @@ const MyOrders = () => {
         <OrdersCard />
         <OrdersCard />
       </styles.styledElements.FlexContainer>
+    </styles.styledElements.FlexContainer>
     </styles.styledElements.FlexContainer>
   );
 };

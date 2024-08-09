@@ -239,9 +239,22 @@ const FlexContainer = styled.div`
   box-shadow: ${({ shadow = "none" }) => shadow};
   transition: ${({ transition = "none" }) => transition};
   z-index: ${({ zIndex = "auto" }) => zIndex};
-  overflow: ${({ overflow = "visible" }) => overflow};
+  overflow: ${({ overflow = "autovisible" }) => overflow};
   position: ${({ position = "static" }) => position};
   top: ${({ top = "auto" }) => top};
+
+  ::-webkit-scrollbar {
+    width:6px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: #b3d9ff;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #3182ce;
+  }
+ 
 `;
 const StyledButton = styled.button`
   display: flex;

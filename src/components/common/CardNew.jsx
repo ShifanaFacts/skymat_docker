@@ -2,9 +2,9 @@
 import { Box, Image, Text, Button, Input, Flex } from "@chakra-ui/react";
 import styles from "@/styles/styles";
 import styled from "styled-components";
-import { IoAddSharp } from "react-icons/io5";
-import { IoIosRemove } from "react-icons/io";
-
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import axios from "axios";
 
 const StyledButton = styled.button`
   color: #fff;
@@ -31,7 +31,59 @@ const StyledButton = styled.button`
   }
 `;
 
+// constants
+const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
+const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
+
 const ProductCard = ({ product }) => {
+    const [submitData, setSubmitData] = useState({
+        customerID: "100",
+        productCode: product?.STKMST_DOCNO,
+        orderQuantity: 1,
+        productRate: product?.STKPRICE_PRICE,
+        orderType: "PUT",
+    });
+    // STKMST_DESC
+    //STKMST_MAXQTY
+    // STKMST_MINQTY
+    // STKPRICE_PRICE
+    // STK_GRP2_DESC
+    // STK_GRP2_DOCNO
+
+    const router = useRouter();
+
+    // functions
+
+    const handleQuantityChange = (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        setSubmitData((prev) => ({ ...prev, orderQuantity: Number(e.target.value) }));
+    }
+
+    const handleAddClick = async (e) => {
+        e.preventDefault();
+        try {
+            const response = await axios.post(
+                feAPI_opensection,
+                {
+                    containerId: ["handleOrders"],
+                    ...submitData
+                },
+                {
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                }
+            );
+
+            if (response) {
+                console.log(response);
+            }
+        } catch (err) {
+            console.error("Error occured while placing order: ", err);
+        }
+    };
+
     return (
         <styles.styledElements.FlexContainer
             fldir="column"
@@ -44,10 +96,12 @@ const ProductCard = ({ product }) => {
             transition="transform 0.2s ease-in-out"
             bgc="#fff"
             width="300px"
+            height="480px"
         >
             <Image
-                src={product.image}
-                alt={product.name}
+                // src={product.image}
+                src="/assets/images/product/product2.jpg"
+                alt={product?.STKMST_DESC}
                 borderRadius="md"
                 objectFit="cover"
                 w="full"
@@ -57,19 +111,23 @@ const ProductCard = ({ product }) => {
                 <h2
                     style={{ ...styles.textStyles.subheadingStyles, fontWeight: "500" }}
                 >
-                    {product.name}
+                    {product?.STKMST_DESC}
                 </h2>
                 <p style={{ ...styles.textStyles.paragraphStyles, textAlign: "start" }}>
-                    {product.description}
+                    {product?.STKMST_DESC}
                 </p>
                 <styles.styledElements.FlexContainer
                     bgc="#D1E9F6"
                     jc="center"
                     p={styles.paddings.small}
                     br={styles.radius.small}
-                    style={{ fontSize: "14px", fontWeight: "bold", color: styles.colors.black[600] }}
+                    style={{
+                        fontSize: "14px",
+                        fontWeight: "bold",
+                        color: styles.colors.black[600],
+                    }}
                 >
-                    AED {product.price.toFixed(2)} - AED {product.price.toFixed(2)}
+                    AED {product?.STKPRICE_PRICE}
                 </styles.styledElements.FlexContainer>
                 <Flex align="center" justify="space-between">
                     {/* <IoIosRemove style={{ color: "#000",cursor:"pointer" }} /> */}
@@ -81,9 +139,10 @@ const ProductCard = ({ product }) => {
                         defaultValue="1"
                         w="70px"
                         textAlign="center"
+                        onChange={handleQuantityChange}
                     />
-                   {/* <IoAddSharp style={{ color: "#000",cursor:"pointer" }} /> */}
-                    <StyledButton>Add to Cart</StyledButton>
+                    {/* <IoAddSharp style={{ color: "#000",cursor:"pointer" }} /> */}
+                    <StyledButton onClick={handleAddClick}>Add to Cart</StyledButton>
                 </Flex>
             </styles.styledElements.FlexContainer>
         </styles.styledElements.FlexContainer>

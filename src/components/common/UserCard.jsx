@@ -14,6 +14,34 @@ const StyledImage = styled.img`
   height: 200px;
 `;
 
+const StyledButton = styled.button`
+  color: #fff;
+  display:flex;
+  align-items: center;
+  justify-content: center;
+  gap:10px;
+  font-size: 14px;
+  border-radius: 5px;
+  outline: none;
+  border: none;
+  padding: 10px 20px;
+  transition: background-color 0.5s ease-in-out;
+  background: rgb(8, 113, 184);
+  background: linear-gradient(
+    90deg,
+    rgba(8, 113, 184, 0.9052871148459384) 40%,
+    rgba(86, 61, 145, 0.9248949579831933) 61%
+  );
+
+  &:hover {
+    background: rgb(86, 61, 145);
+    background: linear-gradient(
+      90deg,
+      rgba(86, 61, 145, 1) 21%,
+      rgba(8, 113, 184, 0.9052871148459384) 73%
+    );
+  }
+`;
 const UserCard = () => {
     const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
@@ -66,17 +94,13 @@ const UserCard = () => {
                     <MdOutlinePhoneAndroid />
                 </styles.styledElements.FlexContainer>
             </styles.styledElements.FlexContainer>
-            <Button
-                style={{
-                    background: styles.colors.yellow[700],
-                    color: styles.colors.white[100],
-                    display: "flex",
-                    gap: "10px",
-                }}
+
+            <StyledButton
+
             >
                 EDIT PROFILE
-                <FaRegEdit />
-            </Button>
+                <FaRegEdit style={{ fontSize: "18px" }} />
+            </StyledButton>
         </styles.styledElements.FlexContainer>
     );
 };

@@ -1,8 +1,10 @@
 "use client";
 
 import { Box, Image, Text } from "@chakra-ui/react";
+import { useRouter } from "next/navigation";
 
 const ItemCard = ({ category }) => {
+  const router = useRouter();
   return (
     <Box
       position="relative"
@@ -18,10 +20,15 @@ const ItemCard = ({ category }) => {
       cursor="pointer"
       w="300px"
       h="350px"
+
+      onClick={() => {
+        router.push(`/shop/${category?.STK_GRP2_DOCNO}/${category?.STK_GRP2_DESC}`)
+      }}
     >
       <Image
-        src={category.image}
-        alt={category.name}
+        // src={category.image}
+        src='/assets/images/product/product2.jpg'
+        alt={category?.STK_GRP2_DESC}
         objectFit="cover"
         w="100%"
         h="100%"
@@ -42,7 +49,7 @@ const ItemCard = ({ category }) => {
         borderRadius="10px"
         backdropFilter="blur(10px)"
       >
-        <Text>{category.name}</Text>
+        <Text>{category?.STK_GRP2_DESC}</Text>
       </Box>
       <Box
         position="absolute"

@@ -1,13 +1,65 @@
 "use client";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import styles from "@/styles/styles";
 import CartOverview from "@/sections/CartOverview";
 import CartItems from "@/sections/CartItems";
 import CartTop from "@/components/common/CartTop";
 import { useMediaQuery } from "@chakra-ui/react";
+import axios from "axios";
+import { useCartContext } from '@/contexts/CartContext';
+
+
+// constants
+const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
+const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 const Cart = () => {
+    const [productsList, setProductsList] = useState([]);
+    const [loading, setLoading] = useState(true);
+
     const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+    // context
+    const { cartCount, updateCartCount } = useCartContext();
+
+
+    useEffect(() => {
+        getCartDetails();
+    }, []);
+
+    // functions
+    const getCartDetails = async () => {
+        setLoading(true);
+        try {
+            const productsList = await axios.post(
+                feAPI_opensection,
+                {
+                    containerId: ["GetCartDetails"],
+                    customerID: "",
+                },
+                {
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                }
+            );
+
+            if (productsList?.data?.[0]?.data?.cartItems) {
+                const productsData = productsList?.data?.[0]?.data?.cartItems;
+                // STKMST_DESC
+                //STKMST_MAXQTY
+                // STKMST_MINQTY
+                // STKPRICE_PRICE
+                // STK_GRP2_DESC
+                // STK_GRP2_DOCNO
+                setProductsList(productsData);
+                updateCartCount(productsData?.length);
+                setLoading(false);
+            }
+        } catch (err) {
+            setLoading(false);
+            console.error("Error fetching products list: ", err);
+        }
+    };
 
     return (
         <styles.styledElements.FlexContainer
@@ -21,7 +73,7 @@ const Cart = () => {
                 fldir={isLargerThan576 ? "row" : "column"}
                 gap="20px"
             >
-                <CartItems />
+                <CartItems productsList={productsList} />
                 <CartOverview />
             </styles.styledElements.FlexContainer>
         </styles.styledElements.FlexContainer>

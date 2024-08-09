@@ -8,7 +8,8 @@ import { MdOutlinePhoneAndroid } from "react-icons/md";
 import { FaRegUser } from "react-icons/fa";
 import { Button } from "@chakra-ui/react";
 import { FaRegEdit } from "react-icons/fa";
-import { GrView } from "react-icons/gr";
+import { CgDetailsLess } from "react-icons/cg";
+
 
 const StyledImage = styled.img`
   width: 50px;
@@ -67,19 +68,20 @@ const OrdersCard = () => {
                             borderRadius: styles.radius.small,
                         }}
                     >
-                        INV100
+                        #Order Id
                     </p>
                 </styles.styledElements.FlexContainer>
             </styles.styledElements.FlexContainer>
             <Button
                 style={{
-                    background: styles.colors.yellow[700],
+                    background: "rgb(73,206,224)",
+                    background: "radial-gradient(circle, rgba(73,206,224,1) 0%, rgba(148,187,233,1) 100%)",
                     color: styles.colors.white[100],
                     display: "flex",
                     gap: "10px",
                 }}
             >
-                <GrView style={styles.iconDefaultStyle} />
+                <CgDetailsLess style={{ fontSize: "18px" }} />
             </Button>
         </styles.styledElements.FlexContainer>
     );

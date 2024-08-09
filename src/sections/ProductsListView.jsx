@@ -4,10 +4,10 @@ import styles from "@/styles/styles";
 import ItemCard from "@/components/common/ItemCard";
 import { SimpleGrid } from "@chakra-ui/react";
 import Filter from '@/components/common/Filter';
-import ProductCard from '@/components/common/CardNew';;
+import ProductCard from '@/components/common/CardNew';
+import NoData from '@/components/common/NoData';
 
-const ProductsListView = () => {
-
+const ProductsListView = ({ productsList, loading }) => {
     const categories = [
         {
             name: "Sealants",
@@ -124,9 +124,18 @@ const ProductsListView = () => {
             price: 199.99,
             image: "/assets/images/product/product3.jpg",
         },
-        
-      
+
+
     ];
+
+
+    if (!loading && productsList?.length === 0) {
+        return (
+            <NoData />
+        )
+    }
+
+
     return (
         <styles.styledElements.FlexContainer p={styles.paddings.large} gap="40px">
             {/* filter */}
@@ -141,13 +150,15 @@ const ProductsListView = () => {
                 </SimpleGrid> */}
 
                 <SimpleGrid columns={[1, 2, 3]} spacing="40px">
-                    {sampleProducts.map((product) => (
-                        <ProductCard key={product.id} product={product} />
+                    {productsList?.map((product, index) => (
+                        <ProductCard key={index} product={product} />
                     ))}
                 </SimpleGrid>
             </styles.styledElements.FlexContainer>
         </styles.styledElements.FlexContainer>
     );
+
+
 };
 
 export default ProductsListView;
