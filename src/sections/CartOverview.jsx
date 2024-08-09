@@ -5,6 +5,7 @@ import { MdShoppingCartCheckout } from "react-icons/md";
 import { VscDebugContinueSmall } from "react-icons/vsc";
 import { useMediaQuery, Text, Box, Button } from "@chakra-ui/react";
 import styles from "@/styles/styles";
+import { useCartContext } from '@/contexts/CartContext';
 
 // Styled components
 const OverviewContainer = styled(Box)`
@@ -90,42 +91,45 @@ const StyledButton1 = styled.button`
 `;
 
 const CartOverview = () => {
-    const [isLargerThan576] = useMediaQuery('(min-width: 576px)');
+  const [isLargerThan576] = useMediaQuery('(min-width: 576px)');
 
-    return (
-        <OverviewContainer>
-            <SummarySection>
-                <Text fontSize="lg" fontWeight="bold" mb={2}>CART TOTALS</Text>
-                <Box display="flex" justifyContent="space-between" py={1}>
-                    <Text fontSize="sm">Items:</Text>
-                    <Text fontSize="sm">2</Text>
-                </Box>
-                <Box display="flex" justifyContent="space-between" py={1}>
-                    <Text fontSize="sm">Subtotal:</Text>
-                    <Text fontSize="sm">$100.00</Text>
-                </Box>
-                <Box display="flex" justifyContent="space-between" py={1}>
-                    <Text fontSize="sm">Tax:</Text>
-                    <Text fontSize="sm">$20.00</Text>
-                </Box>
-                <Box display="flex" justifyContent="space-between" py={1}>
-                    <Text fontSize="sm" fontWeight="bold">Total:</Text>
-                    <Text fontSize="sm" fontWeight="bold">$120.00</Text>
-                </Box>
-            </SummarySection>
+  // context
+  const { cartCount, cartSubTotal, tax, grandTotal } = useCartContext();
 
-            <ButtonContainer>
-                <StyledButton>
-                    Cart Checkout
-                    <MdShoppingCartCheckout style={{ fontSize: "20px" }} />
-                </StyledButton>
-                <StyledButton1>
-                    Continue Shopping
-                    <VscDebugContinueSmall style={{ fontSize: "20px" }} />
-                </StyledButton1>
-            </ButtonContainer>
-        </OverviewContainer>
-    );
+  return (
+    <OverviewContainer>
+      <SummarySection>
+        <Text fontSize="lg" fontWeight="bold" mb={2}>CART TOTALS</Text>
+        <Box display="flex" justifyContent="space-between" py={1}>
+          <Text fontSize="sm">Items:</Text>
+          <Text fontSize="sm">{cartCount} Nos.</Text>
+        </Box>
+        <Box display="flex" justifyContent="space-between" py={1}>
+          <Text fontSize="sm">Subtotal:</Text>
+          <Text fontSize="sm">AED {cartSubTotal}</Text>
+        </Box>
+        <Box display="flex" justifyContent="space-between" py={1}>
+          <Text fontSize="sm">Tax:</Text>
+          <Text fontSize="sm">AED {tax}</Text>
+        </Box>
+        <Box display="flex" justifyContent="space-between" py={1}>
+          <Text fontSize="sm" fontWeight="bold">Total:</Text>
+          <Text fontSize="sm" fontWeight="bold">AED {grandTotal}</Text>
+        </Box>
+      </SummarySection>
+
+      <ButtonContainer>
+        <StyledButton>
+          Cart Checkout
+          <MdShoppingCartCheckout style={{ fontSize: "20px" }} />
+        </StyledButton>
+        <StyledButton1>
+          Continue Shopping
+          <VscDebugContinueSmall style={{ fontSize: "20px" }} />
+        </StyledButton1>
+      </ButtonContainer>
+    </OverviewContainer>
+  );
 };
 
 export default CartOverview;

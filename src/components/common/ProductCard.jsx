@@ -1,14 +1,14 @@
 "use client";
-import React from "react";
-import { useRouter } from "next/navigation";
-import styled from "styled-components";
-import styles from "@/styles/styles";
-import { MdAddShoppingCart } from "react-icons/md";
-import { IoDocumentTextOutline } from "react-icons/io5";
-import { Box, Text, Button, useMediaQuery } from "@chakra-ui/react";
-import { FaRegMoneyBillAlt } from "react-icons/fa";
-import { BsInboxes } from "react-icons/bs";
 
+import React from 'react';
+import { useRouter } from 'next/navigation';
+import styled from 'styled-components';
+import { Box, Text, useMediaQuery } from '@chakra-ui/react';
+import { MdAddShoppingCart } from 'react-icons/md';
+import { IoDocumentTextOutline } from 'react-icons/io5';
+import { FaRegMoneyBillAlt } from 'react-icons/fa';
+import { BsInboxes } from 'react-icons/bs';
+import styles from '@/styles/styles'; // Import styles
 
 // Styled components
 const CardWrapper = styled(Box)`
@@ -16,15 +16,15 @@ const CardWrapper = styled(Box)`
   flex-direction: column;
   min-width: 330px;
   max-width: 330px;
-  box-shadow: ${() => styles.shadows.primary};
-  padding: ${() => styles.paddings.medium};
-  border-radius: ${() => styles.radius.medium};
+  box-shadow: ${styles.shadows.primary}; // Using styles
+  padding: ${styles.paddings.medium}; // Using styles
+  border-radius: ${styles.radius.medium}; // Using styles
   cursor: pointer;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 
   &:hover {
-    ${'' /* transform: scale(1.02); */}
-    box-shadow: ${() => styles.shadows.primary};
+    transform: scale(1.02);
+    box-shadow: ${styles.shadows.primary}; // Using styles
   }
 
   @media (max-width: 576px) {
@@ -37,7 +37,7 @@ const CardWrapper = styled(Box)`
 const StyledImage = styled.img`
   width: 250px;
   height: auto;
-  border-radius: ${() => styles.radius.medium};
+  border-radius: ${styles.radius.medium}; // Using styles
   object-fit: cover;
 
   @media (max-width: 576px) {
@@ -61,11 +61,11 @@ const DetailBox = styled(Box)`
   flex-direction: row;
   justify-content: space-between;
   background: #fff;
-  padding: ${() => styles.paddings.medium};
-  border-radius: ${() => styles.radius.medium};
-  box-shadow: ${() => styles.shadows.primary};
+  padding: ${styles.paddings.medium}; // Using styles
+  border-radius: ${styles.radius.medium}; // Using styles
+  box-shadow: ${styles.shadows.primary}; // Using styles
   font-size: 14px;
-  font-weight:600;
+  font-weight: 600;
 `;
 
 const DynamicButton = styled.button`
@@ -80,6 +80,7 @@ const DynamicButton = styled.button`
   padding: 10px 20px;
   transition: background-color 0.5s ease-in-out;
   background: ${(props) => props.bgc};
+  
   &:hover {
     background: ${(props) => props.hvc};
   }
@@ -87,7 +88,7 @@ const DynamicButton = styled.button`
 
 const ProductCard = ({ imageUrl, title, description, price }) => {
   const router = useRouter();
-  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+  const [isLargerThan576] = useMediaQuery('(min-width: 576px)');
 
   const handleClick = () => {
     router.push(`/product-details`);
@@ -95,11 +96,11 @@ const ProductCard = ({ imageUrl, title, description, price }) => {
 
   return (
     <CardWrapper onClick={handleClick}>
-      <styles.styledElements.FlexContainer jc="center">
+      <Box display="flex" justifyContent="center">
         <StyledImage src={imageUrl} alt={title} />
-      </styles.styledElements.FlexContainer>
+      </Box>
       <DescriptionContainer>
-        <Text fontSize={isLargerThan576 ? "lg" : "md"} fontWeight="bold">
+        <Text fontSize={isLargerThan576 ? 'lg' : 'md'} fontWeight="bold">
           {title}
         </Text>
         <Text fontSize="sm" color="gray.600">
@@ -107,19 +108,21 @@ const ProductCard = ({ imageUrl, title, description, price }) => {
         </Text>
         <Box display="flex" flexDirection="column" gap="10px">
           <DetailBox>
-
-            <Text style={{ display: "flex", gap: "5px",alignItems:"center" }}>  <FaRegMoneyBillAlt />Price:</Text>
+            <Text style={{ display: 'flex', gap: '5px', alignItems: 'center' }}>
+              <FaRegMoneyBillAlt /> Price:
+            </Text>
             <Text>${price}</Text>
           </DetailBox>
           <DetailBox>
-
-            <Text style={{ display: "flex", gap: "5px",alignItems:"center" }}> <BsInboxes />Stock:</Text>
+            <Text style={{ display: 'flex', gap: '5px', alignItems: 'center' }}>
+              <BsInboxes /> Stock:
+            </Text>
             <Text>899</Text>
           </DetailBox>
         </Box>
         <Box
           display="flex"
-          flexDirection={isLargerThan576 ? "row" : "column"}
+          flexDirection={isLargerThan576 ? 'row' : 'column'}
           gap="10px"
           mt="10px"
         >
