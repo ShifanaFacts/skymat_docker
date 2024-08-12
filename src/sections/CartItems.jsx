@@ -1,12 +1,13 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import styles from "@/styles/styles";
 import CartProductCard from "@/components/common/CartProductCard";
 import { useMediaQuery } from "@chakra-ui/react";
 import { useCartContext } from '@/contexts/CartContext';
 
-const CartItems = ({ productsList }) => {
+const CartItems = ({ productsList,refreshPage }) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+ 
 
   // context 
   const { cartCount, updateCartCount } = useCartContext();
@@ -24,14 +25,21 @@ const CartItems = ({ productsList }) => {
 
       {/* Cart item list */}
       <styles.styledElements.FlexContainer fldir="column" gap="20px">
-        {productsList?.map((item, index) => {
+        {productsList?.length === 0 && (<div style={{ display: "flex", justifyContent: "center", flexDirection: "column", alignItems: "center" }}>
+          <img src="/assets/icons/emptyCart.png" style={{ height: "200px", width: "250px" }} />
+          <p style={styles.textStyles.paragraphStyles}>Its an empty cart!</p>
+        </div>)}
+        {productsList?.length > 0 && productsList?.map((item, index) => {
           return (
             <CartProductCard
               key={index}
+              productId={item.SCLS_STOCK_DOCNO}
               imageUrl="/assets/images/product/product2.jpg"
               title={item.SCLS_STOCK_DESC}
               description={item.SCLS_STOCK_DESC}
-              price={item.SCLS_RATE}
+              orderQty={item.SCLS_QTY}
+              rate={item.SCLS_RATE}
+              refreshPage={refreshPage}
             />
           );
         })}

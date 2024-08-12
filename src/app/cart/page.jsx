@@ -16,6 +16,7 @@ const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 const Cart = () => {
     const [productsList, setProductsList] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [triggerRefresh, setTriggerRefresh] = useState(0);
 
     const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
     // context
@@ -24,9 +25,13 @@ const Cart = () => {
 
     useEffect(() => {
         getCartDetails();
-    }, []);
+    }, [triggerRefresh]);
 
     // functions
+
+    const refreshPage = () => {
+        setTriggerRefresh(prev => prev + 1)
+    }
     const getCartDetails = async () => {
         setLoading(true);
         try {
@@ -73,7 +78,7 @@ const Cart = () => {
                 fldir={isLargerThan576 ? "row" : "column"}
                 gap="20px"
             >
-                <CartItems productsList={productsList} />
+                <CartItems refreshPage={refreshPage} productsList={productsList} />
                 <CartOverview />
             </styles.styledElements.FlexContainer>
         </styles.styledElements.FlexContainer>

@@ -8,7 +8,10 @@ import { MdAddShoppingCart } from 'react-icons/md';
 import { IoDocumentTextOutline } from 'react-icons/io5';
 import { FaRegMoneyBillAlt } from 'react-icons/fa';
 import { BsInboxes } from 'react-icons/bs';
-import styles from '@/styles/styles'; // Import styles
+import styles from '@/styles/styles';
+import { useUserContext } from '@/contexts/UserContext';
+import { enqueueSnackbar } from 'notistack';
+
 
 // Styled components
 const CardWrapper = styled(Box)`
@@ -90,9 +93,22 @@ const ProductCard = ({ imageUrl, title, description, price }) => {
   const router = useRouter();
   const [isLargerThan576] = useMediaQuery('(min-width: 576px)');
 
+  // context
+  const { userId, isLoggedIn } = useUserContext();
+
+  // functions
+
   const handleClick = () => {
     router.push(`/product-details`);
   };
+
+  const handleAddToCartClick = () => {
+    if (isLoggedIn) {
+      () => enqueueSnackbar('already logged in !')
+    } else {
+      () => enqueueSnackbar('please login to continue!')
+    }
+  }
 
   return (
     <CardWrapper onClick={handleClick}>
@@ -126,7 +142,7 @@ const ProductCard = ({ imageUrl, title, description, price }) => {
           gap="10px"
           mt="10px"
         >
-          <DynamicButton bgc="#38a1db" hvc="#218bc5">
+          <DynamicButton bgc="#38a1db" hvc="#218bc5" onClick={handleAddToCartClick}>
             Add to cart
             <MdAddShoppingCart size="18px" />
           </DynamicButton>

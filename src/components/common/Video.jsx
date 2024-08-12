@@ -11,17 +11,14 @@ const BannerContainer = styled.div`
   justify-content: center;
   align-items: center;
 `;
-
-const IFrame = styled.iframe`
+const Video = styled.video`
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  border: none;
   object-fit: cover; /* Ensure the video covers the banner area */
 `;
-
 const BannerOverlay = styled.div`
   position: absolute;
   top: 0;
@@ -36,20 +33,25 @@ const BannerOverlay = styled.div`
   text-align: center;
   z-index: 1;
 `;
-
 const Title = styled.h1`
-  font-size: 3rem; /* Adjust font size as needed */
+  font-size: 3rem;
   margin: 0;
 `;
 
 const VideoBanner = () => {
   return (
     <BannerContainer>
-      <IFrame 
-        src="https://www.youtube.com/embed/Hm0Vd4zyoW8" 
-        allow="autoplay; fullscreen" 
-        title="Video Banner"
+      <Video 
+        src="/assets/videos/video.mp4" 
+        autoPlay 
+        loop 
+        muted 
+        playsInline 
+        title="skymat"
       />
+      {/* <BannerOverlay>
+        <Title>SKYMAT</Title>
+      </BannerOverlay> */}
     </BannerContainer>
   );
 };

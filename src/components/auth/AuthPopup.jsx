@@ -20,23 +20,71 @@ import { useEffect, useState } from "react";
 import { BiHide } from "react-icons/bi";
 import { BiShowAlt } from "react-icons/bi";
 import { PiSmileySadBold } from "react-icons/pi";
+import axios from "axios";
+import { useUserContext } from "@/contexts/UserContext";
 
 const logoStyle = {
   width: "150px",
 };
+
+// constants
+const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
+const LOGIN_URL = process.env.NEXT_PUBLIC_LOGIN_PATH;
+const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
   const toast = useToast();
   const [showSignup, setShowSignup] = useState(false);
   const [passwordIsStrong, setPasswordStrong] = useState(false);
   const [signupData, setSignpData] = useState({
-    email: "",
-    password: "",
+    UserName: "",
+    Password: "",
   });
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState(null);
+
+
+  // context
+  const { setUserId, setIsLoggedIn, setExpiry } = useUserContext();
 
   useEffect(() => {
     passwordMatched();
   }, [signupData]);
+
+
+  // functions
+
+  const handleSignInChange = (e) => {
+    const theField = e.target.getAttribute("id");
+    setSignpData((prev) => {
+      return { ...prev, [theField]: e.target.value }
+    })
+  }
+  const handleLoginClick = async (e) => {
+    e.preventDefault();
+
+    console.log(signupData, 'signupdata')
+
+    const res = await axios.post(LOGIN_URL, {
+      Username: signupData.UserName,
+      Password: signupData.Password,
+    });
+
+    if (res?.data) {
+      console.log(res?.data, 'response')
+      const theToken = res?.data?.token;
+      const expiry = res?.data?.expiration;
+      const userId = res?.data?.un;
+      setUserId(userId);
+      setIsLoggedIn(true);
+      setExpiry(expiry);
+      localStorage.setItem("token", theToken);
+      localStorage.setItem("lgd_un", userId);
+    } else {
+      setError(data.error);
+    }
+  };
 
   const handleLogin = () => {
     toast({
@@ -200,10 +248,10 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
                     gap: "5px",
                   }}
                 >
-                  {signupData?.password &&
+                  {signupData?.Password &&
                     passwordIsStrong &&
                     "Strong password"}
-                  {signupData?.password && !passwordIsStrong && "Weak password"}
+                  {signupData?.Password && !passwordIsStrong && "Weak password"}
                 </p>
 
                 <p
@@ -214,9 +262,9 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
                       : styles.colors.red[600],
                   }}
                 >
-                  {signupData?.password &&
+                  {signupData?.Password &&
                     signupData?.confirmPassword &&
-                    signupData?.password !== signupData?.confirmPassword &&
+                    signupData?.Password !== signupData?.confirmPassword &&
                     "Password mismatch"}
                 </p>
                 <Button
@@ -269,11 +317,13 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
                       outline="none"
                       p={0}
                       type="email"
+                      id="UserName"
                       placeholder="username@gmail.com"
+                      onChange={handleSignInChange}
                     />
                   </styles.styledElements.FlexContainer>
                 </FormControl>
-                <FormControl id="password">
+                <FormControl id="Password">
                   <FormLabel style={styles.textStyles.paragraphStyles}>
                     Password
                   </FormLabel>
@@ -289,16 +339,18 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
                       variant="Input"
                       border="none"
                       outline="none"
+                      id="Password"
                       p={0}
                       type="password"
                       placeholder="**********"
+                      onChange={handleSignInChange}
                     />
                     <BiHide />
                   </styles.styledElements.FlexContainer>
                 </FormControl>
                 <Button
                   style={styles.textStyles.gradientButtonStyle}
-                  onClick={handleLogin}
+                  onClick={handleLoginClick}
                   marginTop={5}
                   mb={5}
                 >

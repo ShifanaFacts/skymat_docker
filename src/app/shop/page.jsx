@@ -1,7 +1,8 @@
-"use client";
+'use client';
 import React, { useEffect, useState } from "react";
 import CategoriesPage from "@/sections/Categories";
 import axios from "axios";
+import { useUserContext } from "@/contexts/UserContext";
 
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
@@ -9,19 +10,25 @@ const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 const Shop = () => {
   const [productCategories, setProductCategories] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  // context
+  const { userId, isLoggedIn } = useUserContext();
 
   useEffect(() => {
     getProductCategories();
-  }, []);
+  }, [isLoggedIn, userId]);
 
   // getting product categories from FEAPI
   const getProductCategories = async () => {
+    setLoading(true);
     try {
-      const productCategories = await axios.post(
+      const { data } = await axios.post(
         feAPI_opensection,
         {
           containerId: ["GetProductsCategory"],
-          loginId: "",
+          loginId: userId || "", // Use empty string if userId is not available
         },
         {
           headers: {
@@ -30,16 +37,27 @@ const Shop = () => {
         }
       );
 
-      if (productCategories?.data?.[0]?.data?.categories) {
-        const categoryData = productCategories?.data?.[0]?.data?.categories;
-        // STK_GRP2_DESC
-        // STK_GRP2_DOCNO
+      if (data?.[0]?.data?.categories) {
+        const categoryData = data[0].data.categories;
         setProductCategories(categoryData);
+      } else {
+        setProductCategories([]); // Handle case where categories are not found
       }
     } catch (err) {
+      setError("Error fetching product categories.");
       console.error("Error fetching product categories: ", err);
+    } finally {
+      setLoading(false);
     }
   };
-  return <CategoriesPage productCategories={productCategories} />;
+
+  return (
+    <>
+      {loading && <p>Loading...</p>}
+      {error && <p>{error}</p>}
+      <CategoriesPage productCategories={productCategories} />
+    </>
+  );
 };
+
 export default Shop;

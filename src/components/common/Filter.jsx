@@ -256,7 +256,7 @@ const Filter = () => {
         <h4 style={{ ...styles.textStyles.paragraphStyles, marginTop: "5px" }}>
           COLOR
         </h4>
-        <styles.styledElements.FlexContainer fldir="column" style={{ maxHeight: "200px", overflowY: "scroll" }}>
+        <styles.styledElements.FlexContainer fldir="column" style={{ maxHeight: "150px", overflowY: "scroll" }}>
           {colors?.map((item, index) => {
             return (
               <styles.styledElements.FlexContainer ai="center" key={index}>
@@ -295,7 +295,7 @@ const Filter = () => {
         <h4 style={{ ...styles.textStyles.paragraphStyles, marginTop: "5px" }}>
           PACKING
         </h4>
-        <styles.styledElements.FlexContainer fldir="column" gap="10px" style={{ maxHeight: "200px", overflowY: "scroll" }}>
+        <styles.styledElements.FlexContainer fldir="column" gap="10px" style={{ maxHeight: "150px", overflowY: "scroll" }}>
           {packing?.map((item, index) => {
             return (
               <styles.styledElements.FlexContainer ai="center" key={index}>

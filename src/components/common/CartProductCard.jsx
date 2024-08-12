@@ -1,9 +1,13 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Flex, Image, Text, Button, Input, Box } from "@chakra-ui/react";
 import styled from "styled-components";
 import { MdDelete } from "react-icons/md";
 import { useMediaQuery } from "@chakra-ui/react";
+import axios from "axios";
+import { useSnackbar } from 'notistack';
+import { useCartContext } from '@/contexts/CartContext';
+import { useUserContext } from '@/contexts/UserContext';
 
 const CardWrapper = styled.div`
   display: flex;
@@ -49,13 +53,69 @@ const PriceSection = styled.div`
   box-shadow: rgba(149, 157, 165, 0.1) 0px 4px 8px;
 `;
 
-const CartProductCard = ({ imageUrl, title, description, price }) => {
-  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
-  const [quantity, setQuantity] = useState(1);
+// constants
+const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
+const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
+const CartProductCard = ({ productId, imageUrl, title, description, rate, orderQty,refreshPage }) => {
+  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+  const [quantity, setQuantity] = useState(orderQty);
+
+  // context
+  const { enqueueSnackbar } = useSnackbar();
+  const { updateCartCount } = useCartContext();
+  const { userId } = useUserContext();
+
+  // functions
   const handleQuantityChange = (e) => {
     setQuantity(Number(e.target.value));
   };
+
+  const handleRemoveItem = async (id) => {
+    // if (userId) {
+    try {
+      const response = await axios.post(
+        feAPI_opensection,
+        {
+          containerId: ["handleOrders"],
+          customerID: '100',
+          // customerID: userId,
+          productCode: id,
+          orderQuantity: orderQty,
+          productRate: rate,
+          orderType: "cancel",
+        },
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      if (response?.data[0]?.data?.orders) {
+        const theData = response?.data[0]?.data?.orders;
+        updateCartCount(theData?.length ?? 0)
+        refreshPage()
+        enqueueSnackbar('Item removed from cart ',
+          {
+            autoHideDuration: 3000,
+            variant: 'success',
+            anchorOrigin: { vertical: 'bottom', horizontal: 'right' },
+          })
+      }
+
+    } catch (err) {
+      console.log('failed to remove item', err);
+      enqueueSnackbar('Something went wrong ',
+        {
+          autoHideDuration: 3000,
+          variant: 'error',
+          anchorOrigin: { vertical: 'bottom', horizontal: 'right' },
+        })
+      // }
+    }
+
+  }
 
   return (
     <CardWrapper>
@@ -92,12 +152,16 @@ const CartProductCard = ({ imageUrl, title, description, price }) => {
             borderColor="gray.300"
             mr="4"
           />
-          <Text fontWeight="bold" fontSize="sm">Subtotal: AED {price * quantity}</Text>
+          <Text fontWeight="bold" fontSize="sm">Subtotal: AED {rate * quantity}</Text>
           <Button
             colorScheme="red"
             size="sm"
             leftIcon={<MdDelete />}
             mt={{ base: "2", md: "0" }}
+
+            onClick={(e) => {
+              handleRemoveItem(productId)
+            }}
           >
             Remove Item
           </Button>

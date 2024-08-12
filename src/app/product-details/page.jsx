@@ -6,6 +6,10 @@ import ProductDetailsImage from "@/components/common/ProductDetailsImage";
 import { MdAddShoppingCart } from "react-icons/md";
 import ProductCard from "@/components/common/ProductCard";
 import { useMediaQuery } from "@chakra-ui/react";
+import { useUserContext } from '@/contexts/UserContext';
+import { useSnackbar } from 'notistack';
+
+
 
 const StyledButton = styled.button`
   color: white;
@@ -38,8 +42,38 @@ const SimilarProductCard = styled.div`
   border-radius: ${styles.radius.small};
 `;
 
+
+
+
+
 const ProductDetails = () => {
     const [isLargerThan576] = useMediaQuery('(min-width: 576px)')
+
+    // context
+    const { isLoggedIn, userId } = useUserContext();
+    const { enqueueSnackbar } = useSnackbar();
+
+
+    // functions
+
+    const handleAddToCartClick = () => {
+        if (isLoggedIn) {
+            enqueueSnackbar('logged in ',
+                {
+                    autoHideDuration: 3000,
+                    variant: 'success',
+                    anchorOrigin: { vertical: 'bottom', horizontal: 'right' },
+                })
+
+        } else {
+            enqueueSnackbar('please login',
+                {
+                    autoHideDuration: 3000,
+                    variant: 'error'
+                })
+
+        }
+    };
 
     // products array
     const products = [
@@ -135,7 +169,7 @@ const ProductDetails = () => {
                         <span>Price : $100</span>
                     </styles.styledElements.FlexContainer>
                     <styles.styledElements.FlexContainer ai="center" gap="10px">
-                        <StyledButton>
+                        <StyledButton onClick={handleAddToCartClick}>
                             Add to Cart
                             <MdAddShoppingCart style={{ fontSize: "18px" }} />
                         </StyledButton>

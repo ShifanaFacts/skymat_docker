@@ -2,14 +2,14 @@
 import GradientCard from '@/components/common/NewProductsCard';
 import ProductsSection from "@/sections/ProductsListing";
 import AboutSection from '@/sections/HomeAbout';
-import AuthPopup from "@/components/auth/AuthPopup";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Head from "next/head";
 import HomeCarousel from '@/components/common/HomeCarousel';
 import VideoBanner from '@/components/common/Video';
+import { useUserContext } from '@/contexts/UserContext';
 
 export default function Home() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  
   return (
     <>
       <Head>
@@ -19,14 +19,9 @@ export default function Home() {
         <meta property="og:description" content="skymat e-commerce" />
       </Head>
 
-      <AuthPopup
-        isLoginOpen={isLoggedIn}
-        onCloseLogin={() => {
-          setIsLoggedIn(false);
-        }}
-      />
+      
       <HomeCarousel />
-      <VideoBanner/>
+      <VideoBanner />
       <AboutSection />
       <GradientCard />
       {/* <ProductsSection /> */}

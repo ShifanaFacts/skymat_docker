@@ -5,6 +5,9 @@ import styled from "styled-components";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import axios from "axios";
+import { useSnackbar } from 'notistack';
+import { useCartContext } from '@/contexts/CartContext';
+
 
 const StyledButton = styled.button`
   color: #fff;
@@ -51,9 +54,11 @@ const ProductCard = ({ product }) => {
     // STK_GRP2_DOCNO
 
     const router = useRouter();
+    const { enqueueSnackbar } = useSnackbar();
+    const { updateCartCount } = useCartContext();
+
 
     // functions
-
     const handleQuantityChange = (e) => {
         e.stopPropagation();
         e.preventDefault();
@@ -75,9 +80,15 @@ const ProductCard = ({ product }) => {
                     },
                 }
             );
-
-            if (response) {
-                console.log(response);
+            if (response?.data?.[0]?.data?.orders) {
+                const theData = response?.data?.[0]?.data?.orders;
+                updateCartCount(theData?.length ?? 0)
+                enqueueSnackbar('Item added to cart ',
+                    {
+                        autoHideDuration: 3000,
+                        variant: 'success',
+                        anchorOrigin: { vertical: 'bottom', horizontal: 'right' },
+                    })
             }
         } catch (err) {
             console.error("Error occured while placing order: ", err);

@@ -6,8 +6,11 @@ import { SimpleGrid } from "@chakra-ui/react";
 import Filter from '@/components/common/Filter';
 import ProductCard from '@/components/common/CardNew';
 import NoData from '@/components/common/NoData';
+import { useRouter } from "next/navigation";
 
 const ProductsListView = ({ productsList, loading }) => {
+
+    const router = useRouter();
     const categories = [
         {
             name: "Sealants",
@@ -131,7 +134,10 @@ const ProductsListView = ({ productsList, loading }) => {
 
     if (!loading && productsList?.length === 0) {
         return (
-            <NoData />
+            <div style={{ display: "flex", gap: "10px", justifyContent: "center", alignItems: "center", padding: "20px", flexDirection: "column" }}>
+                <img src="/assets/icons/empty.svg" style={{ width: "300px" }} />
+                <p style={styles.textStyles.paragraphStyles}>Nothing found! <span style={{ cursor: "pointer", color: "blue" }} onClick={() => router.back()}>GO BACK</span></p>
+            </div>
         )
     }
 

@@ -3,6 +3,7 @@ import React from "react";
 import { Box, List, Link, VStack, HStack } from "@chakra-ui/react";
 import styles from "@/styles/styles";
 import { FaArrowRight } from "react-icons/fa6";
+import styled from "styled-components";
 
 const credentialsStyle = {
   background: "rgb(56,161,219)",
@@ -10,17 +11,23 @@ const credentialsStyle = {
     "linear-gradient(90deg, rgba(56,161,219,1) 27%, rgba(86,61,145,0.9641106442577031) 100%)",
 };
 
+const StyledBox = styled.div`
+ 
+`;
+
 const AboutUs = () => {
   return (
-    <Box p={4}>
+    <Box p={12}>
       <styles.styledElements.FlexContainer jc="center">
         <h2 style={styles.textStyles.headingStyles}>About Us</h2>
       </styles.styledElements.FlexContainer>
-      <VStack spacing={8} align="start">
-        <Box>
+      <VStack spacing={12} align="start">
+        <StyledBox>
           <h2 style={styles.textStyles.headingStyles}>Who We Are</h2>
-          <p>COMPANY THAT PROVIDES INNOVATIVE BUILDING SOLUTIONS</p>
-        </Box>
+          <p style={{...styles.textStyles.paragraphStyles}}>
+            A COMPANY THAT PROVIDES INNOVATIVE BUILDING SOLUTIONS
+          </p>
+        </StyledBox>
 
         <Box>
           <h2 style={styles.textStyles.headingStyles}>The History Behind</h2>
@@ -142,20 +149,6 @@ const AboutUs = () => {
             </p>
           </List>
         </styles.styledElements.FlexContainer>
-
-        <Box>
-          <h2 style={styles.textStyles.headingStyles}>Contact Us</h2>
-          {/* Add your contact form or contact details here */}
-        </Box>
-
-        <HStack spacing={4}>
-          <Link href="https://www.facebook.com" isExternal>
-            Facebook
-          </Link>
-          <Link href="https://www.instagram.com" isExternal>
-            Instagram
-          </Link>
-        </HStack>
       </VStack>
     </Box>
   );

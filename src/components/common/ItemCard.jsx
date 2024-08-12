@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 
 const ItemCard = ({ category }) => {
   const router = useRouter();
+  
   return (
     <Box
       position="relative"
