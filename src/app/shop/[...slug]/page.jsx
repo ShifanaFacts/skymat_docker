@@ -5,6 +5,8 @@ import axios from "axios";
 import { useRouter } from "next/navigation";
 import { useParams } from "next/navigation";
 import { useFilterContext } from "@/contexts/FilterContext";
+import LoadingSpinner from '@/components/animated/Spinner';
+
 
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
@@ -13,6 +15,8 @@ const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 const Products = () => {
     const [productsList, setProductsList] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
 
     const router = useRouter();
     const params = useParams();
@@ -62,10 +66,20 @@ const Products = () => {
             }
         } catch (err) {
             setLoading(false);
+            setError("Error fetching products list.");
             console.error("Error fetching products list: ", err);
         }
     };
-    return <ProductsListView productsList={productsList} loading={loading} />;
+    return (
+        <>
+            {loading && <LoadingSpinner />}
+            {error && <p>error</p>}
+            <ProductsListView productsList={productsList} loading={loading} />;
+        </>
+    )
+
+
+
 };
 
 export default Products;

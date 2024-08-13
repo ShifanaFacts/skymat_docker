@@ -7,6 +7,7 @@ import CartTop from "@/components/common/CartTop";
 import { useMediaQuery } from "@chakra-ui/react";
 import axios from "axios";
 import { useCartContext } from '@/contexts/CartContext';
+import LoadingSpinner from '@/components/animated/Spinner';
 
 
 // constants
@@ -67,21 +68,24 @@ const Cart = () => {
     };
 
     return (
-        <styles.styledElements.FlexContainer
-            p={isLargerThan576 ? styles.paddings.large : styles.paddings.small}
-            fldir="column"
-            bgc={styles.colors.white[200]}
-        >
-            {/* <CartTop/> */}
+        <>
+            {loading && <LoadingSpinner />}
             <styles.styledElements.FlexContainer
-                jc="space-between"
-                fldir={isLargerThan576 ? "row" : "column"}
-                gap="20px"
+                p={isLargerThan576 ? styles.paddings.large : styles.paddings.small}
+                fldir="column"
+                bgc={styles.colors.white[200]}
             >
-                <CartItems refreshPage={refreshPage} productsList={productsList} />
-                <CartOverview />
+                {/* <CartTop/> */}
+                <styles.styledElements.FlexContainer
+                    jc="space-between"
+                    fldir={isLargerThan576 ? "row" : "column"}
+                    gap="20px"
+                >
+                    <CartItems refreshPage={refreshPage} productsList={productsList} />
+                    <CartOverview />
+                </styles.styledElements.FlexContainer>
             </styles.styledElements.FlexContainer>
-        </styles.styledElements.FlexContainer>
+        </>
     );
 };
 

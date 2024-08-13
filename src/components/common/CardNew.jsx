@@ -5,9 +5,9 @@ import styled from "styled-components";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import axios from "axios";
-import { useSnackbar } from 'notistack';
-import { useCartContext } from '@/contexts/CartContext';
-
+import { useSnackbar } from "notistack";
+import { useCartContext } from "@/contexts/CartContext";
+import { useUserContext } from "@/contexts/UserContext";
 
 const StyledButton = styled.button`
   color: #fff;
@@ -39,8 +39,9 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 const ProductCard = ({ product }) => {
+    // context
+    const { userId, isLoggedIn } = useUserContext();
     const [submitData, setSubmitData] = useState({
-        customerID: "100",
         productCode: product?.STKMST_DOCNO,
         orderQuantity: 1,
         productRate: product?.STKPRICE_PRICE,
@@ -57,41 +58,50 @@ const ProductCard = ({ product }) => {
     const { enqueueSnackbar } = useSnackbar();
     const { updateCartCount } = useCartContext();
 
-
     // functions
     const handleQuantityChange = (e) => {
         e.stopPropagation();
         e.preventDefault();
-        setSubmitData((prev) => ({ ...prev, orderQuantity: Number(e.target.value) }));
-    }
+        setSubmitData((prev) => ({
+            ...prev,
+            orderQuantity: Number(e.target.value),
+        }));
+    };
 
     const handleAddClick = async (e) => {
         e.preventDefault();
-        try {
-            const response = await axios.post(
-                feAPI_opensection,
-                {
-                    containerId: ["handleOrders"],
-                    ...submitData
-                },
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
-            if (response?.data?.[0]?.data?.orders) {
-                const theData = response?.data?.[0]?.data?.orders;
-                updateCartCount(theData?.length ?? 0)
-                enqueueSnackbar('Item added to cart ',
+        if (isLoggedIn && userId) {
+            try {
+                const response = await axios.post(
+                    feAPI_opensection,
                     {
+                        containerId: ["handleOrders"],
+                        ...submitData,
+                        customerID: userId,
+                    },
+                    {
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                    }
+                );
+                if (response?.data?.[0]?.data?.orders) {
+                    const theData = response?.data?.[0]?.data?.orders;
+                    updateCartCount(theData?.length ?? 0);
+                    enqueueSnackbar("Item added to cart ", {
                         autoHideDuration: 3000,
-                        variant: 'success',
-                        anchorOrigin: { vertical: 'bottom', horizontal: 'right' },
-                    })
+                        variant: "success",
+                        anchorOrigin: { vertical: "bottom", horizontal: "right" },
+                    });
+                }
+            } catch (err) {
+                console.error("Error occured while placing order: ", err);
             }
-        } catch (err) {
-            console.error("Error occured while placing order: ", err);
+        } else {
+            enqueueSnackbar('Please login to place order', {
+                autoHideDuration: 3000,
+                variant: 'error'
+            })
         }
     };
 
@@ -117,6 +127,8 @@ const ProductCard = ({ product }) => {
                 objectFit="cover"
                 w="full"
                 h="230px"
+                style={{ cursor: "pointer" }}
+                onClick={() => router.push(`/product-details`)}
             />
             <styles.styledElements.FlexContainer fldir="column" gap="15px">
                 <h2
@@ -124,7 +136,16 @@ const ProductCard = ({ product }) => {
                 >
                     {product?.STKMST_DESC}
                 </h2>
-                <p style={{ ...styles.textStyles.paragraphStyles, textAlign: "start" }}>
+                <p
+                    style={{
+                        ...styles.textStyles.paragraphStyles,
+                        textAlign: "start",
+                        maxHeight: "20px",
+                        overflow: "hidden",
+                        whiteSpace: "nowrap",
+                        textOverflow: "ellipsis",
+                    }}
+                >
                     {product?.STKMST_DESC}
                 </p>
                 <styles.styledElements.FlexContainer

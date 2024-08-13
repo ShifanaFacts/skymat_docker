@@ -57,7 +57,7 @@ const PriceSection = styled.div`
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
-const CartProductCard = ({ productId, imageUrl, title, description, rate, orderQty,refreshPage }) => {
+const CartProductCard = ({ productId, imageUrl, title, description, rate, orderQty, refreshPage }) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   const [quantity, setQuantity] = useState(orderQty);
 
@@ -72,47 +72,53 @@ const CartProductCard = ({ productId, imageUrl, title, description, rate, orderQ
   };
 
   const handleRemoveItem = async (id) => {
-    // if (userId) {
-    try {
-      const response = await axios.post(
-        feAPI_opensection,
-        {
-          containerId: ["handleOrders"],
-          customerID: '100',
-          // customerID: userId,
-          productCode: id,
-          orderQuantity: orderQty,
-          productRate: rate,
-          orderType: "cancel",
-        },
-        {
-          headers: {
-            "Content-Type": "application/json",
+    if (userId) {
+      try {
+        const response = await axios.post(
+          feAPI_opensection,
+          {
+            containerId: ["handleOrders"],
+            customerID: userId,
+            productCode: id,
+            orderQuantity: orderQty,
+            productRate: rate,
+            orderType: "cancel",
           },
-        }
-      );
+          {
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
+        );
 
-      if (response?.data[0]?.data?.orders) {
-        const theData = response?.data[0]?.data?.orders;
-        updateCartCount(theData?.length ?? 0)
-        refreshPage()
-        enqueueSnackbar('Item removed from cart ',
+        if (response?.data[0]?.data?.orders) {
+          const theData = response?.data[0]?.data?.orders;
+          updateCartCount(theData?.length ?? 0)
+          refreshPage()
+          enqueueSnackbar('Item removed from cart ',
+            {
+              autoHideDuration: 3000,
+              variant: 'success',
+              anchorOrigin: { vertical: 'bottom', horizontal: 'right' },
+            })
+        }
+
+      } catch (err) {
+        console.log('failed to remove item', err);
+        enqueueSnackbar('Something went wrong ',
           {
             autoHideDuration: 3000,
-            variant: 'success',
+            variant: 'error',
             anchorOrigin: { vertical: 'bottom', horizontal: 'right' },
           })
       }
-
-    } catch (err) {
-      console.log('failed to remove item', err);
-      enqueueSnackbar('Something went wrong ',
+    } else {
+      enqueueSnackbar('Please login again to remove item from cart ',
         {
           autoHideDuration: 3000,
-          variant: 'error',
+          variant: 'warning',
           anchorOrigin: { vertical: 'bottom', horizontal: 'right' },
         })
-      // }
     }
 
   }

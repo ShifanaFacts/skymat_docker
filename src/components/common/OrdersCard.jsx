@@ -9,6 +9,7 @@ import { FaRegUser } from "react-icons/fa";
 import { Button } from "@chakra-ui/react";
 import { FaRegEdit } from "react-icons/fa";
 import { CgDetailsLess } from "react-icons/cg";
+import { useRouter } from "next/navigation";
 
 
 const StyledImage = styled.img`
@@ -18,6 +19,8 @@ const StyledImage = styled.img`
 
 const OrdersCard = () => {
     const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+
+    const router = useRouter();
 
     return (
         <styles.styledElements.FlexContainer
@@ -68,7 +71,29 @@ const OrdersCard = () => {
                             borderRadius: styles.radius.small,
                         }}
                     >
-                        #Order Id
+                        Order Id : #1001
+                    </p>
+                </styles.styledElements.FlexContainer>
+                <styles.styledElements.FlexContainer
+                    p={styles.paddings.small}
+                    br={styles.radius.small}
+                    ai="center"
+                >
+                    <p
+                        style={{
+                            ...styles.textStyles.paragraphStyles,
+                            color: styles.colors.blue[600],
+                            fontWeight: "500",
+                            border: "1px solid #fcfcfc",
+                            padding: styles.paddings.small,
+                            borderRadius: styles.radius.small,
+                            textDecoration: "underline",
+                            cursor: "pointer",
+
+                        }}
+                        onClick={()=>router.push('/track-order')}
+                    >
+                        Track order
                     </p>
                 </styles.styledElements.FlexContainer>
             </styles.styledElements.FlexContainer>

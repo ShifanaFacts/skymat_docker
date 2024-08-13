@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import CategoriesPage from "@/sections/Categories";
 import axios from "axios";
 import { useUserContext } from "@/contexts/UserContext";
+import LoadingSpinner from '@/components/animated/Spinner';
 
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
@@ -53,7 +54,7 @@ const Shop = () => {
 
   return (
     <>
-      {loading && <p>Loading...</p>}
+      {loading && <LoadingSpinner />}
       {error && <p>{error}</p>}
       <CategoriesPage productCategories={productCategories} />
     </>

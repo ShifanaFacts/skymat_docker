@@ -5,10 +5,8 @@ import CartProductCard from "@/components/common/CartProductCard";
 import { useMediaQuery } from "@chakra-ui/react";
 import { useCartContext } from '@/contexts/CartContext';
 
-const CartItems = ({ productsList,refreshPage }) => {
+const CartItems = ({ productsList, refreshPage, title = "Cart Items", w = "80%" }) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
- 
-
   // context 
   const { cartCount, updateCartCount } = useCartContext();
 
@@ -16,18 +14,18 @@ const CartItems = ({ productsList,refreshPage }) => {
     <styles.styledElements.FlexContainer
       shadow={styles.shadows.primary}
       fldir="column"
-      width={isLargerThan576 ? "80%" : "100%"}
+      width={isLargerThan576 ? w : "100%"}
       p={isLargerThan576 ? styles.paddings.medium : styles.paddings.small}
       overflow="hidden"
       br={styles.radius.small}
     >
-      <h2 style={styles.textStyles.subHeadingStyles}>Cart Items ({cartCount})</h2>
+      <h2 style={styles.textStyles.subHeadingStyles}>{title} ({cartCount})</h2>
 
       {/* Cart item list */}
       <styles.styledElements.FlexContainer fldir="column" gap="20px">
         {productsList?.length === 0 && (<div style={{ display: "flex", justifyContent: "center", flexDirection: "column", alignItems: "center" }}>
           <img src="/assets/icons/emptyCart.png" style={{ height: "200px", width: "250px" }} />
-          <p style={styles.textStyles.paragraphStyles}>Its an empty cart!</p>
+          <p style={styles.textStyles.paragraphStyles}>Its empty here!</p>
         </div>)}
         {productsList?.length > 0 && productsList?.map((item, index) => {
           return (
