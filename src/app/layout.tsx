@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { Inter, Open_Sans } from "next/font/google";
 import "./globals.css";
 import { Provider } from "./chakraProvider";
+import { PrimeReactProvider } from 'primereact/api';
 import { FilterProvider } from '@/contexts/FilterContext';
 import { CartProvider } from '@/contexts/CartContext';
 import { UserProvider, useUserContext } from '@/contexts/UserContext';
@@ -43,24 +44,26 @@ export default function RootLayout({
       />
     );
   };
-  
+
 
   return (
     <html lang="en">
       <body className={inter.className}>
         <UserProvider>
           <Provider>
-            <FilterProvider>
-              <CartProvider>
-                <AuthManager />
-                <SnackbarProvider>
-                  <Appbar />
-                  <Header />
-                  {children}
-                  <Footer />
-                </SnackbarProvider>
-              </CartProvider>
-            </FilterProvider>
+            <PrimeReactProvider>
+              <FilterProvider>
+                <CartProvider>
+                  <AuthManager />
+                  <SnackbarProvider>
+                    <Appbar />
+                    <Header />
+                    {children}
+                    <Footer />
+                  </SnackbarProvider>
+                </CartProvider>
+              </FilterProvider>
+            </PrimeReactProvider>
           </Provider>
         </UserProvider>
       </body>

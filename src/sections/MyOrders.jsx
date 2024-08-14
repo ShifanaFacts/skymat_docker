@@ -1,38 +1,95 @@
 "use client";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import OrdersCard from "@/components/common/OrdersCard";
 import styles from "@/styles/styles";
 import styled from "styled-components";
 import { FaRegCalendarAlt } from "react-icons/fa";
+import axios from "axios";
+import { useUserContext } from "@/contexts/UserContext";
+
+
+// constants
+const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
+const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 const MyOrders = () => {
+  const [ordersList, setOrdersList] = useState([]);
+  // context
+  const { isLoggedIn, userId } = useUserContext();
+
+  useEffect(() => {
+    getOrders();
+  }, [userId]);
+
+  // functions
+  const getOrders = async () => {
+    if (userId) {
+      try {
+        const orders = await axios.post(
+          feAPI_opensection,
+          {
+            containerId: ["GetOrders"],
+            customerID: userId,
+          },
+          {
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
+        );
+
+        if (orders?.data?.[0]?.data?.weborders) {
+          const theData = orders?.data?.[0]?.data?.weborders;
+          setOrdersList(theData)
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Failed to get orders. Please try again later.");
+      }
+    }
+  };
+
   return (
     <styles.styledElements.FlexContainer fldir="column">
-    <h2 style={styles.textStyles.headingStyles}>Order History</h2>
-    <styles.styledElements.FlexContainer
-      fldir="column"
-      gap="10px"
-      shadow={styles.shadows.primary}
-      p={styles.paddings.small}
-      br={styles.radius.medium}
-    >
-
+      <h2 style={styles.textStyles.headingStyles}>Order History</h2>
       <styles.styledElements.FlexContainer
         fldir="column"
         gap="10px"
-        height="400px"
-        style={{ overflowY: "scroll" }}
+        shadow={styles.shadows.primary}
+        p={styles.paddings.small}
+        br={styles.radius.medium}
       >
-        <OrdersCard />
-        <OrdersCard />
-        <OrdersCard />
-        <OrdersCard />
-        <OrdersCard />
-        <OrdersCard />
-        <OrdersCard />
-        <OrdersCard />
+        <styles.styledElements.FlexContainer
+          fldir="column"
+          gap="10px"
+          height="400px"
+          style={{ overflowY: "scroll" }}
+        >
+          {ordersList?.length === 0 && (
+            <div
+              style={{
+                height: "100%",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <img
+                src="/assets/icons/empty.svg"
+                style={{
+                  height: "200px",
+                  marginBottom: "10px",
+                }}
+              />
+              <p style={styles.textStyles.paragraphStyles}>Its empty here!</p>
+            </div>
+          )}
+          {ordersList?.map((item, index) => {
+            return <OrdersCard key={index} order={item} />;
+          })}
+        </styles.styledElements.FlexContainer>
       </styles.styledElements.FlexContainer>
-    </styles.styledElements.FlexContainer>
     </styles.styledElements.FlexContainer>
   );
 };

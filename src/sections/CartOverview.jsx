@@ -6,6 +6,10 @@ import { VscDebugContinueSmall } from "react-icons/vsc";
 import { useMediaQuery, Text, Box, Button } from "@chakra-ui/react";
 import styles from "@/styles/styles";
 import { useCartContext } from '@/contexts/CartContext';
+import { useUserContext } from '@/contexts/UserContext';
+import axios from "axios";
+import { useSnackbar } from "notistack";
+import { useRouter } from "next/navigation";
 
 // Styled components
 const OverviewContainer = styled(Box)`
@@ -90,11 +94,62 @@ const StyledButton1 = styled.button`
   }
 `;
 
-const CartOverview = () => {
+// constants
+const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
+const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
+
+const CartOverview = ({ refreshPage }) => {
   const [isLargerThan576] = useMediaQuery('(min-width: 576px)');
+
+  const router = useRouter();
 
   // context
   const { cartCount, cartSubTotal, tax, grandTotal } = useCartContext();
+  const { isLoggedIn, userId } = useUserContext();
+
+  const { enqueueSnackbar } = useSnackbar();
+  // functions
+  const checkoutCart = async () => {
+    if (userId) {
+      try {
+        const response = await axios.post(feAPI_opensection, {
+          containerId: ["CheckoutCart"],
+          strUserId: userId,
+        }, {
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        });
+
+        if (response?.data?.[0]?.data?.checkoutcart?.Table?.[0]?.Checkoutstatus == 1) {
+          enqueueSnackbar('Checkout successful', {
+            autoHideDuration: 3000,
+            variant: "success",
+            anchorOrigin: { vertical: "bottom", horizontal: "right" },
+          });
+          setTimeout(() => {
+            refreshPage()
+          }, 3000)
+        } else {
+          enqueueSnackbar('Checkout failed, please try again', {
+            autoHideDuration: 3000,
+            variant: "error",
+            anchorOrigin: { vertical: "bottom", horizontal: "right" },
+          });
+        }
+
+      } catch (err) {
+        console.log(ErrorEvent)
+        enqueueSnackbar('Something went wrong', {
+          autoHideDuration: 3000,
+          variant: 'error',
+          anchorOrigin: { vertical: 'bottom', horizontal: 'right' },
+        })
+      }
+    } else {
+      alert('Something went wrong, please try again')
+    }
+  }
 
   return (
     <OverviewContainer>
@@ -119,11 +174,11 @@ const CartOverview = () => {
       </SummarySection>
 
       <ButtonContainer>
-        <StyledButton>
-          Cart Checkout
+        <StyledButton onClick={checkoutCart}>
+          Checkout Cart
           <MdShoppingCartCheckout style={{ fontSize: "20px" }} />
         </StyledButton>
-        <StyledButton1>
+        <StyledButton1 onClick={() => router.push('/shop')}>
           Continue Shopping
           <VscDebugContinueSmall style={{ fontSize: "20px" }} />
         </StyledButton1>

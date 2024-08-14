@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useMediaQuery } from "@chakra-ui/react";
 import styles from "@/styles/styles";
 import styled from "styled-components";
@@ -8,6 +8,8 @@ import { MdOutlinePhoneAndroid } from "react-icons/md";
 import { FaRegUser } from "react-icons/fa";
 import { Button } from "@chakra-ui/react";
 import { FaRegEdit } from "react-icons/fa";
+import { useUserContext } from "@/contexts/UserContext";
+import axios from "axios";
 
 const StyledImage = styled.img`
   width: 200px;
@@ -16,10 +18,10 @@ const StyledImage = styled.img`
 
 const StyledButton = styled.button`
   color: #fff;
-  display:flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap:10px;
+  gap: 10px;
   font-size: 14px;
   border-radius: 5px;
   outline: none;
@@ -42,8 +44,48 @@ const StyledButton = styled.button`
     );
   }
 `;
+
+// constants
+const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
+const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
+
 const UserCard = () => {
     const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+    const [userDetails, setUserDetails] = useState([]);
+
+    const { userId } = useUserContext();
+
+    useEffect(() => {
+        if (userId) {
+            getUserDetails();
+        }
+    }, [userId]);
+    // functions
+
+    const getUserDetails = async () => {
+        try {
+            const response = await axios.post(
+                feAPI_opensection,
+                {
+                    containerId: ["GetUserDetails"],
+                    customerID: userId,
+                },
+                {
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                }
+            );
+
+            if (response?.data?.[0]?.data?.userdetails) {
+                const thedData = response?.data?.[0]?.data?.userdetails;
+                setUserDetails(thedData);
+            }
+        } catch (error) {
+            console.error(error);
+            return null;
+        }
+    };
 
     return (
         <styles.styledElements.FlexContainer
@@ -68,7 +110,9 @@ const UserCard = () => {
                     jc="space-between"
                     gap="5px"
                 >
-                    <p style={styles.textStyles.paragraphStyles}>Abhijith K Rajendran</p>
+                    <p style={styles.textStyles.paragraphStyles}>
+                        {userDetails?.[0]?.PARTYMST_DESC}
+                    </p>
                     <FaRegUser />
                 </styles.styledElements.FlexContainer>
                 <styles.styledElements.FlexContainer
@@ -79,7 +123,9 @@ const UserCard = () => {
                     jc="space-between"
                     gap="5px"
                 >
-                    <p style={styles.textStyles.paragraphStyles}>abhijith@facts.ae</p>
+                    <p style={styles.textStyles.paragraphStyles}>
+                        {userDetails?.[0]?.PARTYMST_EMAIL_ID1}
+                    </p>
                     <MdOutlineMail />
                 </styles.styledElements.FlexContainer>
                 <styles.styledElements.FlexContainer
@@ -90,14 +136,14 @@ const UserCard = () => {
                     jc="space-between"
                     gap="5px"
                 >
-                    <p style={styles.textStyles.paragraphStyles}>055 899 3906</p>
+                    <p style={styles.textStyles.paragraphStyles}>
+                        {userDetails?.[0]?.PARTYMST_TEL1}
+                    </p>
                     <MdOutlinePhoneAndroid />
                 </styles.styledElements.FlexContainer>
             </styles.styledElements.FlexContainer>
 
-            <StyledButton
-
-            >
+            <StyledButton>
                 EDIT PROFILE
                 <FaRegEdit style={{ fontSize: "18px" }} />
             </StyledButton>

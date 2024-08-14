@@ -6,9 +6,9 @@ import CartItems from "@/sections/CartItems";
 import CartTop from "@/components/common/CartTop";
 import { useMediaQuery } from "@chakra-ui/react";
 import axios from "axios";
-import { useCartContext } from '@/contexts/CartContext';
-import LoadingSpinner from '@/components/animated/Spinner';
-
+import { useCartContext } from "@/contexts/CartContext";
+import LoadingSpinner from "@/components/animated/Spinner";
+import { useUserContext } from "@/contexts/UserContext";
 
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
@@ -22,48 +22,45 @@ const Cart = () => {
     const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
     // context
     const { cartCount, updateCartCount } = useCartContext();
-
+    const { isLoggedIn, userId } = useUserContext();
 
     useEffect(() => {
         getCartDetails();
-    }, [triggerRefresh]);
+    }, [triggerRefresh, userId]);
 
     // functions
 
     const refreshPage = () => {
-        setTriggerRefresh(prev => prev + 1)
-    }
+        setTriggerRefresh((prev) => prev + 1);
+    };
+
     const getCartDetails = async () => {
         setLoading(true);
-        try {
-            const productsList = await axios.post(
-                feAPI_opensection,
-                {
-                    containerId: ["GetCartDetails"],
-                    customerID: "",
-                },
-                {
-                    headers: {
-                        "Content-Type": "application/json",
+        if (userId) {
+            try {
+                const productsList = await axios.post(
+                    feAPI_opensection,
+                    {
+                        containerId: ["GetCartDetails"],
+                        customerID: userId,
                     },
-                }
-            );
+                    {
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                    }
+                );
 
-            if (productsList?.data?.[0]?.data?.cartItems) {
-                const productsData = productsList?.data?.[0]?.data?.cartItems;
-                // STKMST_DESC
-                //STKMST_MAXQTY
-                // STKMST_MINQTY
-                // STKPRICE_PRICE
-                // STK_GRP2_DESC
-                // STK_GRP2_DOCNO
-                setProductsList(productsData);
-                updateCartCount(productsData?.length);
+                if (productsList?.data?.[0]?.data?.cartItems) {
+                    const productsData = productsList?.data?.[0]?.data?.cartItems;
+                    setProductsList(productsData);
+                    updateCartCount(productsData?.length);
+                    setLoading(false);
+                }
+            } catch (err) {
                 setLoading(false);
+                console.error("Error fetching products list: ", err);
             }
-        } catch (err) {
-            setLoading(false);
-            console.error("Error fetching products list: ", err);
         }
     };
 
@@ -82,7 +79,7 @@ const Cart = () => {
                     gap="20px"
                 >
                     <CartItems refreshPage={refreshPage} productsList={productsList} />
-                    <CartOverview />
+                    <CartOverview refreshPage={refreshPage}/>
                 </styles.styledElements.FlexContainer>
             </styles.styledElements.FlexContainer>
         </>

@@ -3,24 +3,30 @@ import React from "react";
 import { useMediaQuery } from "@chakra-ui/react";
 import styles from "@/styles/styles";
 import styled from "styled-components";
-import { MdOutlineMail } from "react-icons/md";
-import { MdOutlinePhoneAndroid } from "react-icons/md";
-import { FaRegUser } from "react-icons/fa";
 import { Button } from "@chakra-ui/react";
-import { FaRegEdit } from "react-icons/fa";
-import { CgDetailsLess } from "react-icons/cg";
 import { useRouter } from "next/navigation";
-
+import { format } from 'date-fns';
+import { TbListDetails } from "react-icons/tb";
 
 const StyledImage = styled.img`
-  width: 50px;
-  height: 50px;
+  width: 30px;
+  height: 30px;
 `;
 
-const OrdersCard = () => {
+const spanStyle = {
+    fontSize: "14px",
+    color: styles.colors.blue[600],
+    fontWeight: "500",
+}
+
+const OrdersCard = ({ order }) => {
     const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
     const router = useRouter();
+
+    // functions
+    const date = new Date(order?.SAL_DOCDATE);
+    const formattedDate = format(date, "MMMM do, yyyy, h:mm a");
 
     return (
         <styles.styledElements.FlexContainer
@@ -35,7 +41,7 @@ const OrdersCard = () => {
             p={styles.paddings.small}
         >
             <styles.styledElements.FlexContainer jc="start" width="100px">
-                <StyledImage src="/assets/icons/man.png" />
+                <StyledImage src="/assets/icons/box.png" />
             </styles.styledElements.FlexContainer>
             <styles.styledElements.FlexContainer fldir="row" gap="10px">
                 <styles.styledElements.FlexContainer
@@ -53,7 +59,7 @@ const OrdersCard = () => {
                             borderRadius: styles.radius.small,
                         }}
                     >
-                        20/12/2023
+                        Date: <span style={spanStyle}>{formattedDate}</span>
                     </p>
                 </styles.styledElements.FlexContainer>
                 <styles.styledElements.FlexContainer
@@ -71,7 +77,7 @@ const OrdersCard = () => {
                             borderRadius: styles.radius.small,
                         }}
                     >
-                        Order Id : #1001
+                        Order Id : <span style={spanStyle}>#{order?.SAL_DOCNO}</span>
                     </p>
                 </styles.styledElements.FlexContainer>
                 <styles.styledElements.FlexContainer
@@ -91,7 +97,7 @@ const OrdersCard = () => {
                             cursor: "pointer",
 
                         }}
-                        onClick={()=>router.push('/track-order')}
+                        onClick={() => router.push('/track-order')}
                     >
                         Track order
                     </p>
@@ -103,10 +109,14 @@ const OrdersCard = () => {
                     background: "radial-gradient(circle, rgba(73,206,224,1) 0%, rgba(148,187,233,1) 100%)",
                     color: styles.colors.white[100],
                     display: "flex",
-                    gap: "10px",
+                    gap: "5px",
+                    // flexDirection:"column",
                 }}
+
+                onClick={() => router.push(`/order-details/${order?.SAL_DOCNO}`)}
             >
-                <CgDetailsLess style={{ fontSize: "18px" }} />
+                <TbListDetails style={{ fontSize: "28px" }} />
+                <span style={{fontSize:"12px",fontWeight:"400"}}>Details</span>
             </Button>
         </styles.styledElements.FlexContainer>
     );

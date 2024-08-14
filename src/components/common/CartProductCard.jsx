@@ -57,7 +57,7 @@ const PriceSection = styled.div`
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
-const CartProductCard = ({ productId, imageUrl, title, description, rate, orderQty, refreshPage }) => {
+const CartProductCard = ({ productId, imageUrl, title, description, rate, orderQty, refreshPage, showRemoveButton = true }) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   const [quantity, setQuantity] = useState(orderQty);
 
@@ -159,18 +159,23 @@ const CartProductCard = ({ productId, imageUrl, title, description, rate, orderQ
             mr="4"
           />
           <Text fontWeight="bold" fontSize="sm">Subtotal: AED {rate * quantity}</Text>
-          <Button
-            colorScheme="red"
-            size="sm"
-            leftIcon={<MdDelete />}
-            mt={{ base: "2", md: "0" }}
+          {
+            showRemoveButton && (
+              <Button
+                colorScheme="red"
+                size="sm"
+                leftIcon={<MdDelete />}
+                mt={{ base: "2", md: "0" }}
 
-            onClick={(e) => {
-              handleRemoveItem(productId)
-            }}
-          >
-            Remove Item
-          </Button>
+                onClick={(e) => {
+                  handleRemoveItem(productId)
+                }}
+              >
+                Remove Item
+              </Button>
+            )
+          }
+
         </PriceSection>
       </DescriptionContainer>
     </CardWrapper>

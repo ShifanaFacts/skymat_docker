@@ -5,81 +5,82 @@ import axios from "axios";
 import { useRouter } from "next/navigation";
 import { useParams } from "next/navigation";
 import { useFilterContext } from "@/contexts/FilterContext";
-import LoadingSpinner from '@/components/animated/Spinner';
-
+import LoadingSpinner from "@/components/animated/Spinner";
+import { useUserContext } from "@/contexts/UserContext";
 
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 const Products = () => {
-    const [productsList, setProductsList] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
+  const [productsList, setProductsList] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
+  const router = useRouter();
+  const params = useParams();
 
-    const router = useRouter();
-    const params = useParams();
+  // context
+  const { productFilter, updateFilter } = useFilterContext();
+  const { userId, isLoggedIn } = useUserContext();
 
-    // context
-    const { productFilter, updateFilter } = useFilterContext();
+  //   category id from URL
+  const categoryId = params?.slug?.[0];
 
-    //   category id from URL
-    const categoryId = params?.slug?.[0];
+  useEffect(() => {
+    console.log(productFilter, "productFIlter");
+  }, [productFilter]);
 
-    useEffect(() => {
-        console.log(productFilter, 'productFIlter')
-    }, [productFilter])
-    useEffect(() => {
-        if (categoryId) {
-            getProducts(categoryId);
+  useEffect(() => {
+    if (categoryId) {
+      getProducts(categoryId);
+    }
+  }, [categoryId, userId]);
+  // getting products from selected category from FEAPI
+  const getProducts = async (categoryId) => {
+    setLoading(true);
+    if (userId) {
+      try {
+        const productsList = await axios.post(
+          feAPI_opensection,
+          {
+            containerId: ["GetProductsFromCategory"],
+            loginId: userId,
+            categoryId: Number(categoryId),
+          },
+          {
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
+        );
+
+        if (productsList?.data?.[0]?.data?.products) {
+          const productsData = productsList?.data?.[0]?.data?.products;
+          // STKMST_DESC
+          //STKMST_MAXQTY
+          // STKMST_MINQTY
+          // STKPRICE_PRICE
+          // STK_GRP2_DESC
+          // STK_GRP2_DOCNO
+          setProductsList(productsData);
+          setLoading(false);
         }
-    }, [categoryId]);
-    // getting products from selected category from FEAPI
-    const getProducts = async (categoryId) => {
-        setLoading(true);
-        try {
-            const productsList = await axios.post(
-                feAPI_opensection,
-                {
-                    containerId: ["GetProductsFromCategory"],
-                    loginId: "",
-                    categoryId: Number(categoryId),
-                },
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
-
-            if (productsList?.data?.[0]?.data?.products) {
-                const productsData = productsList?.data?.[0]?.data?.products;
-                // STKMST_DESC
-                //STKMST_MAXQTY
-                // STKMST_MINQTY
-                // STKPRICE_PRICE
-                // STK_GRP2_DESC
-                // STK_GRP2_DOCNO
-                setProductsList(productsData);
-                setLoading(false);
-            }
-        } catch (err) {
-            setLoading(false);
-            setError("Error fetching products list.");
-            console.error("Error fetching products list: ", err);
-        }
-    };
-    return (
-        <>
-            {loading && <LoadingSpinner />}
-            {error && <p>error</p>}
-            <ProductsListView productsList={productsList} loading={loading} />;
-        </>
-    )
-
-
-
+      } catch (err) {
+        setLoading(false);
+        setError("Error fetching products list.");
+        console.error("Error fetching products list: ", err);
+      }
+    }
+  };
+  
+  return (
+    <>
+      {loading && <LoadingSpinner />}
+      {error && <p>error</p>}
+      <ProductsListView productsList={productsList} loading={loading} />;
+    </>
+  );
 };
 
 export default Products;
