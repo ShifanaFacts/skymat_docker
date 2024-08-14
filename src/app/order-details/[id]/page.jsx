@@ -12,6 +12,7 @@ import { useParams } from "next/navigation";
 import { useUserContext } from "@/contexts/UserContext";
 import axios from "axios";
 import { format } from 'date-fns';
+import DownloadPDFButton from '@/components/common/DownloadPDF';
 
 
 const OrderDetailsContainer = styled.div`
@@ -127,7 +128,7 @@ const OrderDetails = () => {
                         Order ID: <span style={spanStyle}>{id}</span>
                     </p>{" "}
                     |
-                    <p
+                    <div
                         style={{
                             ...styles.textStyles.paragraphStyles,
                             fontWeight: "500",
@@ -145,9 +146,9 @@ const OrderDetails = () => {
                                 cursor: "pointer",
                             }}
                         >
-                            download
+                            <DownloadPDFButton orderId={id} orderDetails={orderList}/>
                         </span>
-                    </p>{" "}
+                    </div>{" "}
                     |
                     <p
                         style={{
