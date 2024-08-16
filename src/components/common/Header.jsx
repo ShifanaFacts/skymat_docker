@@ -75,7 +75,7 @@ const ResponsiveHeader = () => {
                 <Link
                   style={iconStyle}
                   onClick={() => {
-                    router.push("/");
+                    router.push("/online");
                   }}
                   _hover={{ textDecoration: "none", color: "teal.300"}}
                 >
@@ -85,7 +85,7 @@ const ResponsiveHeader = () => {
                 <Link
                   style={iconStyle}
                   onClick={(e) => {
-                    router.push("/shop");
+                    router.push("/online/shop");
                   }}
                   _hover={{ textDecoration: "none", color: "teal.300" }}
                 >
@@ -96,7 +96,7 @@ const ResponsiveHeader = () => {
                   style={iconStyle}
                   _hover={{ textDecoration: "none", color: "teal.300" }}
                   onClick={(e) => {
-                    router.push("/shop");
+                    router.push("/online/shop");
                   }}
                 >
                   PRODUCTS (ON REQUEST)
@@ -106,7 +106,7 @@ const ResponsiveHeader = () => {
                   style={iconStyle}
                   _hover={{ textDecoration: "none", color: "teal.300" }}
                   onClick={(e) => {
-                    router.push("/about-us");
+                    router.push("/online/about-us");
                   }}
                 >
                   ABOUT US
@@ -126,7 +126,7 @@ const ResponsiveHeader = () => {
               <Flex align="center" gap={2}>
                 <Box
                   as="button"
-                  onClick={() => router.push("/cart")}
+                  onClick={() => router.push("/online/cart")}
                   sx={{
                     display: "inline-flex",
                     alignItems: "center",
@@ -144,7 +144,7 @@ const ResponsiveHeader = () => {
                 </Box>
                 <Box
                   as="button"
-                  onClick={() => router.push("/user-profile")}
+                  onClick={() => router.push("/online/user-profile")}
                   sx={{
                     display: "inline-flex",
                     alignItems: "center",
@@ -183,7 +183,7 @@ const ResponsiveHeader = () => {
                       <Link
                         onClick={() => {
                           onClose();
-                          router.push("/");
+                          router.push("/online");
                         }}
                       >
                         HOME
@@ -192,7 +192,7 @@ const ResponsiveHeader = () => {
                       <Link
                         onClick={() => {
                           onClose();
-                          router.push("/");
+                          router.push("/online");
                         }}
                       >
                         PRODUCTS (ON REQUEST)
@@ -200,7 +200,7 @@ const ResponsiveHeader = () => {
                       <Link
                         onClick={() => {
                           onClose();
-                          router.push("/");
+                          router.push("/online");
                         }}
                       >
                         ABOUT US
@@ -208,7 +208,7 @@ const ResponsiveHeader = () => {
                       <Link
                         onClick={() => {
                           onClose();
-                          router.push("/");
+                          router.push("/online");
                         }}
                       >
                         CONTACT US
@@ -216,7 +216,7 @@ const ResponsiveHeader = () => {
                       <Link
                         onClick={() => {
                           onClose();
-                          router.push("/user-profile");
+                          router.push("/online/user-profile");
                         }}
                       >
                         MY ACCOUNT
@@ -224,7 +224,7 @@ const ResponsiveHeader = () => {
                       <Link
                         onClick={() => {
                           onClose();
-                          router.push("/cart");
+                          router.push("/online/cart");
                         }}
                       >
                         CART

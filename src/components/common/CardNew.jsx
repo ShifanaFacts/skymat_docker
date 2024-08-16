@@ -128,7 +128,7 @@ const ProductCard = ({ product }) => {
                 w="full"
                 h="230px"
                 style={{ cursor: "pointer" }}
-                onClick={() => router.push(`/product-details`)}
+                onClick={() => router.push(`/online/product-details`)}
             />
             <styles.styledElements.FlexContainer fldir="column" gap="15px">
                 <h2

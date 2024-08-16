@@ -99,7 +99,7 @@ const ProductCard = ({ imageUrl, title, description, price }) => {
   // functions
 
   const handleClick = () => {
-    router.push(`/product-details`);
+    router.push(`/online/product-details`);
   };
 
   const handleAddToCartClick = () => {

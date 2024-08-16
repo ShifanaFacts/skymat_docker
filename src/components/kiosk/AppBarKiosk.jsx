@@ -1,0 +1,53 @@
+"use client";
+import React from "react";
+import { TiShoppingCart } from "react-icons/ti";
+import { FaRegUserCircle } from "react-icons/fa";
+import { IoHome } from "react-icons/io5";
+import { useRouter } from "next/navigation";
+import { IoMdArrowRoundBack } from "react-icons/io";
+
+
+// styles
+import styles from "@/styles/styles";
+import { position, useMediaQuery } from "@chakra-ui/react";
+import Search from "@/components/kiosk/Search";
+
+const AppBarStyle = {
+    zIndex: 100,
+    position: "sticky",
+    top: 0,
+    background: "rgb(245,29,208)",
+    background:
+        "linear-gradient(142deg, rgba(245,29,208,1) 0%, rgba(151,59,235,1) 61%, rgba(83,81,255,1) 100%)",
+};
+
+const Appbar = () => {
+    const router = useRouter();
+    const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+
+    return (
+        <styles.styledElements.FlexContainer
+            style={AppBarStyle}
+            color="#fff"
+            fldir="row"
+            jc="space-between"
+            ai="center"
+            p={"20px 40px"}
+        >
+        <IoMdArrowRoundBack style={{ fontSize: "62px", marginRight: "20px",cursor:"pointer" }} onClick={() => router.back()}/>
+            <IoHome style={{ fontSize: "62px", marginRight: "20px",cursor:"pointer" }} onClick={() => router.push('/kiosk/categories')} />
+            <Search />
+
+            <styles.styledElements.FlexContainer gap="5px" jc="flex-end" ai="center">
+           <p style={{marginRight:"10px"}}>Hi, Abhijith K Rajendran</p>
+                <TiShoppingCart style={{ fontSize: "42px" }} onClick={()=>router.push('/kiosk/cart')}/>
+                <p>10</p>
+            </styles.styledElements.FlexContainer>
+            {/* <styles.styledElements.FlexContainer gap="5px" jc="flex-end">
+        <FaRegUserCircle style={{ fontSize: "42px" }} />
+      </styles.styledElements.FlexContainer> */}
+        </styles.styledElements.FlexContainer>
+    );
+};
+
+export default Appbar;

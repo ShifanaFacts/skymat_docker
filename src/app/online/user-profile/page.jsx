@@ -2,7 +2,7 @@
 import React from "react";
 import styles from "@/styles/styles";
 import { useMediaQuery } from "@chakra-ui/react";
-import UserCard from "../../components/common/UserCard";
+import UserCard from "../../../components/common/UserCard";
 import MyOrders from '@/sections/MyOrders';
 import styled from "styled-components";
 

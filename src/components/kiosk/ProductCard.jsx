@@ -1,0 +1,161 @@
+"use client";
+
+import React from 'react';
+import { useRouter } from 'next/navigation';
+import styled from 'styled-components';
+import { Box, Text, useMediaQuery } from '@chakra-ui/react';
+import { MdAddShoppingCart } from 'react-icons/md';
+import { IoDocumentTextOutline } from 'react-icons/io5';
+import { FaRegMoneyBillAlt } from 'react-icons/fa';
+import { BsInboxes } from 'react-icons/bs';
+import styles from '@/styles/styles';
+import { useUserContext } from '@/contexts/UserContext';
+import { enqueueSnackbar } from 'notistack';
+
+
+// Styled components
+const CardWrapper = styled(Box)`
+background:#08080854;
+  display: flex;
+  flex-direction: column;
+  min-width: 330px;
+  max-width: 330px;
+  box-shadow: ${styles.shadows.primary}; 
+  padding: ${styles.paddings.medium}; 
+  border-radius: ${styles.radius.large}; 
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: scale(1.02);
+    box-shadow: ${styles.shadows.primary}; 
+  }
+
+  @media (max-width: 576px) {
+    flex-direction: column;
+    align-items: start;
+    min-width: 100%;
+  }
+`;
+
+const StyledImage = styled.img`
+  width: 100%;
+  height: 250px;
+  border-radius: ${styles.radius.small}; 
+  object-fit: cover;
+
+  @media (max-width: 576px) {
+    width: 100%;
+  }
+`;
+
+const DescriptionContainer = styled(Box)`
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+
+  @media (max-width: 576px) {
+    padding-left: 0;
+  }
+`;
+
+const DetailBox = styled(Box)`
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  background: #fff;
+  padding: ${styles.paddings.medium}; // Using styles
+  border-radius: ${styles.radius.medium}; // Using styles
+  box-shadow: ${styles.shadows.primary}; // Using styles
+  font-size: 14px;
+  font-weight: 600;
+`;
+
+const DynamicButton = styled.button`
+  color: #fff;
+  align-items: center;
+  font-size: 16px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 5px;
+  outline: none;
+  border: none;
+  padding: 10px 20px;
+  transition: background-color 0.5s ease-in-out;
+  background: ${(props) => props.bgc};
+  
+  &:hover {
+    background: ${(props) => props.hvc};
+  }
+`;
+
+const ProductCard = ({ imageUrl, title, description, price }) => {
+  const router = useRouter();
+  const [isLargerThan576] = useMediaQuery('(min-width: 576px)');
+
+  // context
+  const { userId, isLoggedIn } = useUserContext();
+
+  // functions
+
+  const handleClick = () => {
+    router.push(`/kiosk/product-details`);
+  };
+
+  const handleAddToCartClick = () => {
+    if (isLoggedIn) {
+      () => enqueueSnackbar('already logged in !')
+    } else {
+      () => enqueueSnackbar('please login to continue!')
+    }
+  }
+
+  return (
+    <CardWrapper onClick={handleClick}>
+      <Box display="flex" justifyContent="center">
+        <StyledImage src={imageUrl} alt={title} />
+      </Box>
+      <DescriptionContainer>
+        <Text fontSize={isLargerThan576 ? 'lg' : 'md'} fontWeight="bold" color="#fff" marginTop="20px">
+          {title}
+        </Text>
+        <Text fontSize="sm" color="#fff">
+          {description}
+        </Text>
+        <Box display="flex" flexDirection="column" gap="10px">
+          <DetailBox>
+            <Text style={{ display: 'flex', gap: '5px', alignItems: 'center' }}>
+              <FaRegMoneyBillAlt /> Price:
+            </Text>
+            <Text>${price}</Text>
+          </DetailBox>
+          <DetailBox>
+            <Text style={{ display: 'flex', gap: '5px', alignItems: 'center' }}>
+              <BsInboxes /> Stock:
+            </Text>
+            <Text>899</Text>
+          </DetailBox>
+        </Box>
+        <Box
+          display="flex"
+          flexDirection={'column'}
+          gap="10px"
+          mt="10px"
+        >
+          <DynamicButton bgc="#38a1db" hvc="#218bc5" onClick={handleAddToCartClick}>
+            Add to cart
+            <MdAddShoppingCart size="18px" />
+          </DynamicButton>
+          <DynamicButton bgc="#5b4595" hvc="#5538a1">
+            Specifications
+            <IoDocumentTextOutline size="18px" />
+          </DynamicButton>
+        </Box>
+      </DescriptionContainer>
+    </CardWrapper>
+  );
+};
+
+export default ProductCard;

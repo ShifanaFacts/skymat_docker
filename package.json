@@ -20,6 +20,7 @@
     "jsonwebtoken": "^9.0.2",
     "next": "14.2.5",
     "notistack": "^3.0.1",
+    "nprogress": "^0.2.0",
     "pdf-lib": "^1.17.1",
     "primereact": "^10.8.2",
     "react": "^18",

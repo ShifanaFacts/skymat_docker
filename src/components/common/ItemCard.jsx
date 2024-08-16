@@ -23,7 +23,7 @@ const ItemCard = ({ category }) => {
       h="350px"
 
       onClick={() => {
-        router.push(`/shop/${category?.STK_GRP2_DOCNO}/${category?.STK_GRP2_DESC}`)
+        router.push(`/online/shop/${category?.STK_GRP2_DOCNO}/${category?.STK_GRP2_DESC}`)
       }}
     >
       <Image

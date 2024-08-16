@@ -97,7 +97,7 @@ const OrdersCard = ({ order }) => {
                             cursor: "pointer",
 
                         }}
-                        onClick={() => router.push('/track-order')}
+                        onClick={() => router.push('/online/track-order')}
                     >
                         Track order
                     </p>
@@ -113,7 +113,7 @@ const OrdersCard = ({ order }) => {
                     // flexDirection:"column",
                 }}
 
-                onClick={() => router.push(`/order-details/${order?.SAL_DOCNO}`)}
+                onClick={() => router.push(`/online/order-details/${order?.SAL_DOCNO}`)}
             >
                 <TbListDetails style={{ fontSize: "28px" }} />
                 <span style={{fontSize:"12px",fontWeight:"400"}}>Details</span>

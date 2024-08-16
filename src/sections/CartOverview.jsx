@@ -178,7 +178,7 @@ const CartOverview = ({ refreshPage }) => {
           Checkout Cart
           <MdShoppingCartCheckout style={{ fontSize: "20px" }} />
         </StyledButton>
-        <StyledButton1 onClick={() => router.push('/shop')}>
+        <StyledButton1 onClick={() => router.push('/online/shop')}>
           Continue Shopping
           <VscDebugContinueSmall style={{ fontSize: "20px" }} />
         </StyledButton1>
