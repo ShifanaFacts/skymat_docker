@@ -129,7 +129,7 @@ const ProductCard = ({ imageUrl, title, description, price }) => {
             <Text style={{ display: 'flex', gap: '5px', alignItems: 'center' }}>
               <FaRegMoneyBillAlt /> Price:
             </Text>
-            <Text>${price}</Text>
+            <Text>AED {price}</Text>
           </DetailBox>
           <DetailBox>
             <Text style={{ display: 'flex', gap: '5px', alignItems: 'center' }}>

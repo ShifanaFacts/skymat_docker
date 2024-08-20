@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import styles from "@/styles/styles";
 import CartOverview from "@/sections/CartOverview";
-import CartItems from "@/sections/CartItems";
+import KioskCart from "@/sections/KioskCartDetails";
 import CartTop from "@/components/common/CartTop";
 import { useMediaQuery } from "@chakra-ui/react";
 import axios from "axios";
@@ -78,7 +78,7 @@ const Cart = () => {
                     fldir={isLargerThan576 ? "row" : "column"}
                     gap="20px"
                 >
-                    <CartItems refreshPage={refreshPage} productsList={productsList} />
+                    <KioskCart refreshPage={refreshPage} productsList={productsList} />
                     <CartOverview refreshPage={refreshPage} />
                 </styles.styledElements.FlexContainer>
             </styles.styledElements.FlexContainer>

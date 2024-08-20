@@ -14,6 +14,8 @@ import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
 import AuthPopup from "@/components/auth/AuthPopup";
 import ProgressBar from '@/components/common/ProgressBar';
+import DeliveryLocationPopup from '@/components/common/DeliveryLocationPopup';
+
 import 'nprogress/nprogress.css';
 
 const inter = Inter({ subsets: ["latin"] });
@@ -57,6 +59,7 @@ export default function RootLayout({
               <FilterProvider>
                 <CartProvider>
                   <AuthManager />
+                  {/* <DeliveryLocationPopup/> */}
                   <SnackbarProvider>
                     <ProgressBar />
                     <Appbar />

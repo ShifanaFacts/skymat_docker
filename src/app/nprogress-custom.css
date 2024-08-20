@@ -1,0 +1,19 @@
+/* styles/nprogress-custom.css */
+#nprogress .bar {
+    background: #FF5733; /* Change this to your desired color */
+    height: 4px; /* Optional: adjust the height of the progress bar */
+  }
+  
+  #nprogress .peg {
+    box-shadow: 0 0 10px #FF5733, 0 0 5px #FF5733; /* Adjust shadow to match the bar color */
+  }
+  
+  #nprogress .spinner-icon {
+    border-top-color: #FF5733; /* Customize the spinner color */
+    border-left-color: #FF5733; /* Customize the spinner color */
+  }
+  
+  #nprogress .spinner {
+    display: none; /* Optionally, hide the spinner if you don't want it */
+  }
+  

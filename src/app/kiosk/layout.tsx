@@ -14,6 +14,8 @@ import styled from "styled-components";
 import Search from '@/components/kiosk/Search';
 import Appbar from '@/components/kiosk/AppBarKiosk'
 import OrderIdPopup from '@/components/kiosk/OrderIdPopup';
+import DeliveryLocationPopup from '@/components/common/DeliveryLocationPopup';
+
 
 const inter = Inter({ subsets: ["latin"] });
 // const OpenSans = Open_Sans({ subsets: ["latin"] });
@@ -91,6 +93,7 @@ export default function KioskLayout({
                 <CartProvider>
                   <AuthManager />
                   <SnackbarProvider>
+                    {/* <DeliveryLocationPopup /> */}
                     <Appbar />
                     <StyledWrapper>
                       <OrderIdComponent />

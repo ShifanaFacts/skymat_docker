@@ -33,7 +33,7 @@ const StyledWrapper = styled.div`
 const StyledText = styled.p`
   font-size: ${(props) => props.fs};
   font-weight: bold;
-  ${'' /* margin-bottom: 10px; */}
+  ${"" /* margin-bottom: 10px; */}
   text-align: center;
   color: #333;
 `;
@@ -48,34 +48,34 @@ const StyledButton = styled.button`
 `;
 
 const OrderIdPopup = ({ closeModal }) => {
-    const router = useRouter();
-    // Lock scroll when the modal is open
-    useEffect(() => {
-        document.body.style.overflow = "hidden";
-        return () => {
-            document.body.style.overflow = "auto";
-        };
-    }, []);
-
-    // Handle click outside of the modal to close it
-    const handleOuterClick = (e) => {
-        if (e.target === e.currentTarget) {
-            localStorage.removeItem("token");
-            closeModal();
-            router.refresh();
-        }
+  const router = useRouter();
+  // Lock scroll when the modal is open
+  useEffect(() => {
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "auto";
     };
+  }, []);
 
-    return (
-        <OuterWrap
-        // onClick={handleOuterClick}
-        >
-            <StyledWrapper>
-                <StyledText fs="22px">Order ID: #123456</StyledText>
-                <StyledButton onClick={handleOuterClick}>CLOSE</StyledButton>
-            </StyledWrapper>
-        </OuterWrap>
-    );
+  // Handle click outside of the modal to close it
+  const handleOuterClick = (e) => {
+    if (e.target === e.currentTarget) {
+      localStorage.removeItem("token");
+      router.push("/kiosk");
+      closeModal();
+    }
+  };
+
+  return (
+    <OuterWrap
+    // onClick={handleOuterClick}
+    >
+      <StyledWrapper>
+        <StyledText fs="22px">Order ID: #123456</StyledText>
+        <StyledButton onClick={handleOuterClick}>CLOSE</StyledButton>
+      </StyledWrapper>
+    </OuterWrap>
+  );
 };
 
 export default OrderIdPopup;

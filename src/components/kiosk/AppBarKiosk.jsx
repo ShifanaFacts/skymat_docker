@@ -40,7 +40,7 @@ const Appbar = () => {
 
             <styles.styledElements.FlexContainer gap="5px" jc="flex-end" ai="center">
            <p style={{marginRight:"10px"}}>Hi, Abhijith K Rajendran</p>
-                <TiShoppingCart style={{ fontSize: "42px" }} onClick={()=>router.push('/kiosk/cart')}/>
+                <TiShoppingCart style={{ fontSize: "42px",cursor:"poin" }} onClick={()=>router.push('/kiosk/cart')}/>
                 <p>10</p>
             </styles.styledElements.FlexContainer>
             {/* <styles.styledElements.FlexContainer gap="5px" jc="flex-end">

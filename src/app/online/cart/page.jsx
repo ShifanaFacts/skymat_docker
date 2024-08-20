@@ -61,6 +61,8 @@ const Cart = () => {
                 setLoading(false);
                 console.error("Error fetching products list: ", err);
             }
+        }else{
+            setLoading(false);
         }
     };
 

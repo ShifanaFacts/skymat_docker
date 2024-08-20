@@ -8,6 +8,8 @@ import axios from "axios";
 import { useSnackbar } from "notistack";
 import { useCartContext } from "@/contexts/CartContext";
 import { useUserContext } from "@/contexts/UserContext";
+import GlassButton from "@/components/common/GlassButton";
+import { Tooltip } from '@chakra-ui/react'
 
 const StyledButton = styled.button`
   color: #fff;
@@ -47,12 +49,6 @@ const ProductCard = ({ product }) => {
         productRate: product?.STKPRICE_PRICE,
         orderType: "PUT",
     });
-    // STKMST_DESC
-    //STKMST_MAXQTY
-    // STKMST_MINQTY
-    // STKPRICE_PRICE
-    // STK_GRP2_DESC
-    // STK_GRP2_DOCNO
 
     const router = useRouter();
     const { enqueueSnackbar } = useSnackbar();
@@ -98,10 +94,10 @@ const ProductCard = ({ product }) => {
                 console.error("Error occured while placing order: ", err);
             }
         } else {
-            enqueueSnackbar('Please login to place order', {
+            enqueueSnackbar("Please login to place order", {
                 autoHideDuration: 3000,
-                variant: 'error'
-            })
+                variant: "error",
+            });
         }
     };
 
@@ -130,12 +126,25 @@ const ProductCard = ({ product }) => {
                 style={{ cursor: "pointer" }}
                 onClick={() => router.push(`/online/product-details`)}
             />
-            <styles.styledElements.FlexContainer fldir="column" gap="15px">
-                <h2
-                    style={{ ...styles.textStyles.subheadingStyles, fontWeight: "500" }}
-                >
-                    {product?.STKMST_DESC}
-                </h2>
+            <styles.styledElements.FlexContainer
+                fldir="column"
+                gap="10px"
+                jc="space-between"
+                height="100%"
+            >
+                <Tooltip label={product?.STKMST_DESC}>
+                    <h2
+                        style={{
+                            ...styles.textStyles.subheadingStyles,
+                            fontWeight: "500",
+                            maxHeight: "50px",
+                            textOverflow: "ellipsis",
+                        }}
+                    >
+                        {product?.STKMST_DESC}
+                    </h2>
+                </Tooltip>
+
                 <p
                     style={{
                         ...styles.textStyles.paragraphStyles,
@@ -174,7 +183,8 @@ const ProductCard = ({ product }) => {
                         onChange={handleQuantityChange}
                     />
                     {/* <IoAddSharp style={{ color: "#000",cursor:"pointer" }} /> */}
-                    <StyledButton onClick={handleAddClick}>Add to Cart</StyledButton>
+                    {/* <StyledButton onClick={handleAddClick}>Add to Cart</StyledButton> */}
+                    <GlassButton text="ADD TO CART" onClick={handleAddClick} />
                 </Flex>
             </styles.styledElements.FlexContainer>
         </styles.styledElements.FlexContainer>
