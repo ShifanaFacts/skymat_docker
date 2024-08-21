@@ -5,7 +5,7 @@ import CartProductCard from "@/components/common/CartProductCard";
 import { useMediaQuery } from "@chakra-ui/react";
 import { useCartContext } from '@/contexts/CartContext';
 
-const CartItems = ({ productsList, refreshPage, title = "Cart Items", w = "80%" }) => {
+const CartItems = ({ productsList, refreshPage, title = "Cart Items", w = "80%",showRemoveButton }) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   // context 
   const { cartCount, updateCartCount } = useCartContext();
@@ -38,6 +38,7 @@ const CartItems = ({ productsList, refreshPage, title = "Cart Items", w = "80%" 
               orderQty={item.SCLS_QTY}
               rate={item.SCLS_RATE}
               refreshPage={refreshPage}
+              showRemoveButton={showRemoveButton}
             />
           );
         })}

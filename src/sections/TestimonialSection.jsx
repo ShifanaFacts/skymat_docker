@@ -86,7 +86,7 @@ const TestimonialSection = () => {
       >
         {dummyArr?.map((item) => {
           if (currentCard == item) {
-            return <TestimonialCard nextOrPrevClick={nextOrPrevClick} index={item} name={item} />
+            return <TestimonialCard nextOrPrevClick={nextOrPrevClick} key={item} name={item} />
 
           }
         })}

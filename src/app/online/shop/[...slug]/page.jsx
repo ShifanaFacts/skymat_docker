@@ -32,6 +32,7 @@ const Products = () => {
   }, [productFilter]);
 
   useEffect(() => {
+    console.log(categoryId,'categoryID');
     if (categoryId) {
       getProducts(categoryId);
     }

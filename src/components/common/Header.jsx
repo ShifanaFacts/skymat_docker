@@ -24,14 +24,14 @@ import styles from "@/styles/styles";
 import { useRouter } from "next/navigation";
 import { useMediaQuery } from "@chakra-ui/react";
 import HeaderDrop from "@/components/common/HeaderDrop";
-import { useCartContext } from '@/contexts/CartContext';
-
+import { useCartContext } from "@/contexts/CartContext";
 
 const iconStyle = {
   display: "flex",
   alignItems: "center",
   gap: "10px",
   fontSize: "13px",
+  cursor: "pointer",
 };
 const headerStyle = {
   borderBottom: "1px solid #cecece",
@@ -48,7 +48,7 @@ const ResponsiveHeader = () => {
 
   const router = useRouter();
 
-  // context 
+  // context
   const { cartCount, updateCartCount } = useCartContext();
 
   return (
@@ -77,7 +77,11 @@ const ResponsiveHeader = () => {
                   onClick={() => {
                     router.push("/online");
                   }}
-                  _hover={{ textDecoration: "none", color: "teal.300" }}
+                  _hover={{
+                    textDecoration: "none",
+                    color: "teal.300",
+                    cursor: "pointer",
+                  }}
                 >
                   HOME
                   {/* <RiArrowDropDownLine /> */}
@@ -87,14 +91,22 @@ const ResponsiveHeader = () => {
                   onClick={(e) => {
                     router.push("/online/shop");
                   }}
-                  _hover={{ textDecoration: "none", color: "teal.300" }}
+                  _hover={{
+                    textDecoration: "none",
+                    color: "teal.300",
+                    cursor: "pointer",
+                  }}
                 >
                   PRODUCTS (ONLINE)
                   {/* <RiArrowDropDownLine /> */}
                 </Link>
                 <Link
                   style={iconStyle}
-                  _hover={{ textDecoration: "none", color: "teal.300" }}
+                  _hover={{
+                    textDecoration: "none",
+                    color: "teal.300",
+                    cursor: "pointer",
+                  }}
                   onClick={(e) => {
                     router.push("/online/shop");
                   }}
@@ -104,17 +116,25 @@ const ResponsiveHeader = () => {
                 </Link>
                 <Link
                   style={iconStyle}
-                  _hover={{ textDecoration: "none", color: "teal.300" }}
+                  _hover={{
+                    textDecoration: "none",
+                    color: "teal.300",
+                    cursor: "pointer",
+                  }}
                   onClick={(e) => {
                     router.push("/online/our-brands");
                   }}
                 >
-                  OUR BRANDS 
+                  OUR BRANDS
                   {/* <RiArrowDropDownLine /> */}
                 </Link>
                 <Link
                   style={iconStyle}
-                  _hover={{ textDecoration: "none", color: "teal.300" }}
+                  _hover={{
+                    textDecoration: "none",
+                    color: "teal.300",
+                    cursor: "pointer",
+                  }}
                   onClick={(e) => {
                     router.push("/online/about-us");
                   }}
@@ -127,7 +147,11 @@ const ResponsiveHeader = () => {
                   onClick={(e) => {
                     router.push("/online/contact-us");
                   }}
-                  _hover={{ textDecoration: "none", color: "teal.300" }}
+                  _hover={{
+                    textDecoration: "none",
+                    color: "teal.300",
+                    cursor: "pointer",
+                  }}
                 >
                   CONTACT US
                   {/* <RiArrowDropDownLine /> */}
@@ -182,6 +206,45 @@ const ResponsiveHeader = () => {
                 variant="outline"
                 colorScheme="teal"
               />
+              <Flex align="center" gap={2}>
+                <Box
+                  as="button"
+                  onClick={() => router.push("/online/cart")}
+                  sx={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    padding: "8px",
+                    borderRadius: "md",
+                    transition: "background-color 0.2s",
+                    _hover: {
+                      backgroundColor: "gray.200",
+                    },
+                  }}
+                >
+                  <IoMdCart style={styles.iconStyle.headerIconsStyle} />
+                  <span style={{ marginLeft: "5px" }}>{cartCount}</span>
+                </Box>
+                <Box
+                  as="button"
+                  onClick={() => router.push("/online/user-profile")}
+                  sx={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    padding: "8px",
+                    borderRadius: "md",
+                    transition: "background-color 0.2s",
+                    _hover: {
+                      backgroundColor: "gray.200",
+                    },
+                  }}
+                >
+                  <HiOutlineUserCircle
+                    style={styles.iconStyle.headerIconsStyle}
+                  />
+                </Box>
+              </Flex>
 
               <Drawer placement="left" onClose={onClose} isOpen={isOpen}>
                 <DrawerOverlay />
@@ -198,7 +261,14 @@ const ResponsiveHeader = () => {
                       >
                         HOME
                       </Link>
-                      <Link onClick={onClose}>PRODUCTS (ONLINE)</Link>
+                      <Link
+                        onClick={() => {
+                          onClose();
+                          router.push("/online/shop");
+                        }}
+                      >
+                        PRODUCTS (ONLINE)
+                      </Link>
                       <Link
                         onClick={() => {
                           onClose();
@@ -210,7 +280,7 @@ const ResponsiveHeader = () => {
                       <Link
                         onClick={() => {
                           onClose();
-                          router.push("/online/shop");
+                          router.push("/online/about-us");
                         }}
                       >
                         ABOUT US
@@ -218,7 +288,7 @@ const ResponsiveHeader = () => {
                       <Link
                         onClick={() => {
                           onClose();
-                          router.push("/online");
+                          router.push("/online/contact-us");
                         }}
                       >
                         CONTACT US

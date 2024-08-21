@@ -1,5 +1,6 @@
 import { color } from "framer-motion";
 import styled from "styled-components";
+import isPropValid from '@emotion/is-prop-valid';
 
 // colors
 const colors = {
@@ -82,49 +83,49 @@ const colors = {
         info: "#73BBC9",
     },
     pastelColors: {
-        primary1: "#FFB6C1",    // Light Pink
-        primary2: "#FFDAB9",    // Peach Puff
-        primary3: "#FFB347",    // Pastel Orange
-        primary4: "#FF6F61",    // Soft Coral
-        primary5: "#FFD1DC",    // Pastel Pink
-        secondary1: "#B0E0E6",  // Powder Blue
-        secondary2: "#ADD8E6",  // Light Blue
-        secondary3: "#A2D5C6",  // Soft Mint
-        secondary4: "#C8E6C9",  // Pastel Green
-        secondary5: "#F4C2C2",  // Baby Pink
-        success1: "#98FB98",    // Pale Green
-        success2: "#77DD77",    // Pastel Green
-        success3: "#C9E4C5",    // Tea Green
-        success4: "#B0E57C",    // Inchworm
-        success5: "#C5E1A5",    // Light Green
-        warning1: "#FFE4B5",    // Moccasin
-        warning2: "#FFD580",    // Pastel Orange
-        warning3: "#FFD700",    // Gold
-        warning4: "#FFDEAD",    // Navajo White
-        warning5: "#FFC87C",    // Topaz
-        danger1: "#E6A0A8",     // Pastel Red
-        danger2: "#FF6961",     // Light Coral
-        danger3: "#F08080",     // Light Salmon
-        danger4: "#FF7F7F",     // Salmon Pink
-        danger5: "#FFA07A",     // Light Salmon
-        info1: "#AEC6CF",       // Cool Blue
-        info2: "#B39EB5",       // Pastel Purple
-        info3: "#779ECB",       // Light Steel Blue
-        info4: "#C5CBE1",       // Light Periwinkle
-        info5: "#C1C8E4",       // Lavender Blue
+        primary1: "#FFB6C1", // Light Pink
+        primary2: "#FFDAB9", // Peach Puff
+        primary3: "#FFB347", // Pastel Orange
+        primary4: "#FF6F61", // Soft Coral
+        primary5: "#FFD1DC", // Pastel Pink
+        secondary1: "#B0E0E6", // Powder Blue
+        secondary2: "#ADD8E6", // Light Blue
+        secondary3: "#A2D5C6", // Soft Mint
+        secondary4: "#C8E6C9", // Pastel Green
+        secondary5: "#F4C2C2", // Baby Pink
+        success1: "#98FB98", // Pale Green
+        success2: "#77DD77", // Pastel Green
+        success3: "#C9E4C5", // Tea Green
+        success4: "#B0E57C", // Inchworm
+        success5: "#C5E1A5", // Light Green
+        warning1: "#FFE4B5", // Moccasin
+        warning2: "#FFD580", // Pastel Orange
+        warning3: "#FFD700", // Gold
+        warning4: "#FFDEAD", // Navajo White
+        warning5: "#FFC87C", // Topaz
+        danger1: "#E6A0A8", // Pastel Red
+        danger2: "#FF6961", // Light Coral
+        danger3: "#F08080", // Light Salmon
+        danger4: "#FF7F7F", // Salmon Pink
+        danger5: "#FFA07A", // Light Salmon
+        info1: "#AEC6CF", // Cool Blue
+        info2: "#B39EB5", // Pastel Purple
+        info3: "#779ECB", // Light Steel Blue
+        info4: "#C5CBE1", // Light Periwinkle
+        info5: "#C1C8E4", // Lavender Blue
     },
     dark: {
-        darkGreen: '#004d00', // Dark Green
-        darkBlue: '#003366',  // Dark Blue
-        darkRed: '#660000',   // Dark Red
-        darkPurple: '#3c003c', // Dark Purple
-        darkTeal: '#004d4d',  // Dark Teal
-        darkGray: '#333333',  // Dark Gray
-        darkBrown: '#3b2a1a', // Dark Brown
-        darkOrange: '#cc5500', // Dark Orange
-        darkCyan: '#004d4d',  // Dark Cyan
-        darkMagenta: '#4d004d' // Dark Magenta
-    }
+        darkGreen: "#004d00", // Dark Green
+        darkBlue: "#003366", // Dark Blue
+        darkRed: "#660000", // Dark Red
+        darkPurple: "#3c003c", // Dark Purple
+        darkTeal: "#004d4d", // Dark Teal
+        darkGray: "#333333", // Dark Gray
+        darkBrown: "#3b2a1a", // Dark Brown
+        darkOrange: "#cc5500", // Dark Orange
+        darkCyan: "#004d4d", // Dark Cyan
+        darkMagenta: "#4d004d", // Dark Magenta
+    },
 };
 
 // paddings
@@ -171,7 +172,7 @@ const textStyles = {
     paragraphStyles: {
         fontSize: "14px",
         lineHeight: "1.5",
-        color: colors.black[500]
+        color: colors.black[500],
     },
     homeParagraphStyle: {
         fontSize: "18px",
@@ -189,7 +190,8 @@ const textStyles = {
     gradientButtonStyle: {
         color: "#fff",
         background: "rgb(8,113,184)",
-        background: "linear-gradient(90deg, rgba(8,113,184,0.9052871148459384) 40%, rgba(86,61,145,1) 97%)"
+        background:
+            "linear-gradient(90deg, rgba(8,113,184,0.9052871148459384) 40%, rgba(86,61,145,1) 97%)",
     },
     font: {
         small: "12px",
@@ -218,11 +220,34 @@ const shadows = {
     primary: "rgba(0, 0, 0, 0.16) 0px 1px 4px",
     secondary: "rgba(0, 0, 0, 0.06) 0px 2px 4px 0px inset",
     tertiary: " rgba(17, 17, 26, 0.1) 0px 1px 0px;",
-
 };
 
 // styled components global
-const FlexContainer = styled.div`
+const FlexContainer = styled.div.withConfig({
+    shouldForwardProp: (prop) =>
+        // Only forward valid props and filter out the ones used for styling
+        isPropValid(prop) &&
+        ![
+            "fldir",
+            "jc",
+            "ai",
+            "gap",
+            "p",
+            "m",
+            "width",
+            "height",
+            "bgc",
+            "color",
+            "border",
+            "br",
+            "shadow",
+            "transition",
+            "zIndex",
+            "overflow",
+            "position",
+            "top",
+        ].includes(prop),
+})`
   display: flex;
   flex-direction: ${({ fldir = "row" }) => fldir};
   justify-content: ${({ jc = "flex-start" }) => jc};
@@ -239,12 +264,12 @@ const FlexContainer = styled.div`
   box-shadow: ${({ shadow = "none" }) => shadow};
   transition: ${({ transition = "none" }) => transition};
   z-index: ${({ zIndex = "auto" }) => zIndex};
-  overflow: ${({ overflow = "autovisible" }) => overflow};
+  overflow: ${({ overflow = "visible" }) => overflow};
   position: ${({ position = "static" }) => position};
   top: ${({ top = "auto" }) => top};
 
   ::-webkit-scrollbar {
-    width:6px;
+    width: 6px;
   }
 
   ::-webkit-scrollbar-thumb {
@@ -254,8 +279,8 @@ const FlexContainer = styled.div`
   ::-webkit-scrollbar-thumb:hover {
     background-color: #3182ce;
   }
- 
 `;
+
 const StyledButton = styled.button`
   display: flex;
   align-items: center;
@@ -292,15 +317,13 @@ const iconDefaultStyle = {
 
 const cardIcons = {
     fontSize: "18px",
-    color: colors.gray[500]
-
-
+    color: colors.gray[500],
 };
 const headerIconsStyle = {
     fontSize: "30px",
     cursor: "pointer",
-    color: colors.black[500]
-}
+    color: colors.black[500],
+};
 
 const styles = {
     styledElements: {
@@ -310,14 +333,14 @@ const styles = {
     iconStyle: {
         iconDefaultStyle,
         headerIconsStyle,
-        cardIcons
+        cardIcons,
     },
     colors,
     paddings,
     logostyle,
     textStyles,
     radius,
-    shadows
+    shadows,
 };
 
 export default styles;

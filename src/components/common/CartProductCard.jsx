@@ -2,12 +2,13 @@
 import React, { useEffect, useState } from "react";
 import { Flex, Image, Text, Button, Input, Box } from "@chakra-ui/react";
 import styled from "styled-components";
+import styles from "@/styles/styles";
 import { MdDelete } from "react-icons/md";
 import { useMediaQuery } from "@chakra-ui/react";
 import axios from "axios";
-import { useSnackbar } from 'notistack';
-import { useCartContext } from '@/contexts/CartContext';
-import { useUserContext } from '@/contexts/UserContext';
+import { useSnackbar } from "notistack";
+import { useCartContext } from "@/contexts/CartContext";
+import { useUserContext } from "@/contexts/UserContext";
 
 const CardWrapper = styled.div`
   display: flex;
@@ -57,7 +58,16 @@ const PriceSection = styled.div`
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
-const CartProductCard = ({ productId, imageUrl, title, description, rate, orderQty, refreshPage, showRemoveButton = true }) => {
+const CartProductCard = ({
+  productId,
+  imageUrl,
+  title,
+  description,
+  rate,
+  orderQty,
+  refreshPage,
+  showRemoveButton = true,
+}) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   const [quantity, setQuantity] = useState(orderQty);
 
@@ -93,46 +103,45 @@ const CartProductCard = ({ productId, imageUrl, title, description, rate, orderQ
 
         if (response?.data[0]?.data?.orders) {
           const theData = response?.data[0]?.data?.orders;
-          updateCartCount(theData?.length ?? 0)
-          refreshPage()
-          enqueueSnackbar('Item removed from cart ',
-            {
-              autoHideDuration: 3000,
-              variant: 'success',
-              anchorOrigin: { vertical: 'bottom', horizontal: 'right' },
-            })
-        }
-
-      } catch (err) {
-        enqueueSnackbar('Something went wrong ',
-          {
+          updateCartCount(theData?.length ?? 0);
+          refreshPage();
+          enqueueSnackbar("Item removed from cart ", {
             autoHideDuration: 3000,
-            variant: 'error',
-            anchorOrigin: { vertical: 'bottom', horizontal: 'right' },
-          })
+            variant: "success",
+            anchorOrigin: { vertical: "bottom", horizontal: "right" },
+          });
+        }
+      } catch (err) {
+        enqueueSnackbar("Something went wrong ", {
+          autoHideDuration: 3000,
+          variant: "error",
+          anchorOrigin: { vertical: "bottom", horizontal: "right" },
+        });
       }
     } else {
-      enqueueSnackbar('Please login again to remove item from cart ',
-        {
-          autoHideDuration: 3000,
-          variant: 'warning',
-          anchorOrigin: { vertical: 'bottom', horizontal: 'right' },
-        })
+      enqueueSnackbar("Please login again to remove item from cart ", {
+        autoHideDuration: 3000,
+        variant: "warning",
+        anchorOrigin: { vertical: "bottom", horizontal: "right" },
+      });
     }
-
-  }
+  };
 
   return (
     <CardWrapper>
-      <Image
-        src={imageUrl}
-        alt={title}
-        boxSize={{ base: "100%", md: "150px" }}
-        objectFit="cover"
-        borderRadius="md"
-        mr={{ base: 0, md: 4 }}
-        mb={{ base: 4, md: 0 }}
-      />
+      <styles.styledElements.FlexContainer jc={!isLargerThan576&&"center"} width={isLargerThan576?"fit-content":"100%"}>
+        <Image
+          src={imageUrl}
+          alt={title}
+          // boxSize={{ base: "100%", md: "150px" }}
+          boxSize={isLargerThan576 ? "200px" : "200px"}
+          objectFit="cover"
+          borderRadius="md"
+          mr={{ base: 0, md: 4 }}
+          mb={{ base: 4, md: 0 }}
+        />
+      </styles.styledElements.FlexContainer>
+
       <DescriptionContainer>
         <Text
           fontWeight="bold"
@@ -157,24 +166,22 @@ const CartProductCard = ({ productId, imageUrl, title, description, rate, orderQ
             borderColor="gray.300"
             mr="4"
           />
-          <Text fontWeight="bold" fontSize="sm">Subtotal: AED {rate * quantity}</Text>
-          {
-            showRemoveButton && (
-              <Button
-                colorScheme="red"
-                size="sm"
-                leftIcon={<MdDelete />}
-                mt={{ base: "2", md: "0" }}
-
-                onClick={(e) => {
-                  handleRemoveItem(productId)
-                }}
-              >
-                Remove Item
-              </Button>
-            )
-          }
-
+          <Text fontWeight="bold" fontSize="sm">
+            Subtotal: AED {rate * quantity}
+          </Text>
+          {showRemoveButton && (
+            <Button
+              colorScheme="red"
+              size="sm"
+              leftIcon={<MdDelete />}
+              mt={{ base: "2", md: "0" }}
+              onClick={(e) => {
+                handleRemoveItem(productId);
+              }}
+            >
+              Remove Item
+            </Button>
+          )}
         </PriceSection>
       </DescriptionContainer>
     </CardWrapper>

@@ -4,6 +4,7 @@ import { Box, List, Link, VStack, HStack } from "@chakra-ui/react";
 import styles from "@/styles/styles";
 import { FaArrowRight } from "react-icons/fa6";
 import styled from "styled-components";
+import { useMediaQuery } from "@chakra-ui/react";
 
 const credentialsStyle = {
   background: "rgb(56,161,219)",
@@ -11,20 +12,19 @@ const credentialsStyle = {
     "linear-gradient(90deg, rgba(56,161,219,1) 27%, rgba(86,61,145,0.9641106442577031) 100%)",
 };
 
-const StyledBox = styled.div`
- 
-`;
+const StyledBox = styled.div``;
 
 const AboutUs = () => {
+  const [isLargerThan768] = useMediaQuery("(min-width: 768px)");
   return (
-    <Box p={12}>
+    <Box p={isLargerThan768 ? 12 : 6}>
       <styles.styledElements.FlexContainer jc="center">
         <h2 style={styles.textStyles.headingStyles}>About Us</h2>
       </styles.styledElements.FlexContainer>
       <VStack spacing={12} align="start">
         <StyledBox>
           <h2 style={styles.textStyles.headingStyles}>Who We Are</h2>
-          <p style={{...styles.textStyles.paragraphStyles}}>
+          <p style={{ ...styles.textStyles.paragraphStyles }}>
             A COMPANY THAT PROVIDES INNOVATIVE BUILDING SOLUTIONS
           </p>
         </StyledBox>
@@ -32,7 +32,11 @@ const AboutUs = () => {
         <Box>
           <h2 style={styles.textStyles.headingStyles}>The History Behind</h2>
           <p
-            style={{ ...styles.textStyles.paragraphStyles, lineHeight: "30px" }}
+            style={{
+              ...styles.textStyles.paragraphStyles,
+              lineHeight: "30px",
+              textAlign: !isLargerThan768 && "justify",
+            }}
           >
             Established in the year 2005 by a group of enterprising engineers
             and entrepreneurs, SKYMAT is a member company of TRITON MIDDLE EAST
@@ -41,14 +45,22 @@ const AboutUs = () => {
             products, and Hardware accessories.
           </p>
           <p
-            style={{ ...styles.textStyles.paragraphStyles, lineHeight: "30px" }}
+            style={{
+              ...styles.textStyles.paragraphStyles,
+              lineHeight: "30px",
+              textAlign: !isLargerThan768 && "justify",
+            }}
           >
             We are located in Dubai, UAE and have business points all over the
             UAE such as Dubai (C.O), Sharjah (R.H.O), Abu Dhabi, Al Ain, Ajman,
             and UAQ to meet our customers' requirements on a day-to-day basis.
           </p>
           <p
-            style={{ ...styles.textStyles.paragraphStyles, lineHeight: "30px" }}
+            style={{
+              ...styles.textStyles.paragraphStyles,
+              lineHeight: "30px",
+              textAlign: !isLargerThan768 && "justify",
+            }}
           >
             SKYMAT is the sole agent and stockist marketing channel for Tritosil
             Sealants for the regions covering Africa, the Middle East, and
@@ -60,7 +72,11 @@ const AboutUs = () => {
             with the ultimate goal of delivering a class product every time.
           </p>
           <p
-            style={{ ...styles.textStyles.paragraphStyles, lineHeight: "30px" }}
+            style={{
+              ...styles.textStyles.paragraphStyles,
+              lineHeight: "30px",
+              textAlign: !isLargerThan768 && "justify",
+            }}
           >
             In our mission to exceed expectations, we spare no resources with
             respect to workforce training and technology application. We truly
@@ -75,7 +91,11 @@ const AboutUs = () => {
             Venturing into Other Areas
           </h2>
           <p
-            style={{ ...styles.textStyles.paragraphStyles, lineHeight: "30px" }}
+            style={{
+              ...styles.textStyles.paragraphStyles,
+              lineHeight: "30px",
+              textAlign: !isLargerThan768 && "justify",
+            }}
           >
             We are venturing into other areas of the construction industry with
             our principal, Triton Middle East LLC, UAE for all kinds of
@@ -88,7 +108,11 @@ const AboutUs = () => {
         <Box>
           <h2 style={styles.textStyles.headingStyles}>Our Market Presence</h2>
           <p
-            style={{ ...styles.textStyles.paragraphStyles, lineHeight: "30px" }}
+            style={{
+              ...styles.textStyles.paragraphStyles,
+              lineHeight: "30px",
+              textAlign: !isLargerThan768 && "justify",
+            }}
           >
             Our markets are defined as Domestic and International. We are
             actively present in the global market since 2005 and are
@@ -113,9 +137,15 @@ const AboutUs = () => {
                 alignItems: "center",
                 color: "#fff",
                 fontSize: "16px",
+                textAlign: !isLargerThan768 && "justify",
               }}
             >
-              <FaArrowRight style={{ marginRight: "10px" }} />
+              <FaArrowRight
+                style={{
+                  marginRight: "10px",
+                  fontSize: !isLargerThan768 && "26px",
+                }}
+              />
               Compatibility Testing ASTM C1087 / ETAG 002 para 5.1.4.2.5 – for
               our Structural Glazing Tape 635ST since Feb, 2006 done by Dow
               Corning, UK.
@@ -127,9 +157,15 @@ const AboutUs = () => {
                 alignItems: "center",
                 color: "#fff",
                 fontSize: "16px",
+                textAlign: !isLargerThan768 && "justify",
               }}
             >
-              <FaArrowRight style={{ marginRight: "10px" }} />
+              <FaArrowRight
+                style={{
+                  marginRight: "10px",
+                  fontSize: !isLargerThan768 && "26px",
+                }}
+              />
               Compatibility Testing ASTM C1087 / EOTA ETAG 002 – for our
               Structural Glazing Tape 635ST since Sep, 2006 done by Sika, UK.
             </p>
@@ -140,9 +176,15 @@ const AboutUs = () => {
                 alignItems: "center",
                 color: "#fff",
                 fontSize: "16px",
+                textAlign: !isLargerThan768 && "justify",
               }}
             >
-              <FaArrowRight style={{ marginRight: "10px" }} />
+              <FaArrowRight
+                style={{
+                  marginRight: "10px",
+                  fontSize: !isLargerThan768 && "26px",
+                }}
+              />
               Our sealants are tested in a third-party laboratory as requested
               by Project Consultants and Contractors. Specialized products are
               evaluated in the EU. (A copy can be arranged on Request)

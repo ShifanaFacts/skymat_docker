@@ -1,11 +1,15 @@
 "use client";
 import { useState } from "react";
+import { useMediaQuery } from "@chakra-ui/react";
 
 const GlassButton = ({ text, onClick }) => {
+    const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+
     const [isHovered, setIsHovered] = useState(false);
 
     const buttonStyle = {
-        padding: '12px 36px',
+        width:isLargerThan576?"auto":"100%",
+        padding: isLargerThan576?'12px 36px':'10px 20px',
         fontSize: '14px',
         fontWeight: 'bold',
         color: '#ffffff',

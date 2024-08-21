@@ -2,10 +2,13 @@
 
 import { Box, Image, Text } from "@chakra-ui/react";
 import { useRouter } from "next/navigation";
+import { useMediaQuery } from "@chakra-ui/react";
 
 const ItemCard = ({ category }) => {
+  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+
   const router = useRouter();
-  
+
   return (
     <Box
       position="relative"
@@ -19,8 +22,8 @@ const ItemCard = ({ category }) => {
       }}
       background="linear-gradient(135deg, #1e2a78 0%, #2874f0 100%)"
       cursor="pointer"
-      w="300px"
-      h="350px"
+      w={isLargerThan576 ? "300px" : "180px"}
+      h={isLargerThan576 ? "350px" : "200px"}
 
       onClick={() => {
         router.push(`/online/shop/${category?.STK_GRP2_DOCNO}/${category?.STK_GRP2_DESC}`)
@@ -44,12 +47,13 @@ const ItemCard = ({ category }) => {
         zIndex="10"
         color="white"
         fontWeight="bold"
-        fontSize="xl"
+        fontSize={isLargerThan576?"xl":"12px"}
         background="rgba(0, 0, 0, 0.6)"
         p="10px"
         borderRadius="10px"
         backdropFilter="blur(10px)"
       >
+    
         <Text>{category?.STK_GRP2_DESC}</Text>
       </Box>
       <Box

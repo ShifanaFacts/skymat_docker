@@ -6,6 +6,7 @@ import styled from "styled-components";
 import { FaRegCalendarAlt } from "react-icons/fa";
 import axios from "axios";
 import { useUserContext } from "@/contexts/UserContext";
+import { useMediaQuery } from "@chakra-ui/react";
 
 
 // constants
@@ -13,6 +14,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 const MyOrders = () => {
+  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   const [ordersList, setOrdersList] = useState([]);
   // context
   const { isLoggedIn, userId } = useUserContext();
@@ -62,7 +64,7 @@ const MyOrders = () => {
         <styles.styledElements.FlexContainer
           fldir="column"
           gap="10px"
-          height="400px"
+          height={isLargerThan576?"400px":"600px"}
           style={{ overflowY: "scroll" }}
         >
           {ordersList?.length === 0 && (
@@ -78,7 +80,7 @@ const MyOrders = () => {
               <img
                 src="/assets/icons/empty.svg"
                 style={{
-                  height: "200px",
+                  height:"200px",
                   marginBottom: "10px",
                 }}
               />

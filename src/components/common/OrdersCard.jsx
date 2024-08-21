@@ -5,7 +5,7 @@ import styles from "@/styles/styles";
 import styled from "styled-components";
 import { Button } from "@chakra-ui/react";
 import { useRouter } from "next/navigation";
-import { format } from 'date-fns';
+import { format } from "date-fns";
 import { TbListDetails } from "react-icons/tb";
 
 const StyledImage = styled.img`
@@ -17,7 +17,7 @@ const spanStyle = {
     fontSize: "14px",
     color: styles.colors.blue[600],
     fontWeight: "500",
-}
+};
 
 const OrdersCard = ({ order }) => {
     const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
@@ -34,16 +34,22 @@ const OrdersCard = ({ order }) => {
             bgc={styles.colors.white[300]}
             shadow={styles.shadows.primary}
             height="fit-content"
-            fldir="row"
-            gap="10px"
+            fldir={isLargerThan576 ? "row" : "column"}
+            gap={isLargerThan576&&"10px"}
             ai="center"
             jc="space-between"
             p={styles.paddings.small}
         >
-            <styles.styledElements.FlexContainer jc="start" width="100px">
-                <StyledImage src="/assets/icons/box.png" />
-            </styles.styledElements.FlexContainer>
-            <styles.styledElements.FlexContainer fldir="row" gap="10px">
+            {isLargerThan576 && (
+                <styles.styledElements.FlexContainer jc="start" width="100px">
+                    <StyledImage src="/assets/icons/box.png" />
+                </styles.styledElements.FlexContainer>
+            )}
+
+            <styles.styledElements.FlexContainer
+                fldir={isLargerThan576 ? "row" : "column"}
+                gap={isLargerThan576 ? "10px" : "0px"}
+            >
                 <styles.styledElements.FlexContainer
                     p={styles.paddings.small}
                     br={styles.radius.small}
@@ -55,7 +61,7 @@ const OrdersCard = ({ order }) => {
                             color: styles.colors.black[500],
                             fontWeight: "500",
                             border: "1px solid #fcfcfc",
-                            padding: styles.paddings.small,
+                            padding: isLargerThan576&&styles.paddings.small,
                             borderRadius: styles.radius.small,
                         }}
                     >
@@ -73,7 +79,7 @@ const OrdersCard = ({ order }) => {
                             color: styles.colors.black[500],
                             fontWeight: "500",
                             border: "1px solid #fcfcfc",
-                            padding: styles.paddings.small,
+                            padding: isLargerThan576&&styles.paddings.small,
                             borderRadius: styles.radius.small,
                         }}
                     >
@@ -91,13 +97,12 @@ const OrdersCard = ({ order }) => {
                             color: styles.colors.blue[600],
                             fontWeight: "500",
                             border: "1px solid #fcfcfc",
-                            padding: styles.paddings.small,
+                            padding: isLargerThan576&&styles.paddings.small,
                             borderRadius: styles.radius.small,
                             textDecoration: "underline",
                             cursor: "pointer",
-
                         }}
-                        onClick={() => router.push('/online/track-order')}
+                        onClick={() => router.push("/online/track-order")}
                     >
                         Track order
                     </p>
@@ -105,18 +110,19 @@ const OrdersCard = ({ order }) => {
             </styles.styledElements.FlexContainer>
             <Button
                 style={{
+                    width: !isLargerThan576 && "100%",
                     background: "rgb(73,206,224)",
-                    background: "radial-gradient(circle, rgba(73,206,224,1) 0%, rgba(148,187,233,1) 100%)",
+                    background:
+                        "radial-gradient(circle, rgba(73,206,224,1) 0%, rgba(148,187,233,1) 100%)",
                     color: styles.colors.white[100],
                     display: "flex",
                     gap: "5px",
                     // flexDirection:"column",
                 }}
-
                 onClick={() => router.push(`/online/order-details/${order?.SAL_DOCNO}`)}
             >
                 <TbListDetails style={{ fontSize: "28px" }} />
-                <span style={{fontSize:"12px",fontWeight:"400"}}>Details</span>
+                <span style={{ fontSize: "12px", fontWeight: "400" }}>Details</span>
             </Button>
         </styles.styledElements.FlexContainer>
     );

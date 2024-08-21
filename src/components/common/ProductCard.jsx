@@ -52,7 +52,8 @@ const DescriptionContainer = styled(Box)`
   display: flex;
   flex-direction: column;
   gap: 20px;
-  flex: 1;
+  width: 100%;
+  ${"" /* flex: 1; */}
 
   @media (max-width: 576px) {
     padding-left: 0;
@@ -61,6 +62,7 @@ const DescriptionContainer = styled(Box)`
 
 const DetailBox = styled(Box)`
   display: flex;
+  width: 100%;
   flex-direction: row;
   justify-content: space-between;
   background: #fff;
@@ -97,6 +99,8 @@ const ProductCard = ({ imageUrl, title, description, price }) => {
   // context
   const { userId, isLoggedIn } = useUserContext();
 
+  // styles
+
   // functions
 
   const handleClick = () => {
@@ -112,22 +116,48 @@ const ProductCard = ({ imageUrl, title, description, price }) => {
   };
 
   return (
-    <CardWrapper onClick={handleClick}>
+    <CardWrapper>
       <Box
         display="flex"
         justifyContent="center"
         width={!isLargerThan576 && "100%"}
+        onClick={handleClick}
       >
         <StyledImage src={imageUrl} alt={title} />
       </Box>
       <DescriptionContainer>
-        <Text fontSize={isLargerThan576 ? "lg" : "md"} fontWeight="bold">
+        <Text fontSize={isLargerThan576 ? "lg" : "md"} fontWeight="bold" mt={5}>
           {title}
         </Text>
-        <Text fontSize="sm" color="gray.600">
-          {description}
-        </Text>
-        <Box display="flex" flexDirection="column" gap="10px">
+        {/* <Text
+          fontSize="sm"
+          color="gray.600"
+          style={{
+            maxHeight: "6em",
+            textOverflow: "ellipsis",
+            overflow: "hidden",
+            // whiteSpace: "nowrap",
+        
+            // textAlign:"justify"
+          }}
+        >
+          "Lorem Ipsum is simply dummy text of the printing and typesetting
+          industry. Lorem Ipsum has been the industry's standard dummy text ever
+          since the 1500s, when an unknown printer took a galley of type and
+          scrambled it to Lorem Ipsum is simply dummy text of the printing and
+          typesetting industry. Lorem Ipsum has been the industry's standard
+          dummy text ever since the 1500s, when an unknown printer took a galley
+          of type and scrambled it to Lorem Ipsum is simply dummy text of the
+          printing and typesetting industry. Lorem Ipsum has been the industry's
+          standard dummy text ever since the 1500s, when an unknown printer took
+          a galley of type and scrambled it to "
+        </Text> */}
+        <Box
+          display="flex"
+          flexDirection="column"
+          gap="10px"
+          width={!isLargerThan576 && "100%"}
+        >
           <DetailBox>
             <Text style={{ display: "flex", gap: "5px", alignItems: "center" }}>
               <FaRegMoneyBillAlt /> Price:

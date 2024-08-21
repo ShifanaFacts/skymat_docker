@@ -4,24 +4,26 @@ import styled from "styled-components";
 import styles from "@/styles/styles";
 import ProductDetailsImage from "@/components/common/ProductDetailsImage";
 import { MdAddShoppingCart } from "react-icons/md";
+import { IoDocumentTextOutline } from "react-icons/io5";
 import ProductCard from "@/components/common/ProductCard";
 import { useMediaQuery } from "@chakra-ui/react";
-import { useUserContext } from '@/contexts/UserContext';
-import { useSnackbar } from 'notistack';
-
-
+import { useUserContext } from "@/contexts/UserContext";
+import { useSnackbar } from "notistack";
 
 const StyledButton = styled.button`
+  width: ${(props) => props.width};
   color: white;
   display: flex;
+  justify-content: center;
   align-items: center;
-  background: ${styles.colors.blue[600]};
+  font-size: ${(props) => props.fs};
+  background: ${(props) => props.background};
   color: ${styles.colors.white[100]};
   padding: 10px 40px;
   border-radius: ${styles.radius.small};
   gap: 10px;
   &:hover {
-    background: ${styles.colors.blue[500]};
+    background: ${(props) => props.hoverColor};
   }
 `;
 
@@ -29,8 +31,7 @@ const StyledContainer = styled.div`
   display: flex;
   overflow-x: scroll;
   gap: 20px;
-  padding:${styles.paddings.large};
-  
+  padding: ${styles.paddings.large};
 `;
 
 const SimilarProductCard = styled.div`
@@ -42,36 +43,27 @@ const SimilarProductCard = styled.div`
   border-radius: ${styles.radius.small};
 `;
 
-
-
-
-
 const ProductDetails = () => {
-    const [isLargerThan576] = useMediaQuery('(min-width: 576px)')
+    const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
     // context
     const { isLoggedIn, userId } = useUserContext();
     const { enqueueSnackbar } = useSnackbar();
 
-
     // functions
 
     const handleAddToCartClick = () => {
         if (isLoggedIn) {
-            enqueueSnackbar('logged in ',
-                {
-                    autoHideDuration: 3000,
-                    variant: 'success',
-                    anchorOrigin: { vertical: 'bottom', horizontal: 'right' },
-                })
-
+            enqueueSnackbar("logged in ", {
+                autoHideDuration: 3000,
+                variant: "success",
+                anchorOrigin: { vertical: "bottom", horizontal: "right" },
+            });
         } else {
-            enqueueSnackbar('please login',
-                {
-                    autoHideDuration: 3000,
-                    variant: 'error'
-                })
-
+            enqueueSnackbar("please login", {
+                autoHideDuration: 3000,
+                variant: "error",
+            });
         }
     };
 
@@ -134,8 +126,22 @@ const ProductDetails = () => {
     ];
     return (
         <>
-            <styles.styledElements.FlexContainer fldir={isLargerThan576 ? "row" : "column"} p={isLargerThan576 ? styles.paddings.large : styles.paddings.small} gap="20px">
+            <styles.styledElements.FlexContainer
+                fldir={isLargerThan576 ? "row" : "column"}
+                p={isLargerThan576 ? styles.paddings.large : styles.paddings.small}
+                gap="20px"
+            >
                 <ProductDetailsImage />
+                {!isLargerThan576 && (
+                    <styles.styledElements.FlexContainer gap="10px">
+
+                        <div style={{ cursor: "pointer", width: "100px", height: "100px", border: "1px solid black", borderRadius: "3px" }}></div>
+                        <div style={{ cursor: "pointer", width: "100px", height: "100px", border: "1px solid black", borderRadius: "3px" }}></div>
+                        <div style={{ cursor: "pointer", width: "100px", height: "100px", border: "1px solid black", borderRadius: "3px" }}></div>
+                        <div style={{ cursor: "pointer", width: "100px", height: "100px", border: "1px solid black", borderRadius: "3px" }}></div>
+
+                    </styles.styledElements.FlexContainer>
+                )}
                 <styles.styledElements.FlexContainer
                     fldir="column"
                     width={isLargerThan576 ? "60%" : "100%"}
@@ -155,7 +161,12 @@ const ProductDetails = () => {
                         </h2>
                     </styles.styledElements.FlexContainer>
                     <styles.styledElements.FlexContainer fldir="column" gap="10px">
-                        <p style={{ ...styles.textStyles.paragraphStyles, textAlign: "justify" }}>
+                        <p
+                            style={{
+                                ...styles.textStyles.paragraphStyles,
+                                textAlign: "justify",
+                            }}
+                        >
                             "At vero eos et accusamus et iusto odio dignissimos ducimus qui
                             blanditiis praesentium voluptatum deleniti atque corrupti quos
                             dolores et quas molestias excepturi sint occaecati cupiditate non
@@ -166,14 +177,52 @@ const ProductDetails = () => {
                         </p>
                     </styles.styledElements.FlexContainer>
                     <styles.styledElements.FlexContainer ai="center" gap="10px">
-                        <span>Price : $100</span>
+                        <span
+                            style={{
+                                fontSize: isLargerThan576 ? "22px" : "18px",
+                                fontWeight: "600",
+                            }}
+                        >
+                            Price : $100
+                        </span>
                     </styles.styledElements.FlexContainer>
-                    <styles.styledElements.FlexContainer ai="center" gap="10px">
-                        <StyledButton onClick={handleAddToCartClick}>
-                            Add to Cart
+                    <styles.styledElements.FlexContainer
+                        ai="center"
+                        gap="10px"
+                        fldir={!isLargerThan576 && "column"}
+                    >
+                        <StyledButton
+                            onClick={handleAddToCartClick}
+                            background="#38a1db"
+                            hoverColor="#2b91ca"
+                            fs={isLargerThan576 ? "18px" : "14px"}
+                            width={isLargerThan576 ? "auto" : "100%"}
+                        >
+                            ADD TO CART
                             <MdAddShoppingCart style={{ fontSize: "18px" }} />
                         </StyledButton>
+                        <StyledButton
+                            background="#525ea9"
+                            hoverColor="#4554ad"
+                            width={isLargerThan576 ? "auto" : "100%"}
+                            fs={isLargerThan576 ? "18px" : "14px"}
+                        >
+                            DOWNLOAD TDA
+                            <IoDocumentTextOutline style={{ fontSize: "18px" }} />
+                        </StyledButton>
                     </styles.styledElements.FlexContainer>
+                    {
+                        isLargerThan576 && (
+                            <styles.styledElements.FlexContainer gap="10px">
+
+                                <div style={{ cursor: "pointer", width: "100px", height: "100px", border: "1px solid black", borderRadius: "3px" }}></div>
+                                <div style={{ cursor: "pointer", width: "100px", height: "100px", border: "1px solid black", borderRadius: "3px" }}></div>
+                                <div style={{ cursor: "pointer", width: "100px", height: "100px", border: "1px solid black", borderRadius: "3px" }}></div>
+                                <div style={{ cursor: "pointer", width: "100px", height: "100px", border: "1px solid black", borderRadius: "3px" }}></div>
+
+                            </styles.styledElements.FlexContainer>
+                        )
+                    }
                 </styles.styledElements.FlexContainer>
             </styles.styledElements.FlexContainer>
             {/* Similar Products Section */}
@@ -182,8 +231,7 @@ const ProductDetails = () => {
                 p={isLargerThan576 ? styles.paddings.xlarge : styles.paddings.medium}
             >
                 <h3 style={styles.textStyles.headingStyles}>Related Products</h3>
-                <StyledContainer
-                >
+                <StyledContainer>
                     {products?.map((item, index) => {
                         return (
                             <ProductCard

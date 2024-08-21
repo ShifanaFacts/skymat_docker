@@ -8,6 +8,7 @@ import { CiCalendarDate } from "react-icons/ci";
 import { MdOutlineNumbers } from "react-icons/md";
 import { TiDocumentText } from "react-icons/ti";
 import CartItems from '@/sections/CartItems';
+import { useMediaQuery } from "@chakra-ui/react";
 
 
 const OrderDetailsContainer = styled.div`
@@ -27,6 +28,8 @@ const iconStyle = {
     fontSize: "20px",
 };
 const TrackOrder = () => {
+    const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+
     // Assuming you fetch the order status from an API
     const [orderStatus, setOrderStatus] = useState(0);
 
@@ -129,7 +132,7 @@ const TrackOrder = () => {
                 <OrderStepper activeStep={orderStatus} />
                 <styles.styledElements.FlexContainer
                     gap="20px"
-                    // fldir="column"
+                    fldir={!isLargerThan576&&"column"}
                     p={styles.paddings.medium}
                     br={styles.radius.small}
                     shadow={styles.shadows.primary}
@@ -148,7 +151,7 @@ const TrackOrder = () => {
                         <MdOutlineNumbers />
                         Order ID: <span style={spanStyle}>123456789</span>
                     </p>{" "}
-                    |
+                 
                     <p
                         style={{
                             ...styles.textStyles.paragraphStyles,
@@ -161,7 +164,7 @@ const TrackOrder = () => {
                         <TiDocumentText />
                         Order Document: <span style={{ ...spanStyle, textDecoration: "underline", cursor: "pointer" }}>download</span>
                     </p>{" "}
-                    |
+                 
                     <p
                         style={{
                             ...styles.textStyles.paragraphStyles,
@@ -174,7 +177,7 @@ const TrackOrder = () => {
                         <CiCalendarDate style={iconStyle} /> Order Placed On:{" "}
                         <span style={spanStyle}>Aug 10, 2024</span>
                     </p>{" "}
-                    |
+                 
                     <p
                         style={{
                             ...styles.textStyles.paragraphStyles,
@@ -190,7 +193,7 @@ const TrackOrder = () => {
                 </styles.styledElements.FlexContainer>
             </OrderDetailsContainer>
             <styles.styledElements.FlexContainer p={styles.paddings.large} >
-                <CartItems title="Ordered Items" w="100%" productsList={orderList} />
+                <CartItems title="Ordered Items" w="100%" productsList={orderList} showRemoveButton={false}/>
             </styles.styledElements.FlexContainer>
         </>
     );
