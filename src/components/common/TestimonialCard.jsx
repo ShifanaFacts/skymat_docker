@@ -4,17 +4,7 @@ import React from "react";
 import styled from "styled-components";
 import { MdNavigateNext } from "react-icons/md";
 import { MdNavigateBefore } from "react-icons/md";
-
-const Wrapper = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  ${"" /* margin: 40px; */}
-  min-width: 350px;
-  padding: 30px;
-  box-shadow: rgba(0, 0, 0, 0.09) 0px 3px 12px;
-  border-radius: 30px;
-`;
+import { useMediaQuery } from "@chakra-ui/react";
 
 const FlexContainer = styled.div`
   display: flex;
@@ -78,15 +68,29 @@ const StyledButton = styled.button`
   }
 `;
 
-const TestimonialCard = ({ nextOrPrevClick,name }) => {
+const TestimonialCard = ({ nextOrPrevClick, name }) => {
+    const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+
+    const Wrapper = styled.div`
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    ${"" /* margin: 40px; */}
+    min-width: ${isLargerThan576 ? "380px" : "100%"};
+    padding: 30px;
+    box-shadow: rgba(0, 0, 0, 0.09) 0px 3px 12px;
+    ${"" /* border-radius: 30px; */}
+    border-radius: 10px;
+  `;
+
     const handleButtonClick = (type) => {
         if (type == "next") {
-            nextOrPrevClick(type)
+            nextOrPrevClick(type);
         }
         if (type == "prev") {
             nextOrPrevClick(type);
         }
-    }
+    };
     return (
         <Wrapper>
             <StyledText fs="14px" fw="500">
@@ -97,7 +101,7 @@ const TestimonialCard = ({ nextOrPrevClick,name }) => {
                 Home Improvement Enthusias
             </StyledText>
 
-            <StyledText fs="14px" fw="400" lh="26px" ta="justify" >
+            <StyledText fs="14px" fw="400" lh="26px" ta="justify">
                 "I was looking for a reliable sealant for my basement project, and I’m
                 so glad I chose this one. The online purchasing process was incredibly
                 smooth, with detailed product descriptions and helpful customer reviews
@@ -118,10 +122,24 @@ const TestimonialCard = ({ nextOrPrevClick,name }) => {
                     </FlexContainer>
                 </FlexContainer>
                 <FlexContainer width="fit-content" gap="10px">
-                    <StyledButton bgc="#86AB89" hvc="#708871" br="50%" w="30px" h="30px" onClick={()=>handleButtonClick('prev')}>
+                    <StyledButton
+                        bgc="#86AB89"
+                        hvc="#708871"
+                        br="50%"
+                        w="30px"
+                        h="30px"
+                        onClick={() => handleButtonClick("prev")}
+                    >
                         <MdNavigateBefore />
                     </StyledButton>
-                    <StyledButton bgc="#86AB89" hvc="#708871" br="50%" w="30px" h="30px" onClick={()=>handleButtonClick('next')}>
+                    <StyledButton
+                        bgc="#86AB89"
+                        hvc="#708871"
+                        br="50%"
+                        w="30px"
+                        h="30px"
+                        onClick={() => handleButtonClick("next")}
+                    >
                         <MdNavigateNext />
                     </StyledButton>
                 </FlexContainer>

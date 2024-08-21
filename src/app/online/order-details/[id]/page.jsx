@@ -84,8 +84,7 @@ const OrderDetails = () => {
             );
 
             if (response) {
-                console.log(response?.data?.[0]?.data?.webordersdetails, "response data");
-                const theData = response?.data?.[0]?.data?.webordersdetails;
+              const theData = response?.data?.[0]?.data?.webordersdetails;
                 setOrderList(theData);
                 if (theData?.[0]?.SALDET_DOCDATE) {
                     const date = new Date(theData?.[0]?.SALDET_DOCDATE);

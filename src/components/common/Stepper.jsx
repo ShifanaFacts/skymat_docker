@@ -64,7 +64,6 @@ const StepLabel = styled.div`
 `;
 
 const OrderStepper = ({ activeStep }) => {
-    console.log(activeStep, "activestep");
     const steps = [
         "Order Placed",
         "Processing",

@@ -139,7 +139,6 @@ const CartOverview = ({ refreshPage }) => {
         }
 
       } catch (err) {
-        console.log(ErrorEvent)
         enqueueSnackbar('Something went wrong', {
           autoHideDuration: 3000,
           variant: 'error',

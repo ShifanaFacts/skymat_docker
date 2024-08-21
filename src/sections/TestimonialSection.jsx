@@ -73,14 +73,16 @@ const TestimonialSection = () => {
     <styles.styledElements.FlexContainer
       fldir="column"
       gap="20px"
-      p={styles.paddings.medium}
+      p={isLargerThan576?styles.paddings.medium:styles.paddings.small}
+    
     >
       {/* <h3 style={styles.textStyles.headingStyles}>HAPPY CLIENTS</h3> */}
       <styles.styledElements.FlexContainer
         gap="20px"
-        p={styles.paddings.medium}
+        p={isLargerThan576?styles.paddings.medium:styles.paddings.small}
         style={{ overflowX: "scroll" }}
         ref={containerRef}
+        jc={isLargerThan576?"":"center"}
       >
         {dummyArr?.map((item) => {
           if (currentCard == item) {
@@ -88,8 +90,6 @@ const TestimonialSection = () => {
 
           }
         })}
-
-
 
       </styles.styledElements.FlexContainer>
     </styles.styledElements.FlexContainer>

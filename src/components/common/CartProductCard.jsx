@@ -104,7 +104,6 @@ const CartProductCard = ({ productId, imageUrl, title, description, rate, orderQ
         }
 
       } catch (err) {
-        console.log('failed to remove item', err);
         enqueueSnackbar('Something went wrong ',
           {
             autoHideDuration: 3000,

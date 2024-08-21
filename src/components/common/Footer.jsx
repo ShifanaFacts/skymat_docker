@@ -75,19 +75,12 @@ const Footer = () => {
         // py="24px"
         gap={isLargerThan576 ? "20px" : "40px"}
       >
-        <Flex direction="column" alignItems="start" gap="20px">
-          <Image src="/assets/images/logo/logo.png" style={footerLogoStyle} />
-          {/* <Text style={{
-            fontSize: "14px",
-            color: styles.colors.black[400],
-            lineHeight: "24px",
-            textAlign: "justify"
-          }}>
-            SKYMAT is the sole agent and stockist marketing channel for Tritosil
-            Sealants for the regions covering Africa, Middle East and Southeast
-            Asia.
-          </Text> */}
-        </Flex>
+        {isLargerThan576 && (
+          <Flex direction="column" alignItems="start" gap="20px">
+            <Image src="/assets/images/logo/logo.png" style={footerLogoStyle} />
+          </Flex>
+        )}
+
         <FooterColumns isLargerThan576={isLargerThan576} />
       </Flex>
     </Box>
@@ -116,19 +109,20 @@ const FooterColumns = ({ isLargerThan576 }) => {
         <Heading style={footerHeadingStyle}>USEFUL LINKS</Heading>
         <List style={footerParaStyles}>
           <ListItem>
-            <Link style={{ display: "flex", gap: "10px", alignItems: "center",color:"#6482AD" }} href="https://www.youtube.com/watch?v=5v2uiYLLQLw" isExternal>
+            <Link style={{ display: "flex", gap: "10px", alignItems: "center", color: "#6482AD" }} href="https://www.youtube.com/watch?v=5v2uiYLLQLw" isExternal>
               <IoIosLink style={{ color: "#5F6F65" }} />
               Triton Middle East LLC. Cover
             </Link>
           </ListItem>
           <ListItem>
-            <Link style={{ display: "flex", gap: "10px", alignItems: "center",color:"#6482AD" }} href="https://www.youtube.com/watch?v=A7iQUlAOEXU" isExternal>
+            <Link style={{ display: "flex", gap: "10px", alignItems: "center", color: "#6482AD" }} href="https://www.youtube.com/watch?v=A7iQUlAOEXU" isExternal>
               <IoIosLink style={{ color: "#5F6F65" }} />
               Triton Middle East LLC.
             </Link>
           </ListItem>
         </List>
       </VStack>
+
       <VStack
         align="flex-start"
         spacing={2}

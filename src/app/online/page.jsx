@@ -1,6 +1,5 @@
 "use client";
 import GradientCard from "@/components/common/NewProductsCard";
-import ProductsSection from "@/sections/ProductsListing";
 import AboutSection from "@/sections/HomeAbout";
 import { useEffect, useState } from "react";
 import Head from "next/head";
@@ -10,9 +9,12 @@ import { useUserContext } from "@/contexts/UserContext";
 import TestimonialSection from "@/sections/TestimonialSection";
 import styles from "@/styles/styles";
 import BlogsSection from "@/sections/BlogsSection";
-import SectionHeadings from '@/components/common/SectionHeadings';
+import SectionHeadings from "@/components/common/SectionHeadings";
+import { useMediaQuery } from "@chakra-ui/react";
 
 export default function Home() {
+  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+
   return (
     <>
       <Head>
@@ -22,21 +24,40 @@ export default function Home() {
         <meta property="og:description" content="skymat e-commerce" />
       </Head>
 
-      <HomeCarousel />
-      <VideoBanner />
-      <AboutSection />
-      <SectionHeadings title="NEWLY LAUNCHED" />
-      <GradientCard />
-      <SectionHeadings title="BLOGS" secondTitle="HAPPY CLIENTS" jc="space-between" />
+      {/* home banner component */}
 
-      <styles.styledElements.FlexContainer ai="center" overflow="hidden">
+      <HomeCarousel />
+      {isLargerThan576 && <VideoBanner />}
+      {/* home about section */}
+      <AboutSection />
+      {/* heading component */}
+      <SectionHeadings title="NEWLY LAUNCHED" />
+      {/* scrolling cards */}
+      <GradientCard />
+      {isLargerThan576 && (
+        <SectionHeadings
+          title="BLOGS"
+          secondTitle="HAPPY CLIENTS"
+          jc="space-between"
+        />
+      )}
+      {!isLargerThan576 && <SectionHeadings title="BLOGS" />}
+      <styles.styledElements.FlexContainer
+        fldir={isLargerThan576 ? "row" : "column"}
+        ai="center"
+        overflow="hidden"
+      >
+        {/* blogs section */}
         <BlogsSection />
+        {!isLargerThan576 && <SectionHeadings title="HAPPY CLIENTS" />}
+        <styles.styledElements.FlexContainer
+          fldir={isLargerThan576 ? "row" : "column"}
+          ai="center"
+          overflow="hidden"
+        ></styles.styledElements.FlexContainer>
+        {/* testimonial section */}
         <TestimonialSection />
       </styles.styledElements.FlexContainer>
-
-
-
-      {/* <ProductsSection /> */}
     </>
   );
 }

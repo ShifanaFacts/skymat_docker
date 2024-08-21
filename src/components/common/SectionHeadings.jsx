@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import styles from "@/styles/styles";
+import { useMediaQuery } from "@chakra-ui/react";
 
 const borderStyle = {
     background: "rgb(29,215,245)",
@@ -15,6 +16,8 @@ const SectionHeadings = ({
     secondTitle = null,
     jc = "start",
 }) => {
+    const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+
     return (
         <>
             {showBT && (
@@ -24,12 +27,12 @@ const SectionHeadings = ({
                 ></styles.styledElements.FlexContainer>
             )}
 
-            <styles.styledElements.FlexContainer p="10px 40px" jc={jc}>
+            <styles.styledElements.FlexContainer p={isLargerThan576 ? "10px 40px" : "10px 20px"} jc={isLargerThan576?jc:"center"}>
                 <h3
                     style={{
                         color: "#000",
                         margin: 0,
-                        fontSize: "22px",
+                        fontSize: isLargerThan576 ? "22px" : "18px",
                         fontWeight: "600",
                     }}
                 >
@@ -53,6 +56,12 @@ const SectionHeadings = ({
                     style={borderStyle}
                 ></styles.styledElements.FlexContainer>
             )}
+            {/* {!isLargerThan576 && (
+                <styles.styledElements.FlexContainer
+                    height="1px"
+                    style={borderStyle}
+                ></styles.styledElements.FlexContainer>
+            )} */}
         </>
     );
 };

@@ -64,15 +64,12 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
   const handleLoginClick = async (e) => {
     e.preventDefault();
 
-    console.log(signupData, 'signupdata')
-
     const res = await axios.post(LOGIN_URL, {
       Username: signupData.UserName,
       Password: signupData.Password,
     });
 
     if (res?.data) {
-      console.log(res?.data, 'response')
       const theToken = res?.data?.token;
       const expiry = res?.data?.expiration;
       const userId = res?.data?.un;

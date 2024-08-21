@@ -1,17 +1,16 @@
 "use client";
 
-import React from 'react';
-import { useRouter } from 'next/navigation';
-import styled from 'styled-components';
-import { Box, Text, useMediaQuery } from '@chakra-ui/react';
-import { MdAddShoppingCart } from 'react-icons/md';
-import { IoDocumentTextOutline } from 'react-icons/io5';
-import { FaRegMoneyBillAlt } from 'react-icons/fa';
-import { BsInboxes } from 'react-icons/bs';
-import styles from '@/styles/styles';
-import { useUserContext } from '@/contexts/UserContext';
-import { enqueueSnackbar } from 'notistack';
-
+import React from "react";
+import { useRouter } from "next/navigation";
+import styled from "styled-components";
+import { Box, Text, useMediaQuery } from "@chakra-ui/react";
+import { MdAddShoppingCart } from "react-icons/md";
+import { IoDocumentTextOutline } from "react-icons/io5";
+import { FaRegMoneyBillAlt } from "react-icons/fa";
+import { BsInboxes } from "react-icons/bs";
+import styles from "@/styles/styles";
+import { useUserContext } from "@/contexts/UserContext";
+import { enqueueSnackbar } from "notistack";
 
 // Styled components
 const CardWrapper = styled(Box)`
@@ -45,6 +44,7 @@ const StyledImage = styled.img`
 
   @media (max-width: 576px) {
     width: 100%;
+    height: 200px;
   }
 `;
 
@@ -74,6 +74,7 @@ const DetailBox = styled(Box)`
 const DynamicButton = styled.button`
   color: #fff;
   align-items: center;
+  justify-content: center;
   font-size: 12px;
   display: flex;
   gap: 10px;
@@ -83,7 +84,7 @@ const DynamicButton = styled.button`
   padding: 10px 20px;
   transition: background-color 0.5s ease-in-out;
   background: ${(props) => props.bgc};
-  
+
   &:hover {
     background: ${(props) => props.hvc};
   }
@@ -91,7 +92,7 @@ const DynamicButton = styled.button`
 
 const ProductCard = ({ imageUrl, title, description, price }) => {
   const router = useRouter();
-  const [isLargerThan576] = useMediaQuery('(min-width: 576px)');
+  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
   // context
   const { userId, isLoggedIn } = useUserContext();
@@ -104,19 +105,23 @@ const ProductCard = ({ imageUrl, title, description, price }) => {
 
   const handleAddToCartClick = () => {
     if (isLoggedIn) {
-      () => enqueueSnackbar('already logged in !')
+      () => enqueueSnackbar("already logged in !");
     } else {
-      () => enqueueSnackbar('please login to continue!')
+      () => enqueueSnackbar("please login to continue!");
     }
-  }
+  };
 
   return (
     <CardWrapper onClick={handleClick}>
-      <Box display="flex" justifyContent="center">
+      <Box
+        display="flex"
+        justifyContent="center"
+        width={!isLargerThan576 && "100%"}
+      >
         <StyledImage src={imageUrl} alt={title} />
       </Box>
       <DescriptionContainer>
-        <Text fontSize={isLargerThan576 ? 'lg' : 'md'} fontWeight="bold">
+        <Text fontSize={isLargerThan576 ? "lg" : "md"} fontWeight="bold">
           {title}
         </Text>
         <Text fontSize="sm" color="gray.600">
@@ -124,13 +129,13 @@ const ProductCard = ({ imageUrl, title, description, price }) => {
         </Text>
         <Box display="flex" flexDirection="column" gap="10px">
           <DetailBox>
-            <Text style={{ display: 'flex', gap: '5px', alignItems: 'center' }}>
+            <Text style={{ display: "flex", gap: "5px", alignItems: "center" }}>
               <FaRegMoneyBillAlt /> Price:
             </Text>
             <Text>${price}</Text>
           </DetailBox>
           <DetailBox>
-            <Text style={{ display: 'flex', gap: '5px', alignItems: 'center' }}>
+            <Text style={{ display: "flex", gap: "5px", alignItems: "center" }}>
               <BsInboxes /> Stock:
             </Text>
             <Text>899</Text>
@@ -138,11 +143,15 @@ const ProductCard = ({ imageUrl, title, description, price }) => {
         </Box>
         <Box
           display="flex"
-          flexDirection={isLargerThan576 ? 'row' : 'column'}
+          flexDirection={isLargerThan576 ? "row" : "column"}
           gap="10px"
           mt="10px"
         >
-          <DynamicButton bgc="#38a1db" hvc="#218bc5" onClick={handleAddToCartClick}>
+          <DynamicButton
+            bgc="#38a1db"
+            hvc="#218bc5"
+            onClick={handleAddToCartClick}
+          >
             Add to cart
             <MdAddShoppingCart size="18px" />
           </DynamicButton>

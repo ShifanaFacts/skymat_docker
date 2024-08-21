@@ -77,7 +77,7 @@ const ResponsiveHeader = () => {
                   onClick={() => {
                     router.push("/online");
                   }}
-                  _hover={{ textDecoration: "none", color: "teal.300"}}
+                  _hover={{ textDecoration: "none", color: "teal.300" }}
                 >
                   HOME
                   {/* <RiArrowDropDownLine /> */}
@@ -106,6 +106,16 @@ const ResponsiveHeader = () => {
                   style={iconStyle}
                   _hover={{ textDecoration: "none", color: "teal.300" }}
                   onClick={(e) => {
+                    router.push("/online/our-brands");
+                  }}
+                >
+                  OUR BRANDS 
+                  {/* <RiArrowDropDownLine /> */}
+                </Link>
+                <Link
+                  style={iconStyle}
+                  _hover={{ textDecoration: "none", color: "teal.300" }}
+                  onClick={(e) => {
                     router.push("/online/about-us");
                   }}
                 >
@@ -115,7 +125,7 @@ const ResponsiveHeader = () => {
                 <Link
                   style={iconStyle}
                   onClick={(e) => {
-
+                    router.push("/online/contact-us");
                   }}
                   _hover={{ textDecoration: "none", color: "teal.300" }}
                 >
@@ -192,7 +202,7 @@ const ResponsiveHeader = () => {
                       <Link
                         onClick={() => {
                           onClose();
-                          router.push("/online");
+                          router.push("/online/shop");
                         }}
                       >
                         PRODUCTS (ON REQUEST)
@@ -200,7 +210,7 @@ const ResponsiveHeader = () => {
                       <Link
                         onClick={() => {
                           onClose();
-                          router.push("/online");
+                          router.push("/online/shop");
                         }}
                       >
                         ABOUT US

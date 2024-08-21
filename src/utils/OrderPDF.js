@@ -87,8 +87,7 @@ const styles = StyleSheet.create({
 
 const OrderPDF = ({ orderDetails, orderId }) => {
     // Calculate totals
-
-    console.log(orderDetails, 'orderDetails')
+  
     const totalAmount = orderDetails.reduce((sum, item) => sum + item.SALDET_AMOUNT, 0);
     const totalVat = orderDetails.reduce((sum, item) => sum + item.SALDET_VAT_AMOUNT, 0);
     const grandTotal = totalAmount + totalVat;
