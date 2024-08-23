@@ -44,7 +44,6 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
 
-
   // context
   const { setUserId, setIsLoggedIn, setExpiry } = useUserContext();
 
@@ -52,18 +51,17 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     passwordMatched();
   }, [signupData]);
 
-
   // functions
 
   const handleSignInChange = (e) => {
     const theField = e.target.getAttribute("id");
     setSignpData((prev) => {
-      return { ...prev, [theField]: e.target.value }
-    })
-  }
+      return { ...prev, [theField]: e.target.value };
+    });
+  };
   const handleLoginClick = async (e) => {
     e.preventDefault();
-
+    console.log("login clicked");
     const res = await axios.post(LOGIN_URL, {
       Username: signupData.UserName,
       Password: signupData.Password,
@@ -81,17 +79,6 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     } else {
       setError(data.error);
     }
-  };
-
-  const handleLogin = () => {
-    toast({
-      title: "Logged in.",
-      description: "You've successfully logged in.",
-      status: "success",
-      duration: 5000,
-      isClosable: true,
-    });
-    onCloseLogin();
   };
 
   const handleSignup = () => {
