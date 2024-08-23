@@ -28,9 +28,7 @@ const logoStyle = {
 };
 
 // constants
-const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const LOGIN_URL = process.env.NEXT_PUBLIC_LOGIN_PATH;
-const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
   const toast = useToast();
@@ -61,7 +59,6 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
   };
   const handleLoginClick = async (e) => {
     e.preventDefault();
-    console.log("login clicked");
     const res = await axios.post(LOGIN_URL, {
       Username: signupData.UserName,
       Password: signupData.Password,

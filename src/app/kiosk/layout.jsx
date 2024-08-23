@@ -11,11 +11,10 @@ import { UserProvider, useUserContext } from "@/contexts/UserContext";
 import { SnackbarProvider } from "notistack";
 import AuthPopup from "@/components/auth/AuthPopup";
 import styled from "styled-components";
-import Search from '@/components/kiosk/Search';
-import Appbar from '@/components/kiosk/AppBarKiosk'
-import OrderIdPopup from '@/components/kiosk/OrderIdPopup';
-import DeliveryLocationPopup from '@/components/common/DeliveryLocationPopup';
-
+import Search from "@/components/kiosk/Search";
+import Appbar from "@/components/kiosk/AppBarKiosk";
+import OrderIdPopup from "@/components/kiosk/OrderIdPopup";
+import DeliveryLocationPopup from "@/components/common/DeliveryLocationPopup";
 
 const inter = Inter({ subsets: ["latin"] });
 // const OpenSans = Open_Sans({ subsets: ["latin"] });
@@ -32,20 +31,14 @@ const StyledWrapper = styled.div`
   display: flex;
   flex-direction: column;
   height: auto;
-  min-height:100vh;
+  min-height: 100vh;
   padding: 40px 0px;
   width: 100%;
   // justify-content: center;
   align-items: center;
 `;
 
-
-
-export default function KioskLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function KioskLayout({ children }) {
   const [loginOpen, setLoginOpen] = useState(false);
   const [orderIdOpen, setOrderIdOpen] = useState(false);
 
@@ -77,11 +70,9 @@ export default function KioskLayout({
     };
 
     if (isLoggedIn && orderIdOpen) {
-      return (
-        <OrderIdPopup closeModal={closeModal} />
-      )
+      return <OrderIdPopup closeModal={closeModal} />;
     }
-  }
+  };
 
   return (
     <html lang="en">
