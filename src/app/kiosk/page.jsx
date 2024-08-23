@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
-const Kiosk = ({ children }) => {
+const Kiosk = () => {
   const router = useRouter();
   useEffect(() => {
     router.push('/kiosk/categories')
