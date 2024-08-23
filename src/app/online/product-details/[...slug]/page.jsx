@@ -8,10 +8,12 @@ import styles from "@/styles/styles";
 import ProductDetailsImage from "@/components/common/ProductDetailsImage";
 import { MdAddShoppingCart } from "react-icons/md";
 import { IoDocumentTextOutline } from "react-icons/io5";
+import { IoArrowBackSharp } from "react-icons/io5";
 import ProductCard from "@/components/common/ProductCard";
 import { useMediaQuery } from "@chakra-ui/react";
 import { useUserContext } from "@/contexts/UserContext";
 import { useSnackbar } from "notistack";
+import { useRouter } from "next/navigation";
 
 const StyledButton = styled.button`
   width: ${(props) => props.width};
@@ -48,14 +50,16 @@ const SimilarProductCard = styled.div`
 
 const PriceButton = styled.button`
   appearance: none;
-  background-color: #FAFBFC;
+  background-color: #fafbfc;
   border: 1px solid rgba(27, 31, 35, 0.15);
   border-radius: 6px;
-  box-shadow: rgba(27, 31, 35, 0.04) 0 1px 0, rgba(255, 255, 255, 0.25) 0 1px 0 inset;
+  box-shadow: rgba(27, 31, 35, 0.04) 0 1px 0,
+    rgba(255, 255, 255, 0.25) 0 1px 0 inset;
   box-sizing: border-box;
-  color: #24292E;
+  color: #24292e;
   display: inline-block;
-  font-family: -apple-system, system-ui, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  font-family: -apple-system, system-ui, "Segoe UI", Helvetica, Arial,
+    sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
   font-size: 22px;
   font-weight: 500;
   line-height: 20px;
@@ -69,7 +73,21 @@ const PriceButton = styled.button`
   vertical-align: middle;
   white-space: nowrap;
   word-wrap: break-word;
+`;
 
+const GoBackBtn = styled.button`
+  display: flex;
+  justify-content: center;
+  gap:6px;
+  align-items: center;
+  margin:10px;
+  padding: 8px;
+  border: 1px solid grey;
+  outline: none;
+  font-size:14px;
+  border-radius:3px;
+  font-weight:500;
+  background-color: none;
 `;
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
@@ -82,6 +100,7 @@ const page = () => {
 
     const { isLoggedIn, userId } = useUserContext();
     const { slug } = useParams();
+    const router = useRouter();
     const { enqueueSnackbar } = useSnackbar();
 
     const productId = slug?.[0];
@@ -133,6 +152,7 @@ const page = () => {
 
     return (
         <>
+            {isLargerThan576 && <GoBackBtn onClick={() => router.back()}><IoArrowBackSharp style={{ fontSize: "22px" }} />GO BACK</GoBackBtn>}
             <styles.styledElements.FlexContainer
                 fldir={isLargerThan576 ? "row" : "column"}
                 p={isLargerThan576 ? styles.paddings.large : styles.paddings.small}
@@ -207,10 +227,7 @@ const page = () => {
                             {productDetails?.[0]?.STKMST_DESC ?? ""}
                         </p>
                     </styles.styledElements.FlexContainer>
-                    <styles.styledElements.FlexContainer
-                        ai="center"
-                        gap="10px"
-                    >
+                    <styles.styledElements.FlexContainer ai="center" gap="10px">
                         <span
                             style={{
                                 fontSize: isLargerThan576 ? "22px" : "18px",
@@ -218,85 +235,84 @@ const page = () => {
                             }}
                         >
                             <PriceButton>
-                            PRICE : AED {productDetails?.[0]?.STKPRICE_PRICE ?? ""}
+                                PRICE : AED {productDetails?.[0]?.STKPRICE_PRICE ?? ""}
                             </PriceButton>
-                            
                         </span>
-                </styles.styledElements.FlexContainer>
-                <styles.styledElements.FlexContainer
-                    ai="center"
-                    gap="10px"
-                    fldir={!isLargerThan576 && "column"}
-                >
-                    <StyledButton
-                        onClick={handleAddToCartClick}
-                        background="#38a1db"
-                        hoverColor="#2b91ca"
-                        fs={isLargerThan576 ? "18px" : "14px"}
-                        width={isLargerThan576 ? "auto" : "100%"}
-                    >
-                        ADD TO CART
-                        <MdAddShoppingCart style={{ fontSize: "18px" }} />
-                    </StyledButton>
-                    <StyledButton
-                        background="#525ea9"
-                        hoverColor="#4554ad"
-                        width={isLargerThan576 ? "auto" : "100%"}
-                        fs={isLargerThan576 ? "18px" : "14px"}
-                    >
-                        DOWNLOAD TDA
-                        <IoDocumentTextOutline style={{ fontSize: "18px" }} />
-                    </StyledButton>
-                </styles.styledElements.FlexContainer>
-                {isLargerThan576 && (
-                    <styles.styledElements.FlexContainer gap="10px">
-                        <div
-                            style={{
-                                cursor: "pointer",
-                                width: "100px",
-                                height: "100px",
-                                border: "1px solid black",
-                                borderRadius: "3px",
-                            }}
-                        ></div>
-                        <div
-                            style={{
-                                cursor: "pointer",
-                                width: "100px",
-                                height: "100px",
-                                border: "1px solid black",
-                                borderRadius: "3px",
-                            }}
-                        ></div>
-                        <div
-                            style={{
-                                cursor: "pointer",
-                                width: "100px",
-                                height: "100px",
-                                border: "1px solid black",
-                                borderRadius: "3px",
-                            }}
-                        ></div>
-                        <div
-                            style={{
-                                cursor: "pointer",
-                                width: "100px",
-                                height: "100px",
-                                border: "1px solid black",
-                                borderRadius: "3px",
-                            }}
-                        ></div>
                     </styles.styledElements.FlexContainer>
-                )}
+                    <styles.styledElements.FlexContainer
+                        ai="center"
+                        gap="10px"
+                        fldir={!isLargerThan576 && "column"}
+                    >
+                        <StyledButton
+                            onClick={handleAddToCartClick}
+                            background="#38a1db"
+                            hoverColor="#2b91ca"
+                            fs={isLargerThan576 ? "18px" : "14px"}
+                            width={isLargerThan576 ? "auto" : "100%"}
+                        >
+                            ADD TO CART
+                            <MdAddShoppingCart style={{ fontSize: "18px" }} />
+                        </StyledButton>
+                        <StyledButton
+                            background="#525ea9"
+                            hoverColor="#4554ad"
+                            width={isLargerThan576 ? "auto" : "100%"}
+                            fs={isLargerThan576 ? "18px" : "14px"}
+                        >
+                            DOWNLOAD TDA
+                            <IoDocumentTextOutline style={{ fontSize: "18px" }} />
+                        </StyledButton>
+                    </styles.styledElements.FlexContainer>
+                    {isLargerThan576 && (
+                        <styles.styledElements.FlexContainer gap="10px">
+                            <div
+                                style={{
+                                    cursor: "pointer",
+                                    width: "100px",
+                                    height: "100px",
+                                    border: "1px solid black",
+                                    borderRadius: "3px",
+                                }}
+                            ></div>
+                            <div
+                                style={{
+                                    cursor: "pointer",
+                                    width: "100px",
+                                    height: "100px",
+                                    border: "1px solid black",
+                                    borderRadius: "3px",
+                                }}
+                            ></div>
+                            <div
+                                style={{
+                                    cursor: "pointer",
+                                    width: "100px",
+                                    height: "100px",
+                                    border: "1px solid black",
+                                    borderRadius: "3px",
+                                }}
+                            ></div>
+                            <div
+                                style={{
+                                    cursor: "pointer",
+                                    width: "100px",
+                                    height: "100px",
+                                    border: "1px solid black",
+                                    borderRadius: "3px",
+                                }}
+                            ></div>
+                        </styles.styledElements.FlexContainer>
+                    )}
+                </styles.styledElements.FlexContainer>
             </styles.styledElements.FlexContainer>
-        </styles.styledElements.FlexContainer >
-            {/* Similar Products Section */ }
-            < styles.styledElements.FlexContainer
-    fldir = "column"
-    p = { isLargerThan576? styles.paddings.xlarge : styles.paddings.medium }
-        >
-        <h3 style={styles.textStyles.headingStyles}>Related Products</h3>
-    {/* <StyledContainer>
+            {/* Similar Products Section */}
+            <styles.styledElements.FlexContainer
+                fldir="column"
+                p={isLargerThan576 ? styles.paddings.xlarge : styles.paddings.medium}
+            >
+                <h3 style={styles.textStyles.headingStyles}>Related Products</h3>
+                {/* <StyledContainer>
           {productDetails?.map((item, index) => {
             return (
               <ProductCard
@@ -309,9 +325,9 @@ const page = () => {
             );
           })}
         </StyledContainer> */}
-      </styles.styledElements.FlexContainer >
-    </>
-  );
+            </styles.styledElements.FlexContainer>
+        </>
+    );
 };
 
 export default page;
