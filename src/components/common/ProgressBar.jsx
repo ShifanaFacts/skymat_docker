@@ -19,21 +19,18 @@ const ProgressBar = () => {
       NProgress.done();
     };
 
-    handleRouteChange(); // Manually start on component mount
-    
-    // Manual route change handling in Next.js App Router
-    // You can trigger NProgress manually when you know a route change will occur
-    router.push(router.asPath); // This triggers a rerender
+    handleRouteChange(); 
 
-    // Stop NProgress once the page is ready
+    router.push(router.asPath);
+   
     handleRouteComplete();
 
     return () => {
-      NProgress.done(); // Ensure progress bar is done when component unmounts
+      NProgress.done(); 
     };
   }, [router]);
 
-  return null; // No UI for this component
+  return null; 
 };
 
 export default ProgressBar;
