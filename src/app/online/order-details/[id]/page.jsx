@@ -13,6 +13,7 @@ import { useUserContext } from "@/contexts/UserContext";
 import axios from "axios";
 import { format } from 'date-fns';
 import DownloadPDFButton from '@/components/common/DownloadPDF';
+import { useMediaQuery } from "@chakra-ui/react";
 
 
 const OrderDetailsContainer = styled.div`
@@ -37,6 +38,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 const OrderDetails = () => {
+    const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
     // Assuming you fetch the order status from an API
     const [orderStatus, setOrderStatus] = useState(0);
     const [orderList, setOrderList] = useState([]);
@@ -103,11 +105,11 @@ const OrderDetails = () => {
         <>
             <OrderDetailsContainer>
                 <h2 style={styles.textStyles.headingStyles}>Order details</h2>
-                {/* <OrderStepper activeStep={orderStatus} /> */}
+                <OrderStepper activeStep={orderStatus} />
                 <styles.styledElements.FlexContainer
                     gap="20px"
                     style={{ marginBottom: "20px" }}
-                    // fldir="column"
+                    fldir={!isLargerThan576&&"column"}
                     p={styles.paddings.medium}
                     br={styles.radius.small}
                     shadow={styles.shadows.primary}
@@ -117,6 +119,7 @@ const OrderDetails = () => {
                     <p
                         style={{
                             ...styles.textStyles.paragraphStyles,
+                            fontSize:!isLargerThan576 && "12px",
                             fontWeight: "500",
                             display: "flex",
                             alignItems: "center",
@@ -126,10 +129,11 @@ const OrderDetails = () => {
                         <MdOutlineNumbers />
                         Order ID: <span style={spanStyle}>{id}</span>
                     </p>{" "}
-                    |
+                    
                     <div
                         style={{
                             ...styles.textStyles.paragraphStyles,
+                            fontSize:!isLargerThan576 && "12px",
                             fontWeight: "500",
                             display: "flex",
                             alignItems: "center",
@@ -148,10 +152,11 @@ const OrderDetails = () => {
                             <DownloadPDFButton orderId={id} orderDetails={orderList}/>
                         </span>
                     </div>{" "}
-                    |
+               
                     <p
                         style={{
                             ...styles.textStyles.paragraphStyles,
+                            fontSize:!isLargerThan576 && "12px",
                             fontWeight: "500",
                             display: "flex",
                             alignItems: "center",
@@ -161,10 +166,11 @@ const OrderDetails = () => {
                         <CiCalendarDate style={iconStyle} /> Order Placed On:{" "}
                         <span style={spanStyle}>{formattedDate}</span>
                     </p>{" "}
-                    |
-                    <p
+                    
+                                        <p
                         style={{
                             ...styles.textStyles.paragraphStyles,
+                            fontSize:!isLargerThan576 && "12px",
                             fontWeight: "500",
                             display: "flex",
                             alignItems: "center",

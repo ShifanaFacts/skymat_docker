@@ -120,6 +120,7 @@ const ProductCard = ({ product }) => {
     >
       <Image
         // src={product.image}
+        
         src="/assets/images/product/product2.jpg"
         alt={product?.STKMST_DESC}
         borderRadius="md"
