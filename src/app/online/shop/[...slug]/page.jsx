@@ -39,8 +39,9 @@ const Products = () => {
   }, [categoryId, userId]);
   // getting products from selected category from FEAPI
   const getProducts = async (categoryId) => {
-    setLoading(true);
+  
     if (userId) {
+      setLoading(true);
       try {
         const productsList = await axios.post(
           feAPI_opensection,

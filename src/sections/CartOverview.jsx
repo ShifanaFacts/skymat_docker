@@ -173,7 +173,10 @@ const CartOverview = ({ refreshPage }) => {
       </SummarySection>
 
       <ButtonContainer>
-        <StyledButton onClick={checkoutCart}>
+        <StyledButton
+        //  onClick={checkoutCart}
+        onClick={()=>router.push("/online/checkout")}//routed to checkout page
+         >
           Checkout Cart
           <MdShoppingCartCheckout style={{ fontSize: "20px" }} />
         </StyledButton>
