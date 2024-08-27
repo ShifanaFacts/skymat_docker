@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { Text, Divider ,Button} from "@chakra-ui/react";
+import { Text, Divider ,Button,useDisclosure} from "@chakra-ui/react";
 import styled from "styled-components";
 import styles from "@/styles/styles";
 import { MdDelete } from "react-icons/md";
@@ -80,31 +80,34 @@ const CheckoutAddressCard = ({
   refreshPage,
   showRemoveButton = true,
 }) => {
+
+    // constants
+    const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
+    const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   const [quantity, setQuantity] = useState(orderQty);
+  const [modalView,setModalView] = useState("list");
+  const [defaultAddress,setDefaultAddress] = useState({});
+  const { isOpen, onOpen, onClose } = useDisclosure();
+
+
 
   // context
   const { enqueueSnackbar } = useSnackbar();
-  const { updateCartCount } = useCartContext();
   const { userId } = useUserContext();
+  // state
+  const [customerAddressList, setCustomerAddressList] = useState([]);
+  const [listRefresh, setListRefresh] = useState(false);
+  // address array
 
-  // functions
-  const handleQuantityChange = (e) => {
-    setQuantity(Number(e.target.value));
-  };
-
-  const handleRemoveItem = async (id) => {
+  const GetCustomerAddress = async () => {
     if (userId) {
       try {
         const response = await axios.post(
           feAPI_opensection,
           {
-            containerId: ["handleOrders"],
-            customerID: userId,
-            productCode: id,
-            orderQuantity: orderQty,
-            productRate: rate,
-            orderType: "cancel",
+            containerId: ["GetContactDetailsList"],
+            userloginid: userId,
           },
           {
             headers: {
@@ -113,32 +116,35 @@ const CheckoutAddressCard = ({
           }
         );
 
-        if (response?.data[0]?.data?.orders) {
-          const theData = response?.data[0]?.data?.orders;
-          updateCartCount(theData?.length ?? 0);
-          refreshPage();
-          enqueueSnackbar("Item removed from cart ", {
-            autoHideDuration: 3000,
-            variant: "success",
-            anchorOrigin: { vertical: "bottom", horizontal: "right" },
-          });
+        if (response?.data) {
+          const customerList = response?.data[0]?.data?.contactDetails;
+          setCustomerAddressList(customerList);
+          const theDefault=customerList?.find((addr,index)=>addr.ACCONDET_DEFAULT==1)
+          console.log(theDefault,"theDefault")
+          console.log(customerList,"customerList")
+          setDefaultAddress(theDefault)
+          
         }
       } catch (err) {
-        enqueueSnackbar("Something went wrong ", {
+        enqueueSnackbar(`Something went wrong ${err}`, {
           autoHideDuration: 3000,
           variant: "error",
           anchorOrigin: { vertical: "bottom", horizontal: "right" },
         });
       }
     } else {
-      enqueueSnackbar("Please login again to remove item from cart ", {
+      enqueueSnackbar("Please login again  ", {
         autoHideDuration: 3000,
         variant: "warning",
         anchorOrigin: { vertical: "bottom", horizontal: "right" },
       });
     }
   };
-
+  // rendering
+  useEffect(() => {
+      GetCustomerAddress();
+  }, [listRefresh]);
+console.log(defaultAddress,"defaultAddress")
   return (
     <CardWrapper>
       <FlexRow>
@@ -170,12 +176,24 @@ const CheckoutAddressCard = ({
           >
             +971 76523878234
           </Text>
+         
         </AddressSection>
+
         <IconWrapper>
           <RiArrowRightWideLine cursor="pointer" />
         </IconWrapper>
+      
       </DescriptionContainer>
-      <DeliveryAddressModal />
+      <Button onClick={()=>{onOpen();setModalView("list")}} >Select Delivery Address</Button>
+      {/* ------------------------ */}
+      <DeliveryAddressModal 
+      isOpenAddress={isOpen}
+       onCloseAddress={onClose}
+        modalView={modalView}
+         setModalView={setModalView} 
+         customerAddressList={customerAddressList}
+         setListRefresh={setListRefresh}
+         />
     </CardWrapper>
   );
 };

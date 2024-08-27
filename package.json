@@ -28,6 +28,7 @@
     "react-dom": "^18",
     "react-icons": "^5.2.1",
     "react-multi-carousel": "^2.8.5",
+    "react-phone-number-input": "^3.4.5",
     "react-responsive-carousel": "^3.2.23",
     "react-scrollbars-custom": "^4.1.1",
     "styled-components": "^6.1.12",

@@ -27,7 +27,7 @@ const CardWrapper = styled.div`
   border-radius: 10px;
   background: #ffffff;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
- height=100%;
+ height:100%;
 
 
   @media (max-width: 576px) {
@@ -41,8 +41,6 @@ const SummarySection = styled(Box)`
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 5px;
-  margin-bottom: 10px;
   padding: 1rem;
   justify-content: center;
   align-items: center;
@@ -57,7 +55,7 @@ const SummarySection = styled(Box)`
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
-const CheckoutPaymentTypes = ({ refreshPage ,setPaymentMethod}) => {
+const CheckoutPaymentTypes = ({ refreshPage ,setPaymentMethod,paymentMethod}) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
   const router = useRouter();
@@ -70,7 +68,7 @@ const CheckoutPaymentTypes = ({ refreshPage ,setPaymentMethod}) => {
   // functions
   const paymentTypes = [
     { Id: 0, Icon: <FaCreditCard />, PaymentType: "Debit/Credit Card" },
-    { Id: 1, Icon: <BsCash />, PaymentType: "Cash On Delivery" },
+    { Id: 1, Icon: <BsCash />, PaymentType: "Cash On Delivery",color:"#6FA059" },
   ];
   return (
     <FlexColumnWrapper>
@@ -80,10 +78,19 @@ const CheckoutPaymentTypes = ({ refreshPage ,setPaymentMethod}) => {
         {paymentTypes?.length > 0 &&
           paymentTypes?.map((item, index) => (
             <>
-              <SummarySection key={index} >
+              <SummarySection key={index} 
+              style={{
+                transform:paymentMethod==item.PaymentType?'scale(1.02)':"none",
+                boxShadow:paymentMethod==item.PaymentType&& 'rgba(149, 157, 165, 0.3) 0px 8px 16px'
+              }}
+                
+              >
                 {item.Icon}
-                <Box display="flex" justifyContent="space-between" py={1}  onClick={()=>setPaymentMethod(item.PaymentType)}>
-                  <Text fontSize="sm" fontWeight="500">
+                <Box display="flex" justifyContent="space-between" py={1} 
+                  onClick={()=>setPaymentMethod(item.PaymentType)}>
+                  <Text fontSize="sm" fontWeight="500"
+                  color={paymentMethod==item.PaymentType&&"#514295"}
+                  >
                     {item.PaymentType}
                   </Text>
                 </Box>
