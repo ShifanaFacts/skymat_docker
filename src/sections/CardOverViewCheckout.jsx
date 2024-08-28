@@ -1,0 +1,232 @@
+"use client";
+import React from "react";
+import styled from "styled-components";
+import { MdShoppingCartCheckout } from "react-icons/md";
+import { VscDebugContinueSmall } from "react-icons/vsc";
+import { useMediaQuery, Text, Box, Button } from "@chakra-ui/react";
+import styles from "@/styles/styles";
+import { useCartContext } from "@/contexts/CartContext";
+import { useUserContext } from "@/contexts/UserContext";
+import axios from "axios";
+import { useSnackbar } from "notistack";
+import { useRouter } from "next/navigation";
+import { VscDebugReverseContinue } from "react-icons/vsc";
+// Styled components
+const CheckoutOverViewContainer = styled(Box)`
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 400px;
+  @media (max-width: 576px) {
+    width: 100%;
+  }
+`;
+const OverviewContainer = styled(Box)`
+  height: fit-content;
+  padding: ${() => styles.paddings.medium};
+  border-radius: ${() => styles.radius.small};
+  box-shadow: ${() => styles.shadows.primary};
+  position: sticky;
+  background: ${() => styles.colors.white[100]};
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  &:hover {
+    box-shadow: ${() => styles.shadows.primary};
+  }
+`;
+
+const SummarySection = styled(Box)`
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+`;
+
+const ButtonContainer = styled(Box)`
+  margin-top: ${({ mt }) => mt};
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+`;
+
+const DisabledButton = styled.button`
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-size: 14px;
+  border-radius: 5px;
+  outline: none;
+  border: none;
+  padding: 10px 20px;
+  background:rgb(226, 229, 241);
+`;
+const StyledButton = styled.button`
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-size: 14px;
+  border-radius: 5px;
+  outline: none;
+  border: none;
+  padding: 10px 20px;
+  transition: background-color 0.5s ease-in-out;
+  background: rgb(8, 113, 184);
+  background: linear-gradient(
+    90deg,
+    rgba(8, 113, 184, 0.9052871148459384) 40%,
+    rgba(86, 61, 145, 0.9248949579831933) 61%
+  );
+
+  &:hover {
+    background: rgb(86, 61, 145);
+    background: linear-gradient(
+      90deg,
+      rgba(86, 61, 145, 1) 21%,
+      rgba(8, 113, 184, 0.9052871148459384) 73%
+    );
+  }
+`;
+const StyledButton1 = styled.button`
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-size: 14px;
+  border-radius: 5px;
+  outline: none;
+  border: none;
+  padding: 10px 20px;
+  transition: background-color 0.5s ease-in-out;
+  background: rgb(34, 193, 195);
+  background: linear-gradient(
+    90deg,
+    rgba(34, 193, 195, 1) 0%,
+    rgba(253, 187, 45, 1) 100%
+  );
+  &:hover {
+    background: rgb(34, 193, 195);
+    background: linear-gradient(
+      270deg,
+      rgba(34, 193, 195, 1) 0%,
+      rgba(253, 187, 45, 1) 100%
+    );
+  }
+`;
+
+// constants
+const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
+const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
+
+const CardOverViewCheckout = ({ refreshPage, paymentMethod }) => {
+  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+
+  const router = useRouter();
+
+  // context
+  const { cartCount, cartSubTotal, tax, grandTotal } = useCartContext();
+  const { isLoggedIn, userId } = useUserContext();
+
+  const { enqueueSnackbar } = useSnackbar();
+  // functions
+  const checkoutCart = async () => {
+    if (userId) {
+      try {
+        const response = await axios.post(
+          feAPI_opensection,
+          {
+            containerId: ["CheckoutCart"],
+            strUserId: userId,
+          },
+          {
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
+        );
+
+        if (
+          response?.data?.[0]?.data?.checkoutcart?.Table?.[0]?.Checkoutstatus ==
+          1
+        ) {
+          enqueueSnackbar("Checkout successful", {
+            autoHideDuration: 3000,
+            variant: "success",
+            anchorOrigin: { vertical: "bottom", horizontal: "right" },
+          });
+          setTimeout(() => {
+            refreshPage();
+          }, 3000);
+        } else {
+          enqueueSnackbar("Checkout failed, please try again", {
+            autoHideDuration: 3000,
+            variant: "error",
+            anchorOrigin: { vertical: "bottom", horizontal: "right" },
+          });
+        }
+      } catch (err) {
+        enqueueSnackbar("Something went wrong", {
+          autoHideDuration: 3000,
+          variant: "error",
+          anchorOrigin: { vertical: "bottom", horizontal: "right" },
+        });
+      }
+    } else {
+      alert("Something went wrong, please try again");
+    }
+  };
+
+  return (
+    <CheckoutOverViewContainer>
+      <h2 style={styles.textStyles.subHeadingStyles}>Order Summary</h2>
+      <OverviewContainer>
+        <SummarySection>
+          <Text fontSize="md" fontWeight="bold" mb={2}>
+            Order Details
+          </Text>
+          <Box display="flex" justifyContent="space-between" py={1}>
+            <Text fontSize="sm">Subtotal</Text>
+            <Text fontSize="sm">{cartCount} Nos.</Text>
+          </Box>
+          <Box display="flex" justifyContent="space-between" py={1}>
+            <Text fontSize="sm">Shipping Fee</Text>
+            <Text fontSize="sm">AED {cartSubTotal}</Text>
+          </Box>
+          <hr className="border-gray-800" />
+          <Box display="flex" justifyContent="space-between" py={1}>
+            <Text fontSize="sm">
+              {" "}
+              <span style={{ fontWeight: "600" }}>Total</span> Incl. VAT
+            </Text>
+            <Text fontSize="sm">AED {cartSubTotal}</Text>
+          </Box>
+        </SummarySection>
+      </OverviewContainer>
+
+      <ButtonContainer mt={isLargerThan576 ? "10px" : "4px"}>
+        {paymentMethod ? (
+          <StyledButton
+            onClick={checkoutCart}
+            // onClick={()=>router.push("/online/checkout")}
+          >
+            Place Order
+          </StyledButton>
+        ) : (
+          <DisabledButton >
+             Place Order
+          </DisabledButton >
+        )}
+
+        <StyledButton1 onClick={() => router.push("/online/shop")}>
+         Back To Cart
+          <VscDebugReverseContinue  style={{ fontSize: "20px" }} />
+        </StyledButton1>
+      </ButtonContainer>
+    </CheckoutOverViewContainer>
+  );
+};
+
+export default CardOverViewCheckout;

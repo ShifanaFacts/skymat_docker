@@ -26,7 +26,7 @@ export const UserProvider = ({ children }) => {
 
             // Compare the expiration time with the current time
             if (expirationDate > currentTime) {
-                const loggedUser = localStorage.getItem('lgd_un');
+                const loggedUser = localStorage?.getItem('lgd_un');
                 setUserId(loggedUser);
                 setIsLoggedIn(true);
                 setExpiry(expirationDate);

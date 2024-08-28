@@ -140,7 +140,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
           backdropBlur="2px"
         />
         <ModalContent>
-          <img src="/assets/images/logo/logo.png" style={logoStyle} />
+          <img src="/assets/images/logo/logo.png" style={logoStyle}  alt=""/>
           {/* <ModalHeader>Login</ModalHeader> */}
           <ModalCloseButton />
           {showSignup ? (
