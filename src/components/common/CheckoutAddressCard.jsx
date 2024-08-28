@@ -119,9 +119,8 @@ const CheckoutAddressCard = ({
         if (response?.data) {
           const customerList = response?.data[0]?.data?.contactDetails;
           setCustomerAddressList(customerList);
-          const theDefault=customerList?.find((addr,index)=>addr.ACCONDET_DEFAULT==1)
+          const theDefault=customerList?.find((addr,index)=>addr?.ACCONDET_DEFAULT==1)
           console.log(theDefault,"theDefault")
-          console.log(customerList,"customerList")
           setDefaultAddress(theDefault)
           
         }
@@ -165,7 +164,12 @@ console.log(defaultAddress,"defaultAddress")
           <Text fontSize="sm" fontWeight="600" color="black.600">
             Deliver to
           </Text>
+          <Divider orientation="horizontal" />
+          <Text fontSize="sm" fontWeight="600" color="black.600">
+            {defaultAddress.ACCONDET_NAME}
+          </Text>
           <Text fontSize="sm" color="gray.600">
+            {[]}
             uyers, Acces to Dubai Mall Main Entrance - Downtown Dubai - Dubai -
             Dubai, Dubai, United Arab Emirates
           </Text>
