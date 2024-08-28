@@ -2,20 +2,11 @@ import { useState, useRef, useEffect } from "react";
 import {
   Box,
   Button,
-  Modal,
-  ModalOverlay,
   ModalContent,
   ModalHeader,
   ModalFooter,
   ModalBody,
-  useDisclosure,
   Text,
-  Divider,
-  Menu,
-  MenuButton,
-  MenuList,
-  MenuItem,
-  Flex,
   useMediaQuery,
   FormControl,
   FormLabel,
@@ -25,13 +16,15 @@ import {
 import { useUserContext } from "@/contexts/UserContext";
 import { useSnackbar } from "notistack";
 import axios from "axios";
+import GeoMapAddress from '@/components/common/GeoMapAddress'
 
 const AddressInputModal = ({
   setModalView,
   onCloseAddress,
   theSelectedAddress,
   setTheSeletedAddress,
-  setListRefresh
+  setListRefresh,
+  customerAddressList
 }) => {
   // constants
   const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
@@ -54,7 +47,9 @@ const AddressInputModal = ({
     ACCONDET_STREET: "",
     ACCONDET_ZIPCODE: "",
     ACCONDET_DEFAULT: 0,
+    ACCONDET_UID:null
   });
+
   //handle function
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -66,6 +61,7 @@ const AddressInputModal = ({
       setFormData({ ...formData, [name]: value });
     }
   };
+
   //   editview customer details
   const customerDetailsEditView = async () => {
     if (userId) {
@@ -100,6 +96,7 @@ const AddressInputModal = ({
                 ACCONDET_ZIPCODE: customerAddress.ACCONDET_ZIPCODE,
                 ACCONDET_DOCSRNO: customerAddress.ACCONDET_DOCSRNO,
                 ACCONDET_DEFAULT: customerAddress.ACCONDET_DEFAULT,
+                ACCONDET_UID:customerAddress.ACCONDET_UID
               });
           }
         }
@@ -132,7 +129,7 @@ const AddressInputModal = ({
           {
             containerId: ["SaveContactDetails"],
             userloginid: userId,
-            data: { ...formData, ACCONDET_UID: theSelectedAddress??null },
+            data: formData ,
           },
           {
             headers: {
@@ -147,9 +144,8 @@ const AddressInputModal = ({
             variant: "success",
             anchorOrigin: { vertical: "bottom", horizontal: "right" },
           });
-          setListRefresh(list=>!list)
+          setListRefresh((list) => !list);
           setModalView("list");
-
         }
       } catch (err) {
         enqueueSnackbar(`Something went wrong ${err}`, {
@@ -166,14 +162,17 @@ const AddressInputModal = ({
       });
     }
   };
+
+  console.log(customerAddressList,"customerAddressList")
   return (
     <ModalContent>
       <ModalHeader
         style={{
           display: "flex",
-          flexDirection: "row",
+          flexDirection:isLargerThan576? "row":"column",
           justifyContent: "space-between",
-          alignItems: "center",
+          alignItems:isLargerThan576? "center":"flex-start",
+          gap:"1rem"
         }}
       >
         <Text>Add New Address </Text>
@@ -185,8 +184,9 @@ const AddressInputModal = ({
           <Switch
             id="ACCONDET_DEFAULT"
             name="ACCONDET_DEFAULT"
-            isChecked={formData.ACCONDET_DEFAULT === 1}
             onChange={handleChange}
+            isChecked={customerAddressList?.length <= 1 || formData.ACCONDET_DEFAULT === 1}
+            isDisabled={customerAddressList?.length <= 1}
           />
         </FormControl>
       </ModalHeader>
@@ -199,7 +199,7 @@ const AddressInputModal = ({
         }}
       >
         <Box flex="1">
-          <FormControl id="ACCONDET_NAME" mb="4">
+          {/* <FormControl id="ACCONDET_NAME" mb="4">
             <FormLabel>Name</FormLabel>
             <Input
               name="ACCONDET_NAME"
@@ -237,7 +237,8 @@ const AddressInputModal = ({
               onChange={handleChange}
               placeholder="Address"
             />
-          </FormControl>
+          </FormControl> */}
+          <GeoMapAddress/>
         </Box>
         <Box flex="1">
           <FormControl id="ACCONDET_COUNTRY" mb="4">

@@ -9,25 +9,55 @@ import {
   ModalHeader,
   ModalFooter,
   ModalBody,
-  useDisclosure,
   Text,
   Divider,
-  Menu,
-  MenuButton,
-  MenuList,
-  MenuItem,
-  Flex,
   useMediaQuery,
-  FormControl,
-  FormLabel,
-  Input,
 } from "@chakra-ui/react";
+import styled from "styled-components";
 import axios from "axios";
 import { useSnackbar } from "notistack";
 import { useUserContext } from "@/contexts/UserContext";
-import { HiOutlineLocationMarker } from "react-icons/hi";
+import {
+  HiOutlineLocationMarker,
+  HiOutlinePencil,
+  HiOutlineTrash,
+} from "react-icons/hi";
 import { RiArrowRightSLine } from "react-icons/ri";
 import AddressInputModal from "@/components/common/AddressInputModal";
+import ConfirmDialogue from "@/components/common/ConfirmDialogue";
+
+// styled
+const FlexRowFooter = styled.div`
+  display: flex;
+  flex-direction: ${(flxdir) => flxdir};
+  gap: 2rem;
+`;
+const CrudText = styled(Text)`
+  font-weight: 500;
+  font-size: 0.8em;
+  cursor: pointer;
+`;
+const StyledBox = styled.div`
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #ccc;
+  border-radius: 0.375rem;
+  padding: 0.5rem;
+  background: ${(props) => (props.isSelected ? "#E2E8F0" : "gray.50")};
+  margin-bottom: 0.5rem;
+  gap: 0.5rem;
+  cursor: pointer;
+  border-color: ${(props) => (props.isSelected ? "#A0AEC0" : "#ccc")};
+
+  &:hover {
+    transform: scale(1.03);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease-in-out;
+  }
+
+  transform: ${(props) => (props.isSelected ? "scale(1.03)" : "none")};
+`;
+
 //
 const DeliveryAddressModal = ({
   isOpenAddress,
@@ -36,24 +66,99 @@ const DeliveryAddressModal = ({
   setModalView,
   customerAddressList,
   setListRefresh,
+  scrollBehavior,
+  finalFocusRef,
+  setDefaultAddress,
+  tempSelectedAddress,
+  setTempSelectedAddress,
 }) => {
+  // constants
+  const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
+  const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
+
+  // context
+  const { userId } = useUserContext();
+  const { enqueueSnackbar } = useSnackbar();
+  // hooks
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   const [theSelectedAddress, setTheSeletedAddress] = useState(null);
+  const [openDeleteDialogue, setOpenDeleteDialogue] = useState(false);
+  // function
+  const customerAddressDelete = async () => {
+    if (userId) {
+      try {
+        const response = await axios.post(
+          feAPI_opensection,
+          {
+            containerId: ["DeleteContactDetails"],
+            acc_uid: theSelectedAddress,
+          },
+          {
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
+        );
 
+        if (response) {
+          enqueueSnackbar("Address Removed", {
+            autoHideDuration: 3000,
+            variant: "success",
+            anchorOrigin: { vertical: "bottom", horizontal: "right" },
+          });
+          // If the removed address was the default or selected address
+         
+          if (theSelectedAddress == tempSelectedAddress?.ACCONDET_UID) {
+            const updatedAddressList = customerAddressList?.filter(
+              (addr) => addr.ACCONDET_UID !== tempSelectedAddress?.ACCONDET_UID
+            );
+            // Set a new default address if available
+            const newDefaultAddress =
+              updatedAddressList?.find((addr) => addr.ACCONDET_DEFAULT === 1) ||
+              updatedAddressList[0] ||
+              null;
+            setDefaultAddress(newDefaultAddress);
+            setTempSelectedAddress(newDefaultAddress);
+          }
+
+          setListRefresh((list) => !list);
+          setOpenDeleteDialogue(false);
+        }
+      } catch (err) {
+        enqueueSnackbar(`Something went wrong ${err}`, {
+          autoHideDuration: 3000,
+          variant: "error",
+          anchorOrigin: { vertical: "bottom", horizontal: "right" },
+        });
+      }
+    } else {
+      enqueueSnackbar("Please login again", {
+        autoHideDuration: 3000,
+        variant: "warning",
+        anchorOrigin: { vertical: "bottom", horizontal: "right" },
+      });
+    }
+  };
   return (
     <>
       <Modal
         isOpen={isOpenAddress}
         onClose={onCloseAddress}
         size={isLargerThan576 ? "5xl" : "sm"}
+        scrollBehavior={scrollBehavior}
+        finalFocusRef={finalFocusRef}
       >
         <ModalOverlay />
         {modalView == "list" ? (
           <ModalContent>
             <ModalHeader
-              display="flex"
-              justifyContent="space-between"
-              alignItems="center"
+              style={{
+                display: "flex",
+                flexDirection: isLargerThan576 ? "row" : "column",
+                justifyContent: "space-between",
+                alignItems: isLargerThan576 ? "center" : "flex-start",
+                gap: "1rem",
+              }}
             >
               <Text>Select Delivery Address</Text>
             </ModalHeader>
@@ -61,66 +166,116 @@ const DeliveryAddressModal = ({
               {/* ------------------------------list -------------------------- */}
               {customerAddressList?.length > 0 &&
                 customerAddressList?.map((item, index) => (
-                  <Box
+                  <StyledBox
                     key={index}
-                    display="flex"
-                    flexDirection="column"
-                    border="1px solid #ccc"
-                    borderRadius="md"
-                    p={2}
-                    bg="gray.50"
-                    mb={2}
+                    isSelected={
+                      tempSelectedAddress?.ACCONDET_UID === item.ACCONDET_UID
+                    }
+                    onClick={() => {
+                      setTempSelectedAddress(item);
+                    }}
                   >
+                    <Box
+                      ml={2}
+                      display="flex"
+                      flexDirection="row"
+                      justifyContent="space-between"
+                    >
+                      <Box
+                        display="flex"
+                        flexDirection="row"
+                        justifyContent="flex-start"
+                      >
+                        {item.ACCONDET_DEFAULT == 1 && (
+                          <Button size="xs" colorScheme="blue" mb={1}>
+                            Default
+                          </Button>
+                        )}
+                      </Box>
+                      <Box display="flex" justifyContent="right" gap={5}>
+                        <Box display="flex" alignItems="center">
+                          <HiOutlinePencil
+                            fontSize="1.2em"
+                            cursor="pointer"
+                            onClick={() => {
+                              setModalView("customerContact");
+                              setTheSeletedAddress(item.ACCONDET_UID);
+                            }}
+                            color="#57a8f2"
+                          />
+                          {/* <CrudText color="#57a8f2">Edit</CrudText> */}
+                        </Box>
+                        {item?.ACCONDET_DEFAULT !== 1 && (
+                          <Box display="flex" alignItems="center">
+                            <HiOutlineTrash
+                              fontSize="1.2em"
+                              cursor="pointer"
+                              onClick={() => {
+                                setTheSeletedAddress(item.ACCONDET_UID);
+                                setOpenDeleteDialogue(true);
+                              }}
+                              color="#fa4646"
+                            />
+                            {/* <CrudText color="#fa4646">Delete</CrudText> */}
+                          </Box>
+                        )}
+                      </Box>
+                    </Box>
                     <Box
                       display="flex"
                       alignItems="center"
                       justifyContent="space-between"
-                      cursor="pointer"
-                      onClick={() => {
-                        setModalView("customerContact");
-                        setTheSeletedAddress(item.ACCONDET_UID);
-                      }}
                     >
-                      <Box display="flex" alignItems="center">
+                      <Box display="flex" flexDirection="row" gap={2}>
                         <HiOutlineLocationMarker fontSize="1.5em" />
-                        <Box ml={2}>
-                          {item.ACCONDET_DEFAULT == 1 && (
-                            <Button size="xs" colorScheme="blue" mb={1}>
-                              Default
-                            </Button>
-                          )}
-                          <Text fontWeight="bold">{item.ACCONDET_NAME}</Text>
-                          <Text fontSize="sm" color="gray.600">
-                            {[
-                              item.ACCONDET_ADDRESS,
-                              item.ACCONDET_COUNTRY,
-                              item.ACCONDET_STATE,
-                              item.ACCONDET_STREET,
-                            ]
-                              ?.filter(Boolean)
-                              ?.join(", ")}
-                          </Text>
+                        <Box display="flex" flexDirection="column">
+                          <Box>
+                            <Text fontWeight="bold">{item.ACCONDET_NAME}</Text>
+                            <Text fontSize="sm" color="gray.600">
+                              {[
+                                item.ACCONDET_ADDRESS,
+                                item.ACCONDET_COUNTRY,
+                                item.ACCONDET_STATE,
+                                item.ACCONDET_STREET,
+                              ]
+                                ?.filter(Boolean)
+                                ?.join(", ")}
+                            </Text>
 
-                          <Text fontSize="sm" color="gray.600">
-                            {item.ACCONDET_MOBILE}
-                          </Text>
+                            <Text fontSize="sm" color="gray.600">
+                              {item.ACCONDET_MOBILE}
+                            </Text>
+                          </Box>
                         </Box>
                       </Box>
-                      <RiArrowRightSLine fontSize="1.5em" />
+                      <RiArrowRightSLine
+                        fontSize="1.5em"
+                        onClick={() => {
+                          setModalView("customerContact");
+                          setTheSeletedAddress(item.ACCONDET_UID);
+                        }}
+                      />
                     </Box>
-                  </Box>
+                  </StyledBox>
                 ))}
 
               <Divider my={4} />
-              <div
-                style={{ display: "flex", flexDirection: "row", gap: "2rem" }}
-              >
+            </ModalBody>
+
+            <ModalFooter
+              display="flex"
+              flexDirection={isLargerThan576 ? "row" : "column"}
+              justifyContent={isLargerThan576 && "space-between"}
+              gap="2rem"
+            >
+              <FlexRowFooter>
                 <Button
                   colorScheme="blue"
                   variant="link"
                   mt={2}
                   onClick={() => {
                     setModalView("customerContact");
+                    setTheSeletedAddress(null);
                   }}
                 >
                   Add New Address
@@ -128,14 +283,28 @@ const DeliveryAddressModal = ({
                 <Button colorScheme="blue" variant="link" mt={2}>
                   Choose the pickup point
                 </Button>
-              </div>
-            </ModalBody>
-
-            <ModalFooter>
-              <Button variant="ghost" mr={3} onClick={onCloseAddress}>
-                Cancel
-              </Button>
-              <Button colorScheme="blue">Confirm</Button>
+              </FlexRowFooter>
+              <FlexRowFooter>
+                <Button
+                  background="#ffffff"
+                  border="2px solid #3182ce"
+                  color="#3182ce"
+                  onClick={() => {
+                    onCloseAddress();
+                  }}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  colorScheme="blue"
+                  onClick={() => {
+                    onCloseAddress();
+                    setDefaultAddress(tempSelectedAddress);
+                  }}
+                >
+                  Confirm
+                </Button>
+              </FlexRowFooter>
             </ModalFooter>
           </ModalContent>
         ) : (
@@ -145,9 +314,20 @@ const DeliveryAddressModal = ({
             theSelectedAddress={theSelectedAddress}
             setTheSeletedAddress={setTheSeletedAddress}
             setListRefresh={setListRefresh}
+            customerAddressList={customerAddressList}
           />
         )}
       </Modal>
+      {/* confirm dialogue */}
+      <ConfirmDialogue
+        isOpen={openDeleteDialogue}
+        onClose={() => setOpenDeleteDialogue(false)}
+        onConfirm={customerAddressDelete}
+        title="Delete Address"
+        body="Are you sure you want to delete this address?"
+        confirmText="Yes"
+        cancelText="No"
+      />
     </>
   );
 };
