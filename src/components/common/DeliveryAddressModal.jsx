@@ -107,7 +107,7 @@ const DeliveryAddressModal = ({
             anchorOrigin: { vertical: "bottom", horizontal: "right" },
           });
           // If the removed address was the default or selected address
-         
+
           if (theSelectedAddress == tempSelectedAddress?.ACCONDET_UID) {
             const updatedAddressList = customerAddressList?.filter(
               (addr) => addr.ACCONDET_UID !== tempSelectedAddress?.ACCONDET_UID
@@ -205,7 +205,8 @@ const DeliveryAddressModal = ({
                           />
                           {/* <CrudText color="#57a8f2">Edit</CrudText> */}
                         </Box>
-                        {item?.ACCONDET_DEFAULT !== 1 && (
+                        {customerAddressList?.length > 1 &&
+                        (item?.ACCONDET_DEFAULT === 0 || index > 0) ? (
                           <Box display="flex" alignItems="center">
                             <HiOutlineTrash
                               fontSize="1.2em"
@@ -218,7 +219,7 @@ const DeliveryAddressModal = ({
                             />
                             {/* <CrudText color="#fa4646">Delete</CrudText> */}
                           </Box>
-                        )}
+                        ) : null}
                       </Box>
                     </Box>
                     <Box
@@ -233,7 +234,7 @@ const DeliveryAddressModal = ({
                             <Text fontWeight="bold">{item.ACCONDET_NAME}</Text>
                             <Text fontSize="sm" color="gray.600">
                               {[
-                                item.ACCONDET_ADDRESS,
+                                item.ACCONDET_ADDRESS.split("/")[0],
                                 item.ACCONDET_COUNTRY,
                                 item.ACCONDET_STATE,
                                 item.ACCONDET_STREET,
@@ -243,7 +244,7 @@ const DeliveryAddressModal = ({
                             </Text>
 
                             <Text fontSize="sm" color="gray.600">
-                              {item.ACCONDET_MOBILE}
+                              {item.ACCONDET_MOBILE ?? ""}
                             </Text>
                           </Box>
                         </Box>

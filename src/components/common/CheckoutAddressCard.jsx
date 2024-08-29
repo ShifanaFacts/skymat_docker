@@ -111,8 +111,8 @@ const CheckoutAddressCard = () => {
           const customerList = response?.data[0]?.data?.contactDetails;
           setCustomerAddressList(customerList);
           const theDefault = customerList?.find((addr) => addr?.ACCONDET_DEFAULT == 1);
-          setDefaultAddress(theDefault);
-          setTempSelectedAddress(theDefault); // set temp address to default
+          setDefaultAddress(theDefault??customerList[0]);
+          setTempSelectedAddress(theDefault??customerList[0]); // set temp address to default
         }
       } catch (err) {
         enqueueSnackbar(`Something went wrong ${err}`, {
@@ -173,7 +173,7 @@ const CheckoutAddressCard = () => {
           </Text>
           <Text fontSize="sm" color="gray.600">
             {[
-              defaultAddress?.ACCONDET_ADDRESS,
+              defaultAddress?.ACCONDET_ADDRESS?.split("/")[0],
               defaultAddress?.ACCONDET_COUNTRY,
               defaultAddress?.ACCONDET_STATE,
               defaultAddress?.ACCONDET_STREET,
@@ -186,7 +186,7 @@ const CheckoutAddressCard = () => {
             fontSize={isLargerThan576 ? "14px" : "16px"}
             mb="2"
           >
-            {defaultAddress?.ACCONDET_MOBILE}
+            {defaultAddress?.ACCONDET_MOBILE??""}
           </Text>
         </AddressSection>
         <IconWrapper>
