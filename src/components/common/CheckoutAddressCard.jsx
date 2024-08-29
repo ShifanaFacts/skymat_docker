@@ -1,17 +1,16 @@
 "use client";
-import React, { useEffect, useState } from "react";
-import { Text, Divider ,Button,useDisclosure} from "@chakra-ui/react";
+import React, { useEffect, useState, useRef } from "react";
+import { Text, Divider, Button, useDisclosure } from "@chakra-ui/react";
 import styled from "styled-components";
-import styles from "@/styles/styles";
 import { MdDelete } from "react-icons/md";
 import { useMediaQuery } from "@chakra-ui/react";
 import axios from "axios";
 import { useSnackbar } from "notistack";
-import { useCartContext } from "@/contexts/CartContext";
 import { useUserContext } from "@/contexts/UserContext";
 import { HiOutlineLocationMarker } from "react-icons/hi";
 import { RiArrowRightWideLine } from "react-icons/ri";
 import DeliveryAddressModal from "@/components/common/DeliveryAddressModal";
+
 // style
 const CardWrapper = styled.div`
   display: flex;
@@ -60,46 +59,38 @@ const IconWrapper = styled.div`
   justify-content: center;
   align-items: center;
 `;
+
 const FlexRow = styled.div`
   display: flex;
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
 `;
-// constants
-const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
-const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
-const CheckoutAddressCard = ({
-  productId,
-  imageUrl,
-  title,
-  description,
-  rate,
-  orderQty,
-  refreshPage,
-  showRemoveButton = true,
-}) => {
-
-    // constants
-    const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
-    const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
-  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
-  const [quantity, setQuantity] = useState(orderQty);
-  const [modalView,setModalView] = useState("list");
-  const [defaultAddress,setDefaultAddress] = useState({});
-  const { isOpen, onOpen, onClose } = useDisclosure();
-
-
-
+const CheckoutAddressCard = () => {
+  // constants
+  const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
+  const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
+  
   // context
-  const { enqueueSnackbar } = useSnackbar();
   const { userId } = useUserContext();
+  
+  // hooks
+  const { enqueueSnackbar } = useSnackbar();
+  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+  const [defaultAddress, setDefaultAddress] = useState(null);
+  const [tempSelectedAddress, setTempSelectedAddress] = useState(null);
+  
+  // modal open
+  const { isOpen, onOpen, onClose } = useDisclosure();
+  const [modalView, setModalView] = useState("list");
+  const btnRef = useRef(null);
+
   // state
   const [customerAddressList, setCustomerAddressList] = useState([]);
   const [listRefresh, setListRefresh] = useState(false);
-  // address array
 
+  // fetch customer address list
   const GetCustomerAddress = async () => {
     if (userId) {
       try {
@@ -119,10 +110,9 @@ const CheckoutAddressCard = ({
         if (response?.data) {
           const customerList = response?.data[0]?.data?.contactDetails;
           setCustomerAddressList(customerList);
-          const theDefault=customerList?.find((addr,index)=>addr?.ACCONDET_DEFAULT==1)
-          console.log(theDefault,"theDefault")
-          setDefaultAddress(theDefault)
-          
+          const theDefault = customerList?.find((addr) => addr?.ACCONDET_DEFAULT == 1);
+          setDefaultAddress(theDefault??customerList[0]);
+          setTempSelectedAddress(theDefault??customerList[0]); // set temp address to default
         }
       } catch (err) {
         enqueueSnackbar(`Something went wrong ${err}`, {
@@ -132,28 +122,41 @@ const CheckoutAddressCard = ({
         });
       }
     } else {
-      enqueueSnackbar("Please login again  ", {
+      enqueueSnackbar("Please login again", {
         autoHideDuration: 3000,
         variant: "warning",
         anchorOrigin: { vertical: "bottom", horizontal: "right" },
       });
     }
   };
+
   // rendering
   useEffect(() => {
+    if (userId) {
       GetCustomerAddress();
-  }, [listRefresh]);
-console.log(defaultAddress,"defaultAddress")
+    }
+  }, [userId, listRefresh]);
+
+
   return (
     <CardWrapper>
       <FlexRow>
         <Text fontSize="sm" color="gray.600" fontWeight="600">
           Address
         </Text>
-    
-        <Button fontSize="sm" fontWeight="400"  background="#f1f4fd" padding="2px 3px" borderRadius="5px" cursor="pointer" color="#3866df" variant="link" mt={2}>
-        Switch To Pickup Point
-              </Button>
+        <Button
+          fontSize="sm"
+          fontWeight="400"
+          background="#f1f4fd"
+          padding="2px 3px"
+          borderRadius="5px"
+          cursor="pointer"
+          color="#3866df"
+          variant="link"
+          mt={2}
+        >
+          Switch To Pickup Point
+        </Button>
       </FlexRow>
       <Divider orientation="horizontal" />
       <DescriptionContainer>
@@ -161,43 +164,67 @@ console.log(defaultAddress,"defaultAddress")
           <HiOutlineLocationMarker fontSize="1.5em" />
         </IconWrapper>
         <AddressSection>
-          <Text fontSize="sm" fontWeight="600" color="black.600">
+          <Text fontSize="sm" fontWeight="400" color="gray.600">
             Deliver to
           </Text>
           <Divider orientation="horizontal" />
           <Text fontSize="sm" fontWeight="600" color="black.600">
-            {defaultAddress.ACCONDET_NAME}
+            {defaultAddress?.ACCONDET_NAME}
           </Text>
           <Text fontSize="sm" color="gray.600">
-            {[]}
-            uyers, Acces to Dubai Mall Main Entrance - Downtown Dubai - Dubai -
-            Dubai, Dubai, United Arab Emirates
+            {[
+              defaultAddress?.ACCONDET_ADDRESS?.split("/")[0],
+              defaultAddress?.ACCONDET_COUNTRY,
+              defaultAddress?.ACCONDET_STATE,
+              defaultAddress?.ACCONDET_STREET,
+            ]
+              .filter(Boolean)
+              .join(", ")}
           </Text>
           <Text
             fontWeight="600"
             fontSize={isLargerThan576 ? "14px" : "16px"}
             mb="2"
           >
-            +971 76523878234
+            {defaultAddress?.ACCONDET_MOBILE??""}
           </Text>
-         
         </AddressSection>
-
         <IconWrapper>
-          <RiArrowRightWideLine cursor="pointer" />
+          <RiArrowRightWideLine
+            cursor="pointer"
+            onClick={() => {
+              onOpen();
+              setModalView("list");
+            }}
+            ref={btnRef}
+          />
         </IconWrapper>
-      
       </DescriptionContainer>
-      <Button onClick={()=>{onOpen();setModalView("list")}} >Select Delivery Address</Button>
-      {/* ------------------------ */}
-      <DeliveryAddressModal 
-      isOpenAddress={isOpen}
-       onCloseAddress={onClose}
+      <Button
+        onClick={() => {
+          onOpen();
+          setModalView("list");
+          setTempSelectedAddress(defaultAddress);
+        }}
+        ref={btnRef}
+      >
+        Select Delivery Address
+      </Button>
+
+      {/* Address Modal */}
+      <DeliveryAddressModal
+        isOpenAddress={isOpen}
+        onCloseAddress={onClose}
         modalView={modalView}
-         setModalView={setModalView} 
-         customerAddressList={customerAddressList}
-         setListRefresh={setListRefresh}
-         />
+        setModalView={setModalView}
+        customerAddressList={customerAddressList}
+        setListRefresh={setListRefresh}
+        finalFocusRef={btnRef}
+        scrollBehavior="inside"
+        tempSelectedAddress={tempSelectedAddress}
+        setTempSelectedAddress={setTempSelectedAddress}
+        setDefaultAddress={setDefaultAddress}
+      />
     </CardWrapper>
   );
 };
