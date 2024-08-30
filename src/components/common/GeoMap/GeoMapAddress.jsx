@@ -28,6 +28,10 @@ function GeoMapAddress({ setAddress, setWarning }) {
   const [searchedPlace, setSearchedPlace] = useState("");
   const [location, setLocation] = useState({ lat: null, lng: null });
   const libs = ["core", "maps", "places", "marker", "geocoding"];
+  const pickupPoints = [
+    { lat: 25.276987, lng: 55.296249, name: "Pickup Point 1" },
+    { lat: 25.204849, lng: 55.270783, name: "Pickup Point 2" },
+  ];
 
   const { isLoaded } = useJsApiLoader({
     googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY,
@@ -81,12 +85,6 @@ function GeoMapAddress({ setAddress, setWarning }) {
               "business_status",
               "formatted_address",
               "geometry",
-              "name",
-              "plus_code",
-              "vicinity",
-              "type",
-              "utc_offset",
-              "place_id",
             ],
             componentRestrictions: { country: "ae" }, // Use "ae" for UAE
           }
@@ -128,7 +126,7 @@ function GeoMapAddress({ setAddress, setWarning }) {
             handleClear();
           }
         });
-
+       
         // Listen for autocomplete selection
         gAutoComplete.addListener("place_changed", () => {
           const place = gAutoComplete.getPlace();

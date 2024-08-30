@@ -91,7 +91,7 @@ const Checkout = () => {
           p={isLargerThan576 && "2rem 12rem" }
           shadow={styles.shadows.primary}
         >
-          <CheckoutAddressCard>
+          <CheckoutAddressCard style={{flex:1}}>
             <CheckoutAddress
               refreshPage={refreshPage}
             //   productsList={productsList}

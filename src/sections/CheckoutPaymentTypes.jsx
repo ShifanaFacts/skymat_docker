@@ -45,6 +45,8 @@ const SummarySection = styled(Box)`
   justify-content: center;
   align-items: center;
   cursor:pointer;
+   transform: ${props=>props.paymentMethod&&"scale(1.02)"};
+    box-shadow:${props=>props.paymentMethod&&"rgba(149, 157, 165, 0.3) 0px 8px 16px"};
     &:hover {
     transform: scale(1.02);
     box-shadow: rgba(149, 157, 165, 0.3) 0px 8px 16px;
@@ -70,6 +72,20 @@ const CheckoutPaymentTypes = ({ refreshPage ,setPaymentMethod,paymentMethod}) =>
     { Id: 0, Icon: <FaCreditCard />, PaymentType: "Debit/Credit Card" },
     { Id: 1, Icon: <BsCash />, PaymentType: "Cash On Delivery",color:"#6FA059" },
   ];
+
+  // payment type selection
+
+  const paymentTypeSelection = (item)=>{
+    if(cartCount>0){
+      setPaymentMethod(item.PaymentType)
+    }else{
+      enqueueSnackbar("Cart is Empty", {
+        autoHideDuration: 3000,
+        variant: "success",
+        anchorOrigin: { vertical: "bottom", horizontal: "right" },
+      });
+    }
+  }
   return (
     <FlexColumnWrapper>
       <h2 style={styles.textStyles.subHeadingStyles}>Payment</h2>
@@ -78,16 +94,13 @@ const CheckoutPaymentTypes = ({ refreshPage ,setPaymentMethod,paymentMethod}) =>
         {paymentTypes?.length > 0 &&
           paymentTypes?.map((item, index) => (
             <>
-              <SummarySection key={index} 
-              style={{
-                transform:paymentMethod==item.PaymentType?'scale(1.02)':"none",
-                boxShadow:paymentMethod==item.PaymentType&& 'rgba(149, 157, 165, 0.3) 0px 8px 16px'
-              }}
-                
+              <SummarySection key={index} paymentMethod={item.PaymentType}
+              
+              onClick={()=>paymentTypeSelection(item)}
               >
                 {item.Icon}
                 <Box display="flex" justifyContent="space-between" py={1} 
-                  onClick={()=>setPaymentMethod(item.PaymentType)}>
+                 >
                   <Text fontSize="sm" fontWeight="500"
                   color={paymentMethod==item.PaymentType&&"#514295"}
                   >

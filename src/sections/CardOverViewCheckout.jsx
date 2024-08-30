@@ -127,19 +127,24 @@ const CardOverViewCheckout = ({ refreshPage, paymentMethod }) => {
   const router = useRouter();
 
   // context
-  const { cartCount, cartSubTotal, tax, grandTotal } = useCartContext();
+  const { cartCount, cartSubTotal, tax, grandTotal ,delry_loc_type,the_addr_UID} = useCartContext();
   const { isLoggedIn, userId } = useUserContext();
 
   const { enqueueSnackbar } = useSnackbar();
   // functions
   const checkoutCart = async () => {
+    
     if (userId) {
+    
       try {
         const response = await axios.post(
           feAPI_opensection,
           {
             containerId: ["CheckoutCart"],
             strUserId: userId,
+            strDeliveryDate:new Date(),
+            delry_loc_type:delry_loc_type,
+            the_addr_UID:the_addr_UID
           },
           {
             headers: {
@@ -149,8 +154,7 @@ const CardOverViewCheckout = ({ refreshPage, paymentMethod }) => {
         );
 
         if (
-          response?.data?.[0]?.data?.checkoutcart?.Table?.[0]?.Checkoutstatus ==
-          1
+          response?.data?.[0]?.data?.checkoutcart?.Table?.[0]?.Checkoutstatus ==1
         ) {
           enqueueSnackbar("Checkout successful", {
             autoHideDuration: 3000,

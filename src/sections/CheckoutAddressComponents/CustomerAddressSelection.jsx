@@ -1,3 +1,5 @@
+'use client'
+import React from "react";
 import { useState, useRef, useEffect } from "react";
 import {
   Box,
@@ -19,7 +21,7 @@ import styled from "styled-components";
 import { useUserContext } from "@/contexts/UserContext";
 import { useSnackbar } from "notistack";
 import axios from "axios";
-import GeoMapAddress from "@/components/common/GeoMapAddress";
+import GeoMapAddress from "@/components/common/GeoMap/GeoMapAddress";
 // styles
 const AddressInput = styled.div`
   display: flex;
@@ -47,15 +49,14 @@ const FlexCol = styled.div`
   flex-direction: column;
 `;
 
-// Component
-const AddressInputModal = ({
+function CustomerAddressSelection({
   setModalView,
   onCloseAddress,
   theSelectedAddress,
   setTheSeletedAddress,
   setListRefresh,
   customerAddressList,
-}) => {
+}) {
   // constants
   const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
   const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
@@ -83,9 +84,10 @@ const AddressInputModal = ({
     ACCONDET_ZIPCODE: "",
     ACCONDET_DEFAULT: "",
     ACCONDET_UID: null,
+    ACCONDET_GEO_LAT: "",
+    ACCONDET_GEO_LONG: "",
   });
 
-  
   // email validation
   const validateEmail = (email) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -144,7 +146,9 @@ const AddressInputModal = ({
                 ? customerAddress.ACCONDET_MOBILE.replace(/^\+971/, "")
                 : "",
               ACCONDET_EMAIL: customerAddress.ACCONDET_EMAIL,
-              ACCONDET_ADDRESS: customerAddress.ACCONDET_ADDRESS.split("/")[0],
+              ACCONDET_ADDRESS: customerAddress.ACCONDET_ADDRESS.includes("/")
+                ? customerAddress.ACCONDET_ADDRESS.split("/")[0]
+                : customerAddress.ACCONDET_ADDRESS,
               ACCONDET_COUNTRY: customerAddress.ACCONDET_COUNTRY,
               ACCONDET_STATE: customerAddress.ACCONDET_STATE,
               ACCONDET_STREET: customerAddress.ACCONDET_STREET,
@@ -152,6 +156,8 @@ const AddressInputModal = ({
               ACCONDET_DOCSRNO: customerAddress.ACCONDET_DOCSRNO,
               ACCONDET_DEFAULT: customerAddress.ACCONDET_DEFAULT,
               ACCONDET_UID: customerAddress.ACCONDET_UID,
+              ACCONDET_GEO_LAT: customerAddress.ACCONDET_GEO_LAT,
+              ACCONDET_GEO_LONG: customerAddress.ACCONDET_GEO_LONG,
             });
           }
         }
@@ -175,33 +181,35 @@ const AddressInputModal = ({
       customerDetailsEditView();
     }
   }, [theSelectedAddress]);
-    // checking all the fields and filled
-const miisingFieldCheck = () => {
-  const missingFields = [];
+  // checking all the fields and filled
+  const miisingFieldCheck = () => {
+    const missingFields = [];
 
-  if (!formData.ACCONDET_NAME) missingFields.push("Name");
-  if (!formData.ACCONDET_MOBILE) missingFields.push("Mobile");
-  if (!formData.ACCONDET_EMAIL) missingFields.push("Email");
-  if (!formData.ACCONDET_ADDRESS) missingFields.push("Address");
-  if (!formData.ACCONDET_COUNTRY) missingFields.push("Country");
-  if (!formData.ACCONDET_STATE) missingFields.push("State");
-  if (!formData.ACCONDET_STREET) missingFields.push("Street");
-  if (!formData.ACCONDET_ZIPCODE) missingFields.push("ZIP Code");
+    if (!formData.ACCONDET_NAME) missingFields.push("Name");
+    if (!formData.ACCONDET_MOBILE) missingFields.push("Mobile");
+    if (!formData.ACCONDET_EMAIL) missingFields.push("Email");
+    if (!formData.ACCONDET_ADDRESS) missingFields.push("Address");
+    if (!formData.ACCONDET_COUNTRY) missingFields.push("Country");
+    if (!formData.ACCONDET_STATE) missingFields.push("State");
+    if (!formData.ACCONDET_STREET) missingFields.push("Street");
+    if (!formData.ACCONDET_ZIPCODE) missingFields.push("ZIP Code");
 
-  if (missingFields?.length > 0) {
-    setMissingFieldWarning(`Please fill out the following fields: ${missingFields.join(", ")}`)
-    return true; 
-    
-  }
-  return false; 
-  }
+    if (missingFields?.length > 0) {
+      setMissingFieldWarning(
+        `Please fill out the following fields: ${missingFields.join(", ")}`
+      );
+      return true;
+    }
+    return false;
+  };
   // save function
   const saveContactDetails = async () => {
     if (userId) {
       if (miisingFieldCheck()) return;
       try {
-       
-        const isDefault = customerAddressList?.length === 0 ||(customerAddressList?.length <= 1 && theSelectedAddress);
+        const isDefault =
+          customerAddressList?.length === 0 ||
+          (customerAddressList?.length <= 1 && theSelectedAddress);
         const response = await axios.post(
           feAPI_opensection,
           {
@@ -288,9 +296,9 @@ const miisingFieldCheck = () => {
 
           if (types.includes("route")) {
             updatedFormData.ACCONDET_STREET = longName;
-          } 
+          }
           if (types.includes("sublocality_level_1")) {
-            updatedFormData.ACCONDET_STREET += longName + " ";
+            updatedFormData.ACCONDET_STREET = longName + " ";
           }
 
           if (types.includes("locality")) {
@@ -303,6 +311,12 @@ const miisingFieldCheck = () => {
           if (types.includes("country")) {
             updatedFormData.ACCONDET_COUNTRY = longName;
           }
+
+          // Extracting latitude and longitude
+          updatedFormData.ACCONDET_GEO_LAT =
+            adrAddress?.geometry?.location?.lat();
+          updatedFormData.ACCONDET_GEO_LONG =
+            adrAddress?.geometry?.location?.lng();
         });
       }
 
@@ -318,11 +332,10 @@ const miisingFieldCheck = () => {
     if (modalBodyRef.current) {
       modalBodyRef.current.scrollTo({
         top: modalBodyRef.current.scrollHeight - 10,
-        behavior: 'smooth', 
+        behavior: "smooth",
       });
     }
   }, []);
-// 
   return (
     <ModalContent>
       <ModalHeader
@@ -335,8 +348,10 @@ const miisingFieldCheck = () => {
         }}
       >
         <Text>Add New Address </Text>
-        {(warning&& !isLargerThan576) && <WarningText>{warning}</WarningText>}
-        {(missingFieldWarning&& !isLargerThan576) && <WarningText>{missingFieldWarning}</WarningText>}
+        {warning && !isLargerThan576 && <WarningText>{warning}</WarningText>}
+        {missingFieldWarning && !isLargerThan576 && (
+          <WarningText>{missingFieldWarning}</WarningText>
+        )}
 
         <FormControl display="flex" alignItems="center" width="12rem">
           <FormLabel htmlFor="ACCONDET_DEFAULT" mb="0">
@@ -384,8 +399,10 @@ const miisingFieldCheck = () => {
             padding: "10px 0px",
           }}
         >
-          {(warning && isLargerThan576) && <WarningText>{warning}</WarningText>}
-          {(missingFieldWarning&& isLargerThan576) && <WarningText>{missingFieldWarning}</WarningText>}
+          {warning && isLargerThan576 && <WarningText>{warning}</WarningText>}
+          {missingFieldWarning && isLargerThan576 && (
+            <WarningText>{missingFieldWarning}</WarningText>
+          )}
           <AddressInput>
             <LabelText isLargerThan576={isLargerThan576}>Name</LabelText>
             <AddrInput
@@ -443,6 +460,7 @@ const miisingFieldCheck = () => {
               value={formData.ACCONDET_COUNTRY}
               onChange={handleChange}
               placeholder="Country"
+              disabled
             />
           </AddressInput>
           <AddressInput>
@@ -491,6 +509,6 @@ const miisingFieldCheck = () => {
       </ModalFooter>
     </ModalContent>
   );
-};
+}
 
-export default AddressInputModal;
+export default CustomerAddressSelection;
