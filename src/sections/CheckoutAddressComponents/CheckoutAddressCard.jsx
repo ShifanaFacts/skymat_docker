@@ -224,32 +224,19 @@ console.log(the_addr_UID)
       </Button>
       {/* - */}
   
-      {/* Address Modal */}
-      <DeliveryAddressModal
-        isOpenAddress={isOpen}
-        onCloseAddress={onClose}
-        modalView={modalView}
-        setModalView={setModalView}
-        customerAddressList={customerAddressList}
-        setListRefresh={setListRefresh}
-        finalFocusRef={btnRef}
-        scrollBehavior="inside"
-        tempSelectedAddress={tempSelectedAddress}
-        setTempSelectedAddress={setTempSelectedAddress}
-        setDefaultAddress={setDefaultAddress}
-        pickupPointAddress={pickupPointAddress}
-      />
+
       </>):(
         <Box
-        width={isLargerThan576 ? "fit-content" : "fit-content"}
+        width={isLargerThan576 ? "100%" : "fit-content"}
        style={{display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center"}}
+        gap={2}
       >
         <Image
           src="/assets/images/shipping.png"
           alt=""
           // boxSize={{ base: "100%", md: "150px" }}
           boxSize={isLargerThan576 ? "120px" : "80px"}
-          objectFit="cover"
+          objectFit="contain"
           borderRadius="md"
           mr={{ base: 0, md: 4 }}
           mb={{ base: 4, md: 0 }}
@@ -260,10 +247,15 @@ console.log(the_addr_UID)
           setModalView("PARTY");
         }}
         ref={btnRef}
+        width="100%"
       >
         Select Delivery Address
       </Button>
-      <DeliveryAddressModal
+
+      </Box>
+     )}
+          {/* Address Modal */}
+          <DeliveryAddressModal
         isOpenAddress={isOpen}
         onCloseAddress={onClose}
         modalView={modalView}
@@ -277,9 +269,6 @@ console.log(the_addr_UID)
         setDefaultAddress={setDefaultAddress}
         pickupPointAddress={pickupPointAddress}
       />
-      </Box>
-     )}
-    
     </CardWrapper>
   );
 };

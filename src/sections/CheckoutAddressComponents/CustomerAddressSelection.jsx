@@ -502,6 +502,7 @@ function CustomerAddressSelection({
           onClick={() => {
             setModalView("list");
             setTheSeletedAddress(null);
+            // onCloseAddress() 
           }}
         >
           Back

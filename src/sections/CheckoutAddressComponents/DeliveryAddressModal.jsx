@@ -187,6 +187,7 @@ const DeliveryAddressModal = ({
                         display="flex"
                         flexDirection="row"
                         justifyContent="flex-start"
+                        gap={2}
                       >
                         {item.ACCONDET_DOCTYPE?.includes("@") ? (
                           <Text
@@ -325,7 +326,7 @@ const DeliveryAddressModal = ({
                   variant="link"
                   mt={2}
                   onClick={() => {
-                    setModalView("pickupPoint");
+                    setModalView("PPM");
                     setTheSeletedAddress(null);
                   }}
                 >
@@ -364,9 +365,11 @@ const DeliveryAddressModal = ({
             setTheSeletedAddress={setTheSeletedAddress}
             setListRefresh={setListRefresh}
             customerAddressList={customerAddressList}
+            onCloseAddress={onCloseAddress}
+
           />
         )}
-        {modalView == "pickupPoint" && (
+        {modalView == "PPM" && (
           <PickupPointSelection
             setModalView={setModalView}
             theSelectedAddress={theSelectedAddress}
