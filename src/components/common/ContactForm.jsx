@@ -3,6 +3,8 @@ import styled from "styled-components";
 import SectionHeadings from "@/components/common/SectionHeadings";
 import styles from "@/styles/styles";
 import { useMediaQuery } from "@chakra-ui/react";
+import { useEffect, useState } from "react";
+import { useSnackbar } from "notistack";
 
 const Form = styled.form`
   width: 100%;
@@ -46,9 +48,10 @@ const Textarea = styled.textarea`
 
 const Button = styled.button`
   padding: 15px;
-  background-color: #0B60B0;
+  background-color: #0b60b0;
   color: #fff;
-  box-shadow: rgba(0, 0, 0, 0.12) 0px 1px 3px, rgba(0, 0, 0, 0.24) 0px 1px 2px;  font-size: 18px;
+  box-shadow: rgba(0, 0, 0, 0.12) 0px 1px 3px, rgba(0, 0, 0, 0.24) 0px 1px 2px;
+  font-size: 18px;
   border: none;
   border-radius: 5px;
   cursor: pointer;
@@ -61,6 +64,65 @@ const Button = styled.button`
 
 export default function ContactForm() {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+  const [contactData, setContactData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
+
+  useEffect(() => {
+    console.log(contactData, "form1");
+  }, [contactData]);
+
+  const { enqueueSnackbar } = useSnackbar();
+
+  // functions
+
+  const handleInputChange = (e) => {
+    setContactData((prevData) => ({
+      ...prevData,
+      [e.target.getAttribute("id")]: e.target.value,
+    }));
+  };
+
+  function validateEmail(email) {
+    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return regex.test(email);
+  }
+
+  const submitForm = (e) => {
+    e.preventDefault();
+    const { name, email, subject, message } = contactData;
+    if (!name || !email || !subject || !message) {
+      enqueueSnackbar("Please fill all the fields! ", {
+        autoHideDuration: 3000,
+        variant: "error",
+        anchorOrigin: { vertical: "bottom", horizontal: "right" },
+      });
+      return;
+    }
+    if (!validateEmail(email)) {
+      enqueueSnackbar("Invalid email address! ", {
+        autoHideDuration: 3000,
+        variant: "error",
+        anchorOrigin: { vertical: "bottom", horizontal: "right" },
+      });
+      return;
+    }
+    enqueueSnackbar("Submitted, Thankyou ", {
+      autoHideDuration: 3000,
+      variant: "success",
+      anchorOrigin: { vertical: "bottom", horizontal: "right" },
+    });
+    console.log(contactData, "form submitted");
+    setContactData({
+      name: "",
+      email: "",
+      subject: "",
+      message: "",
+    });
+  };
 
   return (
     <styles.styledElements.FlexContainer
@@ -75,50 +137,57 @@ export default function ContactForm() {
         jc="center"
       />
       <styles.styledElements.FlexContainer
-      
         width={isLargerThan576 ? "600px" : "100%"}
         shadow={styles.shadows.primary}
-        p={isLargerThan576?styles.paddings.medium:styles.paddings.small}
+        p={isLargerThan576 ? styles.paddings.medium : styles.paddings.small}
         br={styles.radius.medium}
       >
         <Form>
           <Label htmlFor="name">Name</Label>
           <Input
+            onChange={handleInputChange}
             type="text"
             id="name"
             name="name"
             placeholder="Your Name"
+            value={contactData?.name}
             required
           />
 
           <Label htmlFor="email">Email</Label>
           <Input
+            onChange={handleInputChange}
             type="email"
             id="email"
             name="email"
+            value={contactData?.email}
             placeholder="Your Email"
             required
           />
 
           <Label htmlFor="subject">Subject</Label>
           <Input
+            onChange={handleInputChange}
             type="text"
             id="subject"
             name="subject"
             placeholder="Subject"
+            value={contactData?.subject}
             required
           />
 
           <Label htmlFor="message">Message</Label>
           <Textarea
+            onChange={handleInputChange}
             id="message"
+            value={contactData?.message}
             name="message"
             placeholder="Your Message"
             rows="5"
             required
           ></Textarea>
 
-          <Button type="submit">Send Message</Button>
+          <Button onClick={submitForm}>Send Message</Button>
         </Form>
       </styles.styledElements.FlexContainer>
     </styles.styledElements.FlexContainer>

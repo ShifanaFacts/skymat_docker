@@ -13,10 +13,12 @@ import Appbar from "@/components/common/Appbar";
 import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
 import AuthPopup from "@/components/auth/AuthPopup";
-import ProgressBar from '@/components/common/ProgressBar';
+import NextTopLoader from "nextjs-toploader";
+
+// import ProgressBar from '@/components/common/ProgressBar';
 import DeliveryLocationPopup from '@/components/common/DeliveryLocationPopup';
 
-import 'nprogress/nprogress.css';
+// import 'nprogress/nprogress.css';
 
 const inter = Inter({ subsets: ["latin"] });
 // const OpenSans = Open_Sans({ subsets: ["latin"] });
@@ -61,7 +63,9 @@ export default function RootLayout({
                   <AuthManager />
                   {/* <DeliveryLocationPopup/> */}
                   <SnackbarProvider>
-                    <ProgressBar />
+                    {/* <ProgressBar /> */}
+                    <NextTopLoader  height={30}   color="red"
+                    />
                     <Appbar />
                     <Header />
                     {children}
