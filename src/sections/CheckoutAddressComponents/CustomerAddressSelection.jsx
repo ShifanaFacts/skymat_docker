@@ -362,7 +362,6 @@ function CustomerAddressSelection({
             name="ACCONDET_DEFAULT"
             onChange={handleChange}
             isChecked={
-              customerAddressList?.length === 0 ||
               (customerAddressList?.length <= 1 && theSelectedAddress) ||
               formData.ACCONDET_DEFAULT === 1
             }
