@@ -1,0 +1,276 @@
+"use client";
+import React, { useEffect, useState, useRef } from "react";
+import { Text, Divider, Button, useDisclosure ,Image,Box} from "@chakra-ui/react";
+import styled from "styled-components";
+import { MdDelete } from "react-icons/md";
+import { useMediaQuery } from "@chakra-ui/react";
+import axios from "axios";
+import { useSnackbar } from "notistack";
+import { useUserContext } from "@/contexts/UserContext";
+import { useCartContext } from "@/contexts/CartContext";
+import { HiOutlineLocationMarker } from "react-icons/hi";
+import { RiArrowRightWideLine } from "react-icons/ri";
+import DeliveryAddressModal from "./DeliveryAddressModal";
+import { FaShop } from "react-icons/fa6";
+import styles from "@/styles/styles";
+// style
+const CardWrapper = styled.div`
+  display: flex;
+  flex:1;
+  flex-direction: column;
+  box-shadow: rgba(149, 157, 165, 0.2) 0px 4px 12px;
+  padding: 8px;
+  border-radius: 10px;
+  background: #ffffff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: scale(1.02);
+    box-shadow: rgba(149, 157, 165, 0.3) 0px 8px 16px;
+  }
+
+  @media (max-width: 576px) {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+`;
+
+const DescriptionContainer = styled.div`
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 1;
+  padding: 0 8px;
+
+  @media (max-width: 576px) {
+    padding: 8px;
+  }
+`;
+
+const AddressSection = styled.div`
+  flex: 10;
+  display: flex;
+  flex-direction: column;
+  gap:5px;
+`;
+
+const IconWrapper = styled.div`
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+`;
+
+const FlexRow = styled.div`
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+
+`;
+
+const CheckoutAddressCard = () => {
+  // constants
+  const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
+  const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
+
+  // context
+  const { userId } = useUserContext();
+  const { setDelryLocType,setTheAddressUID,delry_loc_type,the_addr_UID} = useCartContext();
+
+  // hooks
+  const { enqueueSnackbar } = useSnackbar();
+  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+  const [defaultAddress, setDefaultAddress] = useState(null);
+  const [pickupPointAddress, setPickupPointAddress] = useState([]);
+  const [tempSelectedAddress, setTempSelectedAddress] = useState(null);
+
+  // modal open
+  const { isOpen, onOpen, onClose } = useDisclosure();
+  const [modalView, setModalView] = useState("list");
+  const btnRef = useRef(null);
+
+  // state
+  const [customerAddressList, setCustomerAddressList] = useState([]);
+  const [listRefresh, setListRefresh] = useState(false);
+
+  // fetch customer address list
+  const GetCustomerAddress = async () => {
+    if (userId) {
+      try {
+        const response = await axios.post(
+          feAPI_opensection,
+          {
+            containerId: ["GetContactDetailsList"],
+            userloginid: userId,
+          },
+          {
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
+        );
+
+        if (response?.data) {
+          const customerList = response?.data[0]?.data?.contactDetails?.Table;
+          const PickupPointList =response?.data[0]?.data?.contactDetails?.Table1;
+          setPickupPointAddress(PickupPointList)
+          setCustomerAddressList(customerList);
+          const theDefault = customerList?.find(
+            (addr) => addr?.ACCONDET_DEFAULT == 1
+          );
+          setDefaultAddress(theDefault ?? customerList[0]);
+          setTempSelectedAddress(theDefault ?? customerList[0]); // set temp address to default
+         
+        }
+      } catch (err) {
+        enqueueSnackbar(`Something went wrong ${err}`, {
+          autoHideDuration: 3000,
+          variant: "error",
+          anchorOrigin: { vertical: "bottom", horizontal: "right" },
+        });
+      }
+    } else {
+      enqueueSnackbar("Please login again", {
+        autoHideDuration: 3000,
+        variant: "warning",
+        anchorOrigin: { vertical: "bottom", horizontal: "right" },
+      });
+    }
+  };
+
+  // rendering
+  useEffect(() => {
+    if (userId) {
+      GetCustomerAddress();
+    }
+  }, [userId, listRefresh]);
+  // set to cart context
+useEffect(()=>{
+  const delivry_location = defaultAddress?.ACCONDET_DOCTYPE?.includes('@')?"PPM":"PARTY";
+const addressUId = defaultAddress?.ACCONDET_UID
+  setTheAddressUID(addressUId)
+  setDelryLocType(delivry_location)
+},[defaultAddress])
+
+console.log(the_addr_UID)
+
+// 
+  return (
+    <CardWrapper >
+      {the_addr_UID? (<>
+        <FlexRow>
+        <Text fontSize="sm" color="gray.600" fontWeight="600">
+          {defaultAddress?.ACCONDET_DOCTYPE?.includes('@')? "PickUp Point": "Address"}
+        </Text>
+    
+      </FlexRow>
+      <Divider orientation="horizontal" />
+      <DescriptionContainer>
+        <IconWrapper>
+          {defaultAddress?.ACCONDET_DOCTYPE?.includes('@')? <FaShop/>: <HiOutlineLocationMarker fontSize="1.5em" />}
+        </IconWrapper>
+        <AddressSection>
+          <Text fontSize="sm" fontWeight="400" color="gray.600">
+            Deliver to
+          </Text>
+          <Divider orientation="horizontal" />
+          <Text fontSize="sm" fontWeight="600" color="black.600">
+            {defaultAddress?.ACCONDET_NAME}
+          </Text>
+          <Text fontSize="sm" color="gray.600">
+            {[
+              defaultAddress?.ACCONDET_ADDRESS?.includes("/")
+                ? defaultAddress.ACCONDET_ADDRESS.split("/")[0]
+                : defaultAddress?.ACCONDET_ADDRESS,
+              defaultAddress?.ACCONDET_COUNTRY,
+              defaultAddress?.ACCONDET_STATE,
+              defaultAddress?.ACCONDET_STREET,
+            ]
+              .filter(Boolean)
+              .join(", ")}
+          </Text>
+          <Text
+            fontWeight="600"
+            fontSize={isLargerThan576 ? "14px" : "16px"}
+            mb="2"
+          >
+            {defaultAddress?.ACCONDET_MOBILE ?? ""}
+          </Text>
+        </AddressSection>
+        <IconWrapper>
+          <RiArrowRightWideLine
+            cursor="pointer"
+            onClick={() => {
+              onOpen();
+              setModalView("list");
+            }}
+            ref={btnRef}
+          />
+        </IconWrapper>
+      </DescriptionContainer>
+      <Button
+        onClick={() => {
+          onOpen();
+          setModalView("list");
+          setTempSelectedAddress(defaultAddress);
+        }}
+        ref={btnRef}
+      >
+        Select Delivery Address
+      </Button>
+      {/* - */}
+  
+
+      </>):(
+        <Box
+        width={isLargerThan576 ? "100%" : "fit-content"}
+       style={{display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center"}}
+        gap={2}
+      >
+        <Image
+          src="/assets/images/shipping.png"
+          alt=""
+          // boxSize={{ base: "100%", md: "150px" }}
+          boxSize={isLargerThan576 ? "120px" : "80px"}
+          objectFit="contain"
+          borderRadius="md"
+          mr={{ base: 0, md: 4 }}
+          mb={{ base: 4, md: 0 }}
+        />
+            <Button
+        onClick={() => {
+          onOpen();
+          setModalView("PARTY");
+        }}
+        ref={btnRef}
+        width="100%"
+      >
+        Select Delivery Address
+      </Button>
+
+      </Box>
+     )}
+          {/* Address Modal */}
+          <DeliveryAddressModal
+        isOpenAddress={isOpen}
+        onCloseAddress={onClose}
+        modalView={modalView}
+        setModalView={setModalView}
+        customerAddressList={customerAddressList}
+        setListRefresh={setListRefresh}
+        finalFocusRef={btnRef}
+        scrollBehavior="inside"
+        tempSelectedAddress={tempSelectedAddress}
+        setTempSelectedAddress={setTempSelectedAddress}
+        setDefaultAddress={setDefaultAddress}
+        pickupPointAddress={pickupPointAddress}
+      />
+    </CardWrapper>
+  );
+};
+
+export default CheckoutAddressCard;
