@@ -22,7 +22,7 @@ const OrderItems = ({ productsList, refreshPage, title = "Order Items", w = "80%
             {/* Cart item list */}
             <styles.styledElements.FlexContainer fldir="column" gap="20px">
                 {productsList?.length === 0 && (<div style={{ display: "flex", justifyContent: "center", flexDirection: "column", alignItems: "center" }}>
-                    <img src="/assets/icons/emptyCart.png" style={{ height: "200px", width: "250px" }} />
+                    <img src="/assets/icons/emptyCart.png" style={{ height: "200px", width: "250px" }} alt=""/>
                     <p style={styles.textStyles.paragraphStyles}>Its empty here!</p>
                 </div>)}
                 {productsList?.length > 0 && productsList?.map((item, index) => {

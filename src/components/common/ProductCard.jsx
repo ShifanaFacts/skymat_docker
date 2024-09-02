@@ -123,13 +123,13 @@ const ProductCard = ({ imageUrl, title, description, price }) => {
         width={!isLargerThan576 && "100%"}
         onClick={handleClick}
       >
-        <StyledImage src={imageUrl} alt={title} />
+        <StyledImage src='/assets/images/product/product1.png' alt={title} />
       </Box>
       <DescriptionContainer>
         <Text fontSize={isLargerThan576 ? "lg" : "md"} fontWeight="bold" mt={5}>
           {title}
         </Text>
-        {/* <Text
+        <Text
           fontSize="sm"
           color="gray.600"
           style={{
@@ -140,18 +140,7 @@ const ProductCard = ({ imageUrl, title, description, price }) => {
         
             // textAlign:"justify"
           }}
-        >
-          "Lorem Ipsum is simply dummy text of the printing and typesetting
-          industry. Lorem Ipsum has been the industry's standard dummy text ever
-          since the 1500s, when an unknown printer took a galley of type and
-          scrambled it to Lorem Ipsum is simply dummy text of the printing and
-          typesetting industry. Lorem Ipsum has been the industry's standard
-          dummy text ever since the 1500s, when an unknown printer took a galley
-          of type and scrambled it to Lorem Ipsum is simply dummy text of the
-          printing and typesetting industry. Lorem Ipsum has been the industry's
-          standard dummy text ever since the 1500s, when an unknown printer took
-          a galley of type and scrambled it to "
-        </Text> */}
+        >{description}</Text>
         <Box
           display="flex"
           flexDirection="column"

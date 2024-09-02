@@ -10,6 +10,7 @@ import { useSnackbar } from "notistack";
 import { useCartContext } from "@/contexts/CartContext";
 import { useUserContext } from "@/contexts/UserContext";
 import { CiNoWaitingSign } from "react-icons/ci";
+import { useRouter } from "next/navigation";
 // styled
 const CardWrapper = styled.div`
   display: flex;
@@ -20,7 +21,7 @@ const CardWrapper = styled.div`
   border-radius: 10px;
   background: #ffffff;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
-
+cursor:pointer;
   &:hover {
     transform: scale(1.02);
     box-shadow: rgba(149, 157, 165, 0.3) 0px 8px 16px;
@@ -54,8 +55,8 @@ const PriceSection = styled.div`
 const FlexRow = styled.div`
   display: flex;
   flex-direction: row;
-  gap:5px;
-  align-items:center;
+  gap: 5px;
+  align-items: center;
 `;
 
 // constants
@@ -70,11 +71,12 @@ const CheckoutProductCart = ({
   rate,
   orderQty,
   refreshPage,
+
   showRemoveButton = true,
 }) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   const [quantity, setQuantity] = useState(orderQty);
-
+  const router = useRouter();
   // context
   const { enqueueSnackbar } = useSnackbar();
   const { updateCartCount } = useCartContext();
@@ -132,10 +134,11 @@ const CheckoutProductCart = ({
   };
 
   return (
-    <CardWrapper>
+    <CardWrapper
+      onClick={() => router.push(`/online/product-details/${productId}/${description}`)}
+    >
       <styles.styledElements.FlexContainer
         width={isLargerThan576 ? "fit-content" : "fit-content"}
-       
       >
         <Image
           src={imageUrl}
@@ -161,13 +164,13 @@ const CheckoutProductCart = ({
           {description}
         </Text>
         <PriceSection>
-        <FlexRow>
-          <Text fontWeight="bold" fontSize="sm">
-            Subtotal: AED {rate} 
-          </Text>
-          <Text  fontSize="sm" color="gray.600">
-          ({quantity} Item)
-          </Text>
+          <FlexRow>
+            <Text fontWeight="bold" fontSize="sm">
+              Subtotal: AED {rate}
+            </Text>
+            <Text fontSize="sm" color="gray.600">
+              ({quantity} Item)
+            </Text>
           </FlexRow>
         </PriceSection>
         <Text fontSize="10px" fontWeight="500" color="gray.600">

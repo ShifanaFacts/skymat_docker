@@ -21,10 +21,7 @@ import 'nprogress/nprogress.css';
 const inter = Inter({ subsets: ["latin"] });
 // const OpenSans = Open_Sans({ subsets: ["latin"] });
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
+export default function RootLayout({children}: Readonly<{ children: React.ReactNode;
 }>) {
   const [loginOpen, setLoginOpen] = useState(false);
 

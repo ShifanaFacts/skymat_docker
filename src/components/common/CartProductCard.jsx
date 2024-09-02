@@ -9,7 +9,8 @@ import axios from "axios";
 import { useSnackbar } from "notistack";
 import { useCartContext } from "@/contexts/CartContext";
 import { useUserContext } from "@/contexts/UserContext";
-
+import { useRouter } from "next/navigation";
+//
 const CardWrapper = styled.div`
   display: flex;
   flex-direction: row;
@@ -19,7 +20,7 @@ const CardWrapper = styled.div`
   border-radius: 10px;
   background: #ffffff;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
-
+  cursor: pointer;
   &:hover {
     transform: scale(1.02);
     box-shadow: rgba(149, 157, 165, 0.3) 0px 8px 16px;
@@ -70,7 +71,7 @@ const CartProductCard = ({
 }) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   const [quantity, setQuantity] = useState(orderQty);
-
+  const router = useRouter();
   // context
   const { enqueueSnackbar } = useSnackbar();
   const { updateCartCount } = useCartContext();
@@ -128,8 +129,13 @@ const CartProductCard = ({
   };
 
   return (
-    <CardWrapper>
-      <styles.styledElements.FlexContainer jc={!isLargerThan576&&"center"} width={isLargerThan576?"fit-content":"100%"}>
+    <CardWrapper
+      onClick={() => router.push(`/online/product-details/${productId}/${description}`)}
+    >
+      <styles.styledElements.FlexContainer
+        jc={!isLargerThan576 && "center"}
+        width={isLargerThan576 ? "fit-content" : "100%"}
+      >
         <Image
           src={imageUrl}
           alt={title}
