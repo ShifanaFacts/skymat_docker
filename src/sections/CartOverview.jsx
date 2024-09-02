@@ -108,47 +108,7 @@ const CartOverview = ({ refreshPage }) => {
   const { isLoggedIn, userId } = useUserContext();
 
   const { enqueueSnackbar } = useSnackbar();
-  // functions
-  const checkoutCart = async () => {
-    if (userId) {
-      try {
-        const response = await axios.post(feAPI_opensection, {
-          containerId: ["CheckoutCart"],
-          strUserId: userId,
-        }, {
-          headers: {
-            'Content-Type': 'application/json',
-          },
-        });
 
-        if (response?.data?.[0]?.data?.checkoutcart?.Table?.[0]?.Checkoutstatus == 1) {
-          enqueueSnackbar('Checkout successful', {
-            autoHideDuration: 3000,
-            variant: "success",
-            anchorOrigin: { vertical: "bottom", horizontal: "right" },
-          });
-          setTimeout(() => {
-            refreshPage()
-          }, 3000)
-        } else {
-          enqueueSnackbar('Checkout failed, please try again', {
-            autoHideDuration: 3000,
-            variant: "error",
-            anchorOrigin: { vertical: "bottom", horizontal: "right" },
-          });
-        }
-
-      } catch (err) {
-        enqueueSnackbar('Something went wrong', {
-          autoHideDuration: 3000,
-          variant: 'error',
-          anchorOrigin: { vertical: 'bottom', horizontal: 'right' },
-        })
-      }
-    } else {
-      alert('Something went wrong, please try again')
-    }
-  }
 
   return (
     <OverviewContainer>

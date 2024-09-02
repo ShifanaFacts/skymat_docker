@@ -81,12 +81,6 @@ function GeoMapAddress({ setAddress, setWarning }) {
               "business_status",
               "formatted_address",
               "geometry",
-              "name",
-              "plus_code",
-              "vicinity",
-              "type",
-              "utc_offset",
-              "place_id",
             ],
             componentRestrictions: { country: "ae" }, // Use "ae" for UAE
           }
@@ -128,7 +122,7 @@ function GeoMapAddress({ setAddress, setWarning }) {
             handleClear();
           }
         });
-
+       
         // Listen for autocomplete selection
         gAutoComplete.addListener("place_changed", () => {
           const place = gAutoComplete.getPlace();

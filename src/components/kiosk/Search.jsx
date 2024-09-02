@@ -41,7 +41,6 @@ const Search = () => {
 
     // functions
     const handleSearchTextChange = (e) => {
-        console.log(e.target.value, 'searchtext');
     }
     const fetchSearchResults = () => {
 

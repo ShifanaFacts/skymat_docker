@@ -23,9 +23,10 @@ import {
   HiOutlineTrash,
 } from "react-icons/hi";
 import { RiArrowRightSLine } from "react-icons/ri";
-import AddressInputModal from "@/components/common/AddressInputModal";
 import ConfirmDialogue from "@/components/common/ConfirmDialogue";
-
+import CustomerAddressSelection from "./CustomerAddressSelection";
+import PickupPointSelection from "./PickupPointSelection";
+import { FaShop } from "react-icons/fa6";
 // styled
 const FlexRowFooter = styled.div`
   display: flex;
@@ -55,7 +56,7 @@ const StyledBox = styled.div`
     transition: transform 0.2s ease-in-out;
   }
 
-  transform: ${(props) => (props.isSelected ? "scale(1.03)" : "none")};
+  // transform: ${(props) => (props.isSelected ? "scale(1.03)" : "none")};
 `;
 
 //
@@ -71,6 +72,7 @@ const DeliveryAddressModal = ({
   setDefaultAddress,
   tempSelectedAddress,
   setTempSelectedAddress,
+  pickupPointAddress,
 }) => {
   // constants
   const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
@@ -144,12 +146,12 @@ const DeliveryAddressModal = ({
       <Modal
         isOpen={isOpenAddress}
         onClose={onCloseAddress}
-        size={isLargerThan576 ? "5xl" : "sm"}
+        size={isLargerThan576 ? "6xl" : "sm"}
         scrollBehavior={scrollBehavior}
         finalFocusRef={finalFocusRef}
       >
         <ModalOverlay />
-        {modalView == "list" ? (
+        {modalView == "list" && (
           <ModalContent>
             <ModalHeader
               style={{
@@ -185,7 +187,25 @@ const DeliveryAddressModal = ({
                         display="flex"
                         flexDirection="row"
                         justifyContent="flex-start"
+                        gap={2}
                       >
+                        {item.ACCONDET_DOCTYPE?.includes("@") ? (
+                          <Text
+                            fontWeight={700}
+                            textDecoration="underline"
+                            mb={1}
+                          >
+                            PickUp Point
+                          </Text>
+                        ) : (
+                          <Text
+                            fontWeight={700}
+                            textDecoration="underline"
+                            mb={1}
+                          >
+                            Address
+                          </Text>
+                        )}
                         {item.ACCONDET_DEFAULT == 1 && (
                           <Button size="xs" colorScheme="blue" mb={1}>
                             Default
@@ -194,19 +214,33 @@ const DeliveryAddressModal = ({
                       </Box>
                       <Box display="flex" justifyContent="right" gap={5}>
                         <Box display="flex" alignItems="center">
-                          <HiOutlinePencil
-                            fontSize="1.2em"
-                            cursor="pointer"
-                            onClick={() => {
-                              setModalView("customerContact");
-                              setTheSeletedAddress(item.ACCONDET_UID);
-                            }}
-                            color="#57a8f2"
-                          />
+                          {item.ACCONDET_DOCTYPE === "AR05" && (
+                            <HiOutlinePencil
+                              fontSize="1.2em"
+                              cursor="pointer"
+                              onClick={() => {
+                                setModalView("PARTY");
+                                setTheSeletedAddress(item.ACCONDET_UID);
+                              }}
+                              color="#57a8f2"
+                            />
+                          )}
+
                           {/* <CrudText color="#57a8f2">Edit</CrudText> */}
                         </Box>
+                        {/* only show if there is more than one item, not show if on item is customer
+                        address nd other is pickup point */}
                         {customerAddressList?.length > 1 &&
-                        (item?.ACCONDET_DEFAULT === 0 || index > 0) ? (
+                        !(
+                          customerAddressList.length === 2 &&
+                          customerAddressList.some(
+                            (item) => item.ACCONDET_DOCTYPE === "AR05"
+                          ) &&
+                          customerAddressList.some(
+                            (item) => item.ACCONDET_DOCTYPE === "@AR05"
+                          ) &&
+                          item.ACCONDET_DOCTYPE === "AR05"
+                        ) ? (
                           <Box display="flex" alignItems="center">
                             <HiOutlineTrash
                               fontSize="1.2em"
@@ -228,13 +262,19 @@ const DeliveryAddressModal = ({
                       justifyContent="space-between"
                     >
                       <Box display="flex" flexDirection="row" gap={2}>
-                        <HiOutlineLocationMarker fontSize="1.5em" />
+                        {item?.ACCONDET_DOCTYPE?.includes("@") ? (
+                          <FaShop />
+                        ) : (
+                          <HiOutlineLocationMarker fontSize="1.5em" />
+                        )}
                         <Box display="flex" flexDirection="column">
                           <Box>
                             <Text fontWeight="bold">{item.ACCONDET_NAME}</Text>
                             <Text fontSize="sm" color="gray.600">
                               {[
-                                item.ACCONDET_ADDRESS.split("/")[0],
+                                item.ACCONDET_ADDRESS?.includes("/")
+                                  ? item.ACCONDET_ADDRESS.split("/")[0]
+                                  : item.ACCONDET_ADDRESS,
                                 item.ACCONDET_COUNTRY,
                                 item.ACCONDET_STATE,
                                 item.ACCONDET_STREET,
@@ -252,7 +292,7 @@ const DeliveryAddressModal = ({
                       <RiArrowRightSLine
                         fontSize="1.5em"
                         onClick={() => {
-                          setModalView("customerContact");
+                          setModalView("PARTY");
                           setTheSeletedAddress(item.ACCONDET_UID);
                         }}
                       />
@@ -275,13 +315,21 @@ const DeliveryAddressModal = ({
                   variant="link"
                   mt={2}
                   onClick={() => {
-                    setModalView("customerContact");
+                    setModalView("PARTY");
                     setTheSeletedAddress(null);
                   }}
                 >
                   Add New Address
                 </Button>
-                <Button colorScheme="blue" variant="link" mt={2}>
+                <Button
+                  colorScheme="blue"
+                  variant="link"
+                  mt={2}
+                  onClick={() => {
+                    setModalView("PPM");
+                    setTheSeletedAddress(null);
+                  }}
+                >
                   Choose the pickup point
                 </Button>
               </FlexRowFooter>
@@ -308,14 +356,27 @@ const DeliveryAddressModal = ({
               </FlexRowFooter>
             </ModalFooter>
           </ModalContent>
-        ) : (
-          <AddressInputModal
+        )}
+
+        {modalView == "PARTY" && (
+          <CustomerAddressSelection
             setModalView={setModalView}
-            onCloseAddress={onCloseAddress}
             theSelectedAddress={theSelectedAddress}
             setTheSeletedAddress={setTheSeletedAddress}
             setListRefresh={setListRefresh}
             customerAddressList={customerAddressList}
+            onCloseAddress={onCloseAddress}
+
+          />
+        )}
+        {modalView == "PPM" && (
+          <PickupPointSelection
+            setModalView={setModalView}
+            theSelectedAddress={theSelectedAddress}
+            setTheSeletedAddress={setTheSeletedAddress}
+            setListRefresh={setListRefresh}
+            customerAddressList={customerAddressList}
+            pickupPointAddress={pickupPointAddress}
           />
         )}
       </Modal>
