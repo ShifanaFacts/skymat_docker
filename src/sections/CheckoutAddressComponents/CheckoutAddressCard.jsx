@@ -227,8 +227,9 @@ console.log(the_addr_UID)
 
       </>):(
         <Box
-        width={isLargerThan576 ? "100%" : "fit-content"}
+        width= "100%"
        style={{display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center"}}
+       
         gap={2}
       >
         <Image
