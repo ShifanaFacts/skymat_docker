@@ -1,10 +1,11 @@
 import styled from "styled-components";
-import { Box, Input, Stack, IconButton, Text } from "@chakra-ui/react";
+import { Text} from "@chakra-ui/react";
 import React, { useState } from "react";
 import { FaPlus, FaSave, FaTrash } from "react-icons/fa";
 
 // Styled Components
 const SidebarWrapper = styled.div`
+  width: 100%;
   padding: 20px;
   display: flex;
   flex-direction: column;
@@ -28,6 +29,7 @@ const SidebarItem = styled.div`
   font-size: 1.2em;
   font-weight: 600;
   text-decoration: underline;
+  width: 100%;
 `;
 
 const SidebarSubItem = styled.div`
@@ -43,39 +45,18 @@ const SidebarSubItem = styled.div`
 `;
 
 // Component
-const Sidebar = ({
-  onComponentSelect,
-  sideMenuArray,
-  setProperties,
-  properties,
-}) => {
-  // Add new property
-  const addSingleProperty = () => {
-    properties?.pop();
-    setProperties([...properties, {}]);
-  };
-  const addComponent = (item) => {
-  };
-
-  // Delete a component
-  const deleteComponent = (id) => {
-  };
+const Sidebar = ({ sideMenuArray, addComponentToDashboard }) => {
   return (
     <SidebarWrapper>
       {sideMenuArray &&
         sideMenuArray?.map((layout) => (
           <div key={layout.Label}>
-            <SidebarItem>{layout.Label}</SidebarItem>
+            <SidebarItem> {layout.Label}</SidebarItem>
             {layout.items.map((item) => (
               <>
                 <SidebarSubItem
                   key={item.id}
-                  onClick={() => {
-                    onComponentSelect(item);
-                    {
-                      addSingleProperty;
-                    }
-                  }}
+                  onClick={() => addComponentToDashboard(item)}
                 >
                   <div
                     style={{
@@ -95,15 +76,14 @@ const Sidebar = ({
                       alignItems: "center",
                       gap: "5px",
                     }}
-                  >
-                    <FaPlus onClick={() => addComponent(item)} />
-                    <FaTrash onClick={() => deleteComponent(item.id)} />
-                  </div>
+                  ></div>
                 </SidebarSubItem>
               </>
             ))}
           </div>
         ))}
+
+   
     </SidebarWrapper>
   );
 };

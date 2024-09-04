@@ -5,32 +5,11 @@ import Sidebar from "./components/SideBar";
 import Dashboard from "./components/Dashboard";
 import PropertyEditor from "./components/ProperyEditor";
 import styled from "styled-components";
-import {
-  Box,
-  Stack,
-  Flex,
-  Grid,
-  Container,
-  Text,
-  Icon,
-  Divider,
-  Breadcrumb,
-  Portal,
-  CircularProgress,
-} from "@chakra-ui/react";
-import {
-  FaBox,
-  FaLayerGroup,
-  FaTh,
-  FaWarehouse,
-  FaTextHeight,
-  FaUserCircle,
-  FaMinus,
-  FaArrowRight,
-  FaRegCircle,
-  FaCircleNotch,
-} from "react-icons/fa";
-// styled compoenent
+import { v4 as uuidv4 } from "uuid";
+import { Grid, Text, Icon } from "@chakra-ui/react";
+import { FaBox, FaTextHeight, FaUserCircle } from "react-icons/fa";
+import { DragDropContext, Droppable } from "react-beautiful-dnd";
+
 // Styled components
 const LayoutWrapper = styled.div`
   height: 100vh;
@@ -54,69 +33,188 @@ const PropertyWrapper = styled.div`
   flex-shrink: 0;
   overflow: auto;
 `;
+
 // Side Menu Array with Icons
 const sideMenuArray = [
   {
     Label: "Layout",
-    items: [{ id: 1, subLabel: "Grid", component: Grid, icon: <FaBox /> }],
+    items: [
+      { componentId: 1, subLabel: "Grid", component: Grid, icon: <FaBox /> },
+    ],
   },
   {
     Label: "Typography",
     items: [
-      { id: 6, subLabel: "Text", component: Text, icon: <FaTextHeight /> },
+      {
+        componentId: 6,
+        subLabel: "Text",
+        component: Text,
+        icon: <FaTextHeight />,
+      },
     ],
   },
   {
     Label: "Custom Components",
     items: [
-      { id: 7, subLabel: "Icon", component: Icon, icon: <FaUserCircle /> },
+      {
+        componentId: 7,
+        subLabel: "Icon",
+        component: Icon,
+        icon: <FaUserCircle />,
+      },
     ],
   },
 ];
 
 export default function AdminPanel() {
-  const [selectedComponent, setSelectedComponent] = useState(null);
-  const [componentProps, setComponentProps] = useState([]);
+  const [selectedComponent, setSelectedComponent] = useState([]);
   const [properties, setProperties] = useState([]);
+  const [componentProperty, setComponentProperty] = useState([]);
+  const [SelectDashComponent, setSelectDashComponent] = useState(null);
+  const [showOutline, setShowOutline] = useState(true);
 
-  const handleComponentSelect = (component) => {
-    setSelectedComponent(component);
+  // Add component to dashboard
+  const addComponentToDashboard = (component) => {
+    setSelectedComponent((prevComponents) => {
+      const newComponents = [...prevComponents];
+
+      if (SelectDashComponent === null) {
+        return [...newComponents, { ...component, children: [], Id: uuidv4() }];
+      } else {
+        const addChild = (components) => {
+          return components.map((comp) => {
+            if (comp.Id === SelectDashComponent) {
+              return {
+                ...comp,
+                children: [
+                  ...(comp.children || []),
+                  { ...component, children: [], Id: uuidv4() },
+                ],
+              };
+            }
+
+            // Check children if present
+            if (comp.children) {
+              return {
+                ...comp,
+                children: addChild(comp.children),
+              };
+            }
+
+            return comp;
+          });
+        };
+
+        return addChild(newComponents);
+      }
+    });
   };
 
-  // Add new property
-  const addProperty = () => {
-    setProperties([...properties, {}]);
-  };
-  // Convert properties array to object and notify parent
-  const saveProperties = () => {
-    setComponentProps(properties);
-  };
+
+
+// Drag and drop handler
+const onDragEnd = (result) => {
+  const { source, destination } = result;
+  console.log(result,"")
+  if (!destination) return;
+  const movedComponent = selectedComponent[source.index];
+  const updatedComponents = Array.from(selectedComponent);
+  updatedComponents.splice(source.index, 1);
+  updatedComponents.splice(destination.index, 0, movedComponent);
+  setSelectedComponent(updatedComponents);
+};
+
+// const onDragEnd = (result) => {
+//   const { source, destination } = result;
+// console.log(result,"")
+   // If there's no destination, return early
+//   if (!destination) return;
+
+  // Helper function to reorder components within a list
+//  const reorder = (list, startIndex, endIndex) => {
+//     const result = Array.from(list);
+//     const [removed] = result.splice(startIndex, 1);
+//     result.splice(endIndex, 0, removed);
+//     return result;
+//   };
+
+   // Helper function to find and update the component with a specific ID
+//   const updateComponentChildren = (components, id, sourceIndex, destinationIndex) => {
+//     return components.map(comp => {
+//       if (comp.Id === id) {
+//         return {
+//           ...comp,
+//           children: reorder(comp.children, sourceIndex, destinationIndex)
+//         };
+//       }
+
+      // Recursively search for the component in children
+//       if (comp.children) {
+//         return {
+//           ...comp,
+//           children: updateComponentChildren(comp.children, id, sourceIndex, destinationIndex)
+//         };
+//       }
+
+//       return comp;
+//     });
+//   };
+
+//   const { droppableId: sourceId, index: sourceIndex } = source;
+//   const { droppableId: destinationId, index: destinationIndex } = destination;
+
+  // Handle drag-and-drop within the same droppableId (e.g., swapping children within a selected component)
+//   if (sourceId === destinationId) {
+//     setSelectedComponent(prevComponents => {
+//       return updateComponentChildren(prevComponents, sourceId, sourceIndex, destinationIndex);
+//     });
+//   } else {
+//     console.log("Dragging between different components is not supported.");
+//   }
+// };
+
+
+
   return (
     <LayoutWrapper>
       <SidebarWrapper>
         <Sidebar
-          onComponentSelect={handleComponentSelect}
-          selectedComponent={selectedComponent}
-          setComponentProps={setComponentProps}
           sideMenuArray={sideMenuArray}
-          setProperties={setProperties}
-          properties={properties}
+          addComponentToDashboard={addComponentToDashboard}
         />
       </SidebarWrapper>
       <ContentWrapper>
-        <Dashboard
-          selectedComponent={selectedComponent}
-          componentProps={componentProps}
-        />
+      <DragDropContext onDragEnd={onDragEnd}>
+          <Droppable droppableId="dashboard"  >
+            {(provided) => (
+              <div
+                ref={provided.innerRef}
+                {...provided.droppableProps}
+              >
+                <Dashboard
+                  selectedComponent={selectedComponent}
+                  properties={properties}
+                  setSelectDashComponent={setSelectDashComponent}
+                  SelectDashComponent={SelectDashComponent}
+                  componentProperty={componentProperty}
+                  showOutline={showOutline}
+                />
+                {provided.placeholder}
+              </div>
+            )}
+          </Droppable>
+        </DragDropContext>
       </ContentWrapper>
       <PropertyWrapper>
-        { selectedComponent && (
+        {selectedComponent.length > 0 && (
           <PropertyEditor
-            addProperty={addProperty}
             properties={properties}
             setProperties={setProperties}
-            saveProperties={saveProperties}
-            setComponentProps={setComponentProps}
+            SelectDashComponent={SelectDashComponent}
+            setComponentProperty={setComponentProperty}
+            setShowOutline={setShowOutline}
+            showOutline={showOutline}
+            componentProperty={componentProperty}
           />
         )}
       </PropertyWrapper>
