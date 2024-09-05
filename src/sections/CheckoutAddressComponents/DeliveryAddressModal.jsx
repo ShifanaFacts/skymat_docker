@@ -75,6 +75,8 @@ const DeliveryAddressModal = ({
   pickupPointAddress,
 }) => {
   // constants
+
+  console.log(customerAddressList, "customerAddressList");
   const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
   const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
@@ -269,18 +271,33 @@ const DeliveryAddressModal = ({
                         )}
                         <Box display="flex" flexDirection="column">
                           <Box>
-                            <Text fontWeight="bold">{item.ACCONDET_NAME}</Text>
+                            <Text fontWeight="bold">
+                              {item?.ACCONDET_DOCTYPE?.includes("@")
+                                ? item?.PPM_NAME
+                                : item?.ACCONDET_NAME}
+                            </Text>
                             <Text fontSize="sm" color="gray.600">
-                              {[
-                                item.ACCONDET_ADDRESS?.includes("/")
-                                  ? item.ACCONDET_ADDRESS.split("/")[0]
-                                  : item.ACCONDET_ADDRESS,
-                                item.ACCONDET_COUNTRY,
-                                item.ACCONDET_STATE,
-                                item.ACCONDET_STREET,
-                              ]
-                                ?.filter(Boolean)
-                                ?.join(", ")}
+                              {item?.ACCONDET_DOCTYPE?.includes("@")
+                                ? [
+                                    item.PPM_ADDRESS?.includes("/")
+                                      ? item.PPM_ADDRESS.split("/")[0]
+                                      : item.PPM_ADDRESS,
+                                    item.PPM_COUNTRY,
+                                    item.PPM_STATE,
+                                    item.PPM_STREET,
+                                  ]
+                                    .filter(Boolean)
+                                    .join(", ")
+                                : [
+                                    item.ACCONDET_ADDRESS?.includes("/")
+                                      ? item.ACCONDET_ADDRESS.split("/")[0]
+                                      : item.ACCONDET_ADDRESS,
+                                    item.ACCONDET_COUNTRY,
+                                    item.ACCONDET_STATE,
+                                    item.ACCONDET_STREET,
+                                  ]
+                                    .filter(Boolean)
+                                    .join(", ")}
                             </Text>
 
                             <Text fontSize="sm" color="gray.600">
@@ -366,7 +383,6 @@ const DeliveryAddressModal = ({
             setListRefresh={setListRefresh}
             customerAddressList={customerAddressList}
             onCloseAddress={onCloseAddress}
-
           />
         )}
         {modalView == "PPM" && (

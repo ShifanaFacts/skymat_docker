@@ -54,12 +54,10 @@ const StyledBox = styled.div`
 `;
 function PickupPointSelection({
   setModalView,
-  onCloseAddress,
-  theSelectedAddress,
   setTheSeletedAddress,
   setListRefresh,
-  customerAddressList,
-  pickupPointAddress
+  pickupPointAddress,
+  customerAddressList
 }) {
   // constants
   const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
@@ -68,9 +66,8 @@ function PickupPointSelection({
   const modalBodyRef = useRef(null); // body scroll
   const { userId } = useUserContext();
   const { enqueueSnackbar } = useSnackbar();
-  const [address, setAddress] = useState([]);
   const [pickupPointSelected, setPickupPointSelected] = useState(null);
-  const [warning, setWarning] = useState("");
+  const [addrAlreadySelected, setAddrAlreadySelected] = useState("");
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   const [formData, setFormData] = useState({
         ADDRTYPE:"PPM",
@@ -83,11 +80,13 @@ function PickupPointSelection({
         ACCONDET_DEFAULT: 0,
         ACCONDET_GEO_LAT: "",
         ACCONDET_GEO_LONG: "",
+
   });
 
 
 
 const assignSavedValues=(item)=>{
+  setAddrAlreadySelected("")
     setFormData({
         ADDRTYPE:"PPM",
         ACCONDET_NAME: item.PPM_NAME,
@@ -99,14 +98,19 @@ const assignSavedValues=(item)=>{
         ACCONDET_DEFAULT: 0,
         ACCONDET_GEO_LAT: item.PPM_GEO_LAT,
         ACCONDET_GEO_LONG: item.PPM_GEO_LONG,
+        ACCONDET_PPM_DOCNO: item.PPM_DOCNO,
       });
 }
 
   // save function
   const savePickupPointDetails = async () => {
     if (userId) {
+      if(customerAddressList?.some(list=>list.ACCONDET_PPM_DOCNO ==pickupPointSelected?.PPM_DOCNO))
+          { return setAddrAlreadySelected("This Pickup Point is Already selected")}
+     
+        
+
       try {
-       
         const response = await axios.post(
           feAPI_opensection,
           {
@@ -180,6 +184,7 @@ const assignSavedValues=(item)=>{
           />
         </Box>
        <Box flex="1" >
+        {addrAlreadySelected && <Text color="#e60000" fontWeight={500}>{addrAlreadySelected}</Text>}
           {/* ------------------------------list -------------------------- */}
           {pickupPointAddress?.length > 0 &&
                 pickupPointAddress?.map((item, index) => (
