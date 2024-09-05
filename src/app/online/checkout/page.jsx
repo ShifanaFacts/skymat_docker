@@ -103,6 +103,7 @@ const Checkout = () => {
             <CheckoutPaymentTypes
               refreshPage={refreshPage}
               setPaymentMethod={setPaymentMethod}
+              
               paymentMethod={paymentMethod}
             />
           </CheckoutAddressCard>

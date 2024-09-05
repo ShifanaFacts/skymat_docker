@@ -23,6 +23,7 @@ function PickUpPointGeoMap({ pickupPointAddress,setPickupPointSelected,pickupPoi
   const [location, setLocation] = useState({ lat: null, lng: null });
 
   const libs = ["core", "maps", "places", "marker", "geocoding"];
+  
   const pickupPoints = [
     { lat: 25.276987, lng: 55.296249, name: "Dubai Mall" },
     { lat: 25.204849, lng: 55.270783, name: "Burj Khalifa" },
@@ -85,6 +86,7 @@ function PickUpPointGeoMap({ pickupPointAddress,setPickupPointSelected,pickupPoi
     };
     initMap();
   }, [isLoaded]);
+
   useEffect(() => {
     if (pickupPointSelected ) {
       const { PPM_GEO_LAT, PPM_GEO_LONG } = pickupPointSelected;
@@ -93,6 +95,7 @@ function PickUpPointGeoMap({ pickupPointAddress,setPickupPointSelected,pickupPoi
       map.setZoom(18);
     }
   }, [pickupPointSelected]);
+
   return (
     <PlaceSelection className="place-selection">
       {isLoaded ? (

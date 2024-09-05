@@ -82,12 +82,13 @@ const GoBackBtn = styled.button`
   align-items: center;
   margin:10px;
   padding: 8px;
-  border: 1px solid grey;
+  ${'' /* border: 1px solid grey; */}
   outline: none;
   font-size:14px;
   border-radius:3px;
   font-weight:500;
-  background-color: none;
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 1px 2px 0px;
+    background-color: none;
 `;
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;

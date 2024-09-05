@@ -33,21 +33,18 @@ const OverviewContainer = styled(Box)`
     box-shadow: ${() => styles.shadows.primary};
   }
 `;
-
 const SummarySection = styled(Box)`
   display: flex;
   flex-direction: column;
   gap: 5px;
   margin-bottom: 10px;
 `;
-
 const ButtonContainer = styled(Box)`
   margin-top: ${({ mt }) => mt};
   display: flex;
   flex-direction: column;
   gap: 10px;
 `;
-
 const DisabledButton = styled.button`
   display: flex;
   gap: 10px;

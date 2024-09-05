@@ -75,6 +75,7 @@ export default function KioskLayout({ children }) {
   };
 
   return (
+
     <html lang="en">
       <body className={inter.className}>
         <UserProvider>
