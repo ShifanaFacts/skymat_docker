@@ -156,7 +156,6 @@ const addressUId = defaultAddress?.ACCONDET_UID
   setDelryLocType(delivry_location)
 },[defaultAddress])
 
-console.log(the_addr_UID)
 
 // 
   return (
@@ -229,7 +228,7 @@ console.log(the_addr_UID)
         <Box
         width= "100%"
        style={{display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center"}}
-       
+
         gap={2}
       >
         <Image

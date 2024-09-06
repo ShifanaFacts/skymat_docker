@@ -221,7 +221,7 @@ const CardOverViewCheckout = ({ refreshPage, paymentMethod }) => {
           </DisabledButton >
         )}
 
-        <StyledButton1 onClick={() => router.push("/online/shop")}>
+        <StyledButton1 onClick={() => router.push("/online/cart")}>
          Back To Cart
           <VscDebugReverseContinue  style={{ fontSize: "20px" }} />
         </StyledButton1>

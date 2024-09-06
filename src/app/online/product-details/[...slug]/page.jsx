@@ -98,6 +98,7 @@ const page = () => {
     const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
     const [productDetails, setProductDetails] = useState([]);
+    const [relatedProducts, setRelatedProducts] = useState([]);
 
     const { isLoggedIn, userId } = useUserContext();
     const { slug } = useParams();
@@ -122,18 +123,18 @@ const page = () => {
             });
 
             if (response?.data?.[0]?.data?.productdetails) {
-                console.log(
-                    response?.data?.[0]?.data?.productdetails,
-                    "productDetails"
-                );
+               
                 const theData = response?.data?.[0]?.data?.productdetails;
-                setProductDetails(theData);
+                console.log( theData,"productDetails");
+                setProductDetails(theData?.Table);
+                setRelatedProducts(theData?.Table1);
             }
         } catch (err) {
             console.log(err);
         }
     };
-
+    console.log( productDetails,"productDetails");
+    console.log( relatedProducts,"relatedProducts");
     const handleAddToCartClick = () => {
         if (isLoggedIn) {
             enqueueSnackbar("logged in ", {
@@ -149,7 +150,6 @@ const page = () => {
         }
     };
 
-    console.log(productDetails?.[0]?.STKMST_DESC, "productDetails");
 
     return (
         <>
@@ -313,19 +313,19 @@ const page = () => {
                 p={isLargerThan576 ? styles.paddings.xlarge : styles.paddings.medium}
             >
                 <h3 style={styles.textStyles.headingStyles}>Related Products</h3>
-                {/* <StyledContainer>
-          {productDetails?.map((item, index) => {
+                <StyledContainer>
+          {relatedProducts && relatedProducts?.map((item, index) => {
             return (
               <ProductCard
                 key={index}
                 imageUrl={item.imageUrl}
-                title={item.title}
-                description={item.description}
-                price={item.price}
+                title={item.STK_GRP2_DESC}
+                description={item.STKMST_DESC}
+                price={item.STKPRICE_PRICE}
               />
             );
           })}
-        </StyledContainer> */}
+        </StyledContainer>
             </styles.styledElements.FlexContainer>
         </>
     );
