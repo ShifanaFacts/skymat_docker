@@ -16,9 +16,8 @@ const AppBarStyle = {
     zIndex: 100,
     position: "sticky",
     top: 0,
-    background: "rgb(245,29,208)",
-    background:
-        "linear-gradient(142deg, rgba(245,29,208,1) 0%, rgba(151,59,235,1) 61%, rgba(83,81,255,1) 100%)",
+    background: "rgb(29,215,245)",
+    background: "linear-gradient(142deg, rgba(29,215,245,1) 0%, rgba(151,59,235,1) 66%, rgba(83,81,255,0.9837184873949579) 100%)"
 };
 
 const Appbar = () => {
@@ -34,13 +33,13 @@ const Appbar = () => {
             ai="center"
             p={"20px 40px"}
         >
-        <IoMdArrowRoundBack style={{ fontSize: "62px", marginRight: "20px",cursor:"pointer" }} onClick={() => router.back()}/>
-            <IoHome style={{ fontSize: "62px", marginRight: "20px",cursor:"pointer" }} onClick={() => router.push('/kiosk/categories')} />
+            <IoMdArrowRoundBack style={{ fontSize: "62px", marginRight: "20px", cursor: "pointer" }} onClick={() => router.back()} />
+            <IoHome style={{ fontSize: "62px", marginRight: "20px", cursor: "pointer" }} onClick={() => router.push('/kiosk/categories')} />
             <Search />
 
             <styles.styledElements.FlexContainer gap="5px" jc="flex-end" ai="center">
-           <p style={{marginRight:"10px"}}>Hi, Abhijith K Rajendran</p>
-                <TiShoppingCart style={{ fontSize: "42px",cursor:"poin" }} onClick={()=>router.push('/kiosk/cart')}/>
+                <p style={{ marginRight: "10px" }}>Hi, Abhijith K Rajendran</p>
+                <TiShoppingCart style={{ fontSize: "42px", cursor: "pointer" }} onClick={() => router.push('/kiosk/cart')} />
                 <p>10</p>
             </styles.styledElements.FlexContainer>
             {/* <styles.styledElements.FlexContainer gap="5px" jc="flex-end">

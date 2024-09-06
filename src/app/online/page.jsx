@@ -10,6 +10,7 @@ import TestimonialSection from "@/sections/TestimonialSection";
 import styles from "@/styles/styles";
 import BlogsSection from "@/sections/BlogsSection";
 import SectionHeadings from "@/components/common/SectionHeadings";
+import HorizonatlScrollables from "@/components/common/HorizonatlScrollables";
 import { useMediaQuery } from "@chakra-ui/react";
 
 export default function Home() {
@@ -24,11 +25,10 @@ export default function Home() {
         <meta property="og:description" content="skymat e-commerce" />
       </Head>
 
-      {/* home banner component */}
-
       <HomeCarousel />
-      {isLargerThan576 && <VideoBanner />}
+      {/* {isLargerThan576 && <VideoBanner />} */}
       {/* home about section */}
+      {/* <HorizonatlScrollables/> */}
       <AboutSection />
       {/* heading component */}
       <SectionHeadings title="NEWLY LAUNCHED" />
