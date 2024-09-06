@@ -11,6 +11,7 @@ import axios from "axios";
 import { useSnackbar } from "notistack";
 import { useRouter } from "next/navigation";
 import { VscDebugReverseContinue } from "react-icons/vsc";
+import Link from "next/link";
 // Styled components
 const CheckoutOverViewContainer = styled(Box)`
   display: flex;
@@ -56,7 +57,7 @@ const DisabledButton = styled.button`
   outline: none;
   border: none;
   padding: 10px 20px;
-  background:rgb(226, 229, 241);
+  background: rgb(226, 229, 241);
 `;
 const StyledButton = styled.button`
   display: flex;
@@ -118,30 +119,40 @@ const StyledButton1 = styled.button`
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
-const CardOverViewCheckout = ({ refreshPage, paymentMethod }) => {
+const CardOverViewCheckout = ({
+  refreshPage,
+  paymentMethod,
+  setOrderPlacedStatus,
+  setOrderPlacedDetails
+}) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
   const router = useRouter();
 
   // context
-  const { cartCount, cartSubTotal, tax, grandTotal ,delry_loc_type,the_addr_UID} = useCartContext();
+  const {
+    cartCount,
+    cartSubTotal,
+    tax,
+    grandTotal,
+    delry_loc_type,
+    the_addr_UID,
+  } = useCartContext();
   const { isLoggedIn, userId } = useUserContext();
 
   const { enqueueSnackbar } = useSnackbar();
   // functions
   const checkoutCart = async () => {
-    
     if (userId) {
-    
       try {
         const response = await axios.post(
           feAPI_opensection,
           {
             containerId: ["CheckoutCart"],
             strUserId: userId,
-            strDeliveryDate:new Date(),
-            delry_loc_type:delry_loc_type,
-            the_addr_UID:the_addr_UID
+            strDeliveryDate: new Date(),
+            delry_loc_type: delry_loc_type,
+            the_addr_UID: the_addr_UID,
           },
           {
             headers: {
@@ -151,8 +162,12 @@ const CardOverViewCheckout = ({ refreshPage, paymentMethod }) => {
         );
 
         if (
-          response?.data?.[0]?.data?.checkoutcart?.Table?.[0]?.Checkoutstatus ==1
+          response?.data?.[0]?.data?.checkoutcart?.Table?.[0]?.Checkoutstatus ==
+          1
         ) {
+          // router.push("/online/order-placed");
+          setOrderPlacedStatus(true);
+          setOrderPlacedDetails(response)
           enqueueSnackbar("Checkout successful", {
             autoHideDuration: 3000,
             variant: "success",
@@ -216,14 +231,12 @@ const CardOverViewCheckout = ({ refreshPage, paymentMethod }) => {
             Place Order
           </StyledButton>
         ) : (
-          <DisabledButton >
-             Place Order
-          </DisabledButton >
+          <DisabledButton>Place Order</DisabledButton>
         )}
 
-        <StyledButton1 onClick={() => router.push("/online/cart")}>
-         Back To Cart
-          <VscDebugReverseContinue  style={{ fontSize: "20px" }} />
+        <StyledButton1>
+          <Link href="/online/cart">Back To Cart</Link>
+          <VscDebugReverseContinue style={{ fontSize: "20px" }} />
         </StyledButton1>
       </ButtonContainer>
     </CheckoutOverViewContainer>

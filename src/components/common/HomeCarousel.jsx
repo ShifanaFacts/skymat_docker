@@ -12,13 +12,13 @@ const HomeCarousel = () => {
     showThumbs={false}
     >
       <div>
-        <img src="/assets/images/banner/banner1.jpg" />
+        <img src="/assets/images/banner/banner1.jpg" alt=""/>
       </div>
       <div>
-        <img src="/assets/images/banner/banner2.jpg" />
+        <img src="/assets/images/banner/banner2.jpg" alt=""/>
       </div>
       <div>
-        <img src="/assets/images/banner/banner3.jpg" />
+        <img src="/assets/images/banner/banner3.jpg" alt=""/>
       </div>
     </Carousel>
   );

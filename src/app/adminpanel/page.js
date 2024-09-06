@@ -78,7 +78,7 @@ export default function AdminPanel() {
     setSelectedComponent((prevComponents) => {
       const newComponents = [...prevComponents];
 
-      if (SelectDashComponent === null) {
+      if (SelectDashComponent?.includes("dashboard")) {
         return [...newComponents, { ...component, children: [], Id: uuidv4() }];
       } else {
         const addChild = (components) => {
@@ -111,11 +111,11 @@ export default function AdminPanel() {
   };
 
 
-
+console.log(SelectDashComponent,"SelectDashComponent")
+console.log(selectedComponent,"selectedComponent")
 // Drag and drop handler
 const onDragEnd = (result) => {
   const { source, destination } = result;
-  console.log(result,"")
   if (!destination) return;
   const movedComponent = selectedComponent[source.index];
   const updatedComponents = Array.from(selectedComponent);
@@ -138,12 +138,12 @@ const onDragEnd = (result) => {
       </SidebarWrapper>
       <ContentWrapper>
       <DragDropContext onDragEnd={onDragEnd}>
-          <Droppable droppableId="droppable"  >
+          {/* <Droppable droppableId="droppable"  >
             {(provided) => (
               <div
                 ref={provided.innerRef}
                 {...provided.droppableProps}
-              >
+              > */}
                 <Dashboard
                   selectedComponent={selectedComponent}
                   properties={properties}
@@ -152,14 +152,14 @@ const onDragEnd = (result) => {
                   componentProperty={componentProperty}
                   showOutline={showOutline}
                 />
-                {provided.placeholder}
+                {/* {provided.placeholder}
               </div>
             )}
-          </Droppable>
+          </Droppable> */}
         </DragDropContext>
       </ContentWrapper>
       <PropertyWrapper>
-        {selectedComponent.length > 0 && (
+        {SelectDashComponent && SelectDashComponent?.length > 0 && (
           <PropertyEditor
             properties={properties}
             setProperties={setProperties}

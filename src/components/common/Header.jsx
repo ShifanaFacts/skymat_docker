@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Box,
   Flex,
@@ -13,7 +13,6 @@ import {
   DrawerContent,
   DrawerHeader,
   DrawerOverlay,
-  Link,
   position,
 } from "@chakra-ui/react";
 import { FaBars } from "react-icons/fa";
@@ -25,7 +24,8 @@ import { useRouter } from "next/navigation";
 import { useMediaQuery } from "@chakra-ui/react";
 import HeaderDrop from "@/components/common/HeaderDrop";
 import { useCartContext } from "@/contexts/CartContext";
-
+import Link from "next/link";
+//
 const iconStyle = {
   display: "flex",
   alignItems: "center",
@@ -74,9 +74,7 @@ const ResponsiveHeader = () => {
               <Flex align="center" gap={14}>
                 <Link
                   style={iconStyle}
-                  onClick={() => {
-                    router.push("/online");
-                  }}
+                  href="/online"
                   _hover={{
                     textDecoration: "none",
                     color: "teal.300",
@@ -88,9 +86,7 @@ const ResponsiveHeader = () => {
                 </Link>
                 <Link
                   style={iconStyle}
-                  onClick={(e) => {
-                    router.push("/online/shop");
-                  }}
+                  href="/online/shop"
                   _hover={{
                     textDecoration: "none",
                     color: "teal.300",
@@ -107,9 +103,7 @@ const ResponsiveHeader = () => {
                     color: "teal.300",
                     cursor: "pointer",
                   }}
-                  onClick={(e) => {
-                    router.push("/online/shop");
-                  }}
+                  href="/online/shop"
                 >
                   PRODUCTS (ON REQUEST)
                   {/* <RiArrowDropDownLine /> */}
@@ -121,9 +115,7 @@ const ResponsiveHeader = () => {
                     color: "teal.300",
                     cursor: "pointer",
                   }}
-                  onClick={(e) => {
-                    router.push("/online/our-brands");
-                  }}
+                  href="/online/our-brands"
                 >
                   OUR BRANDS
                   {/* <RiArrowDropDownLine /> */}
@@ -135,18 +127,14 @@ const ResponsiveHeader = () => {
                     color: "teal.300",
                     cursor: "pointer",
                   }}
-                  onClick={(e) => {
-                    router.push("/online/about-us");
-                  }}
+                  href="/online/about-us"
                 >
                   ABOUT US
                   {/* <RiArrowDropDownLine /> */}
                 </Link>
                 <Link
                   style={iconStyle}
-                  onClick={(e) => {
-                    router.push("/online/contact-us");
-                  }}
+                  href="/online/contact-us"
                   _hover={{
                     textDecoration: "none",
                     color: "teal.300",
@@ -158,43 +146,46 @@ const ResponsiveHeader = () => {
                 </Link>
               </Flex>
               <Flex align="center" gap={2}>
-                <Box
-                  as="button"
-                  onClick={() => router.push("/online/cart")}
-                  sx={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    padding: "8px",
-                    borderRadius: "md",
-                    transition: "background-color 0.2s",
-                    _hover: {
-                      backgroundColor: "gray.200",
-                    },
-                  }}
-                >
-                  <IoMdCart style={styles.iconStyle.headerIconsStyle} />
-                  <span style={{ marginLeft: "5px" }}>{cartCount}</span>
-                </Box>
-                <Box
-                  as="button"
-                  onClick={() => router.push("/online/user-profile")}
-                  sx={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    padding: "8px",
-                    borderRadius: "md",
-                    transition: "background-color 0.2s",
-                    _hover: {
-                      backgroundColor: "gray.200",
-                    },
-                  }}
-                >
-                  <HiOutlineUserCircle
-                    style={styles.iconStyle.headerIconsStyle}
-                  />
-                </Box>
+                <Link href="/online/cart">
+                  <Box
+                    as="button"
+                    sx={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      padding: "8px",
+                      borderRadius: "md",
+                      transition: "background-color 0.2s",
+                      _hover: {
+                        backgroundColor: "gray.200",
+                      },
+                    }}
+                  >
+                    <IoMdCart style={styles.iconStyle.headerIconsStyle} />
+                    <span style={{ marginLeft: "5px" }}>{cartCount}</span>
+                  </Box>
+                </Link>
+                <Link href="/online/cart">
+                  <Box
+                    as="button"
+                    onClick={() => router.push("/online/user-profile")}
+                    sx={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      padding: "8px",
+                      borderRadius: "md",
+                      transition: "background-color 0.2s",
+                      _hover: {
+                        backgroundColor: "gray.200",
+                      },
+                    }}
+                  >
+                    <HiOutlineUserCircle
+                      style={styles.iconStyle.headerIconsStyle}
+                    />
+                  </Box>
+                </Link>
               </Flex>
             </>
           ) : (
@@ -207,43 +198,45 @@ const ResponsiveHeader = () => {
                 colorScheme="teal"
               />
               <Flex align="center" gap={2}>
-                <Box
-                  as="button"
-                  onClick={() => router.push("/online/cart")}
-                  sx={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    padding: "8px",
-                    borderRadius: "md",
-                    transition: "background-color 0.2s",
-                    _hover: {
-                      backgroundColor: "gray.200",
-                    },
-                  }}
-                >
-                  <IoMdCart style={styles.iconStyle.headerIconsStyle} />
-                  <span style={{ marginLeft: "5px" }}>{cartCount}</span>
-                </Box>
-                <Box
-                  as="button"
-                  onClick={() => router.push("/online/user-profile")}
-                  sx={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    padding: "8px",
-                    borderRadius: "md",
-                    transition: "background-color 0.2s",
-                    _hover: {
-                      backgroundColor: "gray.200",
-                    },
-                  }}
-                >
-                  <HiOutlineUserCircle
-                    style={styles.iconStyle.headerIconsStyle}
-                  />
-                </Box>
+                <Link href="/online/cart">
+                  <Box
+                    as="button"
+                    sx={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      padding: "8px",
+                      borderRadius: "md",
+                      transition: "background-color 0.2s",
+                      _hover: {
+                        backgroundColor: "gray.200",
+                      },
+                    }}
+                  >
+                    <IoMdCart style={styles.iconStyle.headerIconsStyle} />
+                    <span style={{ marginLeft: "5px" }}>{cartCount}</span>
+                  </Box>
+                </Link>
+                <Link href="/online/user-profile">
+                  <Box
+                    as="button"
+                    sx={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      padding: "8px",
+                      borderRadius: "md",
+                      transition: "background-color 0.2s",
+                      _hover: {
+                        backgroundColor: "gray.200",
+                      },
+                    }}
+                  >
+                    <HiOutlineUserCircle
+                      style={styles.iconStyle.headerIconsStyle}
+                    />
+                  </Box>
+                </Link>
               </Flex>
 
               <Drawer placement="left" onClose={onClose} isOpen={isOpen}>
@@ -256,56 +249,56 @@ const ResponsiveHeader = () => {
                       <Link
                         onClick={() => {
                           onClose();
-                          router.push("/online");
                         }}
+                        href="/online"
                       >
                         HOME
                       </Link>
                       <Link
                         onClick={() => {
                           onClose();
-                          router.push("/online/shop");
                         }}
+                        href="/online/shop"
                       >
                         PRODUCTS (ONLINE)
                       </Link>
                       <Link
                         onClick={() => {
                           onClose();
-                          router.push("/online/shop");
                         }}
+                        href="/online/shop"
                       >
                         PRODUCTS (ON REQUEST)
                       </Link>
                       <Link
                         onClick={() => {
                           onClose();
-                          router.push("/online/about-us");
                         }}
+                        href="/online/about-us"
                       >
                         ABOUT US
                       </Link>
                       <Link
                         onClick={() => {
                           onClose();
-                          router.push("/online/contact-us");
                         }}
+                        href="/online/contact-us"
                       >
                         CONTACT US
                       </Link>
                       <Link
                         onClick={() => {
                           onClose();
-                          router.push("/online/user-profile");
                         }}
+                        href="/online/user-profile"
                       >
                         MY ACCOUNT
                       </Link>
                       <Link
                         onClick={() => {
                           onClose();
-                          router.push("/online/cart");
                         }}
+                        href="/online/cart"
                       >
                         CART
                       </Link>

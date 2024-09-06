@@ -11,7 +11,7 @@ import { BsInboxes } from "react-icons/bs";
 import styles from "@/styles/styles";
 import { useUserContext } from "@/contexts/UserContext";
 import { enqueueSnackbar } from "notistack";
-
+import Link from "next/link";
 // Styled components
 const CardWrapper = styled(Box)`
   display: flex;
@@ -117,11 +117,12 @@ const ProductCard = ({ imageUrl, title, description, price }) => {
 
   return (
     <CardWrapper>
+        <Link href="/online/product-details">
       <Box
         display="flex"
         justifyContent="center"
         width={!isLargerThan576 && "100%"}
-        onClick={handleClick}
+        // onClick={handleClick}
       >
         <StyledImage src='/assets/images/product/product1.png' alt={title} />
       </Box>
@@ -180,6 +181,7 @@ const ProductCard = ({ imageUrl, title, description, price }) => {
           </DynamicButton>
         </Box>
       </DescriptionContainer>
+      </Link>
     </CardWrapper>
   );
 };

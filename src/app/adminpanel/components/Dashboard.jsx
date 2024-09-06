@@ -1,7 +1,8 @@
 import React,{useState} from "react";
 import styled from "styled-components";
 import { Draggable, Droppable } from "react-beautiful-dnd";
-
+import { v4 as uuidv4 } from "uuid";
+// 
 const DashboardContainer = styled.div`
   width: 100%;
   height: 100vh;
@@ -17,8 +18,6 @@ const ComponentWrapper = styled.div`
   padding: 3px;
   cursor: pointer;
   border: ${({ isSelected }) => (isSelected ? "2px solid #000000" : "none")};
-  /* Apply draggable style directly */
-  ${({ style }) => style && { ...style }};
 `;
 
 const Dashboard = ({
@@ -30,8 +29,8 @@ const Dashboard = ({
 }) => {
 
   const [idd,setIdd]=useState(null)
+  const uuid=uuidv4()
   const renderComponents = (components) => {
-    console.log(components, "components..........");
     return components?.map((selectedComp, index) => {
       const selectedProperties = componentProperty[selectedComp?.Id] || [];
       setIdd(selectedComp?.Id)
@@ -62,20 +61,11 @@ const Dashboard = ({
               {React.createElement(selectedComp.component, {
                 ...selectedComp.props,
               })}
-              {/* {selectedComp.children && selectedComp.children.length > 0 && 
+              {selectedComp.children && selectedComp.children.length > 0 && 
           
               renderComponents(selectedComp.children)
-              } */}
-               {selectedComp.children && selectedComp.children.length > 0 && (
-                <Droppable droppableId={selectedComp?.Id}>
-                  {(provided) => (
-                    <div ref={provided.innerRef} {...provided.droppableProps}>
-                      {renderComponents(selectedComp.children)}
-                      {provided.placeholder}
-                    </div>
-                  )}
-                </Droppable>
-              )}
+              }
+          
             </ComponentWrapper>
           )}
         </Draggable>
@@ -84,10 +74,10 @@ const Dashboard = ({
   };
 
   return (
-    <Droppable droppableId={idd} >
+    <Droppable droppableId={idd??"dropabble"} >
       {(provided) => (
         <div ref={provided.innerRef} {...provided.droppableProps}>
-          <DashboardContainer onClick={() => setSelectDashComponent(null)}>
+          <DashboardContainer onClick={() => setSelectDashComponent(`dashboard-${uuid}`)}>
             {renderComponents(selectedComponent)}
           </DashboardContainer>
           {provided.placeholder}
@@ -98,3 +88,4 @@ const Dashboard = ({
 };
 
 export default Dashboard;
+

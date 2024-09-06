@@ -86,7 +86,7 @@ const ProductDetailsImage = () => {
                 onMouseLeave={handleMouseLeave}
             >
                 <Image
-                    src="/assets/images/product/product1.png"
+                    src={`https://skymat.cloudtb.online/FactsERP_ProductImages/600ml_sousage_gun.png`}
                     alt="Product Details"
                     width={500}
                     height={500}

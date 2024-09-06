@@ -10,7 +10,7 @@ import { useUserContext } from '@/contexts/UserContext';
 import axios from "axios";
 import { useSnackbar } from "notistack";
 import { useRouter } from "next/navigation";
-
+import Link from "next/link";
 // Styled components
 const OverviewContainer = styled(Box)`
   width: 100%;
@@ -133,17 +133,24 @@ const CartOverview = ({ refreshPage }) => {
       </SummarySection>
 
       <ButtonContainer>
+      
         <StyledButton
         //  onClick={checkoutCart}
-        onClick={()=>router.push("/online/checkout")}//routed to checkout page
          >
+            <Link href="/online/checkout">
           Checkout Cart
+          </Link>
           <MdShoppingCartCheckout style={{ fontSize: "20px" }} />
         </StyledButton>
-        <StyledButton1 onClick={() => router.push('/online/shop')}>
+      
+       
+        <StyledButton1>
+        <Link href='/online/shop'>
           Continue Shopping
+          </Link>
           <VscDebugContinueSmall style={{ fontSize: "20px" }} />
         </StyledButton1>
+        
       </ButtonContainer>
     </OverviewContainer>
   );

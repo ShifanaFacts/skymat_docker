@@ -7,6 +7,8 @@ import { Button } from "@chakra-ui/react";
 import { useRouter } from "next/navigation";
 import { format } from "date-fns";
 import { TbListDetails } from "react-icons/tb";
+import Link from "next/link";
+
 
 const StyledImage = styled.img`
   width: 30px;
@@ -108,6 +110,7 @@ const OrdersCard = ({ order }) => {
                     </p>
                 </styles.styledElements.FlexContainer>
             </styles.styledElements.FlexContainer>
+            <Link href={`/online/order-details/${order?.SAL_DOCNO}`}>
             <Button
                 style={{
                     width: !isLargerThan576 && "100%",
@@ -119,11 +122,13 @@ const OrdersCard = ({ order }) => {
                     gap: "5px",
                     // flexDirection:"column",
                 }}
-                onClick={() => router.push(`/online/order-details/${order?.SAL_DOCNO}`)}
+                // onClick={() => router.push(``)}
             >
+               
                 <TbListDetails style={{ fontSize: "28px" }} />
                 <span style={{ fontSize: "12px", fontWeight: "400" }}>Details</span>
             </Button>
+            </Link>
         </styles.styledElements.FlexContainer>
     );
 };

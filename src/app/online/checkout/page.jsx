@@ -7,6 +7,7 @@ import CardOverViewCheckout from "@/sections/CardOverViewCheckout";
 import CartItemsCheckout from "@/sections/CartItemsCheckout";
 import CheckoutAddress from "@/sections/CheckoutAddress";
 import CheckoutPaymentTypes from "@/sections/CheckoutPaymentTypes";
+import OrderPlaced from "@/sections/OrderPlaced";
 import CartTop from "@/components/common/CartTop";
 import axios from "axios";
 import { useCartContext } from "@/contexts/CartContext";
@@ -17,7 +18,7 @@ const CheckoutCard = styled(Box)`
   display: flex;
   flex-direction: column;
   gap: 10px;
-  flex:1;
+  flex: 1;
 `;
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
@@ -27,7 +28,11 @@ const Checkout = () => {
   const [productsList, setProductsList] = useState([]);
   const [loading, setLoading] = useState(true);
   const [triggerRefresh, setTriggerRefresh] = useState(0);
-  const [paymentMethod, setPaymentMethod] = useState(null);//payment method is choosed or not
+  const [orderPlacedStatus, setOrderPlacedStatus] = useState(false);
+  const [orderPlacedDetails, setOrderPlacedDetails] = useState([]);
+  const [theOrderedProductList, setTheOrderedProductList] = useState([]);
+  const [theOrderedAddressList, setTheOrderedAddressList] = useState([]);
+  const [paymentMethod, setPaymentMethod] = useState(null); //payment method is choosed or not
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   // context
   const { cartCount, updateCartCount } = useCartContext();
@@ -42,7 +47,7 @@ const Checkout = () => {
   const refreshPage = () => {
     setTriggerRefresh((prev) => prev + 1);
   };
-
+  // product details
   const getCartDetails = async () => {
     setLoading(true);
     if (userId) {
@@ -74,43 +79,57 @@ const Checkout = () => {
       setLoading(false);
     }
   };
+  //
+  useEffect(() => {
+    const theCheckoutItem = orderPlacedDetails?.data?.[0]?.data?.checkoutcart;
+    setTheOrderedProductList(theCheckoutItem?.Table1);
+    setTheOrderedAddressList(theCheckoutItem?.Table2[0]);
+  }, [orderPlacedStatus]);
 
   return (
     <>
       {loading && <LoadingSpinner />}
-      <styles.styledElements.FlexContainer
-        p={isLargerThan576 ? styles.paddings.large : styles.paddings.small}
-        fldir="column"
-        bgc={styles.colors.white[200]}
-      >
-        {/* <CartTop/> */}
+      {orderPlacedStatus ? (
+        <OrderPlaced
+          theOrderedProductList={theOrderedProductList}
+          theOrderedAddressList={theOrderedAddressList}
+        />
+      ) : (
         <styles.styledElements.FlexContainer
-          jc="space-between"
-          fldir={isLargerThan576 ? "row" : "column"}
-          gap="20px"
-          p={isLargerThan576 && "2rem 6rem" }
-          shadow={styles.shadows.primary}
+          p={isLargerThan576 ? styles.paddings.large : styles.paddings.small}
+          fldir="column"
+          bgc={styles.colors.white[200]}
         >
-          <CheckoutCard >
+          {/* <CartTop/> */}
+          <styles.styledElements.FlexContainer
+            jc="space-between"
+            fldir={isLargerThan576 ? "row" : "column"}
+            gap="20px"
+            p={isLargerThan576 && "2rem 6rem"}
+            shadow={styles.shadows.primary}
+          >
+            <CheckoutCard>
+              <CheckoutAddress refreshPage={refreshPage} />
 
-            <CheckoutAddress
+              <CartItemsCheckout
+                refreshPage={refreshPage}
+                productsList={productsList}
+              />
+              <CheckoutPaymentTypes
+                refreshPage={refreshPage}
+                setPaymentMethod={setPaymentMethod}
+                paymentMethod={paymentMethod}
+              />
+            </CheckoutCard>
+            <CardOverViewCheckout
               refreshPage={refreshPage}
-            />
-
-            <CartItemsCheckout
-              refreshPage={refreshPage}
-              productsList={productsList}
-            />
-            <CheckoutPaymentTypes
-              refreshPage={refreshPage}
-              setPaymentMethod={setPaymentMethod}
-              
               paymentMethod={paymentMethod}
+              setOrderPlacedStatus={setOrderPlacedStatus}
+              setOrderPlacedDetails={setOrderPlacedDetails}
             />
-          </CheckoutCard>
-          <CardOverViewCheckout refreshPage={refreshPage} paymentMethod={paymentMethod}/>
+          </styles.styledElements.FlexContainer>
         </styles.styledElements.FlexContainer>
-      </styles.styledElements.FlexContainer>
+      )}
     </>
   );
 };

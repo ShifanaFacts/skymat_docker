@@ -121,7 +121,7 @@ const ProductCard = ({ product }) => {
       <Image
         // src={product.image}
         
-        src="/assets/images/product/product2.jpg"
+        src={`https://skymat.cloudtb.online/FactsERP_ProductImages/600ml_sousage_gun.png`}
         alt={product?.STKMST_DESC}
         borderRadius="md"
         objectFit="cover"
