@@ -124,54 +124,7 @@ const onDragEnd = (result) => {
   setSelectedComponent(updatedComponents);
 };
 
-// const onDragEnd = (result) => {
-//   const { source, destination } = result;
-// console.log(result,"")
-   // If there's no destination, return early
-//   if (!destination) return;
 
-  // Helper function to reorder components within a list
-//  const reorder = (list, startIndex, endIndex) => {
-//     const result = Array.from(list);
-//     const [removed] = result.splice(startIndex, 1);
-//     result.splice(endIndex, 0, removed);
-//     return result;
-//   };
-
-   // Helper function to find and update the component with a specific ID
-//   const updateComponentChildren = (components, id, sourceIndex, destinationIndex) => {
-//     return components.map(comp => {
-//       if (comp.Id === id) {
-//         return {
-//           ...comp,
-//           children: reorder(comp.children, sourceIndex, destinationIndex)
-//         };
-//       }
-
-      // Recursively search for the component in children
-//       if (comp.children) {
-//         return {
-//           ...comp,
-//           children: updateComponentChildren(comp.children, id, sourceIndex, destinationIndex)
-//         };
-//       }
-
-//       return comp;
-//     });
-//   };
-
-//   const { droppableId: sourceId, index: sourceIndex } = source;
-//   const { droppableId: destinationId, index: destinationIndex } = destination;
-
-  // Handle drag-and-drop within the same droppableId (e.g., swapping children within a selected component)
-//   if (sourceId === destinationId) {
-//     setSelectedComponent(prevComponents => {
-//       return updateComponentChildren(prevComponents, sourceId, sourceIndex, destinationIndex);
-//     });
-//   } else {
-//     console.log("Dragging between different components is not supported.");
-//   }
-// };
 
 
 
@@ -185,7 +138,7 @@ const onDragEnd = (result) => {
       </SidebarWrapper>
       <ContentWrapper>
       <DragDropContext onDragEnd={onDragEnd}>
-          <Droppable droppableId="dashboard"  >
+          <Droppable droppableId="droppable"  >
             {(provided) => (
               <div
                 ref={provided.innerRef}

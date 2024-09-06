@@ -84,7 +84,7 @@ const Dashboard = ({
   };
 
   return (
-    <Droppable droppableId="dashboard" >
+    <Droppable droppableId={idd} >
       {(provided) => (
         <div ref={provided.innerRef} {...provided.droppableProps}>
           <DashboardContainer onClick={() => setSelectDashComponent(null)}>
