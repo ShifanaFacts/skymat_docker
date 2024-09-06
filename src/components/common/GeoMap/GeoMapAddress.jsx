@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { useJsApiLoader, Loader } from "@react-google-maps/api";
 import { CiSearch } from "react-icons/ci";
 import { IoCloseOutline } from "react-icons/io5";
-
 import styled from "styled-components";
+
 const PlaceSelection = styled.div`
   position: relative;
   z-index: 1000; /* Adjust as needed */
