@@ -12,12 +12,12 @@ import axios from "axios";
 import { useCartContext } from "@/contexts/CartContext";
 import LoadingSpinner from "@/components/animated/Spinner";
 import { useUserContext } from "@/contexts/UserContext";
-
 //styledComponent
-const CheckoutAddressCard = styled(Box)`
+const CheckoutCard = styled(Box)`
   display: flex;
   flex-direction: column;
   gap: 10px;
+  flex:1;
 `;
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
@@ -88,14 +88,15 @@ const Checkout = () => {
           jc="space-between"
           fldir={isLargerThan576 ? "row" : "column"}
           gap="20px"
-          p={isLargerThan576 && "2rem 12rem" }
+          p={isLargerThan576 && "2rem 6rem" }
           shadow={styles.shadows.primary}
         >
-          <CheckoutAddressCard style={{flex:1}}>
+          <CheckoutCard >
+
             <CheckoutAddress
               refreshPage={refreshPage}
-            //   productsList={productsList}
             />
+
             <CartItemsCheckout
               refreshPage={refreshPage}
               productsList={productsList}
@@ -106,7 +107,7 @@ const Checkout = () => {
               
               paymentMethod={paymentMethod}
             />
-          </CheckoutAddressCard>
+          </CheckoutCard>
           <CardOverViewCheckout refreshPage={refreshPage} paymentMethod={paymentMethod}/>
         </styles.styledElements.FlexContainer>
       </styles.styledElements.FlexContainer>

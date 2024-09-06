@@ -1,0 +1,157 @@
+"use client";
+import styles from "@/styles/styles";
+import {
+  Modal,
+  ModalOverlay,
+  ModalContent,
+  ModalCloseButton,
+  ModalBody,
+  FormControl,
+  FormLabel,
+  Input,
+  Stack,
+  Button,
+  useToast,
+} from "@chakra-ui/react";
+import { BiHide } from "react-icons/bi";
+import { useState } from "react";
+import { useUserContext } from "@/contexts/UserContext";
+import { FieldAlreadyExistsError } from "pdf-lib";
+
+// Hardcoded credentials
+const USERNAME = "admin@gmail.com";
+const PASSWORD = "123";
+
+
+
+const AdminPanelAuthPopup = ({ isLoginOpen, onCloseLogin }) => {
+  const toast = useToast();
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState(null);
+
+  // context
+  const { setUserId, setIsLoggedIn, setExpiry } = useUserContext();
+
+  const handleLoginClick = (e) => {
+
+    if (username === USERNAME && password === PASSWORD) {
+      const theToken = "testtoken"; 
+      const expiry = "2024-12-31"; 
+      const adminId = "adminId"; 
+      setUserId(adminId);
+      setIsLoggedIn(true);
+      setExpiry(expiry);
+      localStorage.setItem("ad_token", theToken);
+      localStorage.setItem("lgd_ad", adminId);
+      toast({
+        title: "Login Successful.",
+        description: "You've successfully logged in.",
+        status: "success",
+        duration: 5000,
+        isClosable: true,
+      });
+      onCloseLogin();
+    } else {
+      setError("Invalid username or password.");
+      toast({
+        title: "Login Failed.",
+        description: "Invalid username or password.",
+        status: "error",
+        duration: 5000,
+        isClosable: true,
+      });
+    }
+  };
+
+  return (
+    <>
+      {/* Login Modal */}
+      <Modal
+        isOpen={isLoginOpen}
+        onClose={onCloseLogin}
+      >
+        <ModalOverlay
+          bg="none"
+          backdropFilter="auto"
+          backdropInvert="80%"
+          backdropBlur="2px"
+        />
+        <ModalContent>
+          <ModalCloseButton />
+          <ModalBody spacing={4}>
+            <Stack spacing={4} marginTop={5}>
+              <FormControl id="email">
+                <FormLabel style={styles.textStyles.paragraphStyles}>
+                  Email
+                </FormLabel>
+                <styles.styledElements.FlexContainer
+                  ai="center"
+                  p={styles.paddings.small}
+                  br={styles.radius.small}
+                  style={{
+                    border: `1px solid ${styles.colors.black[200]}`,
+                  }}
+                >
+                  <Input
+                    variant="Input"
+                    border="none"
+                    outline="none"
+                    p={0}
+                    type="email"
+                    placeholder="username@gmail.com"
+                    onChange={(e) => setUsername(e.target.value)}
+                  />
+                </styles.styledElements.FlexContainer>
+              </FormControl>
+              <FormControl id="password">
+                <FormLabel style={styles.textStyles.paragraphStyles}>
+                  Password
+                </FormLabel>
+                <styles.styledElements.FlexContainer
+                  ai="center"
+                  p={styles.paddings.small}
+                  br={styles.radius.small}
+                  style={{
+                    border: `1px solid ${styles.colors.black[200]}`,
+                  }}
+                >
+                  <Input
+                    variant="Input"
+                    border="none"
+                    outline="none"
+                    p={0}
+                    type="password"
+                    placeholder="**********"
+                    onChange={(e) => setPassword(e.target.value)}
+                  />
+                  <BiHide />
+                </styles.styledElements.FlexContainer>
+              </FormControl>
+              {error && (
+                <p
+                  style={{
+                    ...styles.textStyles.paragraphStyles,
+                    color: styles.colors.red[600],
+                  }}
+                >
+                  {error}
+                </p>
+              )}
+              <Button
+                style={styles.textStyles.gradientButtonStyle}
+                onClick={handleLoginClick}
+                marginTop={5}
+                mb={5}
+              >
+                Login
+              </Button>
+            </Stack>
+          </ModalBody>
+        </ModalContent>
+      </Modal>
+    </>
+  );
+};
+
+export default AdminPanelAuthPopup;

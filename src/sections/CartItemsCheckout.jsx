@@ -9,7 +9,7 @@ const CartItemsCheckout = ({ productsList, refreshPage, title = "Your Order", w 
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   // context 
   const { cartCount, updateCartCount } = useCartContext();
-
+console.log(productsList,"productsList")
   return (
     <styles.styledElements.FlexContainer
      fldir="column"

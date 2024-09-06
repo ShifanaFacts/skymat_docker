@@ -76,7 +76,6 @@ const DeliveryAddressModal = ({
 }) => {
   // constants
 
-  console.log(customerAddressList, "customerAddressList");
   const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
   const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
