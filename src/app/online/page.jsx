@@ -1,4 +1,5 @@
 "use client";
+import { useEffect } from "react";
 import GradientCard from "@/components/common/NewProductsCard";
 import AboutSection from "@/sections/HomeAbout";
 import Head from "next/head";
@@ -8,6 +9,7 @@ import TestimonialSection from "@/sections/TestimonialSection";
 import BlogsSection from "@/sections/BlogsSection";
 import SectionHeadings from "@/components/common/SectionHeadings";
 import { useMediaQuery } from "@chakra-ui/react";
+import { useCartContext } from "@/contexts/CartContext";
 
 // Map titles to actual components
 const componentMap = {
@@ -40,8 +42,8 @@ const componentsArray = [
     id: "4",
     props: {
       title: "Section heading",
-      showBBs: true,
-      showBT: true,
+      // showBBs: true,
+      // showBT: true,
       secondTitle: null,
       jc: "START",
     },
@@ -57,7 +59,7 @@ const componentsArray = [
     props: {
       title: "POPULAR PRODUCTS",
       showBBs: false,
-      showBT: true,
+      // showBT: true,
       secondTitle: null,
       jc: "start",
     },
@@ -72,8 +74,8 @@ const componentsArray = [
     id: "8",
     props: {
       title: "DISCOUNTED",
-      showBBs: true,
-      showBT: true,
+      // showBBs: true,
+      // showBT: true,
       secondTitle: null,
       jc: "start",
     },
@@ -88,8 +90,8 @@ const componentsArray = [
     id: "10",
     props: {
       title: "BLOGS",
-      showBBs: true,
-      showBT: true,
+      // showBBs: true,
+      // showBT: true,
       secondTitle: null,
       jc: "start",
     },
@@ -105,7 +107,7 @@ const componentsArray = [
     props: {
       title: "HAPPY CLIENTS",
       showBBs: false,
-      showBT: true,
+      // showBT: true,
       secondTitle: null,
       jc: "start",
     },
@@ -133,6 +135,7 @@ export default function Home() {
 
     return Component ? <Component key={i} {...props} /> : null;
   };
+  // 
 
   return (
     <>

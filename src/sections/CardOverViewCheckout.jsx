@@ -196,9 +196,9 @@ const CardOverViewCheckout = ({
   };
 
   return (
-    <CheckoutOverViewContainer>
+    <div className="flex flex-col w-full max-w-[400] sm:w-full">
       <h2 style={styles.textStyles.subHeadingStyles}>Order Summary</h2>
-      <OverviewContainer>
+      <div className="relative  bg-white transition-transform duration-200 ease-in-out shadow-lg hover:shadow-md p-4 rounded-sm">
         <SummarySection>
           <Text fontSize="md" fontWeight="bold" mb={2}>
             Order Details
@@ -220,7 +220,7 @@ const CardOverViewCheckout = ({
             <Text fontSize="sm">AED {cartSubTotal}</Text>
           </Box>
         </SummarySection>
-      </OverviewContainer>
+      </div>
 
       <ButtonContainer mt={isLargerThan576 ? "10px" : "4px"}>
         {paymentMethod ? (
@@ -239,7 +239,7 @@ const CardOverViewCheckout = ({
           <VscDebugReverseContinue style={{ fontSize: "20px" }} />
         </StyledButton1>
       </ButtonContainer>
-    </CheckoutOverViewContainer>
+    </div>
   );
 };
 

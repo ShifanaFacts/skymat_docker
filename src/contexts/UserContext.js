@@ -4,9 +4,9 @@ import { createContext, useContext, useEffect, useState } from "react";
 const UserContext = createContext();
 
 export const UserProvider = ({ children }) => {
-    const [userId, setUserId] = useState("");
+    const [userId, setUserId] = useState(false);
     const [isLoggedIn, setIsLoggedIn] = useState(false);
-    const [expiry, setExpiry] = useState("");
+    const [expiry, setExpiry] = useState(null);
 
     useEffect(() => {
         const token = localStorage.getItem("token");

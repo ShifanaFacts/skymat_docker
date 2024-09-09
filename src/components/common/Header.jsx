@@ -26,7 +26,7 @@ import { useMediaQuery } from "@chakra-ui/react";
 import HeaderDrop from "@/components/common/HeaderDrop";
 import { useCartContext } from "@/contexts/CartContext";
 import Link from "next/link";
-
+import axios from "axios";
 import { CiFilter } from "react-icons/ci";
 import { FiPackage } from "react-icons/fi";
 import { useFilterContext } from "@/contexts/FilterContext";
@@ -38,7 +38,8 @@ import {
   RangeSliderThumb,
 } from "@chakra-ui/react";
 import { Checkbox, CheckboxGroup } from "@chakra-ui/react";
-
+import { useUserContext } from "@/contexts/UserContext";
+//
 const iconStyle = {
   display: "flex",
   alignItems: "center",
@@ -93,9 +94,13 @@ const ResponsiveHeader = () => {
     onOpen: onRightOpen,
     onClose: onRightClose,
   } = useDisclosure();
+  // constants
+  const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
+  const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
   const isDesktop = useBreakpointValue({ base: false, md: true });
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+
   const [selectedFilters, setSelectedFilters] = useState([
     {
       price: [0, 100],
@@ -113,6 +118,7 @@ const ResponsiveHeader = () => {
 
   // context
   const { cartCount, updateCartCount } = useCartContext();
+  const { isLoggedIn, userId } = useUserContext();
 
   // context
   const { productFilter, updateFilter } = useFilterContext();
@@ -254,7 +260,49 @@ const ResponsiveHeader = () => {
       packing: "Canister",
     },
   ];
+  //
 
+  const getCartDetails = async () => {
+    if (userId) {
+      try {
+        const productsList = await axios.post(
+          feAPI_opensection,
+          {
+            containerId: ["GetCartDetails"],
+            customerID: userId,
+          },
+          {
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
+        );
+
+        if (productsList?.data?.[0]?.data?.cartItems) {
+          const productsData = productsList?.data?.[0]?.data?.cartItems;
+          updateCartCount(productsData?.length ?? 0);
+        }
+      } catch (err) {
+        console.error("Error fetching products list: ", err);
+      }
+    }
+  };
+  useEffect(() => {
+    if (userId) {
+      getCartDetails();
+    } else {
+      console.error("login to view your cart count");
+    }
+  }, [userId]);
+  //
+  const headerArray = [
+    { id: 1, header: "HOME", link: "/online" },
+    { id: 2, header: "PRODUCTS (ONLINE)", link: "/online/shop" },
+    { id: 3, header: "PRODUCTS (ON REQUEST)", link: "/online/shop" },
+    { id: 4, header: "OUR BRANDS", link: "/online/our-brands" },
+    { id: 5, header: "ABOUT US", link: "/online/about-us" },
+    { id: 6, header: "CONTACT US", link: "/online/contact-us" },
+  ];
   return (
     <>
       {/* {showDropDown && <HeaderDrop />} */}
@@ -276,78 +324,25 @@ const ResponsiveHeader = () => {
                 />
               </styles.styledElements.FlexContainer>
               <Flex align="center" gap={14}>
-                <Link
-                  style={iconStyle}
-                  href="/online"
-                  _hover={{
-                    textDecoration: "none",
-                    color: "teal.300",
-                    cursor: "pointer",
-                  }}
-                >
-                  HOME
-                  {/* <RiArrowDropDownLine /> */}
-                </Link>
-                <Link
-                  style={iconStyle}
-                  href="/online/shop"
-                  _hover={{
-                    textDecoration: "none",
-                    color: "teal.300",
-                    cursor: "pointer",
-                  }}
-                >
-                  PRODUCTS (ONLINE)
-                  {/* <RiArrowDropDownLine /> */}
-                </Link>
-                <Link
-                  style={iconStyle}
-                  _hover={{
-                    textDecoration: "none",
-                    color: "teal.300",
-                    cursor: "pointer",
-                  }}
-                  href="/online/shop"
-                >
-                  PRODUCTS (ON REQUEST)
-                  {/* <RiArrowDropDownLine /> */}
-                </Link>
-                <Link
-                  style={iconStyle}
-                  _hover={{
-                    textDecoration: "none",
-                    color: "teal.300",
-                    cursor: "pointer",
-                  }}
-                  href="/online/our-brands"
-                >
-                  OUR BRANDS
-                  {/* <RiArrowDropDownLine /> */}
-                </Link>
-                <Link
-                  style={iconStyle}
-                  _hover={{
-                    textDecoration: "none",
-                    color: "teal.300",
-                    cursor: "pointer",
-                  }}
-                  href="/online/about-us"
-                >
-                  ABOUT US
-                  {/* <RiArrowDropDownLine /> */}
-                </Link>
-                <Link
-                  style={iconStyle}
-                  href="/online/contact-us"
-                  _hover={{
-                    textDecoration: "none",
-                    color: "teal.300",
-                    cursor: "pointer",
-                  }}
-                >
-                  CONTACT US
-                  {/* <RiArrowDropDownLine /> */}
-                </Link>
+                {headerArray.map((item) => (
+                  <Link
+                    key={item.id}
+                    style={iconStyle}
+                    href={item.link}
+                    _hover={{
+                      textDecoration: "none",
+                      color: "rgb(56,161,219)", 
+                      background: "linear-gradient(90deg, rgba(56,161,219,1) 0%, rgba(91,70,150,1) 100%)", 
+                      backgroundClip: "text", 
+                      cursor: "pointer",
+                      Font:700
+                    }}
+                  >
+                    <div className="hover:color-[gray.200]"> </div>
+                    {item.header}
+                  
+                  </Link>
+                ))}
               </Flex>
               <Flex align="center" gap={2}>
                 <Link href="/online/cart">
@@ -401,7 +396,7 @@ const ResponsiveHeader = () => {
                 colorScheme="teal"
               />
 
-              <Flex align="center" gap={2} >
+              <Flex align="center" gap={2}>
                 <Box
                   as="button"
                   onClick={onRightOpen}
@@ -420,43 +415,43 @@ const ResponsiveHeader = () => {
                   <MdFilterListAlt style={styles.iconStyle.headerIconsStyle} />
                 </Box>
                 <Link href="/online/cart">
-                <Box
-                  as="button"
-                  sx={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    padding: "8px",
-                    borderRadius: "md",
-                    transition: "background-color 0.2s",
-                    _hover: {
-                      backgroundColor: "gray.200",
-                    },
-                  }}
-                >
-                  <IoMdCart style={styles.iconStyle.headerIconsStyle} />
-                  <span style={{ marginLeft: "5px" }}>{cartCount}</span>
-                </Box>
+                  <Box
+                    as="button"
+                    sx={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      padding: "8px",
+                      borderRadius: "md",
+                      transition: "background-color 0.2s",
+                      _hover: {
+                        backgroundColor: "gray.200",
+                      },
+                    }}
+                  >
+                    <IoMdCart style={styles.iconStyle.headerIconsStyle} />
+                    <span style={{ marginLeft: "5px" }}>{cartCount}</span>
+                  </Box>
                 </Link>
                 <Link href="/online/user-profile">
-                <Box
-                  as="button"
-                  sx={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    padding: "8px",
-                    borderRadius: "md",
-                    transition: "background-color 0.2s",
-                    _hover: {
-                      backgroundColor: "gray.200",
-                    },
-                  }}
-                >
-                  <HiOutlineUserCircle
-                    style={styles.iconStyle.headerIconsStyle}
-                  />
-                </Box>
+                  <Box
+                    as="button"
+                    sx={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      padding: "8px",
+                      borderRadius: "md",
+                      transition: "background-color 0.2s",
+                      _hover: {
+                        backgroundColor: "gray.200",
+                      },
+                    }}
+                  >
+                    <HiOutlineUserCircle
+                      style={styles.iconStyle.headerIconsStyle}
+                    />
+                  </Box>
                 </Link>
               </Flex>
 
@@ -482,7 +477,6 @@ const ResponsiveHeader = () => {
                       <Link
                         onClick={() => {
                           onLeftClose();
-                        
                         }}
                         href="/online/shop"
                       >
@@ -491,7 +485,6 @@ const ResponsiveHeader = () => {
                       <Link
                         onClick={() => {
                           onLeftClose();
-                        
                         }}
                         href="/online/shop"
                       >
@@ -500,7 +493,6 @@ const ResponsiveHeader = () => {
                       <Link
                         onClick={() => {
                           onLeftClose();
-                         
                         }}
                         href="/online/about-us"
                       >
@@ -509,7 +501,6 @@ const ResponsiveHeader = () => {
                       <Link
                         onClick={() => {
                           onLeftClose();
-                          
                         }}
                         href="/online/contact-us"
                       >
@@ -518,7 +509,6 @@ const ResponsiveHeader = () => {
                       <Link
                         onClick={() => {
                           onLeftClose();
-                        
                         }}
                         href="/online/user-profile"
                       >
@@ -527,7 +517,6 @@ const ResponsiveHeader = () => {
                       <Link
                         onClick={() => {
                           onLeftClose();
-                        
                         }}
                         href="/online/cart"
                       >

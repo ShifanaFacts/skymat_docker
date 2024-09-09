@@ -7,7 +7,7 @@ import HorizonatlScrollables from "@/components/common/HorizonatlScrollables";
 const HomeCarousel = () => {
   return (
     <div style={{ position: "relative" }}>
-    <HorizonatlScrollables />
+    {/* <HorizonatlScrollables /> */}
       <Carousel
         autoPlay={true}
         axis="vertical"
@@ -20,7 +20,7 @@ const HomeCarousel = () => {
         <div>
           <img src="/assets/images/banner/banner2.jpg" alt="" />
         </div>
-        <div>
+        <div> 
           <img src="/assets/images/banner/banner3.jpg"  alt=""/>
         </div>
       </Carousel>

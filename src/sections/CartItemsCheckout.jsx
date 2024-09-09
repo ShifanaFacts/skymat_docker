@@ -5,17 +5,17 @@ import CheckoutProductCart from "@/components/common/CheckoutProductCart";
 import { useMediaQuery } from "@chakra-ui/react";
 import { useCartContext } from '@/contexts/CartContext';
 
-const CartItemsCheckout = ({ productsList, refreshPage, title = "Your Order", w = "80%",showRemoveButton }) => {
+const CartItemsCheckout = ({ productsList, refreshPage, title = "Your Order", w = "80%",showRemoveButton,cartCountType }) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   // context 
   const { cartCount, updateCartCount } = useCartContext();
-console.log(productsList,"productsList")
+
   return (
     <styles.styledElements.FlexContainer
      fldir="column"
     >
         
-      <h2 style={styles.textStyles.subHeadingStyles}>{title} ({cartCount})</h2>
+      <h2 style={styles.textStyles.subHeadingStyles}>{title} ({cartCountType??cartCount})</h2>
 
       {/* Cart item list */}
       <styles.styledElements.FlexContainer fldir="column" gap="20px">

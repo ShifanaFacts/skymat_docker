@@ -11,6 +11,7 @@ import { useCartContext } from "@/contexts/CartContext";
 import { useUserContext } from "@/contexts/UserContext";
 import { CiNoWaitingSign } from "react-icons/ci";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 // styled
 const CardWrapper = styled.div`
   display: flex;
@@ -82,64 +83,14 @@ const CheckoutProductCart = ({
   const { updateCartCount } = useCartContext();
   const { userId } = useUserContext();
 
-  // functions
-  const handleQuantityChange = (e) => {
-    setQuantity(Number(e.target.value));
-  };
 
-  const handleRemoveItem = async (id) => {
-    if (userId) {
-      try {
-        const response = await axios.post(
-          feAPI_opensection,
-          {
-            containerId: ["handleOrders"],
-            customerID: userId,
-            productCode: id,
-            orderQuantity: orderQty,
-            productRate: rate,
-            orderType: "cancel",
-          },
-          {
-            headers: {
-              "Content-Type": "application/json",
-            },
-          }
-        );
-
-        if (response?.data[0]?.data?.orders) {
-          const theData = response?.data[0]?.data?.orders;
-          updateCartCount(theData?.length ?? 0);
-          refreshPage();
-          enqueueSnackbar("Item removed from cart ", {
-            autoHideDuration: 3000,
-            variant: "success",
-            anchorOrigin: { vertical: "bottom", horizontal: "right" },
-          });
-        }
-      } catch (err) {
-        enqueueSnackbar("Something went wrong ", {
-          autoHideDuration: 3000,
-          variant: "error",
-          anchorOrigin: { vertical: "bottom", horizontal: "right" },
-        });
-      }
-    } else {
-      enqueueSnackbar("Please login again to remove item from cart ", {
-        autoHideDuration: 3000,
-        variant: "warning",
-        anchorOrigin: { vertical: "bottom", horizontal: "right" },
-      });
-    }
-  };
 
   return (
-    <CardWrapper
-      onClick={() => router.push(`/online/product-details/${productId}/${description}`)}
-    >
+    <CardWrapper>
       <styles.styledElements.FlexContainer
         width={isLargerThan576 ? "fit-content" : "fit-content"}
       >
+        <Link href={`/online/product-details/${productId}/${description}`}>
         <Image
           src={imageUrl}
           alt={title}
@@ -149,7 +100,7 @@ const CheckoutProductCart = ({
           borderRadius="md"
           mr={{ base: 0, md: 4 }}
           mb={{ base: 4, md: 0 }}
-        />
+        /></Link>
       </styles.styledElements.FlexContainer>
 
       <DescriptionContainer>

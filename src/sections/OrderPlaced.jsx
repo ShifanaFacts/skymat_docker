@@ -1,20 +1,23 @@
 "use client";
 
-import React,{useRef} from "react";
+import React, { useEffect, useRef, useState } from "react";
 import styles from "@/styles/styles";
-import { Button, Image, Text,Divider } from "@chakra-ui/react";
+import { Button, Image, Text, Divider } from "@chakra-ui/react";
 import styled from "styled-components";
 import CartItemsCheckout from "@/sections/CartItemsCheckout";
 import { useMediaQuery } from "@chakra-ui/react";
 import { HiOutlineLocationMarker } from "react-icons/hi";
+import { FaShop } from "react-icons/fa6";
 import { RiArrowRightWideLine } from "react-icons/ri";
+import { useCartContext } from "@/contexts/CartContext";
+import CartOrderedPopup from "@/components/common/CartOrderedPopup";
+import Link from "next/link";
 // styles
 const ButtonContainer = styled.div`
   display: flex;
-  flex-direction: row;
+  flex-direction: ${(props) => props.flxDir || "row"};
   gap: 10px;
 `;
-const ListContainer = styled.div``;
 const OrderButton = styled(Button)`
   padding: 1.5rem 4rem;
   background: ${(props) => (props.type ? "#ffffff" : "#5063ac")};
@@ -31,7 +34,7 @@ const OrderButton = styled(Button)`
 const CardWrapper = styled.div`
   display: flex;
   flex: 1;
-  width:100%;
+  width: 100%;
   flex-direction: column;
   box-shadow: rgba(149, 157, 165, 0.2) 0px 4px 12px;
   padding: 8px;
@@ -60,7 +63,7 @@ const AddressSection = styled.div`
   flex: 10;
   display: flex;
   flex-direction: column;
-  gap:5px;
+  gap: 5px;
 `;
 
 const IconWrapper = styled.div`
@@ -86,16 +89,18 @@ const DescriptionContainer = styled.div`
 //
 function OrderPlaced({ theOrderedProductList, theOrderedAddressList }) {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+
   const btnRef = useRef(null);
+  // context
   //
-  console.log(theOrderedAddressList,"theOrderedAddressList")
+
   return (
     <styles.styledElements.FlexContainer
       style={{
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        padding: "2rem 15rem",
+        padding: isLargerThan576 ? "2rem 15rem" : "5px",
         justifyContent: "center",
         gap: "10px",
       }}
@@ -104,70 +109,132 @@ function OrderPlaced({ theOrderedProductList, theOrderedAddressList }) {
       <Text fontSize="1.5rem" fontWeight={500}>
         Order Placed
       </Text>
-      <ButtonContainer>
-        <OrderButton type="order">View Order Details</OrderButton>
-        <OrderButton>Continue Shopping</OrderButton>
+      <ButtonContainer flxDir={isLargerThan576 ? "row" : "column"}>
+        <Link href="/online/user-profile">
+          {" "}
+          <OrderButton type="order"> View Order Details</OrderButton>
+        </Link>
+        <Link href="/online/shop">
+          {" "}
+          <OrderButton> Continue Shopping </OrderButton>
+        </Link>
       </ButtonContainer>
-      {/* --------product list----------- */}
-      <CartItemsCheckout refreshPage="" productsList={theOrderedProductList} />
-      {/* ----------address list-------- */}
-      <CardWrapper>
-        <FlexRow>
-          <Text fontSize="sm" color="gray.600" fontWeight="600">
-            {theOrderedAddressList?.ACCONDET_DOCTYPE?.includes("@")
-              ? "PickUp Point"
-              : "Delivery Address"}
-          </Text>
-        </FlexRow>
-        <Divider orientation="horizontal" />
-        <DescriptionContainer>
-          <IconWrapper>
-            {theOrderedAddressList?.ACCONDET_DOCTYPE?.includes("@") ? (
-              <FaShop />
-            ) : (
-              <HiOutlineLocationMarker fontSize="1.5em" />
-            )}
-          </IconWrapper>
-          <AddressSection>
-            <Text fontSize="sm" fontWeight="400" color="gray.600">
-              Deliver to
-            </Text>
-            <Divider orientation="horizontal" />
-            <Text fontSize="sm" fontWeight="600" color="black.600">
-              {theOrderedAddressList?.ACCONDET_NAME}
-            </Text>
-            <Text fontSize="sm" color="gray.600">
-              {[
-                theOrderedAddressList?.ACCONDET_ADDRESS?.includes("/")
-                  ? theOrderedAddressList.ACCONDET_ADDRESS.split("/")[0]
-                  : theOrderedAddressList?.ACCONDET_ADDRESS,
-                theOrderedAddressList?.ACCONDET_COUNTRY,
-                theOrderedAddressList?.ACCONDET_STATE,
-                theOrderedAddressList?.ACCONDET_STREET,
-              ]
-                .filter(Boolean)
-                .join(", ")}
-            </Text>
-            <Text
-              fontWeight="600"
-              fontSize={isLargerThan576 ? "14px" : "16px"}
-              mb="2"
-            >
-              {theOrderedAddressList?.ACCONDET_MOBILE ?? ""}
-            </Text>
-          </AddressSection>
-          <IconWrapper>
-            <RiArrowRightWideLine
-              cursor="pointer"
-              onClick={() => {
-                onOpen();
-                setModalView("list");
-              }}
-              ref={btnRef}
-            />
-          </IconWrapper>
-        </DescriptionContainer>
-      </CardWrapper>
+      {theOrderedProductList?.length > 0 && (
+        <>
+          {/* --------product list----------- */}
+          <CartItemsCheckout
+            refreshPage=""
+            productsList={theOrderedProductList}
+            cartCountType={theOrderedProductList?.length}
+          />
+          {/* ----------address list-------- */}
+          {theOrderedAddressList && (
+            <CardWrapper>
+              <FlexRow>
+                <Text fontSize="sm" color="gray.600" fontWeight="600">
+                  {theOrderedAddressList?.ACCONDET_DOCTYPE?.includes("@")
+                    ? "PickUp Point"
+                    : "Delivery Address"}
+                </Text>
+              </FlexRow>
+              <Divider orientation="horizontal" />
+              <DescriptionContainer>
+                <IconWrapper>
+                  {theOrderedAddressList?.ACCONDET_DOCTYPE?.includes("@") ? (
+                    <FaShop />
+                  ) : (
+                    <HiOutlineLocationMarker fontSize="1.5em" />
+                  )}
+                </IconWrapper>
+                <AddressSection>
+                  <Text fontSize="sm" fontWeight="400" color="gray.600">
+                    Deliver to
+                  </Text>
+                  <Divider orientation="horizontal" />
+                  <Text fontSize="sm" fontWeight="600" color="black.600">
+                    {theOrderedAddressList?.ACCONDET_NAME}
+                  </Text>
+                  <Text fontSize="sm" color="gray.600">
+                    {[
+                      theOrderedAddressList?.ACCONDET_ADDRESS?.includes("/")
+                        ? theOrderedAddressList.ACCONDET_ADDRESS.split("/")[0]
+                        : theOrderedAddressList?.ACCONDET_ADDRESS,
+                      theOrderedAddressList?.ACCONDET_COUNTRY,
+                      theOrderedAddressList?.ACCONDET_STATE,
+                      theOrderedAddressList?.ACCONDET_STREET,
+                    ]
+                      .filter(Boolean)
+                      .join(", ")}
+                  </Text>
+                  <Text
+                    fontWeight="600"
+                    fontSize={isLargerThan576 ? "14px" : "16px"}
+                    mb="2"
+                  >
+                    {theOrderedAddressList?.ACCONDET_MOBILE ?? ""}
+                  </Text>
+                </AddressSection>
+              </DescriptionContainer>
+            </CardWrapper>
+          )}
+          {/* --------product list----------- */}
+          <CartItemsCheckout
+            refreshPage=""
+            productsList={theOrderedProductList}
+            cartCountType={theOrderedProductList?.length}
+          />
+          {/* ----------address list-------- */}
+          {theOrderedAddressList && (
+            <CardWrapper>
+              <FlexRow>
+                <Text fontSize="sm" color="gray.600" fontWeight="600">
+                  {theOrderedAddressList?.ACCONDET_DOCTYPE?.includes("@")
+                    ? "PickUp Point"
+                    : "Delivery Address"}
+                </Text>
+              </FlexRow>
+              <Divider orientation="horizontal" />
+              <DescriptionContainer>
+                <IconWrapper>
+                  {theOrderedAddressList?.ACCONDET_DOCTYPE?.includes("@") ? (
+                    <FaShop />
+                  ) : (
+                    <HiOutlineLocationMarker fontSize="1.5em" />
+                  )}
+                </IconWrapper>
+                <AddressSection>
+                  <Text fontSize="sm" fontWeight="400" color="gray.600">
+                    Deliver to
+                  </Text>
+                  <Divider orientation="horizontal" />
+                  <Text fontSize="sm" fontWeight="600" color="black.600">
+                    {theOrderedAddressList?.ACCONDET_NAME}
+                  </Text>
+                  <Text fontSize="sm" color="gray.600">
+                    {[
+                      theOrderedAddressList?.ACCONDET_ADDRESS?.includes("/")
+                        ? theOrderedAddressList.ACCONDET_ADDRESS.split("/")[0]
+                        : theOrderedAddressList?.ACCONDET_ADDRESS,
+                      theOrderedAddressList?.ACCONDET_COUNTRY,
+                      theOrderedAddressList?.ACCONDET_STATE,
+                      theOrderedAddressList?.ACCONDET_STREET,
+                    ]
+                      .filter(Boolean)
+                      .join(", ")}
+                  </Text>
+                  <Text
+                    fontWeight="600"
+                    fontSize={isLargerThan576 ? "14px" : "16px"}
+                    mb="2"
+                  >
+                    {theOrderedAddressList?.ACCONDET_MOBILE ?? ""}
+                  </Text>
+                </AddressSection>
+              </DescriptionContainer>
+            </CardWrapper>
+          )}
+        </>
+      )}
     </styles.styledElements.FlexContainer>
   );
 }

@@ -11,6 +11,7 @@ import { useUserContext } from "@/contexts/UserContext";
 import GlassButton from "@/components/common/GlassButton";
 import { Tooltip } from "@chakra-ui/react";
 import { useMediaQuery } from "@chakra-ui/react";
+import Link from "next/link";
 
 const StyledButton = styled.button`
   color: #fff;
@@ -118,6 +119,8 @@ const ProductCard = ({ product }) => {
       width={isLargerThan576 ? "300px" : "180px"}
       height={isLargerThan576?"480px":"380px"}
     >
+      <Link href={`/online/product-details/${product.STKMST_DOCNO}/${product.STKMST_DESC}`}>
+      
       <Image
         // src={product.image}
         
@@ -128,8 +131,8 @@ const ProductCard = ({ product }) => {
         w="full"
         h="230px"
         style={{ cursor: "pointer" }}
-        onClick={() => router.push(`/online/product-details/${product.STKMST_DOCNO}/${product.STKMST_DESC}`)}
       />
+      </Link>
       <styles.styledElements.FlexContainer
         fldir="column"
         jc="space-between"

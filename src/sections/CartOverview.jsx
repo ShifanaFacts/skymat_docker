@@ -5,8 +5,8 @@ import { MdShoppingCartCheckout } from "react-icons/md";
 import { VscDebugContinueSmall } from "react-icons/vsc";
 import { useMediaQuery, Text, Box, Button } from "@chakra-ui/react";
 import styles from "@/styles/styles";
-import { useCartContext } from '@/contexts/CartContext';
-import { useUserContext } from '@/contexts/UserContext';
+import { useCartContext } from "@/contexts/CartContext";
+import { useUserContext } from "@/contexts/UserContext";
 import axios from "axios";
 import { useSnackbar } from "notistack";
 import { useRouter } from "next/navigation";
@@ -14,7 +14,7 @@ import Link from "next/link";
 // Styled components
 const OverviewContainer = styled(Box)`
   width: 100%;
-  height:fit-content;
+  height: fit-content;
   max-width: 400px;
   padding: ${() => styles.paddings.medium};
   border-radius: ${() => styles.radius.small};
@@ -43,10 +43,11 @@ const SummarySection = styled(Box)`
 const ButtonContainer = styled(Box)`
   display: flex;
   flex-direction: column;
-  gap:20px;
+  gap: 20px;
 `;
 
 const StyledButton = styled.button`
+  width: 100%;
   display: flex;
   gap: 10px;
   justify-content: center;
@@ -75,6 +76,7 @@ const StyledButton = styled.button`
   }
 `;
 const StyledButton1 = styled.button`
+  width: 100%;
   display: flex;
   gap: 10px;
   justify-content: center;
@@ -86,11 +88,19 @@ const StyledButton1 = styled.button`
   border: none;
   padding: 10px 20px;
   transition: background-color 0.5s ease-in-out;
-  background: rgb(34,193,195);
-  background: linear-gradient(90deg, rgba(34,193,195,1) 0%, rgba(253,187,45,1) 100%);
+  background: rgb(34, 193, 195);
+  background: linear-gradient(
+    90deg,
+    rgba(34, 193, 195, 1) 0%,
+    rgba(253, 187, 45, 1) 100%
+  );
   &:hover {
-    background: rgb(34,193,195);
-    background: linear-gradient(270deg, rgba(34,193,195,1) 0%, rgba(253,187,45,1) 100%);
+    background: rgb(34, 193, 195);
+    background: linear-gradient(
+      270deg,
+      rgba(34, 193, 195, 1) 0%,
+      rgba(253, 187, 45, 1) 100%
+    );
   }
 `;
 
@@ -99,7 +109,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 const CartOverview = ({ refreshPage }) => {
-  const [isLargerThan576] = useMediaQuery('(min-width: 576px)');
+  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
   const router = useRouter();
 
@@ -109,11 +119,12 @@ const CartOverview = ({ refreshPage }) => {
 
   const { enqueueSnackbar } = useSnackbar();
 
-
   return (
     <OverviewContainer>
       <SummarySection>
-        <Text fontSize="lg" fontWeight="bold" mb={2}>CART TOTALS</Text>
+        <Text fontSize="lg" fontWeight="bold" mb={2}>
+          CART TOTALS
+        </Text>
         <Box display="flex" justifyContent="space-between" py={1}>
           <Text fontSize="sm">Items:</Text>
           <Text fontSize="sm">{cartCount} Nos.</Text>
@@ -127,30 +138,28 @@ const CartOverview = ({ refreshPage }) => {
           <Text fontSize="sm">AED {tax}</Text>
         </Box>
         <Box display="flex" justifyContent="space-between" py={1}>
-          <Text fontSize="sm" fontWeight="bold">Total:</Text>
-          <Text fontSize="sm" fontWeight="bold">AED {grandTotal}</Text>
+          <Text fontSize="sm" fontWeight="bold">
+            Total:
+          </Text>
+          <Text fontSize="sm" fontWeight="bold">
+            AED {grandTotal}
+          </Text>
         </Box>
       </SummarySection>
 
       <ButtonContainer>
-      
-        <StyledButton
-        //  onClick={checkoutCart}
-         >
-            <Link href="/online/checkout">
-          Checkout Cart
-          </Link>
-          <MdShoppingCartCheckout style={{ fontSize: "20px" }} />
-        </StyledButton>
-      
-       
+        <Link href="/online/checkout">
+          <StyledButton
+          //  onClick={checkoutCart}
+          >
+            Checkout Cart
+            <MdShoppingCartCheckout style={{ fontSize: "20px" }} />
+          </StyledButton>
+        </Link>
         <StyledButton1>
-        <Link href='/online/shop'>
-          Continue Shopping
-          </Link>
+          <Link href="/online/shop">Continue Shopping</Link>
           <VscDebugContinueSmall style={{ fontSize: "20px" }} />
         </StyledButton1>
-        
       </ButtonContainer>
     </OverviewContainer>
   );
