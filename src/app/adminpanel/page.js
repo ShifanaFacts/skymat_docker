@@ -110,9 +110,6 @@ export default function AdminPanel() {
     });
   };
 
-
-console.log(SelectDashComponent,"SelectDashComponent")
-console.log(selectedComponent,"selectedComponent")
 // Drag and drop handler
 const onDragEnd = (result) => {
   const { source, destination } = result;
@@ -159,7 +156,7 @@ const onDragEnd = (result) => {
         </DragDropContext>
       </ContentWrapper>
       <PropertyWrapper>
-        {SelectDashComponent && SelectDashComponent?.length > 0 && (
+        {selectedComponent && selectedComponent?.length > 0 && (
           <PropertyEditor
             properties={properties}
             setProperties={setProperties}

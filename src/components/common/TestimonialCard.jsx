@@ -68,7 +68,7 @@ const StyledButton = styled.button`
   }
 `;
 
-const TestimonialCard = ({ nextOrPrevClick, name }) => {
+const TestimonialCard = ({ nextOrPrevClick, name, }) => {
     const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
     const Wrapper = styled.div`

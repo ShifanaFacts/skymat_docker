@@ -21,12 +21,12 @@ const inter = Inter({ subsets: ["latin"] });
 
 const StyledWrapper = styled.div`
   ${"" /* background-image: url("/assets/images/background/gradient1.jpg"); */}
-  background: rgb(245,29,208);
+  background: rgb(29,215,245);
   background: linear-gradient(
     142deg,
-    rgba(245, 29, 208, 1) 0%,
-    rgba(151, 59, 235, 1) 48%,
-    rgba(83, 81, 255, 1) 80%
+    rgba(29, 215, 245, 1) 0%,
+    rgba(151, 59, 235, 1) 66%,
+    rgba(83, 81, 255, 0.9837184873949579) 100%
   );
   display: flex;
   flex-direction: column;
@@ -75,7 +75,6 @@ export default function KioskLayout({ children }) {
   };
 
   return (
-
     <html lang="en">
       <body className={inter.className}>
         <UserProvider>
