@@ -10,7 +10,6 @@ import { HiOutlineLocationMarker } from "react-icons/hi";
 import { FaShop } from "react-icons/fa6";
 import { RiArrowRightWideLine } from "react-icons/ri";
 import { useCartContext } from "@/contexts/CartContext";
-import CartOrderedPopup from "@/components/common/CartOrderedPopup";
 import Link from "next/link";
 // styles
 const ButtonContainer = styled.div`
