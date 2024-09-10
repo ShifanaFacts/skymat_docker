@@ -21,7 +21,7 @@ import { IoMdCart } from "react-icons/io";
 import { MdFilterListAlt } from "react-icons/md";
 import { HiOutlineUserCircle } from "react-icons/hi2";
 import styles from "@/styles/styles";
-import { useRouter } from "next/navigation";
+import { useRouter,usePathname,useSearchParams } from "next/navigation";
 import { useMediaQuery } from "@chakra-ui/react";
 import HeaderDrop from "@/components/common/HeaderDrop";
 import { useCartContext } from "@/contexts/CartContext";
@@ -115,6 +115,7 @@ const ResponsiveHeader = () => {
   // const [showDropDown, setShowDropDown] = useState(false);
 
   const router = useRouter();
+  const pathname = usePathname();
 
   // context
   const { cartCount, updateCartCount } = useCartContext();
@@ -298,11 +299,13 @@ const ResponsiveHeader = () => {
   const headerArray = [
     { id: 1, header: "HOME", link: "/online" },
     { id: 2, header: "PRODUCTS (ONLINE)", link: "/online/shop" },
-    { id: 3, header: "PRODUCTS (ON REQUEST)", link: "/online/shop" },
+    { id: 3, header: "PRODUCTS (ON REQUEST)", link: "" },
     { id: 4, header: "OUR BRANDS", link: "/online/our-brands" },
     { id: 5, header: "ABOUT US", link: "/online/about-us" },
     { id: 6, header: "CONTACT US", link: "/online/contact-us" },
   ];
+  console.log(router,"router.pathnamerouter.pathname")
+  console.log(pathname,"pathname")
   return (
     <>
       {/* {showDropDown && <HeaderDrop />} */}
@@ -329,18 +332,13 @@ const ResponsiveHeader = () => {
                     key={item.id}
                     style={iconStyle}
                     href={item.link}
-                    _hover={{
-                      textDecoration: "none",
-                      color: "rgb(56,161,219)", 
-                      background: "linear-gradient(90deg, rgba(56,161,219,1) 0%, rgba(91,70,150,1) 100%)", 
-                      backgroundClip: "text", 
-                      cursor: "pointer",
-                      Font:700
-                    }}
                   >
-                    <div className="hover:color-[gray.200]"> </div>
+                    <div className={`hover:text-headerHover hover:font-semibold hover:scale-105 hover:transition-transform
+                     duration-200 ease-in-out hover:text-[1em]
+                     ${pathname===item.link&&"text-headerHover font-semibold scale-105"}
+                     `}> 
                     {item.header}
-                  
+                    </div>
                   </Link>
                 ))}
               </Flex>
