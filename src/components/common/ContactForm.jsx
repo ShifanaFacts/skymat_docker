@@ -5,7 +5,9 @@ import styles from "@/styles/styles";
 import { useMediaQuery } from "@chakra-ui/react";
 import { useEffect, useState } from "react";
 import { useSnackbar } from "notistack";
-
+import { useUserContext } from "@/contexts/UserContext";
+import axios from "axios";
+//
 const Form = styled.form`
   width: 100%;
   display: flex;
@@ -63,6 +65,10 @@ const Button = styled.button`
 `;
 
 export default function ContactForm() {
+  // constants
+const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
+const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
+// 
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   const [contactData, setContactData] = useState({
     name: "",
@@ -70,10 +76,8 @@ export default function ContactForm() {
     subject: "",
     message: "",
   });
+  const { userId } = useUserContext();
 
-  useEffect(() => {
-    console.log(contactData, "form1");
-  }, [contactData]);
 
   const { enqueueSnackbar } = useSnackbar();
 
@@ -91,8 +95,7 @@ export default function ContactForm() {
     return regex.test(email);
   }
 
-  const submitForm = (e) => {
-    e.preventDefault();
+  const submitForm = () => {
     const { name, email, subject, message } = contactData;
     if (!name || !email || !subject || !message) {
       enqueueSnackbar("Please fill all the fields! ", {
@@ -110,18 +113,47 @@ export default function ContactForm() {
       });
       return;
     }
-    enqueueSnackbar("Submitted, Thankyou ", {
-      autoHideDuration: 3000,
-      variant: "success",
-      anchorOrigin: { vertical: "bottom", horizontal: "right" },
-    });
-    console.log(contactData, "form submitted");
-    setContactData({
-      name: "",
-      email: "",
-      subject: "",
-      message: "",
-    });
+  };
+  //
+  const sentEnquiry = async (e) => {
+    submitForm(e);
+      try {
+        const response = await axios.post(
+          feAPI_opensection,
+          {
+            containerId: ["EnquirySave"],
+            data: contactData,
+            strUserId:userId
+          },
+          {
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
+        );
+
+        if (response?.data[0]?.data?.enquiry) {
+          enqueueSnackbar(`Message Sent Successfully`, {
+            autoHideDuration: 3000,
+            variant: "success",
+            anchorOrigin: { vertical: "bottom", horizontal: "right" },
+          });
+        }else{
+          enqueueSnackbar(`Try again, Something went wrong`, {
+            autoHideDuration: 3000,
+            variant: "success",
+            anchorOrigin: { vertical: "bottom", horizontal: "right" },
+          });
+        }
+      } catch (err) {
+        console.error("Error fetching products list: ", err);
+        enqueueSnackbar(`${err}`, {
+          autoHideDuration: 3000,
+          variant: "success",
+          anchorOrigin: { vertical: "bottom", horizontal: "right" },
+        });
+      }
+    
   };
 
   return (
@@ -151,6 +183,7 @@ export default function ContactForm() {
             name="name"
             placeholder="Your Name"
             value={contactData?.name}
+            maxLength={200}
             required
           />
 
@@ -162,6 +195,7 @@ export default function ContactForm() {
             name="email"
             value={contactData?.email}
             placeholder="Your Email"
+            maxLength={200}
             required
           />
 
@@ -173,6 +207,7 @@ export default function ContactForm() {
             name="subject"
             placeholder="Subject"
             value={contactData?.subject}
+            maxLength={200}
             required
           />
 
@@ -187,7 +222,7 @@ export default function ContactForm() {
             required
           ></Textarea>
 
-          <Button onClick={submitForm}>Send Message</Button>
+          <Button onClick={(e)=>sentEnquiry(e)}>Send Message</Button>
         </Form>
       </styles.styledElements.FlexContainer>
     </styles.styledElements.FlexContainer>

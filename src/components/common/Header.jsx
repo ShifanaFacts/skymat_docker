@@ -21,7 +21,7 @@ import { IoMdCart } from "react-icons/io";
 import { MdFilterListAlt } from "react-icons/md";
 import { HiOutlineUserCircle } from "react-icons/hi2";
 import styles from "@/styles/styles";
-import { useRouter,usePathname,useSearchParams } from "next/navigation";
+import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { useMediaQuery } from "@chakra-ui/react";
 import HeaderDrop from "@/components/common/HeaderDrop";
 import { useCartContext } from "@/contexts/CartContext";
@@ -297,15 +297,22 @@ const ResponsiveHeader = () => {
   }, [userId]);
   //
   const headerArray = [
-    { id: 1, header: "HOME", link: "/online" },
-    { id: 2, header: "PRODUCTS (ONLINE)", link: "/online/shop" },
-    { id: 3, header: "PRODUCTS (ON REQUEST)", link: "" },
-    { id: 4, header: "OUR BRANDS", link: "/online/our-brands" },
-    { id: 5, header: "ABOUT US", link: "/online/about-us" },
-    { id: 6, header: "CONTACT US", link: "/online/contact-us" },
+    { id: 1, header: "HOME", link: "/online", media: "sm-md" },
+    {
+      id: 2,
+      header: "PRODUCTS (ONLINE)",
+      link: "/online/shop",
+      media: "sm-md",
+    },
+    { id: 3, header: "PRODUCTS (ON REQUEST)", link: "", media: "sm-md" },
+    { id: 4, header: "OUR BRANDS", link: "/online/our-brands", media: "sm-md" },
+    { id: 5, header: "ABOUT US", link: "/online/about-us", media: "sm-md" },
+    { id: 6, header: "CONTACT US", link: "/online/contact-us", media: "sm-md" },
+    { id: 7, header: "MY ACCOUNT", link: "/online/user-profile", media: "sm" },
+    { id: 8, header: "CART", link: "/online/cart", media: "sm" },
   ];
-  console.log(router,"router.pathnamerouter.pathname")
-  console.log(pathname,"pathname")
+  console.log(router, "router.pathnamerouter.pathname");
+  console.log(pathname, "pathname");
   return (
     <>
       {/* {showDropDown && <HeaderDrop />} */}
@@ -327,20 +334,22 @@ const ResponsiveHeader = () => {
                 />
               </styles.styledElements.FlexContainer>
               <Flex align="center" gap={14}>
-                {headerArray.map((item) => (
-                  <Link
-                    key={item.id}
-                    style={iconStyle}
-                    href={item.link}
-                  >
-                    <div className={`hover:text-headerHover hover:font-semibold hover:scale-105 hover:transition-transform
-                     duration-200 ease-in-out hover:text-[1em]
-                     ${pathname===item.link&&"text-headerHover font-semibold scale-105"}
-                     `}> 
-                    {item.header}
-                    </div>
-                  </Link>
-                ))}
+                <Flex align="center" gap={14}>
+                  {headerArray
+                    ?.filter((item) => item.media === "sm-md")
+                    ?.map((item) => (
+                      <Link key={item.id} style={iconStyle} href={item.link}>
+                        <div
+                          className={`hover:text-teal-400 hover:scale-105 hover:transition-transform
+              duration-200 ease-in-out hover:text-[1em]
+              ${pathname === item.link ? "text-teal-400" : ""}
+              `}
+                        >
+                          {item.header}
+                        </div>
+                      </Link>
+                    ))}
+                </Flex>
               </Flex>
               <Flex align="center" gap={2}>
                 <Link href="/online/cart">
@@ -464,62 +473,23 @@ const ResponsiveHeader = () => {
                   <DrawerHeader>Menu</DrawerHeader>
                   <DrawerBody>
                     <Stack spacing={4}>
-                      <Link
-                        onClick={() => {
-                          onLeftClose();
-                        }}
-                        href="/online"
-                      >
-                        HOME
-                      </Link>
-                      <Link
-                        onClick={() => {
-                          onLeftClose();
-                        }}
-                        href="/online/shop"
-                      >
-                        PRODUCTS (ONLINE)
-                      </Link>
-                      <Link
-                        onClick={() => {
-                          onLeftClose();
-                        }}
-                        href="/online/shop"
-                      >
-                        PRODUCTS (ON REQUEST)
-                      </Link>
-                      <Link
-                        onClick={() => {
-                          onLeftClose();
-                        }}
-                        href="/online/about-us"
-                      >
-                        ABOUT US
-                      </Link>
-                      <Link
-                        onClick={() => {
-                          onLeftClose();
-                        }}
-                        href="/online/contact-us"
-                      >
-                        CONTACT US
-                      </Link>
-                      <Link
-                        onClick={() => {
-                          onLeftClose();
-                        }}
-                        href="/online/user-profile"
-                      >
-                        MY ACCOUNT
-                      </Link>
-                      <Link
-                        onClick={() => {
-                          onLeftClose();
-                        }}
-                        href="/online/cart"
-                      >
-                        CART
-                      </Link>
+                      {headerArray.map((item) => (
+                        <Link
+                          onClick={() => {
+                            onLeftClose();
+                          }}
+                          href={item.link}
+                        >
+                          <div
+                            className={`hover:text-teal-400 hover:scale-105 hover:transition-transform
+                     duration-200 ease-in-out hover:text-[1em]
+                     ${pathname === item.link && "text-teal-400"}
+                     `}
+                          >
+                            {item.header}
+                          </div>
+                        </Link>
+                      ))}
                     </Stack>
                   </DrawerBody>
                 </DrawerContent>
