@@ -6,7 +6,6 @@ import CartItemsCheckout from "@/sections/CartItemsCheckout";
 import CheckoutAddress from "@/sections/CheckoutAddress";
 import CheckoutPaymentTypes from "@/sections/CheckoutPaymentTypes";
 import OrderPlaced from "@/sections/OrderPlaced";
-import CartOrderedPopup from "@/components/common/CartOrderedPopup";
 import LoadingSpinner from "@/components/animated/Spinner";
 import axios from "axios";
 import { useCartContext } from "@/contexts/CartContext";
@@ -77,19 +76,7 @@ const Checkout = () => {
     setTheOrderedAddressList(theCheckoutItem?.Table2[0]);
   }, [orderPlacedStatus]);
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      if (
-        theOrderedProductList === undefined ||
-        theOrderedProductList === null
-      ) {
-        if (cartCount === 0) {
-          setCartIsEmptyPopUp(true);
-        }
-      }
-    }, 3000);
-    return () => clearTimeout(timer);
-  }, [theOrderedProductList, cartCount]);
+ 
 
   return (
     <>
@@ -128,10 +115,7 @@ const Checkout = () => {
           theOrderedAddressList={theOrderedAddressList}
         />
       )}
-      {/* ------------popup--------------- */}
-      {cartIsEmptyPopUp && (
-        <CartOrderedPopup setCartIsEmptyPopUp={setCartIsEmptyPopUp} />
-      )}
+     
     </>
   );
 };
