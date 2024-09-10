@@ -187,6 +187,7 @@ const FooterColumns = ({ isLargerThan576 }) => {
           </ListItem>
         </List>
       </VStack>
+      
     </Flex>
   );
 };

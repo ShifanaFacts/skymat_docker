@@ -21,8 +21,8 @@ const Cart = () => {
 
     const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
     // context
-    const { cartCount, updateCartCount } = useCartContext();
-    const { isLoggedIn, userId } = useUserContext();
+    const {  updateCartCount } = useCartContext();
+    const {  userId } = useUserContext();
 
     useEffect(() => {
         getCartDetails();
@@ -54,7 +54,7 @@ const Cart = () => {
                 if (productsList?.data?.[0]?.data?.cartItems) {
                     const productsData = productsList?.data?.[0]?.data?.cartItems;
                     setProductsList(productsData);
-                    updateCartCount(productsData?.length);
+                    updateCartCount(productsData?.length  ?? 0);
                     setLoading(false);
                 }
             } catch (err) {

@@ -3,6 +3,7 @@
 import { Box, Image, Text } from "@chakra-ui/react";
 import { useRouter } from "next/navigation";
 import { useMediaQuery } from "@chakra-ui/react";
+import Link from "next/link";
 
 const ItemCard = ({ category }) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
@@ -10,6 +11,7 @@ const ItemCard = ({ category }) => {
   const router = useRouter();
 
   return (
+    <Link href={`/online/shop/${category?.STK_GRP2_DOCNO}/${category?.STK_GRP2_DESC}`}>
     <Box
       position="relative"
       overflow="hidden"
@@ -25,13 +27,13 @@ const ItemCard = ({ category }) => {
       w={isLargerThan576 ? "300px" : "180px"}
       h={isLargerThan576 ? "350px" : "200px"}
 
-      onClick={() => {
-        router.push(`/online/shop/${category?.STK_GRP2_DOCNO}/${category?.STK_GRP2_DESC}`)
-      }}
+      // onClick={() => {
+      //   router.push(`/online/shop/${category?.STK_GRP2_DOCNO}/${category?.STK_GRP2_DESC}`)
+      // }}
     >
       <Image
         // src={category.image}
-        src='/assets/images/product/product2.jpg'
+        src={`https://skymat.cloudtb.online/FactsERP_Thumbnail/tritorod.png`}
         alt={category?.STK_GRP2_DESC}
         objectFit="cover"
         w="100%"
@@ -69,6 +71,7 @@ const ItemCard = ({ category }) => {
         mixBlendMode="overlay"
       />
     </Box>
+    </Link>
   );
 };
 

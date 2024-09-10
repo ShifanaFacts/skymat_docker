@@ -10,6 +10,8 @@ import { useSnackbar } from "notistack";
 import { useCartContext } from "@/contexts/CartContext";
 import { useUserContext } from "@/contexts/UserContext";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
+
 //
 const CardWrapper = styled.div`
   display: flex;
@@ -20,7 +22,6 @@ const CardWrapper = styled.div`
   border-radius: 10px;
   background: #ffffff;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
-  cursor: pointer;
   &:hover {
     transform: scale(1.02);
     box-shadow: rgba(149, 157, 165, 0.3) 0px 8px 16px;
@@ -129,23 +130,24 @@ const CartProductCard = ({
   };
 
   return (
-    <CardWrapper
-      onClick={() => router.push(`/online/product-details/${productId}/${description}`)}
-    >
+    <CardWrapper>
       <styles.styledElements.FlexContainer
         jc={!isLargerThan576 && "center"}
         width={isLargerThan576 ? "fit-content" : "100%"}
       >
-        <Image
-          src={imageUrl}
-          alt={title}
-          // boxSize={{ base: "100%", md: "150px" }}
-          boxSize={isLargerThan576 ? "200px" : "200px"}
-          objectFit="cover"
-          borderRadius="md"
-          mr={{ base: 0, md: 4 }}
-          mb={{ base: 4, md: 0 }}
-        />
+        <Link href={`/online/product-details/${productId}/${description}`}>
+          <Image
+            src={imageUrl}
+            alt={title}
+            // boxSize={{ base: "100%", md: "150px" }}
+            boxSize={isLargerThan576 ? "200px" : "200px"}
+            objectFit="cover"
+            borderRadius="md"
+            mr={{ base: 0, md: 4 }}
+            mb={{ base: 4, md: 0 }}
+            cursor="pointer"
+          />
+        </Link>
       </styles.styledElements.FlexContainer>
 
       <DescriptionContainer>

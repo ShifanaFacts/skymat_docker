@@ -13,7 +13,6 @@ import Appbar from "@/components/common/Appbar";
 import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
 import AuthPopup from "@/components/auth/AuthPopup";
-import NextTopLoader from "nextjs-toploader";
 
 // import ProgressBar from '@/components/common/ProgressBar';
 import DeliveryLocationPopup from '@/components/common/DeliveryLocationPopup';
@@ -50,8 +49,8 @@ export default function RootLayout({children}: Readonly<{ children: React.ReactN
 
 
   return (
-    <html lang="en">
-      <body className={inter.className}>
+    <>
+      <div className={inter.className}>
         <UserProvider>
           <Provider>
             <PrimeReactProvider>
@@ -60,12 +59,9 @@ export default function RootLayout({children}: Readonly<{ children: React.ReactN
                   <AuthManager />
                   {/* <DeliveryLocationPopup/> */}
                   <SnackbarProvider>
-                    {/* <ProgressBar /> */}
-                    <NextTopLoader  height={30}   color="red"
-                    />
                     <Appbar />
                     <Header />
-                    {children}
+                   {children}
                     <Footer />
                   </SnackbarProvider>
                 </CartProvider>
@@ -73,7 +69,7 @@ export default function RootLayout({children}: Readonly<{ children: React.ReactN
             </PrimeReactProvider>
           </Provider>
         </UserProvider>
-      </body>
-    </html>
+      </div>
+    </>
   );
 }

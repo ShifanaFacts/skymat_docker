@@ -54,7 +54,7 @@ const Cart = () => {
                 if (productsList?.data?.[0]?.data?.cartItems) {
                     const productsData = productsList?.data?.[0]?.data?.cartItems;
                     setProductsList(productsData);
-                    updateCartCount(productsData?.length);
+                    updateCartCount(productsData?.length ?? 0);
                     setLoading(false);
                 }
             } catch (err) {

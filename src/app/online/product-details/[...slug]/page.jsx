@@ -78,257 +78,221 @@ const PriceButton = styled.button`
 const GoBackBtn = styled.button`
   display: flex;
   justify-content: center;
-  gap:6px;
+  gap: 6px;
   align-items: center;
-  margin:10px;
+  margin: 10px;
   padding: 8px;
-  ${'' /* border: 1px solid grey; */}
+  ${"" /* border: 1px solid grey; */}
   outline: none;
-  font-size:14px;
-  border-radius:3px;
-  font-weight:500;
-  box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 1px 2px 0px;
-    background-color: none;
+  font-size: 14px;
+  border-radius: 3px;
+  font-weight: 500;
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 3px 0px,
+    rgba(0, 0, 0, 0.06) 0px 1px 2px 0px;
+  background-color: none;
 `;
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 const page = () => {
-    const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
-    const [productDetails, setProductDetails] = useState([]);
-    const [relatedProducts, setRelatedProducts] = useState([]);
+  const [productDetails, setProductDetails] = useState([]);
+  const [relatedProducts, setRelatedProducts] = useState([]);
+  const [productVarientImage, setProductVarientImage] = useState(null);
+  //
+  const { isLoggedIn, userId } = useUserContext();
+  const { slug } = useParams();
+  const router = useRouter();
+  const { enqueueSnackbar } = useSnackbar();
 
-    const { isLoggedIn, userId } = useUserContext();
-    const { slug } = useParams();
-    const router = useRouter();
-    const { enqueueSnackbar } = useSnackbar();
+  const productId = slug?.[0];
 
-    const productId = slug?.[0];
+  useEffect(() => {
+    if (isLoggedIn) {
+      getProductDetails(productId, userId);
+    }
+  }, [isLoggedIn, productId]);
+  // dummy varient image url
+  const varientImageArray = [
+    {
+      productId: "123",
+      varientImages: [
+        "https://skymat.cloudtb.online/FactsERP_ProductImages/600ml_sousage_gun.png",
+        "https://skymat.cloudtb.online/FactsERP_Thumbnail/tritorod.png",
+      ],
+    },
+  ];
+  // functions
+  const getProductDetails = async (productId, userId) => {
+    try {
+      const response = await axios.post(feAPI_opensection, {
+        containerId: ["getProductDetails"],
+        loginId: userId,
+        productId: productId,
+      });
 
-    useEffect(() => {
-        if (isLoggedIn) {
-            getProductDetails(productId, userId);
-        }
-    }, [isLoggedIn]);
-
-    // functions
-    const getProductDetails = async (productId, userId) => {
-        try {
-            const response = await axios.post(feAPI_opensection, {
-                containerId: ["getProductDetails"],
-                loginId: userId,
-                productId: productId,
-            });
-
-            if (response?.data?.[0]?.data?.productdetails) {
-               
-                const theData = response?.data?.[0]?.data?.productdetails;
-                console.log( theData,"productDetails");
-                setProductDetails(theData?.Table);
-                setRelatedProducts(theData?.Table1);
-            }
-        } catch (err) {
-            console.log(err);
-        }
-    };
-    console.log( productDetails,"productDetails");
-    console.log( relatedProducts,"relatedProducts");
-    const handleAddToCartClick = () => {
-        if (isLoggedIn) {
-            enqueueSnackbar("logged in ", {
-                autoHideDuration: 3000,
-                variant: "success",
-                anchorOrigin: { vertical: "bottom", horizontal: "right" },
-            });
-        } else {
-            enqueueSnackbar("please login", {
-                autoHideDuration: 3000,
-                variant: "error",
-            });
-        }
-    };
-
-
-    return (
-        <>
-            {isLargerThan576 && <GoBackBtn onClick={() => router.back()}><IoArrowBackSharp style={{ fontSize: "22px" }} />GO BACK</GoBackBtn>}
-            <styles.styledElements.FlexContainer
-                fldir={isLargerThan576 ? "row" : "column"}
-                p={isLargerThan576 ? styles.paddings.large : styles.paddings.small}
-                gap="20px"
+      if (response) {
+        const theData = response?.data?.[0]?.data?.productdetails;
+        console.log(theData, "productDetails");
+        setProductDetails(theData?.Table);
+        setRelatedProducts(theData?.Table1);
+        setProductVarientImage(
+          "https://skymat.cloudtb.online/FactsERP_ProductImages/600ml_sousage_gun.png"
+        );
+      }
+    } catch (err) {
+      console.log(err);
+    }
+  };
+  const handleAddToCartClick = () => {
+    if (isLoggedIn) {
+      enqueueSnackbar("logged in ", {
+        autoHideDuration: 3000,
+        variant: "success",
+        anchorOrigin: { vertical: "bottom", horizontal: "right" },
+      });
+    } else {
+      enqueueSnackbar("please login", {
+        autoHideDuration: 3000,
+        variant: "error",
+      });
+    }
+  };
+  //   varient images component
+  const VarientImageComponent = () => {
+    return varientImageArray?.map((item, groupIndex) => (
+      <div key={groupIndex} className="flex flex-row gap-5 cursor-pointer">
+        {item?.varientImages?.map((variantImage, imgIndex) => (
+          <div
+            key={imgIndex}
+            className={`h-[70px] w-[70px] md:h-[100px]  md:w-[100px] box-border border-[1px] border-black object-cover 
+                   hover:scale-105 shadow-md transition-transform duration-200 ease-in-out 
+                   ${
+                     productVarientImage === variantImage
+                       ? "border-4 "
+                       : "border-[1px]"
+                   }`}
+            onClick={() => setProductVarientImage(variantImage)}
+          >
+            <img
+              src={variantImage}
+              alt={`variant-image-${imgIndex}`}
+              className="w-full h-full object-cover"
+            />
+          </div>
+        ))}
+      </div>
+    ));
+  };
+  //
+  return (
+    <>
+      {isLargerThan576 && (
+        <GoBackBtn onClick={() => router.back()}>
+          <IoArrowBackSharp style={{ fontSize: "22px" }} />
+          GO BACK
+        </GoBackBtn>
+      )}
+      <styles.styledElements.FlexContainer
+        fldir={isLargerThan576 ? "row" : "column"}
+        p={isLargerThan576 ? styles.paddings.large : styles.paddings.small}
+        gap="20px"
+      >
+        <ProductDetailsImage productVarientImage={productVarientImage} />
+        {!isLargerThan576 && <VarientImageComponent />}
+        <styles.styledElements.FlexContainer
+          fldir="column"
+          width={isLargerThan576 ? "60%" : "100%"}
+          gap={isLargerThan576 ? "40px" : "20px"}
+          // shadow={styles.shadows.primary}
+          p={isLargerThan576 ? styles.paddings.medium : styles.paddings.small}
+        >
+          <styles.styledElements.FlexContainer fldir="column">
+            <h2
+              style={{
+                ...styles.textStyles.productDetailsTitle,
+                margin: 0,
+                fontSize: "32px",
+              }}
             >
-                <ProductDetailsImage />
-                {!isLargerThan576 && (
-                    <styles.styledElements.FlexContainer gap="10px">
-                        <div
-                            style={{
-                                cursor: "pointer",
-                                width: "100px",
-                                height: "100px",
-                                border: "1px solid black",
-                                borderRadius: "3px",
-                            }}
-                        ></div>
-                        <div
-                            style={{
-                                cursor: "pointer",
-                                width: "100px",
-                                height: "100px",
-                                border: "1px solid black",
-                                borderRadius: "3px",
-                            }}
-                        ></div>
-                        <div
-                            style={{
-                                cursor: "pointer",
-                                width: "100px",
-                                height: "100px",
-                                border: "1px solid black",
-                                borderRadius: "3px",
-                            }}
-                        ></div>
-                        <div
-                            style={{
-                                cursor: "pointer",
-                                width: "100px",
-                                height: "100px",
-                                border: "1px solid black",
-                                borderRadius: "3px",
-                            }}
-                        ></div>
-                    </styles.styledElements.FlexContainer>
-                )}
-                <styles.styledElements.FlexContainer
-                    fldir="column"
-                    width={isLargerThan576 ? "60%" : "100%"}
-                    gap={isLargerThan576 ? "40px" : "20px"}
-                    // shadow={styles.shadows.primary}
-                    p={isLargerThan576 ? styles.paddings.medium : styles.paddings.small}
-                >
-                    <styles.styledElements.FlexContainer fldir="column">
-                        <h2
-                            style={{
-                                ...styles.textStyles.productDetailsTitle,
-                                margin: 0,
-                                fontSize: "32px",
-                            }}
-                        >
-                            {productDetails?.[0]?.STKMST_DESC ?? ""}
-                        </h2>
-                    </styles.styledElements.FlexContainer>
-                    <styles.styledElements.FlexContainer fldir="column" gap="10px">
-                        <p
-                            style={{
-                                ...styles.textStyles.paragraphStyles,
-                                textAlign: "justify",
-                            }}
-                        >
-                            {productDetails?.[0]?.STKMST_DESC ?? ""}
-                        </p>
-                    </styles.styledElements.FlexContainer>
-                    <styles.styledElements.FlexContainer ai="center" gap="10px">
-                        <span
-                            style={{
-                                fontSize: isLargerThan576 ? "22px" : "18px",
-                                fontWeight: "600",
-                            }}
-                        >
-                            <PriceButton>
-                                PRICE : AED {productDetails?.[0]?.STKPRICE_PRICE ?? ""}
-                            </PriceButton>
-                        </span>
-                    </styles.styledElements.FlexContainer>
-                    <styles.styledElements.FlexContainer
-                        ai="center"
-                        gap="10px"
-                        fldir={!isLargerThan576 && "column"}
-                    >
-                        <StyledButton
-                            onClick={handleAddToCartClick}
-                            background="#38a1db"
-                            hoverColor="#2b91ca"
-                            fs={isLargerThan576 ? "18px" : "14px"}
-                            width={isLargerThan576 ? "auto" : "100%"}
-                        >
-                            ADD TO CART
-                            <MdAddShoppingCart style={{ fontSize: "18px" }} />
-                        </StyledButton>
-                        <StyledButton
-                            background="#525ea9"
-                            hoverColor="#4554ad"
-                            width={isLargerThan576 ? "auto" : "100%"}
-                            fs={isLargerThan576 ? "18px" : "14px"}
-                        >
-                            DOWNLOAD TDA
-                            <IoDocumentTextOutline style={{ fontSize: "18px" }} />
-                        </StyledButton>
-                    </styles.styledElements.FlexContainer>
-                    {isLargerThan576 && (
-                        <styles.styledElements.FlexContainer gap="10px">
-                            <div
-                                style={{
-                                    cursor: "pointer",
-                                    width: "100px",
-                                    height: "100px",
-                                    border: "1px solid black",
-                                    borderRadius: "3px",
-                                }}
-                            ></div>
-                            <div
-                                style={{
-                                    cursor: "pointer",
-                                    width: "100px",
-                                    height: "100px",
-                                    border: "1px solid black",
-                                    borderRadius: "3px",
-                                }}
-                            ></div>
-                            <div
-                                style={{
-                                    cursor: "pointer",
-                                    width: "100px",
-                                    height: "100px",
-                                    border: "1px solid black",
-                                    borderRadius: "3px",
-                                }}
-                            ></div>
-                            <div
-                                style={{
-                                    cursor: "pointer",
-                                    width: "100px",
-                                    height: "100px",
-                                    border: "1px solid black",
-                                    borderRadius: "3px",
-                                }}
-                            ></div>
-                        </styles.styledElements.FlexContainer>
-                    )}
-                </styles.styledElements.FlexContainer>
-            </styles.styledElements.FlexContainer>
-            {/* Similar Products Section */}
-            <styles.styledElements.FlexContainer
-                fldir="column"
-                p={isLargerThan576 ? styles.paddings.xlarge : styles.paddings.medium}
+              {productDetails?.[0]?.STKMST_DESC ?? ""}
+            </h2>
+          </styles.styledElements.FlexContainer>
+          <styles.styledElements.FlexContainer fldir="column" gap="10px">
+            <p
+              style={{
+                ...styles.textStyles.paragraphStyles,
+                textAlign: "justify",
+              }}
             >
-                <h3 style={styles.textStyles.headingStyles}>Related Products</h3>
-                <StyledContainer>
-          {relatedProducts && relatedProducts?.map((item, index) => {
-            return (
-              <ProductCard
-                key={index}
-                imageUrl={item.imageUrl}
-                title={item.STK_GRP2_DESC}
-                description={item.STKMST_DESC}
-                price={item.STKPRICE_PRICE}
-              />
-            );
-          })}
+              {productDetails?.[0]?.STKMST_DESC ?? ""}
+            </p>
+          </styles.styledElements.FlexContainer>
+          <styles.styledElements.FlexContainer ai="center" gap="10px">
+            <span
+              style={{
+                fontSize: isLargerThan576 ? "22px" : "18px",
+                fontWeight: "600",
+              }}
+            >
+              <PriceButton>
+                PRICE : AED {productDetails?.[0]?.STKPRICE_PRICE ?? ""}
+              </PriceButton>
+            </span>
+          </styles.styledElements.FlexContainer>
+          <styles.styledElements.FlexContainer
+            ai="center"
+            gap="10px"
+            fldir={!isLargerThan576 && "column"}
+          >
+            <StyledButton
+              onClick={handleAddToCartClick}
+              background="#38a1db"
+              hoverColor="#2b91ca"
+              fs={isLargerThan576 ? "18px" : "14px"}
+              width={isLargerThan576 ? "auto" : "100%"}
+            >
+              ADD TO CART
+              <MdAddShoppingCart style={{ fontSize: "18px" }} />
+            </StyledButton>
+            <StyledButton
+              background="#525ea9"
+              hoverColor="#4554ad"
+              width={isLargerThan576 ? "auto" : "100%"}
+              fs={isLargerThan576 ? "18px" : "14px"}
+            >
+              DOWNLOAD TDA
+              <IoDocumentTextOutline style={{ fontSize: "18px" }} />
+            </StyledButton>
+          </styles.styledElements.FlexContainer>
+          {isLargerThan576 && <VarientImageComponent />}
+        </styles.styledElements.FlexContainer>
+      </styles.styledElements.FlexContainer>
+      {/* Similar Products Section */}
+      <styles.styledElements.FlexContainer
+        fldir="column"
+        p={isLargerThan576 ? styles.paddings.xlarge : styles.paddings.medium}
+      >
+        <h3 style={styles.textStyles.headingStyles}>Related Products</h3>
+        <StyledContainer>
+          {relatedProducts &&
+            relatedProducts?.map((item, index) => {
+              return (
+                <ProductCard
+                  key={index}
+                  imageUrl={item.imageUrl}
+                  title={item.STK_GRP2_DESC}
+                  description={item.STKMST_DESC}
+                  price={item.STKPRICE_PRICE}
+                />
+              );
+            })}
         </StyledContainer>
-            </styles.styledElements.FlexContainer>
-        </>
-    );
+      </styles.styledElements.FlexContainer>
+    </>
+  );
 };
 
 export default page;

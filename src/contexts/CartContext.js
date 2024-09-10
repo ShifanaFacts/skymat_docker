@@ -9,8 +9,8 @@ export const CartProvider = ({ children }) => {
     const [cartSubTotal, setCartSubTotal] = useState(0);
     const [tax, setTax] = useState(0);
     const [grandTotal, setGrandTotal] = useState(0);
-    const [delry_loc_type, setDelryLocType] = useState(null);
-    const [the_addr_UID, setTheAddressUID] = useState(null);
+    const [delry_loc_type, setDelryLocType] = useState("");
+    const [the_addr_UID, setTheAddressUID] = useState("");
 
     const updateCartCount = (newState) => {
         setCartCount(newState);
