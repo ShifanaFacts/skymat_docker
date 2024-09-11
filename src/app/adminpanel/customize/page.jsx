@@ -64,7 +64,6 @@ const AdminPanel = () => {
     const [selectedComponent, setSelectedComponent] = useState(null);
     const [updatedProps, setUpdatedProps] = useState({});
     const [newComponentId, setNewComponentId] = useState("");
-    const [insertIndex, setInsertIndex] = useState(null);
 
     useEffect(() => {
         const getLayout = async () => {
