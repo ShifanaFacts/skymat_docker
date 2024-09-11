@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
     Button,
     VStack,
@@ -20,94 +20,99 @@ import BlogsSection from "@/sections/BlogsSection";
 import TestimonialSection from "@/sections/TestimonialSection";
 import { DndProvider } from "react-dnd";
 import { HTML5Backend } from "react-dnd-html5-backend";
+import axios from "axios";
+
+// constants
+const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
+const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 // Mapping component IDs to actual components
 const componentMap = {
-    "1": VideoBanner,
-    "2": HomeCarousel,
-    "3": AboutSection,
-    "4": SectionHeadings,
-    "5": GradientCard,
-    "6": BlogsSection,
-    "7": TestimonialSection,
-};
+    "Video Banner": VideoBanner,
+    "Home Carousel": HomeCarousel,
+    "About Section": AboutSection,
+    "Section Headings": SectionHeadings,
+    "Gradient Card": GradientCard,
+    "Blogs Section": BlogsSection,
+    "Testimonial Section": TestimonialSection,
+  };
 
 // Initial components data
-const initialComponents = [
-    { id: "1", component: VideoBanner, props: {}, title: "Video Banner" },
-    { id: "2", component: HomeCarousel, props: {}, title: "Home Carousel" },
-    { id: "3", component: AboutSection, props: {}, title: "About Section" },
-    {
-        id: "4",
-        component: SectionHeadings,
-        props: {
-            title: "NEWLY LAUNCHED",
-            showBBs: false,
-            showBT: true,
-            secondTitle: null,
-            jc: "start",
-        },
-        title: "Section Headings",
-    },
-    { id: "5", component: GradientCard, props: {}, title: "Gradient Card" },
-    {
-        id: "6",
-        component: SectionHeadings,
-        props: {
-            title: "POPULAR PRODUCTS",
-            showBBs: false,
-            showBT: true,
-            secondTitle: null,
-            jc: "start",
-        },
-        title: "Section Headings",
-    },
-    { id: "7", component: GradientCard, props: {}, title: "Gradient Card" },
-    {
-        id: "8",
-        component: SectionHeadings,
-        props: {
-            title: "DISCOUNTED",
-            showBBs: false,
-            showBT: true,
-            secondTitle: null,
-            jc: "start",
-        },
-        title: "Section Headings",
-    },
-    { id: "9", component: GradientCard, props: {}, title: "Gradient Card" },
-    {
-        id: "10",
-        component: SectionHeadings,
-        props: {
-            title: "BLOGS",
-            showBBs: false,
-            showBT: true,
-            secondTitle: null,
-            jc: "start",
-        },
-        title: "Section Headings",
-    },
-    { id: "11", component: BlogsSection, props: {}, title: "Blogs Section" },
-    {
-        id: "12",
-        component: SectionHeadings,
-        props: {
-            title: "HAPPY CLIENTS",
-            showBBs: false,
-            showBT: true,
-            secondTitle: null,
-            jc: "start",
-        },
-        title: "Section Headings",
-    },
-    {
-        id: "13",
-        component: TestimonialSection,
-        props: {},
-        title: "Testimonial Section",
-    },
-];
+// const initialComponents = [
+//     { id: "1", component: VideoBanner, props: {}, title: "Video Banner" },
+//     { id: "2", component: HomeCarousel, props: {}, title: "Home Carousel" },
+//     { id: "3", component: AboutSection, props: {}, title: "About Section" },
+//     {
+//         id: "4",
+//         component: SectionHeadings,
+//         props: {
+//             title: "NEWLY LAUNCHED",
+//             showBBs: false,
+//             showBT: true,
+//             secondTitle: null,
+//             jc: "start",
+//         },
+//         title: "Section Headings",
+//     },
+//     { id: "5", component: GradientCard, props: {}, title: "Gradient Card" },
+//     {
+//         id: "6",
+//         component: SectionHeadings,
+//         props: {
+//             title: "POPULAR PRODUCTS",
+//             showBBs: false,
+//             showBT: true,
+//             secondTitle: null,
+//             jc: "start",
+//         },
+//         title: "Section Headings",
+//     },
+//     { id: "7", component: GradientCard, props: {}, title: "Gradient Card" },
+//     {
+//         id: "8",
+//         component: SectionHeadings,
+//         props: {
+//             title: "DISCOUNTED",
+//             showBBs: false,
+//             showBT: true,
+//             secondTitle: null,
+//             jc: "start",
+//         },
+//         title: "Section Headings",
+//     },
+//     { id: "9", component: GradientCard, props: {}, title: "Gradient Card" },
+//     {
+//         id: "10",
+//         component: SectionHeadings,
+//         props: {
+//             title: "BLOGS",
+//             showBBs: false,
+//             showBT: true,
+//             secondTitle: null,
+//             jc: "start",
+//         },
+//         title: "Section Headings",
+//     },
+//     { id: "11", component: BlogsSection, props: {}, title: "Blogs Section" },
+//     {
+//         id: "12",
+//         component: SectionHeadings,
+//         props: {
+//             title: "HAPPY CLIENTS",
+//             showBBs: false,
+//             showBT: true,
+//             secondTitle: null,
+//             jc: "start",
+//         },
+//         title: "Section Headings",
+//     },
+//     {
+//         id: "13",
+//         component: TestimonialSection,
+//         props: {},
+//         title: "Testimonial Section",
+//     },
+// ];
 
 // List of available components for adding
 const availableComponents = [
@@ -131,11 +136,166 @@ const availableComponents = [
 ];
 
 const AdminPanel = () => {
-    const [components, setComponents] = useState(initialComponents);
+    const [components, setComponents] = useState([
+        {
+            "id": "1",
+            "props": {},
+            "title": "Video Banner"
+        },
+        {
+            "id": "3",
+            "props": {},
+            "title": "About Section"
+        },
+        {
+            "id": "2",
+            "props": {},
+            "title": "Home Carousel"
+        },
+        {
+            "id": "4",
+            "props": {
+                "title": "NEWLY LAUNCHED",
+                "showBBs": false,
+                "showBT": true,
+                "secondTitle": null,
+                "jc": "start"
+            },
+            "title": "Section Headings"
+        },
+        {
+            "id": "5",
+            "props": {},
+            "title": "Gradient Card"
+        },
+        {
+            "id": "6",
+            "props": {
+                "title": "POPULAR PRODUCTS",
+                "showBBs": false,
+                "showBT": true,
+                "secondTitle": null,
+                "jc": "start"
+            },
+            "title": "Section Headings"
+        },
+        {
+            "id": "7",
+            "props": {},
+            "title": "Gradient Card"
+        },
+        {
+            "id": "8",
+            "props": {
+                "title": "DISCOUNTED",
+                "showBBs": false,
+                "showBT": true,
+                "secondTitle": null,
+                "jc": "start"
+            },
+            "title": "Section Headings"
+        },
+        {
+            "id": "9",
+            "props": {},
+            "title": "Gradient Card"
+        },
+        {
+            "id": "10",
+            "props": {
+                "title": "BLOGS",
+                "showBBs": false,
+                "showBT": true,
+                "secondTitle": null,
+                "jc": "start"
+            },
+            "title": "Section Headings"
+        },
+        {
+            "id": "11",
+            "props": {},
+            "title": "Blogs Section"
+        },
+        {
+            "id": "12",
+            "props": {
+                "title": "HAPPY CLIENTS",
+                "showBBs": false,
+                "showBT": true,
+                "secondTitle": null,
+                "jc": "start"
+            },
+            "title": "Section Headings"
+        },
+        {
+            "id": "13",
+            "props": {},
+            "title": "Testimonial Section"
+        }
+    ]);
     const [selectedComponent, setSelectedComponent] = useState(null);
     const [updatedProps, setUpdatedProps] = useState({});
     const [newComponentId, setNewComponentId] = useState("");
     const [insertIndex, setInsertIndex] = useState(null);
+
+
+
+
+    useEffect(() => {
+        const getLayout = async () => {
+            try {
+                const homeLayout = await axios.post(
+                    feAPI_opensection,
+                    {
+                        containerId: ["GetLayout"],
+                        layoutName: "homepage",
+                    },
+                    {
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                    }
+                );
+
+                if (homeLayout?.data?.[0]?.data.customlayout?.[0]?.layoutData) {
+                    const layoutData = JSON.parse(
+                        homeLayout?.data?.[0]?.data.customlayout?.[0]?.layoutData
+                    );
+
+                    console.log(layoutData,'layoutData')
+                    setComponents(layoutData);
+                }
+            } catch (err) {
+                console.error("Error fetching layout: ", err);
+            }
+        };
+
+        getLayout();
+    }, [])
+
+
+
+    const saveLayoutData = async () => {
+        try {
+            // const updatedLayoutData = JSON.stringify(components);
+            await axios.post(
+                feAPI_opensection,
+                {
+                    containerId: ["CustomLayout"],
+                    layoutName: "homepage",
+                    layoutData: components,
+                },
+                {
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                }
+            );
+            alert("Layout saved successfully!");
+        } catch (err) {
+            console.error("Error saving layout: ", err);
+        }
+    }
 
     // Move component within the list
     const moveItem = (fromIndex, toIndex) => {
@@ -307,8 +467,8 @@ const AdminPanel = () => {
                                 <span style={{ color: "#3182ce", fontWeight: "600" }}>
                                     Component:
                                 </span>{" "}
-                                <span style={{fontWeight:"600"}}>  {selectedComponent.title}</span>
-                               
+                                <span style={{ fontWeight: "600" }}>  {selectedComponent.title}</span>
+
                             </Text>
                             {/* Dynamically show inputs for props */}
                             {Object.entries(
@@ -320,7 +480,7 @@ const AdminPanel = () => {
                         </VStack>
                     )}
                     {!selectedComponent && (
-                        <Text style={{fontSize:"12px",color:"black"}}>Click edit properties to edit the properties of a component</Text>
+                        <Text style={{ fontSize: "12px", color: "black" }}>Click edit properties to edit the properties of a component</Text>
                     )}
                 </Box>
 
@@ -335,7 +495,7 @@ const AdminPanel = () => {
                     bg="gray.50"
                     style={{ boxSizing: "border-box" }}
                 >
-                
+
                     <Text fontSize="lg" fontWeight="bold" textAlign="center">
                         DRAG AND DROP TO RE-ORDER THE ELEMENTS
                     </Text>
@@ -359,16 +519,16 @@ const AdminPanel = () => {
                                         }}
                                     >
                                         {comp.props ? (
-                                            <comp.component {...comp.props} />
+                                             React.createElement(componentMap[comp.title], comp.props)
                                         ) : (
-                                            <comp.component />
+                                            React.createElement(componentMap[comp.title])
                                         )}
 
                                         {isEmpty(comp.props) === false && (
                                             <Button
-                                            sx={{
-                                                marginTop:"10px"
-                                            }}
+                                                sx={{
+                                                    marginTop: "10px"
+                                                }}
                                                 colorScheme="green"
                                                 onClick={() => {
                                                     setSelectedComponent(comp);
@@ -417,9 +577,9 @@ const AdminPanel = () => {
 
                     {/* Save changes */}
                     <Button
-                        style={{ padding: "30px 20px", position: "sticky", bottom: "0px",zIndex:"10000" }}
+                        style={{ padding: "30px 20px", position: "sticky", bottom: "0px", zIndex: "10000" }}
                         colorScheme="blue"
-                        onClick={() => console.log(components)}
+                        onClick={saveLayoutData}
                     >
                         SAVE CHANGES
                     </Button>
