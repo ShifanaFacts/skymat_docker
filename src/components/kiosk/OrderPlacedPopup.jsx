@@ -1,65 +1,20 @@
 import React, { useState, useEffect } from "react";
-import { useUserContext } from "@/contexts/UserContext";
-import { useSnackbar } from "notistack";
-import axios from "axios";
+import { VscDebugContinueSmall } from "react-icons/vsc";
 import { FaLocationCrosshairs } from "react-icons/fa6";
+import Link from "next/link";
+
 //
-function OrderPlacedPopup({ editAddress, onClose,checkout }) {
+function OrderPlacedPopup({
+  editAddress,
+  onClose,
+  checkout,
+  setSelectedAddress,
+  selectedAddress,
+  pickupPointAddress,
+}) {
   // style
   const header = "text-center font-bold text-black";
-  //  hooks
-  const [pickupPointAddress, setPickupPointAddress] = useState([]);
-  // constants
-  const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
-  const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
-
-  // context
-  const { userId } = useUserContext();
-  const { enqueueSnackbar } = useSnackbar();
-  // fetch customer address list
-  const GetCustomerAddress = async () => {
-    if (userId) {
-      try {
-        const response = await axios.post(
-          feAPI_opensection,
-          {
-            containerId: ["GetContactDetailsList"],
-            userloginid: userId,
-          },
-          {
-            headers: {
-              "Content-Type": "application/json",
-            },
-          }
-        );
-
-        if (response?.data) {
-          const PickupPointList =
-            response?.data[0]?.data?.contactDetails?.Table1;
-          setPickupPointAddress(PickupPointList);
-        }
-      } catch (err) {
-        enqueueSnackbar(`Something went wrong ${err}`, {
-          autoHideDuration: 3000,
-          variant: "error",
-          anchorOrigin: { vertical: "bottom", horizontal: "right" },
-        });
-      }
-    } else {
-      enqueueSnackbar("Please login again", {
-        autoHideDuration: 3000,
-        variant: "warning",
-        anchorOrigin: { vertical: "bottom", horizontal: "right" },
-      });
-    }
-  };
-
-  // rendering
-  useEffect(() => {
-    if (userId) {
-      GetCustomerAddress();
-    }
-  }, [userId]);
+  console.log(selectedAddress, "selectedAddress");
   //
   return (
     <>
@@ -69,30 +24,44 @@ function OrderPlacedPopup({ editAddress, onClose,checkout }) {
             {editAddress ? (
               <>
                 {pickupPointAddress?.map((item, index) => (
-                  <div className="rounded-md px-4 py-2 flex flex-col gap-2 shadow-md cursor-pointer hover:scale-[1.02] transition-transform duration-200 ease-in-out">
-                    <div className="flex flex-row justify-between">
-                      <p className="font-semibold text-xl ">Pickup Point</p>
-                    </div>
+                  <div
+                    className={`rounded-md px-4
+                   py-5 flex flex-col gap-2 shadow-md
+                    cursor-pointer hover:scale-[1.02]
+                     transition-transform duration-200 ease-in-out ${
+                       selectedAddress?.PPM_UID === item?.PPM_UID
+                         ? "bg-zinc-200"
+                         : "bg-[#ffffff]"
+                     }`}
+                    onClick={() => setSelectedAddress(item)}
+                  >
                     <div className="flex flex-row items-center gap-5 ">
                       <p>
-                        <FaLocationCrosshairs fontSize="2em" />
+                        <FaLocationCrosshairs fontSize="2em" />{" "}
                       </p>
                       <div className="flex flex-col w-full">
                         <p className="font-semibold">{item?.PPM_NAME}</p>
                         <p>
-                          {[item?.PPM_ADDRESS,item.PPM_STREET].filter(Boolean).join(",")}
+                          {[item?.PPM_ADDRESS, item?.PPM_STREET]
+                            .filter(Boolean)
+                            .join(",")}
                         </p>
                       </div>
                     </div>
-                    {/* buttons */}
                   </div>
                 ))}
               </>
             ) : (
-              <>
-                <div className={`${header}  text-2xl  md:text-4xl`}>
+              <div className="flex flex-col items-center justify-center">
+                <img
+                  src="/assets/icons/done.png"
+                  alt=""
+                  height="90px"
+                  width="90px"
+                />
+                <p className={`${header}  text-2xl  md:text-4xl`}>
                   Order Placed
-                </div>
+                </p>
                 <div className=" flex flex-col items-center  ">
                   <p
                     className={`mb-4 text-2xl md:text-3xl tracking-wide text-emerald-500 ${header}`}
@@ -100,13 +69,43 @@ function OrderPlacedPopup({ editAddress, onClose,checkout }) {
                     #5322
                   </p>
                 </div>
-              </>
+                <div
+                  className={`rounded-md px-4 w-full
+                   py-5 flex flex-col gap-2 shadow-md 
+                    cursor-pointer hover:scale-[1.02]
+                     transition-transform duration-200 ease-in-out }`}
+                >
+                  <p>Pickup Point </p>
+                  <div className="flex flex-col w-full">
+                    {/* <p className="font-semibold">{selectedAddress?.PPM_NAME}</p> */}
+                    <p className="font-semibold">Lorem, ipsum.</p>
+                    Lorem ipsum dolor sit amet consectetur, adipisicing elit.
+                    Corporis, culpa!
+                    {/* <p>
+                      {[
+                        selectedAddress?.PPM_ADDRESS,
+                        selectedAddress?.PPM_STREET,
+                      ]
+                        .filter(Boolean)
+                        .join(",")}
+                    </p> */}
+                  </div>
+                </div>
+                <div
+                  className={` kiosk-continue-gradient w-3/12 mt-4 flex justify-center items-center rounded-md`}
+                >
+                  <Link href="/kiosk/categories">Continue Shopping</Link>
+                  <VscDebugContinueSmall style={{ fontSize: "20px" }} />
+                </div>
+              </div>
             )}
             {editAddress && (
-              <div className="b-0 flex justify-end">
-                <button className="px-5  py-1 border-2 border-violet-500 rounded-md ">Confirm</button>
-                <button className="p-5" onClick={onClose}>
-                  Close
+              <div className="b-0 flex justify-end gap-3">
+                <button
+                  className={`px-5 py-2  border-violet-500 rounded-md text-white kiosk-checkout-gradient `}
+                  onClick={onClose}
+                >
+                  Confirm
                 </button>
               </div>
             )}

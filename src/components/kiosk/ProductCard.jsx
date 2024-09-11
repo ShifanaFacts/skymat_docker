@@ -1,34 +1,35 @@
 "use client";
 
-import React from 'react';
-import { useRouter } from 'next/navigation';
-import styled from 'styled-components';
-import { Box, Text, useMediaQuery } from '@chakra-ui/react';
-import { MdAddShoppingCart } from 'react-icons/md';
-import { IoDocumentTextOutline } from 'react-icons/io5';
-import { FaRegMoneyBillAlt } from 'react-icons/fa';
-import { BsInboxes } from 'react-icons/bs';
-import styles from '@/styles/styles';
-import { useUserContext } from '@/contexts/UserContext';
-import { enqueueSnackbar } from 'notistack';
-
-
+import React, { useState } from "react";
+import { useRouter } from "next/navigation";
+import styled from "styled-components";
+import { Box, Text, useMediaQuery } from "@chakra-ui/react";
+import { MdAddShoppingCart } from "react-icons/md";
+import { IoDocumentTextOutline } from "react-icons/io5";
+import { FaRegMoneyBillAlt } from "react-icons/fa";
+import { BsInboxes } from "react-icons/bs";
+import styles from "@/styles/styles";
+import { useUserContext } from "@/contexts/UserContext";
+import { enqueueSnackbar } from "notistack";
+import Link from "next/link";
+import axios from 'axios'
+import { useCartContext } from "@/contexts/CartContext";
 // Styled components
 const CardWrapper = styled(Box)`
-background:#08080854;
+  background: #08080854;
   display: flex;
   flex-direction: column;
   min-width: 330px;
   max-width: 330px;
-  box-shadow: ${styles.shadows.primary}; 
-  padding: ${styles.paddings.medium}; 
-  border-radius: ${styles.radius.large}; 
+  box-shadow: ${styles.shadows.primary};
+  padding: ${styles.paddings.medium};
+  border-radius: ${styles.radius.large};
   cursor: pointer;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 
   &:hover {
     transform: scale(1.02);
-    box-shadow: ${styles.shadows.primary}; 
+    box-shadow: ${styles.shadows.primary};
   }
 
   @media (max-width: 576px) {
@@ -41,7 +42,7 @@ background:#08080854;
 const StyledImage = styled.img`
   width: 100%;
   height: 250px;
-  border-radius: ${styles.radius.small}; 
+  border-radius: ${styles.radius.small};
   object-fit: cover;
 
   @media (max-width: 576px) {
@@ -85,66 +86,123 @@ const DynamicButton = styled.button`
   padding: 10px 20px;
   transition: background-color 0.5s ease-in-out;
   background: ${(props) => props.bgc};
-  
+
   &:hover {
     background: ${(props) => props.hvc};
   }
 `;
 
-const ProductCard = ({ imageUrl, title, description, price }) => {
+const ProductCard = ({
+  imageUrl,
+  title,
+  description,
+  price,
+  productCode,
+  productRate,
+}) => {
   const router = useRouter();
-  const [isLargerThan576] = useMediaQuery('(min-width: 576px)');
-
+  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+  const [submitData, setSubmitData] = useState({
+    productCode: productCode,
+    orderQuantity: 1,
+    productRate: productRate,
+    orderType: "PUT",
+  });
   // context
-  const { userId, isLoggedIn } = useUserContext();
+  const { userId, isLoggedIn  } = useUserContext();
+  const { cartCount, updateCartCount } = useCartContext();
+
 
   // functions
-
+  console.log(cartCount, "cartCount");
   const handleClick = () => {
     router.push(`/kiosk/product-details`);
   };
-
+// Constants
+const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
+const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
+// 
   const handleAddToCartClick = () => {
     if (isLoggedIn) {
-      () => enqueueSnackbar('already logged in !')
+      () => enqueueSnackbar("already logged in !");
     } else {
-      () => enqueueSnackbar('please login to continue!')
+      () => enqueueSnackbar("please login to continue!");
     }
-  }
-
+  };
+  const handleAddClick = async (e) => {
+    if (isLoggedIn && userId) {
+      try {
+        const response = await axios.post(
+          feAPI_opensection,
+          {
+            containerId: ["handleOrders"],
+            ...submitData,
+            customerID: userId,
+          },
+          {
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
+        );
+        if (response?.data?.[0]?.data?.orders) {
+          const theData = response?.data?.[0]?.data?.orders;
+          updateCartCount(theData?.length ?? 0);
+          enqueueSnackbar("Item added to cart ", {
+            autoHideDuration: 3000,
+            variant: "success",
+            anchorOrigin: { vertical: "bottom", horizontal: "right" },
+          });
+        }
+      } catch (err) {
+        console.error("Error occured while placing order: ", err);
+      }
+    } else {
+      enqueueSnackbar("Please login to place order", {
+        autoHideDuration: 3000,
+        variant: "error",
+      });
+    }
+  };
   return (
-    <CardWrapper onClick={handleClick}>
-      <Box display="flex" justifyContent="center">
-        <StyledImage src={imageUrl} alt={title} />
-      </Box>
+    <CardWrapper>
       <DescriptionContainer>
-        <Text fontSize={isLargerThan576 ? 'lg' : 'md'} fontWeight="bold" color="#fff" marginTop="20px">
-          {title}
-        </Text>
-        <Text fontSize="sm" color="#fff">
-          {description}
-        </Text>
-        <Box display="flex" flexDirection="column" gap="10px">
-          <DetailBox>
-            <Text style={{ display: 'flex', gap: '5px', alignItems: 'center' }}>
-              <FaRegMoneyBillAlt /> Price:
-            </Text>
-            <Text>AED {price}</Text>
-          </DetailBox>
-          <DetailBox>
-            <Text style={{ display: 'flex', gap: '5px', alignItems: 'center' }}>
-              <BsInboxes /> Stock:
-            </Text>
-            <Text>899</Text>
-          </DetailBox>
-        </Box>
-        <Box
-          display="flex"
-          flexDirection={'column'}
-          gap="10px"
-          mt="10px"
-        >
-          <DynamicButton bgc="#38a1db" hvc="#218bc5" onClick={handleAddToCartClick}>
+        <Link href="/kiosk/product-details">
+          <Box display="flex" justifyContent="center">
+            <StyledImage src={imageUrl} alt={title} />
+          </Box>
+          <Text
+            fontSize={isLargerThan576 ? "lg" : "md"}
+            fontWeight="bold"
+            color="#fff"
+            marginTop="20px"
+          >
+            {title}
+          </Text>
+          <Text fontSize="sm" color="#fff">
+            {description}
+          </Text>
+          <Box display="flex" flexDirection="column" gap="10px">
+            <DetailBox>
+              <Text
+                style={{ display: "flex", gap: "5px", alignItems: "center" }}
+              >
+                <FaRegMoneyBillAlt /> Price:
+              </Text>
+              <Text>AED {price}</Text>
+            </DetailBox>
+            <DetailBox>
+              <Text
+                style={{ display: "flex", gap: "5px", alignItems: "center" }}
+              >
+                <BsInboxes /> Stock:
+              </Text>
+              <Text>899</Text>
+            </DetailBox>
+          </Box>
+        </Link>
+        <Box display="flex" flexDirection={"column"} gap="10px" mt="10px">
+          <DynamicButton bgc="#38a1db" hvc="#218bc5" onClick={handleAddClick}>
             Add to cart
             <MdAddShoppingCart size="18px" />
           </DynamicButton>

@@ -15,28 +15,12 @@ import Search from "@/components/kiosk/Search";
 import Appbar from "@/components/kiosk/AppBarKiosk";
 import OrderIdPopup from "@/components/kiosk/OrderIdPopup";
 import DeliveryLocationPopup from "@/components/common/DeliveryLocationPopup";
+import "./style.css"
 
 const inter = Inter({ subsets: ["latin"] });
 // const OpenSans = Open_Sans({ subsets: ["latin"] });
 
-const StyledWrapper = styled.div`
-  ${"" /* background-image: url("/assets/images/background/gradient1.jpg"); */}
-  background: rgb(29,215,245);
-  background: linear-gradient(
-    142deg,
-    rgba(29, 215, 245, 1) 0%,
-    rgba(151, 59, 235, 1) 66%,
-    rgba(83, 81, 255, 0.9837184873949579) 100%
-  );
-  display: flex;
-  flex-direction: column;
-  height: auto;
-  min-height: 100vh;
-  padding: 40px 0px;
-  width: 100%;
-  // justify-content: center;
-  align-items: center;
-`;
+
 
 export default function KioskLayout({ children }) {
   const [loginOpen, setLoginOpen] = useState(false);
@@ -86,10 +70,10 @@ export default function KioskLayout({ children }) {
                   <SnackbarProvider>
                     {/* <DeliveryLocationPopup /> */}
                     <Appbar />
-                    <StyledWrapper>
+                    <div className="mainComponentBg flex flex-row md:flex-col">
                       <OrderIdComponent />
                       {children}
-                    </StyledWrapper>
+                    </div>
                   </SnackbarProvider>
                 </CartProvider>
               </FilterProvider>

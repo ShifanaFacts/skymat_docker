@@ -5,25 +5,15 @@ import { IoIosArrowForward } from "react-icons/io";
 import { useRouter } from "next/navigation";
 import { useUserContext } from "@/contexts/UserContext";
 import axios from "axios";
+import Link from "next/link";
 
 // Styled Components
-const GlassMorphConatiner = styled.div`
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 30px;
-  width: 85%;
-  height: 75%;
-  padding: 20px;
-  margin: auto;
-`;
 
 const Tile = styled.div`
   width: 600px;
   height: 180px;
   cursor: pointer;
-  background: linear-gradient(145deg, rgba(255,255,255,0.3), rgba(255,255,255,0.1));
+  
   border-radius: 30px;
   display: flex;
   justify-content: space-between;
@@ -32,15 +22,7 @@ const Tile = styled.div`
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
   transition: transform 0.3s, box-shadow 0.3s;
   
-  &:hover {
-    transform: scale(1.05);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-  }
 
-  &:active {
-    transform: scale(1);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
-  }
 `;
 
 const StyledTitle = styled.h1`
@@ -101,22 +83,28 @@ const Categories = () => {
 
   if (loading) return <p>Loading...</p>;
   if (error) return <p>{error}</p>;
+ 
+  
 
   return (
-    <GlassMorphConatiner>
+    <div className="flex items-center justify-center flex-wrap gap-7 w-[85%] p-5 m-auto">
       {productCategories?.map((item, index) => (
-        <Tile key={index} onClick={() => handleCategoryClick(item?.STK_GRP2_DOCNO)}>
+        <Link href={`/kiosk/categories/${item?.STK_GRP2_DOCNO}`}>
+        <div className=" kiosk-category-gradient w-[600px] h-[180px]
+         cursor-pointer rounded-md md:rounded-2xl flex flex-row justify-center items-center px-[30px] shadow-lg transition-transform duration-300 ease-in-out" key={index} >
           <StyledTitle>{item?.STK_GRP2_DESC}</StyledTitle>
           <IoIosArrowForward style={{ color: "#fff", fontSize: "42px" }} />
-        </Tile>
+        </div>
+        </Link>
       ))}
       {[...Array(2)].map((_, i) => (
-        <Tile key={`hidden-${i}`} style={{ visibility: "hidden" }}>
+        <div className="kiosk-category-gradient w-[600px] h-[180px]
+         cursor-pointer rounded-lg flex justify-center items-center px-[30px] shadow-lg transition-transform duration-300 ease-in-out" key={`hidden-${i}`} style={{ visibility: "hidden" }}>
           <StyledTitle />
           <IoIosArrowForward style={{ color: "#fff", fontSize: "42px" }} />
-        </Tile>
+        </div>
       ))}
-    </GlassMorphConatiner>
+    </div>
   );
 };
 
