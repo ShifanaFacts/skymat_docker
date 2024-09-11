@@ -38,11 +38,11 @@ const Title = styled.h1`
   margin: 0;
 `;
 
-const VideoBanner = () => {
+const VideoBanner = ({videoSource="/assets/videos/video.mp4"}) => {
   return (
     <BannerContainer>
       <Video 
-        src="/assets/videos/video.mp4" 
+        src={videoSource}
         autoPlay 
         loop 
         muted 

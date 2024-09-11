@@ -1,5 +1,5 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect,useState } from "react";
 import GradientCard from "@/components/common/NewProductsCard";
 import AboutSection from "@/sections/HomeAbout";
 import Head from "next/head";
@@ -10,7 +10,6 @@ import BlogsSection from "@/sections/BlogsSection";
 import SectionHeadings from "@/components/common/SectionHeadings";
 import { useMediaQuery } from "@chakra-ui/react";
 import axios from "axios";
-import { useEffect, useState } from "react";
 
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
@@ -26,104 +25,6 @@ const componentMap = {
   "Blogs Section": BlogsSection,
   "Testimonial Section": TestimonialSection,
 };
-
-const componentsArray = [
-  {
-    id: "1",
-    props: {},
-    title: "Video Banner",
-  },
-  {
-    id: "2",
-    props: {},
-    title: "Home Carousel",
-  },
-  {
-    id: "3",
-    props: {},
-    title: "About Section",
-  },
-  {
-    id: "4",
-    props: {
-      title: "Section heading",
-      showBBs: true,
-      showBT: true,
-      secondTitle: null,
-      jc: "START",
-    },
-    title: "Section Headings",
-  },
-  {
-    id: "5",
-    props: {},
-    title: "Gradient Card",
-  },
-  {
-    id: "6",
-    props: {
-      title: "POPULAR PRODUCTS",
-      showBBs: false,
-      showBT: true,
-      secondTitle: null,
-      jc: "start",
-    },
-    title: "Section Headings",
-  },
-  {
-    id: "7",
-    props: {},
-    title: "Gradient Card",
-  },
-  {
-    id: "8",
-    props: {
-      title: "DISCOUNTED",
-      showBBs: true,
-      showBT: true,
-      secondTitle: null,
-      jc: "start",
-    },
-    title: "Section Headings",
-  },
-  {
-    id: "9",
-    props: {},
-    title: "Gradient Card",
-  },
-  {
-    id: "10",
-    props: {
-      title: "BLOGS",
-      showBBs: true,
-      showBT: true,
-      secondTitle: null,
-      jc: "start",
-    },
-    title: "Section Headings",
-  },
-  {
-    id: "11",
-    props: {},
-    title: "Blogs Section",
-  },
-  {
-    id: "12",
-    props: {
-      title: "HAPPY CLIENTS",
-      showBBs: false,
-      showBT: true,
-      secondTitle: null,
-      jc: "start",
-    },
-    title: "Section Headings",
-  },
-  {
-    id: "13",
-    props: {},
-    title: "Testimonial Section",
-  },
-];
 
 export default function Home() {
   const [componentsArray, setComponentsArray] = useState([]);

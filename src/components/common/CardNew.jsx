@@ -120,10 +120,7 @@ const ProductCard = ({ product }) => {
       height={isLargerThan576?"480px":"380px"}
     >
       <Link href={`/online/product-details/${product.STKMST_DOCNO}/${product.STKMST_DESC}`}>
-      
-      <Image
-        // src={product.image}
-        
+      <Image        
         src={`https://skymat.cloudtb.online/FactsERP_ProductImages/600ml_sousage_gun.png`}
         alt={product?.STKMST_DESC}
         borderRadius="md"

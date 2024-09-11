@@ -1,25 +1,20 @@
 "use client";
 import styles from "@/styles/styles";
-import React from "react";
+import React, { useState } from "react";
 import styled from "styled-components";
 import "react-multi-carousel/lib/styles.css";
 import ProductCard from "@/components/common/ProductCard";
 import { useEffect, useRef } from "react";
 import { useMediaQuery } from "@chakra-ui/react";
 
+// constants
+const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
+const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
+
 const Gradient = styled.div`
   gap:20px;
   border-radius: ${styles.radius.small};
   background:#fff;
-  ${"" /* background: rgb(255, 255, 255);
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.9893207282913166) 0%,
-    rgba(197, 244, 255, 1) 49%,
-    rgba(255, 255, 255, 1) 100%
-  ); */
-  }
-  ${"" /* height: 500px; */}
   padding: ${styles.paddings.medium};
   display: flex;
   overflow-x:scroll;
@@ -30,9 +25,36 @@ const Gradient = styled.div`
     border-radius: 10px;
   }
 `;
-const GradientCard = () => {
+const GradientCard = ({listFor="Newly launched"}) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+  const [productsData,setProductsData] = useState([]);
   const containerRef = useRef(null);
+
+  const getProducts = async ()=>{
+    try{
+
+      const productsList = await axios.post(
+        feAPI_opensection,
+        {
+          containerId: ["GetProducts"],
+          listFor: listFor,
+
+        },
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      )
+
+      if(productsList){
+        console.log(productsList)
+      }
+
+    }catch(err){
+      console.error(err);
+    }
+  }
 
   useEffect(() => {
     const container = containerRef.current;
