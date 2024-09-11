@@ -155,7 +155,7 @@ const ProductsListView = ({ productsList, loading }) => {
           flexDirection: "column",
         }}
       >
-        <img src="/assets/icons/empty.svg" style={{ width: "300px" }} />
+        <img src="/assets/icons/empty.svg" style={{ width: "300px" }} alt=""/>
         <p style={styles.textStyles.paragraphStyles}>
           Nothing found!{" "}
           <span

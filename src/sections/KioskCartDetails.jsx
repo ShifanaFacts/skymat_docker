@@ -14,7 +14,7 @@ const KioskCart = ({ productsList, refreshPage, title = "Cart Items", w = "80%" 
         <styles.styledElements.FlexContainer
             shadow={styles.shadows.primary}
             fldir="column"
-            width={isLargerThan576 ? w : "100%"}
+            width={isLargerThan576 ? w??"80%" : "100%"}
             p={isLargerThan576 ? styles.paddings.medium : styles.paddings.small}
             overflow="hidden"
             br={styles.radius.small}
@@ -33,7 +33,7 @@ const KioskCart = ({ productsList, refreshPage, title = "Cart Items", w = "80%" 
                         <CartProductCard
                             key={index}
                             productId={item.SCLS_STOCK_DOCNO}
-                            imageUrl="/assets/images/product/product2.jpg"
+                            imageUrl={`https://skymat.cloudtb.online/FactsERP_ProductImages/600ml_sousage_gun.png`}
                             title={item.SCLS_STOCK_DESC}
                             description={item.SCLS_STOCK_DESC}
                             orderQty={item.SCLS_QTY}

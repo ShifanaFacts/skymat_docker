@@ -104,7 +104,7 @@ const Categories = () => {
 
   return (
     <GlassMorphConatiner>
-      {productCategories.map((item, index) => (
+      {productCategories?.map((item, index) => (
         <Tile key={index} onClick={() => handleCategoryClick(item?.STK_GRP2_DOCNO)}>
           <StyledTitle>{item?.STK_GRP2_DESC}</StyledTitle>
           <IoIosArrowForward style={{ color: "#fff", fontSize: "42px" }} />

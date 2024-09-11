@@ -11,6 +11,7 @@ import { IoMdArrowRoundBack } from "react-icons/io";
 import styles from "@/styles/styles";
 import { position, useMediaQuery } from "@chakra-ui/react";
 import Search from "@/components/kiosk/Search";
+import Link from "next/link";
 
 const AppBarStyle = {
     zIndex: 100,
@@ -34,13 +35,20 @@ const Appbar = () => {
             p={"20px 40px"}
         >
             <IoMdArrowRoundBack style={{ fontSize: "62px", marginRight: "20px", cursor: "pointer" }} onClick={() => router.back()} />
-            <IoHome style={{ fontSize: "62px", marginRight: "20px", cursor: "pointer" }} onClick={() => router.push('/kiosk/categories')} />
+            <Link href="/kiosk/categories"><IoHome style={{ fontSize: "62px", marginRight: "20px", cursor: "pointer" }}  /> </Link>
+
+            
             <Search />
 
             <styles.styledElements.FlexContainer gap="5px" jc="flex-end" ai="center">
                 <p style={{ marginRight: "10px" }}>Hi, Abhijith K Rajendran</p>
-                <TiShoppingCart style={{ fontSize: "42px", cursor: "pointer" }} onClick={() => router.push('/kiosk/cart')} />
-                <p>10</p>
+                <div className="relative">
+                <Link href="/kiosk/cart"> 
+                <TiShoppingCart style={{ fontSize: "42px", cursor: "pointer",position:"relative" }}  /> 
+                </Link>
+               
+                <span className="absolute top-0 right-0  bg-red-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">10</span>
+                </div>
             </styles.styledElements.FlexContainer>
             {/* <styles.styledElements.FlexContainer gap="5px" jc="flex-end">
         <FaRegUserCircle style={{ fontSize: "42px" }} />

@@ -152,8 +152,8 @@ const CheckoutAddressCard = () => {
 useEffect(()=>{
   const delivry_location = defaultAddress?.ACCONDET_DOCTYPE?.includes('@')?"PPM":"PARTY";
 const addressUId = defaultAddress?.ACCONDET_UID
-  setTheAddressUID(addressUId)
-  setDelryLocType(delivry_location)
+  setTheAddressUID(addressUId??"")
+  setDelryLocType(delivry_location??"")
 },[defaultAddress])
 
 

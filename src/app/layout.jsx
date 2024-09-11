@@ -56,7 +56,14 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={inter.className}>
-        <NextTopLoader height={30} color="red" />
+        <NextTopLoader
+          color="#ffffff"
+          easing="ease"
+          speed={200}
+          zIndex={1600}
+          crawlSpeed={200}
+          showSpinner={false}
+        />
         {children}
       </body>
     </html>
