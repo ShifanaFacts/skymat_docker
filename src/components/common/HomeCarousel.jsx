@@ -4,25 +4,30 @@ import "react-responsive-carousel/lib/styles/carousel.min.css"; // requires a lo
 import { Carousel } from "react-responsive-carousel";
 import HorizonatlScrollables from "@/components/common/HorizonatlScrollables";
 
-const HomeCarousel = () => {
+const HomeCarousel = (
+  {
+    bannerImages,
+    showCardOnTop = false
+  }
+  
+) => {
   return (
     <div style={{ position: "relative" }}>
-    {/* <HorizonatlScrollables /> */}
+      {showCardOnTop && <HorizonatlScrollables />}
+
       <Carousel
         autoPlay={true}
         axis="vertical"
         showIndicators={true}
         showThumbs={false}
+        dynamicHeight={false}
+        centerMode={true}
       >
-        <div>
-          <img src="/assets/images/banner/banner1.jpg" alt="" />
-        </div>
-        <div>
-          <img src="/assets/images/banner/banner2.jpg" alt="" />
-        </div>
-        <div> 
-          <img src="/assets/images/banner/banner3.jpg"  alt=""/>
-        </div>
+        {bannerImages.map((img, index) => (
+          <div key={index}>
+            <img src={img} alt={index} />
+          </div>
+        ))}
       </Carousel>
     </div>
   );

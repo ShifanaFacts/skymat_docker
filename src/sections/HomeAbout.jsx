@@ -4,7 +4,7 @@ import styled from "styled-components";
 import styles from "@/styles/styles";
 import { useMediaQuery } from "@chakra-ui/react";
 
-const AboutSection = () => {
+const AboutSection = ({}) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
   return (
@@ -19,6 +19,7 @@ const AboutSection = () => {
         overflow="hidden"
         ai={isLargerThan576 ? "" : "center"}
       >
+      
         <img
           src="/assets/images/logo/seal1.png"
           width={isLargerThan576 ? "400px" : "200px"}
@@ -47,6 +48,7 @@ const AboutSection = () => {
                 }
           }
         >
+       
           <b>TRITOSIL W70 FR</b> is a low modulus, one-component, neutral
           silicone sealant that forms a Fire & Smoke spread resistant elastic
           sealing and is specially designed for weather sealing of expansion
