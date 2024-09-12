@@ -21,7 +21,6 @@ import TestimonialSection from "@/sections/TestimonialSection";
 import { DndProvider } from "react-dnd";
 import { HTML5Backend } from "react-dnd-html5-backend";
 import axios from "axios";
-import { MdDelete } from "react-icons/md";
 
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
@@ -162,7 +161,6 @@ const AdminPanel = () => {
       bannerImages: Arr
     })
   };
-
 
   const addNewBannerImage = (img, Arr) => {
     setUpdatedProps({
