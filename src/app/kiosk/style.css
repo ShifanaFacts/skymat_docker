@@ -1,0 +1,60 @@
+.universal-flex {
+    @apply flex flex-col md:flex-row   ;
+  }
+
+.mainComponentBg{
+  background: rgb(29,215,245);
+  background: linear-gradient(
+    142deg,
+    rgba(29, 215, 245, 1) 0%,
+    rgba(151, 59, 235, 1) 66%,
+    rgba(83, 81, 255, 0.9837184873949579) 100%  
+  );
+  height: auto;
+  min-height: 100vh;
+  padding: 40px 0px;
+  width: 100%;
+}
+.kiosk-checkout-gradient {
+  padding:8px;
+  background: linear-gradient(
+    90deg,
+    rgba(8, 113, 184, 0.9052871148459384) 40%,
+    rgba(86, 61, 145, 0.9248949579831933) 61%
+  );
+}
+
+.kiosk-checkout-gradient:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(86, 61, 145, 1) 21%,
+    rgba(8, 113, 184, 0.905) 73%
+  );
+}
+.kiosk-continue-gradient {
+  padding:8px;
+  background: linear-gradient(
+    90deg,
+    rgba(34, 193, 195, 1) 0%,
+    rgba(253, 187, 45, 1) 100%
+  );
+}
+
+.kiosk-continue-gradient:hover {
+  background: linear-gradient(
+    270deg,
+    rgba(34, 193, 195, 1) 0%,
+    rgba(253, 187, 45, 1) 100%
+  );
+}
+.kiosk-category-gradient {
+  background: linear-gradient(145deg, rgba(255,255,255,0.3), rgba(255,255,255,0.1));
+}
+.kiosk-category-gradient:hover {
+    transform: scale(1.05);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+.kiosk-category-gradient:active {
+  transform: scale(1);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}

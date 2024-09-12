@@ -9,9 +9,11 @@ const config: Config = {
   theme: {
     extend: {
       backgroundImage: {
+       
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
         "gradient-conic":
           "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
+            'custom-gradient': 'linear-gradient(142deg, rgba(29,215,245,1) 0%, rgba(151,59,235,1) 66%, rgba(83,81,255,0.98) 100%)',
       },
       screens: {
         "sm": "480px",

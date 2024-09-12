@@ -68,25 +68,18 @@ const Cart = () => {
   return (
     <>
       {loading && <LoadingSpinner />}
-      <styles.styledElements.FlexContainer
-        p={isLargerThan576 ? styles.paddings.large : styles.paddings.small}
-        fldir="column"
-        bgc={styles.colors.white[200]}
-      >
+      <div className="universal-flex md:flex-row p-5">
         {/* <CartTop/> */}
-        <styles.styledElements.FlexContainer
-          jc="space-between"
-          fldir={isLargerThan576 ? "row" : "column"}
-          gap="20px"
-        >
-          <div className="flex flex-col gap-5 w-full">
+        <div className="flex justify-between flex-col md:flex-row gap-[15px] w-full" >
+          <div className="flex flex-col gap-5 md:w-9/12 ">
             <AddressCart /> 
-            <KioskCart refreshPage={refreshPage} productsList={productsList} w="100%"/>
+            <KioskCart refreshPage={refreshPage} productsList={productsList} />
           </div>
-
+          <div className="md:w-3/12"> 
           <KioskCartOverView refreshPage={refreshPage} />
-        </styles.styledElements.FlexContainer>
-      </styles.styledElements.FlexContainer>
+          </div>
+      </div>
+      </div>  
     </>
   );
 };
