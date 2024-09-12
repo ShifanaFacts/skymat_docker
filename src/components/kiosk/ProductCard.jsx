@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import styled from "styled-components";
-import { Box, Text, useMediaQuery } from "@chakra-ui/react";
+import { Box, Text, useMediaQuery, Skeleton } from "@chakra-ui/react";
 import { MdAddShoppingCart } from "react-icons/md";
 import { IoDocumentTextOutline } from "react-icons/io5";
 import { FaRegMoneyBillAlt } from "react-icons/fa";
@@ -12,7 +12,7 @@ import styles from "@/styles/styles";
 import { useUserContext } from "@/contexts/UserContext";
 import { enqueueSnackbar } from "notistack";
 import Link from "next/link";
-import axios from 'axios'
+import axios from "axios";
 import { useCartContext } from "@/contexts/CartContext";
 // Styled components
 const CardWrapper = styled(Box)`
@@ -109,19 +109,19 @@ const ProductCard = ({
     orderType: "PUT",
   });
   // context
-  const { userId, isLoggedIn  } = useUserContext();
+  const { userId, isLoggedIn } = useUserContext();
   const { cartCount, updateCartCount } = useCartContext();
 
+  //
+  const [isLoading, setIsLoading] = useState(true);
 
-  // functions
-  console.log(cartCount, "cartCount");
-  const handleClick = () => {
-    router.push(`/kiosk/product-details`);
+  const handleImageLoad = () => {
+    setIsLoading(false);
   };
-// Constants
-const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
-const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
-// 
+  // Constants
+  const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
+  const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
+  //
   const handleAddToCartClick = () => {
     if (isLoggedIn) {
       () => enqueueSnackbar("already logged in !");
@@ -164,12 +164,40 @@ const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
       });
     }
   };
+  console.log(imageUrl, "imageUrl");
   return (
     <CardWrapper>
       <DescriptionContainer>
         <Link href="/kiosk/product-details">
-          <Box display="flex" justifyContent="center">
-            <StyledImage src={imageUrl} alt={title} />
+          <Box
+            display="flex"
+            justifyContent="center"
+          >
+            {isLoading && (
+                <Box
+                position="relative"
+                className="animate-pulse"
+              >
+              <Skeleton height="250px" width="250px" border="1px solid">
+                <Box
+                  position="absolute"
+                  top="50%"
+                  left="50%"
+                  transform="translate(-50%, -50%)"
+                  color="gray.500"
+                  fontSize="lg"
+                >
+                  <p>Loading...</p>
+                </Box>
+              </Skeleton>
+              </Box>
+            )}
+            <StyledImage
+              src={imageUrl}
+              alt={title}
+              style={{ display: isLoading ? "none" : "block" }}
+              onLoad={handleImageLoad}
+            />
           </Box>
           <Text
             fontSize={isLargerThan576 ? "lg" : "md"}

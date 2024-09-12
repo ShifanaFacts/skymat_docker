@@ -11,10 +11,11 @@ function OrderPlacedPopup({
   setSelectedAddress,
   selectedAddress,
   pickupPointAddress,
+  orderNumber
 }) {
   // style
   const header = "text-center font-bold text-black";
-  console.log(selectedAddress, "selectedAddress");
+
   //
   return (
     <>
@@ -66,10 +67,10 @@ function OrderPlacedPopup({
                   <p
                     className={`mb-4 text-2xl md:text-3xl tracking-wide text-emerald-500 ${header}`}
                   >
-                    #5322
+                   #{orderNumber}
                   </p>
                 </div>
-                <div
+                {/* <div
                   className={`rounded-md px-4 w-full
                    py-5 flex flex-col gap-2 shadow-md 
                     cursor-pointer hover:scale-[1.02]
@@ -77,20 +78,17 @@ function OrderPlacedPopup({
                 >
                   <p>Pickup Point </p>
                   <div className="flex flex-col w-full">
-                    {/* <p className="font-semibold">{selectedAddress?.PPM_NAME}</p> */}
-                    <p className="font-semibold">Lorem, ipsum.</p>
-                    Lorem ipsum dolor sit amet consectetur, adipisicing elit.
-                    Corporis, culpa!
-                    {/* <p>
+                 
+                    <p>
                       {[
                         selectedAddress?.PPM_ADDRESS,
                         selectedAddress?.PPM_STREET,
                       ]
                         .filter(Boolean)
                         .join(",")}
-                    </p> */}
+                    </p>
                   </div>
-                </div>
+                </div> */}
                 <div
                   className={` kiosk-continue-gradient w-3/12 mt-4 flex justify-center items-center rounded-md`}
                 >

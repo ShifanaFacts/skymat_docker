@@ -35,54 +35,64 @@ const KioskCartOverView = ({ refreshPage }) => {
   const { enqueueSnackbar } = useSnackbar();
   // hooks
   const [checkout, setChekckOut] = useState(false);
+  const [orderNumber, setTheOrderNumber] = useState(null);
 //  
 const checkoutCart = async () => {
-  if (userId) {
-    try {
-      const response = await axios.post(
-        feAPI_opensection,
-        {
-          containerId: ["CheckoutCart"],
-          strUserId: userId,
-          strDeliveryDate: new Date(),
-          delry_loc_type: "PPM",
-          the_addr_UID:"PPM-1000",
-        },
-        {
-          headers: {
-            "Content-Type": "application/json",
+  if (userId ) {
+    if(cartCount>0){
+      try {
+        const response = await axios.post(
+          feAPI_opensection,
+          {
+            containerId: ["CheckoutCart"],
+            strUserId: userId,
+            strDeliveryDate: new Date(),
+            delry_loc_type: "PPM",
+            the_addr_UID:"PPM-1000",
           },
+          {
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
+        );
+  
+        if (
+          response?.data?.[0]?.data?.checkoutcart?.Table?.[0]?.Checkoutstatus ==
+          1
+        ) {
+         const responseData =  response?.data?.[0]?.data?.checkoutcart
+          setChekckOut(true)
+          setTheOrderNumber(responseData?.Table3[0]?.Order_Number)
+          enqueueSnackbar("Checkout successful", {
+            autoHideDuration: 3000,
+            variant: "success",
+            anchorOrigin: { vertical: "bottom", horizontal: "right" },
+          });
+          setTimeout(() => {
+            refreshPage();
+          }, 3000);
+        } else {
+          enqueueSnackbar("Checkout failed, please try again", {
+            autoHideDuration: 3000,
+            variant: "error",
+            anchorOrigin: { vertical: "bottom", horizontal: "right" },
+          });
         }
-      );
-
-      if (
-        response?.data?.[0]?.data?.checkoutcart?.Table?.[0]?.Checkoutstatus ==
-        1
-      ) {
-        console.log(response,"response")
-       setChekckOut(true)
-        enqueueSnackbar("Checkout successful", {
-          autoHideDuration: 3000,
-          variant: "success",
-          anchorOrigin: { vertical: "bottom", horizontal: "right" },
-        });
-        setTimeout(() => {
-          refreshPage();
-        }, 3000);
-      } else {
-        enqueueSnackbar("Checkout failed, please try again", {
+      } catch (err) {
+        enqueueSnackbar("Something went wrong", {
           autoHideDuration: 3000,
           variant: "error",
           anchorOrigin: { vertical: "bottom", horizontal: "right" },
         });
       }
-    } catch (err) {
-      enqueueSnackbar("Something went wrong", {
+    }else{
+      enqueueSnackbar("Cart Empty", {
         autoHideDuration: 3000,
         variant: "error",
-        anchorOrigin: { vertical: "bottom", horizontal: "right" },
-      });
+        anchorOrigin: { vertical: "bottom", horizontal: "right" },})
     }
+  
   } else {
     alert("Something went wrong, please try again");
   }
@@ -118,7 +128,6 @@ const checkoutCart = async () => {
 
       <div className="flex flex-col gap-5">
         <div className={`${StyledButtons} kiosk-checkout-gradient py-20`} 
-      
         onClick={checkoutCart}>
           Checkout Cart
           <MdShoppingCartCheckout style={{ fontSize: "20px" }} />
@@ -129,7 +138,7 @@ const checkoutCart = async () => {
         </div>
       </div>
       {/* ------------order placed popup----------- */}
-      {checkout && <OrderPlacedPopup checkout={checkout} />}
+      {checkout && <OrderPlacedPopup checkout={checkout} orderNumber={orderNumber}/>}
     </div>
   );
 };
