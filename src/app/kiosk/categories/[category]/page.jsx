@@ -1,10 +1,11 @@
-'use client'
-import React, { useState, useEffect } from 'react'
-import ProductsSection from '@/components/kiosk/ProductsList';
-import { useParams } from 'next/navigation';
+"use client";
+import React, { useState, useEffect, useRef, useCallback } from "react";
+import ProductsSection from "@/components/kiosk/ProductsList";
+import { useParams } from "next/navigation";
 import axios from "axios";
 import { useUserContext } from "@/contexts/UserContext";
-import NoData from '@/components/kiosk/NoDataKiosk';
+import NoData from "@/components/kiosk/NoDataKiosk";
+import LoadingSpinner from "@/components/animated/Spinner";
 
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
@@ -12,8 +13,12 @@ const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 const CategoryDetails = () => {
   const [productsList, setProductsList] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [hasMore, setHasMore] = useState(true);
+  const [pageNumber, setPageNumber] = useState(1);
+  const itemsPerPage = 15;
+  const observer = useRef();
 
   // context
   const { userId, isLoggedIn } = useUserContext();
@@ -21,22 +26,22 @@ const CategoryDetails = () => {
   const params = useParams();
   const category = params?.category;
 
+  // Fetch products when pageNumber changes
   useEffect(() => {
-    getProducts(category)
-  }, [category])
+      fetchProducts();
+  }, [pageNumber]);
 
-
-
-  const getProducts = async (category) => {
+  const fetchProducts = async () => {
     setLoading(true);
-    if (userId) {
       try {
-        const productsList = await axios.post(
+        const response = await axios.post(
           feAPI_opensection,
           {
             containerId: ["GetProductsFromCategory"],
             loginId: userId,
             categoryId: Number(category),
+            itemsPerPage: itemsPerPage,
+            pageNumber: pageNumber,
           },
           {
             headers: {
@@ -44,27 +49,54 @@ const CategoryDetails = () => {
             },
           }
         );
-
-        if (productsList?.data?.[0]?.data?.products) {
-          const productsData = productsList?.data?.[0]?.data?.products;
-          setProductsList(productsData);
+        if (response) {
           setLoading(false);
+          const productsData = response?.data?.[0]?.data?.products || [];
+          if (productsList?.length > 0) {
+            setProductsList((prevProducts) => [
+              ...prevProducts,
+              ...productsData,
+            ]);
+          } else {
+            setProductsList(productsData);
+          }
+
+          setHasMore(productsData?.length === itemsPerPage);
         }
       } catch (err) {
         setLoading(false);
         setError("Error fetching products list.");
         console.error("Error fetching products list: ", err);
       }
-    }
   };
+  //
+  const lastElementRef = useCallback(
+    (node) => {
+      if (loading) return;
+      if (observer?.current) observer.current.disconnect();
+      observer.current = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting && hasMore) {
+          setPageNumber((prevPage) => prevPage + 1);
+        }
+      });
 
-  if (productsList?.length === 0) {
-    return <NoData/>
-  }
+      if (node) observer.current.observe(node);
+    },
+    [loading, hasMore]
+  );
+
+  if (error) return <div>{error}</div>;
+  if (productsList?.length === 0) return <NoData />;
 
   return (
-    <ProductsSection productsList={productsList} loading={loading} />
-  )
-}
+    <div>
+      <ProductsSection
+        productsList={productsList}
+        lastElementRef={lastElementRef}
+      />
+      {loading && <LoadingSpinner />}
+    </div>
+  );
+};
 
-export default CategoryDetails
+export default CategoryDetails;
