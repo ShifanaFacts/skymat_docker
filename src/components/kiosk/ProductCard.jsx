@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState,forwardRef  } from "react";
 import { useRouter } from "next/navigation";
 import styled from "styled-components";
 import { Box, Text, useMediaQuery, Skeleton } from "@chakra-ui/react";
@@ -92,14 +92,15 @@ const DynamicButton = styled.button`
   }
 `;
 
-const ProductCard = ({
+
+const ProductCard = forwardRef(({
   imageUrl,
   title,
   description,
   price,
   productCode,
   productRate,
-}) => {
+}, ref) => {
   const router = useRouter();
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   const [submitData, setSubmitData] = useState({
@@ -129,6 +130,7 @@ const ProductCard = ({
       () => enqueueSnackbar("please login to continue!");
     }
   };
+
   const handleAddClick = async (e) => {
     if (isLoggedIn && userId) {
       try {
@@ -164,9 +166,8 @@ const ProductCard = ({
       });
     }
   };
-  console.log(imageUrl, "imageUrl");
   return (
-    <CardWrapper>
+    <CardWrapper ref={ref}>
       <DescriptionContainer>
         <Link href="/kiosk/product-details">
           <Box
@@ -242,6 +243,6 @@ const ProductCard = ({
       </DescriptionContainer>
     </CardWrapper>
   );
-};
-
+});
+ProductCard.displayName = 'ProductCard'; 
 export default ProductCard;

@@ -4,6 +4,7 @@ import styled from "styled-components";
 import { IoIosArrowForward } from "react-icons/io";
 import { useRouter } from "next/navigation";
 import { useUserContext } from "@/contexts/UserContext";
+import LoadingKioskCategory from "./LoadingKioskCategory"
 import axios from "axios";
 import Link from "next/link";
 
@@ -60,7 +61,7 @@ const Categories = () => {
     router.push(`/kiosk/categories/${categoryId}`);
   }, [router]);
 
-  if (loading) return <p>Loading...</p>;
+  if (loading) return <LoadingKioskCategory/>;
   if (error) return <p>{error}</p>;
  
   
@@ -71,7 +72,7 @@ const Categories = () => {
       {productCategories?.map((item, index) => (
         <Link href={`/kiosk/categories/${item?.STK_GRP2_DOCNO}`}>
         <div className=" kiosk-category-gradient md:w-[600px] md:h-[180px] w-80 h-40
-         cursor-pointer rounded-md md:rounded-2xl flex flex-row justify-center items-center px-[30px] shadow-lg transition-transform duration-300 ease-in-out" key={index} >
+         cursor-pointer rounded-2xl  flex flex-row justify-center items-center px-[30px] shadow-lg transition-transform duration-300 ease-in-out" key={index} >
           <div className="text-[30px] text-white flex-grow text-center">{item?.STK_GRP2_DESC}</div>
           <IoIosArrowForward style={{ color: "#fff", fontSize: "42px" }} />
         </div>

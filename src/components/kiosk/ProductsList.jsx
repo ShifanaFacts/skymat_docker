@@ -1,5 +1,5 @@
 "use client";
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useEffect,useState } from "react";
 import styles from "@/styles/styles";
 import ProductCard from "@/components/kiosk/ProductCard";
 import styled from "styled-components";
@@ -33,13 +33,14 @@ const CardsContainer = styled.div`
   }
 `;
 
-const ProductsSection = ({ productsList, loading }) => {
+const ProductsSection = ({ productsList, loading, lastElementRef}) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
   if (loading) {
     return <LoadingSpinner />;
   }
   // effects that loads when the component mounts
+
   return (
     <>
       <styles.styledElements.FlexContainer
@@ -69,10 +70,12 @@ const ProductsSection = ({ productsList, loading }) => {
                 price={item?.STKPRICE_PRICE}
                 productCode={item?.STKMST_DOCNO}
                 productRate={item?.STKPRICE_PRICE}
+               ref={index === productsList.length - 1 ? lastElementRef : null}
               />
             );
           })}
         </CardsContainer>
+        {loading && <LoadingSpinner />}
       </styles.styledElements.FlexContainer>
     </>
   );

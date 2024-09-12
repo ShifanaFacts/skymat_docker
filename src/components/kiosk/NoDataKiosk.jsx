@@ -27,12 +27,12 @@ const GlassmorphismContainer = styled.div`
 
 const NoData = () => {
   return (
-    <GlassmorphismContainer>
-      <div className="glass">
+    <div className="flex justify-center items-center w-full h-screen">
+  <div className="bg-white bg-opacity-10 rounded-2xl p-[20px] w-[80%] max-w-[500px] text-center shadow-lg text-white">
         <h1>No Data Available</h1>
         <p>Please try again later.</p>
       </div>
-    </GlassmorphismContainer>
+    </div>
     // <Box
     //   display="flex"
     //   alignItems="center"

@@ -13,7 +13,6 @@ function AddressCart({}) {
   const [editAddress, setEditAddress] = useState(false);
   const [pickupPointAddress, setPickupPointAddress] = useState([]);
   //
-  console.log(selectedAddress,"selectedAddress")
     // constants
     const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
     const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
@@ -75,7 +74,7 @@ function AddressCart({}) {
           onClick={() => setEditAddress(true)}
         />
       </div>
-      <div className="flex flex-row items-center gap-8 bg-white p-2 rounded-md shadow-md">
+      <div className="flex flex-row items-center gap-8  p-2 ">
         <p>
           <FaLocationCrosshairs fontSize="2em" />
         </p>
