@@ -9,28 +9,7 @@ import Link from "next/link";
 
 // Styled Components
 
-const Tile = styled.div`
-  width: 600px;
-  height: 180px;
-  cursor: pointer;
-  
-  border-radius: 30px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 30px;
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
-  transition: transform 0.3s, box-shadow 0.3s;
-  
 
-`;
-
-const StyledTitle = styled.h1`
-  font-size: 30px;
-  color: #fff;
-  flex-grow: 1;
-  text-align: center;
-`;
 
 // Constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
@@ -86,13 +65,14 @@ const Categories = () => {
  
   
 
+
   return (
-    <div className="flex items-center justify-center flex-wrap gap-7 w-[85%] p-5 m-auto">
+    <div className="flex items-center justify-center flex-wrap gap-7 w-[85%] m-auto ">
       {productCategories?.map((item, index) => (
         <Link href={`/kiosk/categories/${item?.STK_GRP2_DOCNO}`}>
-        <div className=" kiosk-category-gradient w-[600px] h-[180px]
+        <div className=" kiosk-category-gradient md:w-[600px] md:h-[180px] w-80 h-40
          cursor-pointer rounded-md md:rounded-2xl flex flex-row justify-center items-center px-[30px] shadow-lg transition-transform duration-300 ease-in-out" key={index} >
-          <StyledTitle>{item?.STK_GRP2_DESC}</StyledTitle>
+          <div className="text-[30px] text-white flex-grow text-center">{item?.STK_GRP2_DESC}</div>
           <IoIosArrowForward style={{ color: "#fff", fontSize: "42px" }} />
         </div>
         </Link>
@@ -100,7 +80,7 @@ const Categories = () => {
       {[...Array(2)].map((_, i) => (
         <div className="kiosk-category-gradient w-[600px] h-[180px]
          cursor-pointer rounded-lg flex justify-center items-center px-[30px] shadow-lg transition-transform duration-300 ease-in-out" key={`hidden-${i}`} style={{ visibility: "hidden" }}>
-          <StyledTitle />
+          <div  className="text-[30px] text-white flex-grow text-center"/>
           <IoIosArrowForward style={{ color: "#fff", fontSize: "42px" }} />
         </div>
       ))}

@@ -19,6 +19,7 @@ const Cart = () => {
   const [productsList, setProductsList] = useState([]);
   const [loading, setLoading] = useState(true);
   const [triggerRefresh, setTriggerRefresh] = useState(0);
+  
 
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   // context
