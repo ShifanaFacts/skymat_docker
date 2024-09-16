@@ -36,7 +36,7 @@ const TrackOrder = () => {
     useEffect(() => {
         const fetchOrderStatus = async () => {
             const response = {
-                status: 1,
+                status: 2,
             };
             setOrderStatus(response.status);
         };

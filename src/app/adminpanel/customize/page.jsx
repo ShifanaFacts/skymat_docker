@@ -86,8 +86,6 @@ const AdminPanel = () => {
           const layoutData = JSON.parse(
             homeLayout?.data?.[0]?.data.customlayout?.[0]?.layoutData
           );
-
-          console.log(layoutData, "layoutData");
           setComponents(layoutData);
         }
       } catch (err) {
@@ -222,7 +220,6 @@ const AdminPanel = () => {
     }
 
     if (Array.isArray(propValue)) {
-      console.log(propValue,updatedProps,'propsvalue')
       // Example for handling arrays, if necessar
 
       return (

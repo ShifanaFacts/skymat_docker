@@ -48,7 +48,6 @@ const GradientCard = ({ listFor = "Newly launched" }) => {
       )
 
       if (productsList) {
-        console.log(productsList)
       }
 
     } catch (err) {

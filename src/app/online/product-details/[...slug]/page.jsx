@@ -135,7 +135,6 @@ const page = () => {
 
       if (response) {
         const theData = response?.data?.[0]?.data?.productdetails;
-        console.log(theData, "productDetails");
         setProductDetails(theData?.Table);
         setRelatedProducts(theData?.Table1);
         setProductVarientImage(

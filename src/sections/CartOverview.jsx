@@ -130,19 +130,19 @@ const CartOverview = ({ refreshPage }) => {
           <Text fontSize="sm">{cartCount} Nos.</Text>
         </Box>
         <Box display="flex" justifyContent="space-between" py={1}>
-          <Text fontSize="sm">Subtotal:</Text>
-          <Text fontSize="sm">AED {cartSubTotal}</Text>
+          <Text fontSize="sm">Sub Total (Excl.tax):</Text>
+          <Text fontSize="sm">AED {(grandTotal-((5 * grandTotal) / 100))?.toFixed(2)}</Text>
         </Box>
         <Box display="flex" justifyContent="space-between" py={1}>
-          <Text fontSize="sm">Tax:</Text>
-          <Text fontSize="sm">AED {tax}</Text>
+          <Text fontSize="sm">Tax (5% VAT):</Text>
+          <Text fontSize="sm">AED {((5 * grandTotal) / 100)?.toFixed(2)}</Text>
         </Box>
-        <Box display="flex" justifyContent="space-between" py={1}>
+        <Box display="flex" justifyContent="space-between" py={1} >
           <Text fontSize="sm" fontWeight="bold">
-            Total:
+            Total (Incl.tax):
           </Text>
           <Text fontSize="sm" fontWeight="bold">
-            AED {grandTotal}
+            AED {grandTotal?.toFixed(2)}
           </Text>
         </Box>
       </SummarySection>

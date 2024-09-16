@@ -311,8 +311,6 @@ const ResponsiveHeader = () => {
     { id: 7, header: "MY ACCOUNT", link: "/online/user-profile", media: "sm" },
     { id: 8, header: "CART", link: "/online/cart", media: "sm" },
   ];
-  console.log(router, "router.pathnamerouter.pathname");
-  console.log(pathname, "pathname");
   return (
     <>
       {/* {showDropDown && <HeaderDrop />} */}
@@ -337,8 +335,8 @@ const ResponsiveHeader = () => {
                 <Flex align="center" gap={14}>
                   {headerArray
                     ?.filter((item) => item.media === "sm-md")
-                    ?.map((item) => (
-                      <Link key={item.id} style={iconStyle} href={item.link}>
+                    ?.map((item,i) => (
+                      <Link key={i} style={iconStyle} href={item.link}>
                         <div
                           className={`hover:text-teal-400 
               ${pathname === item.link ? "text-teal-400" : ""}
@@ -472,8 +470,9 @@ const ResponsiveHeader = () => {
                   <DrawerHeader>Menu</DrawerHeader>
                   <DrawerBody>
                     <Stack spacing={4}>
-                      {headerArray.map((item) => (
+                      {headerArray.map((item,i) => (
                         <Link
+                        key={i}
                           onClick={() => {
                             onLeftClose();
                           }}

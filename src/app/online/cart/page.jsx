@@ -15,13 +15,13 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 const Cart = () => {
-    const [productsList, setProductsList] = useState([]);
+    const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [triggerRefresh, setTriggerRefresh] = useState(0);
 
     const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
     // context
-    const {  updateCartCount } = useCartContext();
+    const {  updateCartCount,setGrandTotal } = useCartContext();
     const {  userId } = useUserContext();
 
     useEffect(() => {
@@ -52,9 +52,12 @@ const Cart = () => {
                 );
 
                 if (productsList?.data?.[0]?.data?.cartItems) {
-                    const productsData = productsList?.data?.[0]?.data?.cartItems;
-                    setProductsList(productsData);
+                    const productsData = productsList?.data?.[0]?.data?.cartItems?.Table;
+                    const cartOverview = productsList?.data?.[0]?.data?.cartItems?.Table1;
+
+                    setProducts(productsData);
                     updateCartCount(productsData?.length  ?? 0);
+                    setGrandTotal(cartOverview?.[0]?.CART_TOTAL);
                     setLoading(false);
                 }
             } catch (err) {
@@ -80,7 +83,7 @@ const Cart = () => {
                     fldir={isLargerThan576 ? "row" : "column"}
                     gap="20px"
                 >
-                    <CartItems refreshPage={refreshPage} productsList={productsList} />
+                    <CartItems refreshPage={refreshPage} productsList={products} />
                     <CartOverview refreshPage={refreshPage}/>
                 </styles.styledElements.FlexContainer>
             </styles.styledElements.FlexContainer>

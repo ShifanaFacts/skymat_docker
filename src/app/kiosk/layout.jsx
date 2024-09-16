@@ -25,7 +25,7 @@ const inter = Inter({ subsets: ["latin"] });
 export default function KioskLayout({ children }) {
   const [loginOpen, setLoginOpen] = useState(false);
   const [orderIdOpen, setOrderIdOpen] = useState(false);
-  const [deliveryLocationOpen, setDeliveryLocationOpen] = useState(true);
+  const [deliveryLocationOpen, setDeliveryLocationOpen] = useState(false);
 
 
 
@@ -90,7 +90,7 @@ export default function KioskLayout({ children }) {
                 <CartProvider>
                
                   <LocationConfigured />
-                  {/* <AuthManager /> */}
+                  <AuthManager />
                   <SnackbarProvider>
                     <Appbar />
                     <div className="mainComponentBg flex flex-row md:flex-col">
