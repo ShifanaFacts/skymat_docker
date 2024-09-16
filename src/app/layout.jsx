@@ -3,6 +3,7 @@ import React, { useEffect } from "react";
 
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { SpeedInsights } from "@vercel/speed-insights/next"
 import { useRouter } from "next/navigation";
 // import NProgress from "nprogress";
 // import "./nprogress-custom.css";
@@ -65,6 +66,7 @@ export default function RootLayout({ children }) {
           showSpinner={false}
         />
         {children}
+        <SpeedInsights/>
       </body>
     </html>
   );
