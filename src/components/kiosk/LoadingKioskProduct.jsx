@@ -1,7 +1,7 @@
 import React from "react";
 import { Box, Skeleton, SkeletonCircle, SkeletonText,useMediaQuery } from "@chakra-ui/react";
 //
-function LoadingKioskCategory() {
+function LoadingKioskProduct() {
 
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   return (
@@ -42,4 +42,4 @@ function LoadingKioskCategory() {
   );
 }
 
-export default LoadingKioskCategory;
+export default LoadingKioskProduct;

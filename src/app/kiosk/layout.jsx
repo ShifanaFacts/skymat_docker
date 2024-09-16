@@ -14,17 +14,15 @@ import styled from "styled-components";
 import Search from "@/components/kiosk/Search";
 import Appbar from "@/components/kiosk/AppBarKiosk";
 import OrderIdPopup from "@/components/kiosk/OrderIdPopup";
-import DeliveryLocationPopup from "@/components/common/DeliveryLocationPopup";
-import "./style.css"
+import "./style.css";
 
 const inter = Inter({ subsets: ["latin"] });
 // const OpenSans = Open_Sans({ subsets: ["latin"] });
 
-
-
 export default function KioskLayout({ children }) {
   const [loginOpen, setLoginOpen] = useState(false);
   const [orderIdOpen, setOrderIdOpen] = useState(false);
+
 
   // Component to manage the authentication popup
   const AuthManager = () => {
@@ -71,8 +69,8 @@ export default function KioskLayout({ children }) {
                     {/* <DeliveryLocationPopup /> */}
                     <Appbar />
                     <div className="mainComponentBg flex flex-row md:flex-col">
-                      <OrderIdComponent />
-                      {children}
+                          <OrderIdComponent />
+                          {children}
                     </div>
                   </SnackbarProvider>
                 </CartProvider>

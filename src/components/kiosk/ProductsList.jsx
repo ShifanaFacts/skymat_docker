@@ -49,16 +49,6 @@ const ProductsSection = ({ productsList, loading, lastElementRef}) => {
         gap={isLargerThan576 ? "20px" : "10px"}
         fldir="column"
       >
-        {/* <div>
-                    <h2
-                        style={{
-                            ...styles.textStyles.headingStyles,
-                            marginTop: isLargerThan576 ? "0px" : "20px",
-                        }}
-                    >
-                        NEWLY LAUNCHED
-                    </h2>
-                </div> */}
         <CardsContainer>
           {productsList?.map((item, index) => {
             return (

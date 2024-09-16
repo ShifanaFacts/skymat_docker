@@ -141,7 +141,7 @@ const DeliveryAddressModal = ({
         anchorOrigin: { vertical: "bottom", horizontal: "right" },
       });
     }
-  };z
+  };
   return (
     <>
       <Modal
