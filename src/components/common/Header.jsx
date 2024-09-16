@@ -340,8 +340,7 @@ const ResponsiveHeader = () => {
                     ?.map((item) => (
                       <Link key={item.id} style={iconStyle} href={item.link}>
                         <div
-                          className={`hover:text-teal-400 hover:scale-105 hover:transition-transform
-              duration-200 ease-in-out hover:text-[1em]
+                          className={`hover:text-teal-400 
               ${pathname === item.link ? "text-teal-400" : ""}
               `}
                         >
@@ -481,8 +480,7 @@ const ResponsiveHeader = () => {
                           href={item.link}
                         >
                           <div
-                            className={`hover:text-teal-400 hover:scale-105 hover:transition-transform
-                     duration-200 ease-in-out hover:text-[1em]
+                            className={`hover:text-teal-400 
                      ${pathname === item.link && "text-teal-400"}
                      `}
                           >

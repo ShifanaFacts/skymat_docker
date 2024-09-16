@@ -1,6 +1,6 @@
 "use client";
 
-import "react-responsive-carousel/lib/styles/carousel.min.css"; // requires a loader
+import "react-responsive-carousel/lib/styles/carousel.min.css"; 
 import { Carousel } from "react-responsive-carousel";
 import HorizonatlScrollables from "@/components/common/HorizonatlScrollables";
 

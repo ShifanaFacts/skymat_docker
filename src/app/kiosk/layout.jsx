@@ -25,6 +25,28 @@ const inter = Inter({ subsets: ["latin"] });
 export default function KioskLayout({ children }) {
   const [loginOpen, setLoginOpen] = useState(false);
   const [orderIdOpen, setOrderIdOpen] = useState(false);
+  const [deliveryLocationOpen, setDeliveryLocationOpen] = useState(true);
+
+
+
+  const LocationConfigured = () => {
+    const { locationConfigured, kioskLocation } = useUserContext();
+    if (!locationConfigured) {
+      setDeliveryLocationOpen(true);
+    }else{
+      setDeliveryLocationOpen(false);
+    }
+
+    return (
+      <DeliveryLocationPopup
+      isOpen={deliveryLocationOpen}
+      onClose={() => setDeliveryLocationOpen(false)}
+    />
+    );
+
+  }
+
+
 
   // Component to manage the authentication popup
   const AuthManager = () => {
@@ -66,9 +88,10 @@ export default function KioskLayout({ children }) {
             <PrimeReactProvider>
               <FilterProvider>
                 <CartProvider>
-                  <AuthManager />
+               
+                  <LocationConfigured />
+                  {/* <AuthManager /> */}
                   <SnackbarProvider>
-                    {/* <DeliveryLocationPopup /> */}
                     <Appbar />
                     <div className="mainComponentBg flex flex-row md:flex-col">
                       <OrderIdComponent />
