@@ -17,12 +17,12 @@ const Shimmer = styled.div`
 const DeliveryLocationPopup = ({ isOpen, onClose }) => {
     const [showPopup, setShowPopup] = useState(isOpen);
     // scroll lock
-    useEffect(() => {
-        document.body.style.overflow = "hidden";
-        return () => {
-            document.body.style.overflow = "auto";
-        };
-    }, []);
+    // useEffect(() => {
+    //     document.body.style.overflow = "hidden";
+    //     return () => {
+    //         document.body.style.overflow = "auto";
+    //     };
+    // }, []);
 
     const getCloseClick = ()=>{
         setShowPopup(false);

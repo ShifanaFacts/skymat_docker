@@ -13,8 +13,7 @@ const HomeCarousel = (
 ) => {
   return (
     <div style={{ position: "relative" }}>
-      {showCardOnTop && <HorizonatlScrollables />}
-
+      {/* {showCardOnTop && <HorizonatlScrollables />} */}
       <Carousel
         autoPlay={true}
         axis="vertical"

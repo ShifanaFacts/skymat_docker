@@ -6,7 +6,7 @@ import { useUserContext } from "@/contexts/UserContext";
 import { useSnackbar } from "notistack";
 import axios from "axios";
 import { Radio, RadioGroup, Stack } from "@chakra-ui/react";
-function AddressCart({ showPickPoint = true,getCloseClick }) {
+function AddressCart({ showPickPoint = false,getCloseClick }) {
   //hooks
   const [selectedAddress, setSelectedAddress] = useState(null);
   const [editAddress, setEditAddress] = useState(false);

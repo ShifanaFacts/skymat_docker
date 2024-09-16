@@ -1,15 +1,23 @@
 'use client'
 import React from 'react';
 import styled from 'styled-components';
+import { useMediaQuery } from '@chakra-ui/react';
 
 const BannerContainer = styled.div`
   position: relative;
+  background: #5aa3d1;
   width: 100%;
-  height: 60vh; /* Adjust the height as needed */
+  height: 630px;
   overflow: hidden;
   display: flex;
   justify-content: center;
+  object-fit: center;
   align-items: center;
+
+  @media (max-width: 576px) {
+    background: none;
+     height: 330px;
+  }
 `;
 const Video = styled.video`
   position: absolute;
@@ -17,7 +25,7 @@ const Video = styled.video`
   left: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover; /* Ensure the video covers the banner area */
+  object-fit: contain;
 `;
 const BannerOverlay = styled.div`
   position: absolute;
@@ -39,6 +47,7 @@ const Title = styled.h1`
 `;
 
 const VideoBanner = ({videoSource="/assets/videos/video.mp4"}) => {
+
   return (
     <BannerContainer>
       <Video 

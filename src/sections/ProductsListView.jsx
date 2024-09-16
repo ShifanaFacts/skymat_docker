@@ -183,11 +183,13 @@ const ProductsListView = ({ productsList, loading }) => {
                     ))}
                 </SimpleGrid> */}
         {isLargerThan576 ? (
-          <SimpleGrid columns={[1, 2, 3]} spacing="40px">
+          // <SimpleGrid columns={[1, 2, 3]} spacing="40px">
+          <styles.styledElements.FlexContainer style={{ flexWrap: "wrap" }} jc="center" gap="40px">
             {productsList?.map((product, index) => (
               <ProductCard key={index} product={product} />
             ))}
-          </SimpleGrid>
+            </styles.styledElements.FlexContainer>
+          // </SimpleGrid>
         ) : (
           <styles.styledElements.FlexContainer style={{ flexWrap: "wrap" }} jc="center" gap="10px">
             {productsList?.map((product, index) => (

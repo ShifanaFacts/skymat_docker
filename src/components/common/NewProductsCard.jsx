@@ -25,13 +25,13 @@ const Gradient = styled.div`
     border-radius: 10px;
   }
 `;
-const GradientCard = ({listFor="Newly launched"}) => {
+const GradientCard = ({ listFor = "Newly launched" }) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
-  const [productsData,setProductsData] = useState([]);
+  const [productsData, setProductsData] = useState([]);
   const containerRef = useRef(null);
 
-  const getProducts = async ()=>{
-    try{
+  const getProducts = async () => {
+    try {
 
       const productsList = await axios.post(
         feAPI_opensection,
@@ -47,11 +47,11 @@ const GradientCard = ({listFor="Newly launched"}) => {
         }
       )
 
-      if(productsList){
+      if (productsList) {
         console.log(productsList)
       }
 
-    }catch(err){
+    } catch (err) {
       console.error(err);
     }
   }
@@ -101,85 +101,50 @@ const GradientCard = ({listFor="Newly launched"}) => {
   const products = [
     {
       imageUrl: "/assets/images/product/product2.jpg",
-      title: "Silicone Sealent",
+      title: "Product Name",
       description:
-        "Introducing SikaFlex Universal Sealant, your ultimate so.....",
+        "Product descripion .........................",
       price: "100",
     },
     {
       imageUrl: "/assets/images/product/product2.jpg",
-      title: "Silicone Sealent",
+      title: "Product Name",
       description:
-        "Introducing SikaFlex Universal Sealant, your ultimate so.....",
+        "Product descripion .........................",
       price: "100",
     },
     {
       imageUrl: "/assets/images/product/product2.jpg",
-      title: "Silicone Sealent",
+      title: "Product Name",
       description:
-        "Introducing SikaFlex Universal Sealant, your ultimate so.....",
+        "Product descripion .........................",
       price: "100",
     },
     {
       imageUrl: "/assets/images/product/product2.jpg",
-      title: "Silicone Sealent",
+      title: "Product Name",
       description:
-        "Introducing SikaFlex Universal Sealant, your ultimate so.....",
+        "Product descripion .........................",
       price: "100",
     },
+    
     {
       imageUrl: "/assets/images/product/product2.jpg",
-      title: "Silicone Sealent",
+      title: "Product Name",
       description:
-        "Introducing SikaFlex Universal Sealant, your ultimate so.....",
-      price: "100",
-    },
-    {
-      imageUrl: "/assets/images/product/product2.jpg",
-      title: "Silicone Sealent",
-      description:
-        "Introducing SikaFlex Universal Sealant, your ultimate so.....",
-      price: "100",
-    },
-    {
-      imageUrl: "/assets/images/product/product2.jpg",
-      title: "Silicone Sealent",
-      description:
-        "Introducing SikaFlex Universal Sealant, your ultimate so.....",
-      price: "100",
-    },
-    {
-      imageUrl: "/assets/images/product/product2.jpg",
-      title: "Silicone Sealent",
-      description:
-        "Introducing SikaFlex Universal Sealant, your ultimate so.....",
-      price: "100",
-    },
-    {
-      imageUrl: "/assets/images/product/product2.jpg",
-      title: "Silicone Sealent",
-      description:
-        "Introducing SikaFlex Universal Sealant, your ultimate so.....",
-      price: "100",
-    },
-    {
-      imageUrl: "/assets/images/product/product2.jpg",
-      title: "Silicone Sealent",
-      description:
-        "Introducing SikaFlex Universal Sealant, your ultimate so.....",
+        "Product descripion .........................",
       price: "100",
     },
   ];
 
   return (
-    <styles.styledElements.FlexContainer  fldir="column" gap="20px" p={styles.paddings.medium}>
-    {/* <h3 style={styles.textStyles.headingStyles}>NEWLY LAUNCHED</h3> */}
+    <styles.styledElements.FlexContainer fldir="column" gap="20px" p={styles.paddings.medium}>
       <Gradient ref={containerRef}>
         {products?.map((item, index) => {
           return (
             <ProductCard
               key={index}
-              imageUrl={item.imageUrl}
+              imageUrl="http://www.s1020922821.onlinehome.us/FactsERP_ProductImages/TRITOSIL_GP.png"
               title={item.title}
               description={item.description}
               price={item.price}

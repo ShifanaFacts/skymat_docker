@@ -13,33 +13,6 @@ const ImageContainer = styled.div`
   cursor: crosshair;
 `;
 
-const ZoomLens = styled.div`
-  position: absolute;
-  border: 2px solid #000;
-  width: 100px; /* Lens size */
-  height: 100px; /* Lens size */
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.5);
-  pointer-events: none; /* Prevent the lens from blocking mouse events */
-  transform: translate(-50%, -50%);
-  display: ${(props) => (props.show ? "block" : "none")}; /* Show/Hide lens */
-`;
-
-const ZoomedImage = styled.div`
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 200%; /* Adjust according to zoom level */
-  height: 200%; /* Adjust according to zoom level */
-  background-image: url("/assets/images/product/product1.png"); /* Same image URL as the main image */
-  background-size: 500% 500%; /* Scale the background image */
-  transform: scale(2); /* Zoom factor */
-  transform-origin: 0 0; /* Zoom from top-left corner */
-  display: ${(props) =>
-    props.show ? "block" : "none"}; /* Show/Hide zoomed image */
-  border: 1px solid red; /* Add a border for visibility */
-`;
-
 const ProductDetailsImage = ({ productVarientImage }) => {
   const [lensPosition, setLensPosition] = useState({ top: 0, left: 0 });
   const [showZoomedImage, setShowZoomedImage] = useState(false);
@@ -95,17 +68,7 @@ const ProductDetailsImage = ({ productVarientImage }) => {
           />
         )}
 
-        {/* <ZoomLens
-                    style={{ top: lensPosition.top, left: lensPosition.left }}
-                    show={showZoomedImage}
-                />
-                <ZoomedImage
-                    style={{
-                        top: `-${lensPosition.top}px`,
-                        left: `-${lensPosition.left}px`,
-                    }}
-                    show={showZoomedImage}
-                /> */}
+      
       </ImageContainer>
     </styles.styledElements.FlexContainer>
   );

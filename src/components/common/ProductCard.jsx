@@ -124,7 +124,7 @@ const ProductCard = ({ imageUrl, title, description, price }) => {
         width={!isLargerThan576 && "100%"}
         // onClick={handleClick}
       >
-        <StyledImage src='/assets/images/product/product1.png' alt={title} />
+        <StyledImage src='http://www.s1020922821.onlinehome.us/FactsERP_ProductImages/TRITOSIL_GP.png' alt={title} />
       </Box>
       <DescriptionContainer>
         <Text fontSize={isLargerThan576 ? "lg" : "md"} fontWeight="bold" mt={5}>
