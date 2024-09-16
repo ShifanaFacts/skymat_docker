@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from "react";
-import { Inter, Open_Sans } from "next/font/google";
+import { Inter } from "next/font/google";
 import "../globals.css";
 import { Provider } from "../chakraProvider";
 import { PrimeReactProvider } from 'primereact/api';
@@ -14,24 +14,15 @@ import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
 import AuthPopup from "@/components/auth/AuthPopup";
 
-// import ProgressBar from '@/components/common/ProgressBar';
-import DeliveryLocationPopup from '@/components/common/DeliveryLocationPopup';
-
-// import 'nprogress/nprogress.css';
-
 const inter = Inter({ subsets: ["latin"] });
-// const OpenSans = Open_Sans({ subsets: ["latin"] });
 
 export default function RootLayout({children}: Readonly<{ children: React.ReactNode;
 }>) {
   const [loginOpen, setLoginOpen] = useState(false);
 
-  // Component to manage the authentication popup
   const AuthManager = () => {
     const { isLoggedIn } = useUserContext();
-
     useEffect(() => {
-      // Open the login popup if the user is not logged in
       if (!isLoggedIn) {
         setLoginOpen(true);
       } else {
@@ -46,7 +37,6 @@ export default function RootLayout({children}: Readonly<{ children: React.ReactN
       />
     );
   };
-
 
   return (
     <>

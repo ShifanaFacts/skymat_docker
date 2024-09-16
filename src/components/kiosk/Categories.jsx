@@ -8,10 +8,6 @@ import LoadingKioskCategory from "./LoadingKioskCategory"
 import axios from "axios";
 import Link from "next/link";
 
-// Styled Components
-
-
-
 // Constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
@@ -63,8 +59,6 @@ const Categories = () => {
 
   if (loading) return <LoadingKioskCategory/>;
   if (error) return <p>{error}</p>;
- 
-  
 
 
   return (
