@@ -40,15 +40,7 @@ const Search = () => {
   const handleSearchTextChange = (e) => {};
   const fetchSearchResults = () => {};
   return (
-    <div className="w-[70%] h-[60px] p-[10px] flex items-center border border-white border-opacity-50 rounded-full">
-    <input
-      className="w-full py-[15px] px-[25px] border-none bg-transparent outline-none text-white text-[24px]"
-      onChange={handleSearchTextChange}
-    />
-    <BsSearch
-      className="text-white text-[30px] cursor-pointer mr-[10px]"
-    />
-  </div>
+   <></>
   );
 };
 

@@ -12,8 +12,8 @@ import { SnackbarProvider } from "notistack";
 import AuthPopup from "@/components/auth/AuthPopup";
 import Appbar from "@/components/kiosk/AppBarKiosk";
 import OrderIdPopup from "@/components/kiosk/OrderIdPopup";
-import DeliveryLocationPopup from "@/components/common/DeliveryLocationPopup";
-import "./style.css"
+import DeliveryLocationPopup from "@/components/common/DeliveryLocationPopup"
+import "./style.css";
 
 const inter = Inter({ subsets: ["latin"] });
 export default function KioskLayout({ children }) {
@@ -82,8 +82,8 @@ export default function KioskLayout({ children }) {
                   <SnackbarProvider>
                     <Appbar />
                     <div className="mainComponentBg flex flex-row md:flex-col">
-                      <OrderIdComponent />
-                      {children}
+                          <OrderIdComponent />
+                          {children}
                     </div>
                   </SnackbarProvider>
                 </CartProvider>

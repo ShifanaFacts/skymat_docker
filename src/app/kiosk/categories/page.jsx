@@ -1,11 +1,17 @@
 "use client";
-import React from "react";
-import Categories from '@/components/kiosk/Categories';
+import React,{useEffect} from "react";
+import Categories from "@/components/kiosk/Categories";
+import { useFilterContext } from "@/contexts/FilterContext";
 
-
+//
 const CategoriesPage = () => {
-    return <Categories />
-
+  const { setFilterLoading } = useFilterContext();
+  //
+  useEffect(() => {
+    setFilterLoading(false);
+  },[]);
+  //
+  return <Categories />;
 };
 
 export default CategoriesPage;

@@ -14,6 +14,10 @@ import {
   DrawerHeader,
   DrawerOverlay,
   position,
+  Input,
+  border,
+  InputGroup,
+  InputLeftElement,
 } from "@chakra-ui/react";
 import { FaBars } from "react-icons/fa";
 import { RiArrowDropDownLine } from "react-icons/ri";
@@ -21,7 +25,12 @@ import { IoMdCart } from "react-icons/io";
 import { MdFilterListAlt } from "react-icons/md";
 import { HiOutlineUserCircle } from "react-icons/hi2";
 import styles from "@/styles/styles";
-import { useRouter, usePathname, useSearchParams } from "next/navigation";
+import {
+  useRouter,
+  usePathname,
+  useSearchParams,
+  useParams,
+} from "next/navigation";
 import { useMediaQuery } from "@chakra-ui/react";
 import HeaderDrop from "@/components/common/HeaderDrop";
 import { useCartContext } from "@/contexts/CartContext";
@@ -39,6 +48,9 @@ import {
 } from "@chakra-ui/react";
 import { Checkbox, CheckboxGroup } from "@chakra-ui/react";
 import { useUserContext } from "@/contexts/UserContext";
+import { IoSearchSharp } from "react-icons/io5";
+import OnlineSearchBar from "@/components/common/OnlineSearchBar";
+
 //
 const iconStyle = {
   display: "flex",
@@ -97,7 +109,9 @@ const ResponsiveHeader = () => {
   // constants
   const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
   const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
+  //
 
+  //
   const isDesktop = useBreakpointValue({ base: false, md: true });
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
@@ -112,17 +126,20 @@ const ResponsiveHeader = () => {
       packing: [],
     },
   ]);
-  // const [showDropDown, setShowDropDown] = useState(false);
+  const [searchText, setSearchText] = useState("");
+  const [searchFilterText, setThesearchFilterText] = useState("");
 
   const router = useRouter();
   const pathname = usePathname();
-
+  const params = useParams();
   // context
   const { cartCount, updateCartCount } = useCartContext();
   const { isLoggedIn, userId } = useUserContext();
-
-  // context
-  const { productFilter, updateFilter } = useFilterContext();
+  const {
+    updateFilter,
+    setFilterLoading,
+    filterloading,
+  } = useFilterContext();
 
   // function
   const handleCheckboxChange = (e) => {
@@ -311,6 +328,24 @@ const ResponsiveHeader = () => {
     { id: 7, header: "MY ACCOUNT", link: "/online/user-profile", media: "sm" },
     { id: 8, header: "CART", link: "/online/cart", media: "sm" },
   ];
+
+  // search called
+  const enterClicked = (e) => {
+    
+    if (e?.key === "Enter") {
+      setFilterLoading(true);
+      if (searchText.trim() === "") {
+        router.push(`/online/shop`);
+      } else {
+        router.push(`/online/search/${encodeURIComponent(searchText)}`);
+      }
+      if (searchText === decodeURIComponent(params.text)) {
+        setFilterLoading(false);
+      }
+    }
+  };
+
+  //
   return (
     <>
       {/* {showDropDown && <HeaderDrop />} */}
@@ -348,6 +383,14 @@ const ResponsiveHeader = () => {
                     ))}
                 </Flex>
               </Flex>
+              {/* -- */}
+              <OnlineSearchBar
+                setSearchText={setSearchText}
+                searchText={searchText}
+                enterClicked={enterClicked}
+                filterloading={filterloading}
+              />
+              {/* -- */}
               <Flex align="center" gap={2}>
                 <Link href="/online/cart">
                   <Box

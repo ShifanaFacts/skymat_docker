@@ -4,6 +4,7 @@ import ProductsSection from "@/components/kiosk/ProductsList";
 import { useParams } from "next/navigation";
 import axios from "axios";
 import { useUserContext } from "@/contexts/UserContext";
+import { useFilterContext } from "@/contexts/FilterContext";
 import NoData from "@/components/kiosk/NoDataKiosk";
 import LoadingSpinner from "@/components/animated/Spinner";
 
@@ -22,15 +23,17 @@ const CategoryDetails = () => {
 
   // context
   const { userId, isLoggedIn } = useUserContext();
-
+  const { filterText,searchFunctionTrigger } = useFilterContext();
+  // 
   const params = useParams();
   const category = params?.category;
 
   // Fetch products when pageNumber changes
   useEffect(() => {
       fetchProducts();
-  }, [pageNumber]);
-
+  }, [pageNumber,searchFunctionTrigger]);
+console.log(productsList,"productsList")
+console.log(searchFunctionTrigger,"searchFunctionTrigger")
   const fetchProducts = async () => {
     setLoading(true);
       try {
@@ -42,6 +45,7 @@ const CategoryDetails = () => {
             categoryId: Number(category),
             itemsPerPage: itemsPerPage,
             pageNumber: pageNumber,
+            strSearchText:filterText
           },
           {
             headers: {
@@ -57,6 +61,7 @@ const CategoryDetails = () => {
               ...prevProducts,
               ...productsData,
             ]);
+            console.log(productsData, "productsData");
           } else {
             setProductsList(productsData);
           }

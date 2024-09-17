@@ -105,7 +105,9 @@ function GeoMapAddress({ setAddress, setWarning }) {
             latLng.lng() <= uaeBounds.east
           ) {
             geocoder.geocode({ location: latLng }, (results, status) => {
+              console.log(results,"results")
               if (status === "OK" && results) {
+                console.log(results,"results")
                 // make the address selected from
                 setAddress(results[3] || results[-1]);
                 setSearchedPlace(results[3]?.formatted_address);
