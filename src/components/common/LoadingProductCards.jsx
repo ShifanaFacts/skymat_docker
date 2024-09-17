@@ -58,19 +58,19 @@ const ProdctLoading = () => {
           <Skeleton height="30px" width="100%" />
         </Box>
       </Box>
-      <div className="glass font-bold text-xl">
+      {/* <div className="glass font-bold text-xl">
         <h1>No Data Available</h1>
         <p>Please try again later.</p>
-      </div>
+      </div> */}
     </Box>
   );
 };
 // ----------------------------------------------------------
-const ProdctLoadingArrayList = () => {
+const LoadingProductCards = ({gridcolumn}) => {
   const loadingItems = Array.from({ length: 8 });
 
   return (
-    <Box display="grid" gridTemplateColumns="repeat(4, 1fr)" gap={6}>
+    <Box display="grid" gridTemplateColumns={gridcolumn} gap={6}>
       {loadingItems.map((_, index) => (
         <ProdctLoading key={index} />
       ))}
@@ -78,4 +78,4 @@ const ProdctLoadingArrayList = () => {
   );
 };
 
-export default ProdctLoadingArrayList;
+export default LoadingProductCards;

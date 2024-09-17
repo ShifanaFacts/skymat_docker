@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useUserContext } from "@/contexts/UserContext";
 import { useFilterContext } from "@/contexts/FilterContext";
 import ProductsSection from "@/components/kiosk/ProductsList";
-import LoadingKioskProduct from "./LoadingKioskProduct";
+import LoadingProduct from "@/components/common/LoadingProduct";
 import axios from "axios";
 import Link from "next/link";
 
@@ -65,7 +65,7 @@ const Categories = () => {
     [router]
   );
 
-  if (loading) return <LoadingKioskProduct />;
+  if (loading) return <LoadingProduct />;
   if (error) return <p>{error}</p>;
 
   console.log(productFilter, "productFilter");

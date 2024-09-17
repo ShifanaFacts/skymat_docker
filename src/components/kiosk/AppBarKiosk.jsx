@@ -28,7 +28,7 @@ const Appbar = () => {
 
   const router = useRouter();
   const params = useParams()
-  const searchFilterText = params?.search?.[0]
+  const searchFilterText = params?.search
 
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
@@ -36,7 +36,7 @@ const Appbar = () => {
   const { userId } = useUserContext();
   const { cartCount, updateCartCount } = useCartContext();
   const [dynamicFilterText,setDynamicFilterText] = useState("")
-  const { updateFilter, setSearchFunctionTrigger,setFilterLoading,filterloading } = useFilterContext();
+  const { updateFilter,setFilterLoading,filterloading } = useFilterContext();
 
   const getCartDetails = async () => {
     if (userId) {
@@ -85,14 +85,22 @@ const Appbar = () => {
     router.push('/kiosk/categories/');
     setDynamicFilterText("");
   };
-  const filterSearchCall = () => {
-    setFilterLoading(true)
-    router.push(`/kiosk/search/${dynamicFilterText}`);
-    if(searchFilterText==dynamicFilterText){
-      setSearchFunctionTrigger(true);
-    }
-  };
-    
+
+    // search called
+    const filterSearchCall = () => {
+        setFilterLoading(true);
+        if (dynamicFilterText?.trim() === "") {
+          router.push(`/kiosk/categories`);
+        } else {
+          router.push(`/kiosk/search/${dynamicFilterText}`);
+        }
+        if (dynamicFilterText === decodeURIComponent(searchFilterText)) {
+          setFilterLoading(false);
+        }else{
+          setFilterLoading(true);
+        }
+    };
+  
 // 
   return (
     <div

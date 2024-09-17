@@ -6,7 +6,6 @@ const FilterContext = createContext();
 
 export const FilterProvider = ({ children }) => {
     const [productFilter, setProductFilter] = useState([]);
-    const [searchFunctionTrigger, setSearchFunctionTrigger] = useState(false);
     const [filterloading, setFilterLoading] = useState(false);
 
 
@@ -19,9 +18,8 @@ export const FilterProvider = ({ children }) => {
              productFilter,
               updateFilter,
               setFilterLoading,
-              filterloading,
-              setSearchFunctionTrigger,
-              searchFunctionTrigger
+              filterloading
+           
               }}>
             {children}
         </FilterContext.Provider>
