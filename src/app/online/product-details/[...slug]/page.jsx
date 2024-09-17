@@ -119,8 +119,8 @@ const page = () => {
     {
       productId: "123",
       varientImages: [
-        "https://skymat.cloudtb.online/FactsERP_ProductImages/600ml_sousage_gun.png",
-        "https://skymat.cloudtb.online/FactsERP_Thumbnail/tritorod.png",
+        "http://www.s1020922821.onlinehome.us/FactsERP_ProductImages/TRITOSIL_GP.png",
+        "http://www.s1020922821.onlinehome.us/FactsERP_ProductImages/TRITOSIL_GP.png"
       ],
     },
   ];
@@ -135,11 +135,10 @@ const page = () => {
 
       if (response) {
         const theData = response?.data?.[0]?.data?.productdetails;
-        console.log(theData, "productDetails");
         setProductDetails(theData?.Table);
         setRelatedProducts(theData?.Table1);
         setProductVarientImage(
-          "https://skymat.cloudtb.online/FactsERP_ProductImages/600ml_sousage_gun.png"
+          "http://www.s1020922821.onlinehome.us/FactsERP_ProductImages/TRITOSIL_GP.png"
         );
       }
     } catch (err) {

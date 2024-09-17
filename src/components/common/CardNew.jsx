@@ -13,31 +13,6 @@ import { Tooltip } from "@chakra-ui/react";
 import { useMediaQuery } from "@chakra-ui/react";
 import Link from "next/link";
 
-const StyledButton = styled.button`
-  color: #fff;
-  font-size: 14px;
-  border-radius: 5px;
-  outline: none;
-  border: none;
-  padding: 10px 20px;
-  transition: background-color 0.5s ease-in-out;
-  background: rgb(8, 113, 184);
-  background: linear-gradient(
-    90deg,
-    rgba(8, 113, 184, 0.9052871148459384) 40%,
-    rgba(86, 61, 145, 0.9248949579831933) 61%
-  );
-
-  &:hover {
-    background: rgb(86, 61, 145);
-    background: linear-gradient(
-      90deg,
-      rgba(86, 61, 145, 1) 21%,
-      rgba(8, 113, 184, 0.9052871148459384) 73%
-    );
-  }
-`;
-
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
@@ -121,12 +96,12 @@ const ProductCard = ({ product }) => {
     >
       <Link href={`/online/product-details/${product.STKMST_DOCNO}/${product.STKMST_DESC}`}>
       <Image        
-        src={`https://skymat.cloudtb.online/FactsERP_ProductImages/600ml_sousage_gun.png`}
+        src={`http://www.s1020922821.onlinehome.us/FactsERP_ProductImages/TRITOSIL_GP.png`}
         alt={product?.STKMST_DESC}
         borderRadius="md"
         objectFit="cover"
         w="full"
-        h="230px"
+        h={isLargerThan576?"230px":"130px"}
         style={{ cursor: "pointer" }}
       />
       </Link>

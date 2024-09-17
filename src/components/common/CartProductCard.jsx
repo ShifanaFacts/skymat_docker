@@ -165,6 +165,7 @@ const CartProductCard = ({
           <Input
             type="number"
             min="1"
+            disabled
             value={quantity}
             onChange={handleQuantityChange}
             size="sm"

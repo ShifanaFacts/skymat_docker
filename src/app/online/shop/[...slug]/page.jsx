@@ -28,11 +28,9 @@ const Products = () => {
   const categoryId = params?.slug?.[0];
 
   useEffect(() => {
-    console.log(productFilter, "productFIlter");
   }, [productFilter]);
 
   useEffect(() => {
-    console.log(categoryId,'categoryID');
     if (categoryId) {
       getProducts(categoryId);
     }

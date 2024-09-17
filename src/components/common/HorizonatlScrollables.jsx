@@ -42,7 +42,7 @@ const HorizonatlScrollables = () => {
         position: "absolute",
         bottom: "30px",
         left: "0px",
-        zIndex: "100",
+        zIndex: "10",
       }}
     >
       {/* <StyledWrapper>

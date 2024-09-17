@@ -16,14 +16,14 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 const Cart = () => {
-  const [productsList, setProductsList] = useState([]);
+  const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [triggerRefresh, setTriggerRefresh] = useState(0);
   
 
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   // context
-  const { cartCount, updateCartCount } = useCartContext();
+  const { cartCount, updateCartCount,setGrandTotal } = useCartContext();
   const { isLoggedIn, userId } = useUserContext();
 
   useEffect(() => {
@@ -54,9 +54,12 @@ const Cart = () => {
         );
 
         if (productsList?.data?.[0]?.data?.cartItems) {
-          const productsData = productsList?.data?.[0]?.data?.cartItems;
-          setProductsList(productsData);
+          const productsData = productsList?.data?.[0]?.data?.cartItems?.Table;
+          const cartOverview = productsList?.data?.[0]?.data?.cartItems?.Table1;
+          setProducts(productsData);
           updateCartCount(productsData?.length ?? 0);
+          setGrandTotal(cartOverview?.[0]?.CART_TOTAL)
+
           setLoading(false);
         }
       } catch (err) {
@@ -74,7 +77,7 @@ const Cart = () => {
         <div className="flex justify-between flex-col md:flex-row gap-[15px] w-full" >
           <div className="flex flex-col gap-5 md:w-9/12 ">
             <AddressCart /> 
-            <KioskCart refreshPage={refreshPage} productsList={productsList} />
+            <KioskCart refreshPage={refreshPage} productsList={products} />
           </div>
           <div className="md:w-3/12"> 
           <KioskCartOverView refreshPage={refreshPage} />

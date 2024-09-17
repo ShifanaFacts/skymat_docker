@@ -1,5 +1,5 @@
 "use client";
-import { useEffect,useState } from "react";
+import { useEffect, useState } from "react";
 import GradientCard from "@/components/common/NewProductsCard";
 import AboutSection from "@/sections/HomeAbout";
 import Head from "next/head";
@@ -10,6 +10,8 @@ import BlogsSection from "@/sections/BlogsSection";
 import SectionHeadings from "@/components/common/SectionHeadings";
 import { useMediaQuery } from "@chakra-ui/react";
 import axios from "axios";
+import LoadingSpinner from "@/components/animated/Spinner";
+
 
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
@@ -60,11 +62,12 @@ export default function Home() {
     getLayout();
   }, []);
 
+  if (componentsArray?.length === 0) {
+    return <LoadingSpinner />
+  }
   const renderComponent = (comp, i) => {
     const { title, props = {}, condition } = comp;
     const Component = componentMap[title];
-
-    // Handle responsive conditions if necessary
     if (condition) {
       if (condition === "isLargerThan576" && !isLargerThan576) return null;
       if (condition === "!isLargerThan576" && isLargerThan576) return null;
@@ -72,13 +75,6 @@ export default function Home() {
 
     return Component ? <Component key={i} {...props} /> : null;
   };
-  // 
-
-
- 
-
-
- 
 
   return (
     <>

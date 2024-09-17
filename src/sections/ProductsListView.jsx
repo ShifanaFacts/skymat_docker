@@ -13,135 +13,6 @@ const ProductsListView = ({ productsList, loading }) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
   const router = useRouter();
-  const categories = [
-    {
-      name: "Sealants",
-      image: "/assets/images/product/product1.jpg",
-    },
-    {
-      name: "Adhesives",
-      image: "/assets/images/product/product2.jpg",
-    },
-    {
-      name: "Tapes",
-      image: "/assets/images/product/product3.jpg",
-    },
-    {
-      name: "Hardware",
-      image: "/assets/images/product/product1.png",
-    },
-    {
-      name: "PU Foams",
-      image: "/assets/images/product/product1.png",
-    },
-    {
-      name: "Product (On Request)",
-      image: "/assets/images/product/product1.jpg",
-    },
-    {
-      name: "Our Brands",
-      image: "/assets/images/product/product1.jpg",
-    },
-  ];
-
-  const sampleProducts = [
-    {
-      id: 1,
-      name: "Premium Sealent",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec feugiat orci in felis lobortis conse",
-      price: 199.99,
-      image: "/assets/images/product/product3.jpg",
-    },
-    {
-      id: 1,
-      name: "Premium Sealent",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec feugiat orci in felis lobortis conse",
-      price: 199.99,
-      image: "/assets/images/product/product3.jpg",
-    },
-    {
-      id: 1,
-      name: "Premium Sealent",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec feugiat orci in felis lobortis conse",
-      price: 199.99,
-      image: "/assets/images/product/product3.jpg",
-    },
-    {
-      id: 1,
-      name: "Premium Sealent",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec feugiat orci in felis lobortis conse",
-      price: 199.99,
-      image: "/assets/images/product/product3.jpg",
-    },
-    {
-      id: 1,
-      name: "Premium Sealent",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec feugiat orci in felis lobortis conse",
-      price: 199.99,
-      image: "/assets/images/product/product3.jpg",
-    },
-    {
-      id: 1,
-      name: "Premium Sealent",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec feugiat orci in felis lobortis conse",
-      price: 199.99,
-      image: "/assets/images/product/product3.jpg",
-    },
-    {
-      id: 1,
-      name: "Premium Sealent",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec feugiat orci in felis lobortis conse",
-      price: 199.99,
-      image: "/assets/images/product/product3.jpg",
-    },
-    {
-      id: 1,
-      name: "Premium Sealent",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec feugiat orci in felis lobortis conse",
-      price: 199.99,
-      image: "/assets/images/product/product3.jpg",
-    },
-    {
-      id: 1,
-      name: "Premium Sealent",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec feugiat orci in felis lobortis conse",
-      price: 199.99,
-      image: "/assets/images/product/product3.jpg",
-    },
-    {
-      id: 1,
-      name: "Premium Sealent",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec feugiat orci in felis lobortis conse",
-      price: 199.99,
-      image: "/assets/images/product/product3.jpg",
-    },
-    {
-      id: 1,
-      name: "Premium Sealent",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec feugiat orci in felis lobortis conse",
-      price: 199.99,
-      image: "/assets/images/product/product3.jpg",
-    },
-    {
-      id: 1,
-      name: "Premium Sealent",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec feugiat orci in felis lobortis conse",
-      price: 199.99,
-      image: "/assets/images/product/product3.jpg",
-    },
-  ];
 
   if (!loading && productsList?.length === 0) {
     return (
@@ -183,11 +54,13 @@ const ProductsListView = ({ productsList, loading }) => {
                     ))}
                 </SimpleGrid> */}
         {isLargerThan576 ? (
-          <SimpleGrid columns={[1, 2, 3]} spacing="40px">
+          // <SimpleGrid columns={[1, 2, 3]} spacing="40px">
+          <styles.styledElements.FlexContainer style={{ flexWrap: "wrap" }} jc="start" gap="40px">
             {productsList?.map((product, index) => (
               <ProductCard key={index} product={product} />
             ))}
-          </SimpleGrid>
+            </styles.styledElements.FlexContainer>
+          // </SimpleGrid>
         ) : (
           <styles.styledElements.FlexContainer style={{ flexWrap: "wrap" }} jc="center" gap="10px">
             {productsList?.map((product, index) => (

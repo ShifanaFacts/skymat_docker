@@ -2,7 +2,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     images: {
-      domains: ['skymat.cloudtb.online'],
+      domains: ['www.s1020922821.onlinehome.us'],
     },
   };
   
