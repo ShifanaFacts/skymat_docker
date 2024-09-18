@@ -149,7 +149,7 @@ const ProductCard = forwardRef(({
         );
         if (response?.data?.[0]?.data?.orders) {
           const theData = response?.data?.[0]?.data?.orders;
-          updateCartCount(theData?.length ?? 0);
+          updateCartCount(theData?.length );
           enqueueSnackbar("Item added to cart ", {
             autoHideDuration: 3000,
             variant: "success",

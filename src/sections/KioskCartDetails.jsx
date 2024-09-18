@@ -29,7 +29,7 @@ const KioskCart = ({ productsList, refreshPage, title = "Cart Items", w = "80%" 
                         <CartProductCard
                             key={index}
                             productId={item.SCLS_STOCK_DOCNO}
-                            imageUrl={`https://skymat.cloudtb.online/FactsERP_ProductImages/600ml_sousage_gun.png`}
+                            imageUrl={`https://skymat.cloudtb.online/FactsERP_ProductImages/${item?.DED_FILE_NAME}`}
                             title={item.SCLS_STOCK_DESC}
                             description={item.SCLS_STOCK_DESC}
                             orderQty={item.SCLS_QTY}

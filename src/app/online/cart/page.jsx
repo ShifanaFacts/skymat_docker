@@ -21,7 +21,7 @@ const Cart = () => {
 
     const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
     // context
-    const {  updateCartCount,setGrandTotal } = useCartContext();
+    const {  updateCartCount,setGrandTotal,cartCount  } = useCartContext();
     const {  userId } = useUserContext();
 
     useEffect(() => {
@@ -33,7 +33,7 @@ const Cart = () => {
     const refreshPage = () => {
         setTriggerRefresh((prev) => prev + 1);
     };
-
+    console.log(cartCount,"cartCount")
     const getCartDetails = async () => {
         setLoading(true);
         if (userId) {
@@ -56,7 +56,7 @@ const Cart = () => {
                     const cartOverview = productsList?.data?.[0]?.data?.cartItems?.Table1;
 
                     setProducts(productsData);
-                    updateCartCount(productsData?.length  ?? 0);
+                    updateCartCount(productsData?.length);
                     setGrandTotal(cartOverview?.[0]?.CART_TOTAL);
                     setLoading(false);
                 }

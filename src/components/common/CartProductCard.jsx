@@ -105,7 +105,7 @@ const CartProductCard = ({
 
         if (response?.data[0]?.data?.orders) {
           const theData = response?.data[0]?.data?.orders;
-          updateCartCount(theData?.length ?? 0);
+          updateCartCount(theData?.length );
           refreshPage();
           enqueueSnackbar("Item removed from cart ", {
             autoHideDuration: 3000,

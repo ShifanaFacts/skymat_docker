@@ -298,7 +298,7 @@ const ResponsiveHeader = () => {
 
         if (productsList?.data?.[0]?.data?.cartItems) {
           const productsData = productsList?.data?.[0]?.data?.cartItems;
-          updateCartCount(productsData?.length ?? 0);
+          updateCartCount(productsData?.length );
         }
       } catch (err) {
         console.error("Error fetching products list: ", err);
@@ -361,10 +361,12 @@ const ResponsiveHeader = () => {
           {isDesktop ? (
             <>
               <styles.styledElements.FlexContainer width="fit-content">
+                <Link href="/online">
                 <img
                   src="/assets/images/logo/logo.png"
                   style={styles.logostyle}
                 />
+                </Link>
               </styles.styledElements.FlexContainer>
               <Flex align="center" gap={14}>
                 <Flex align="center" gap={14}>

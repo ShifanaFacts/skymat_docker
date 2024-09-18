@@ -56,9 +56,10 @@ const Checkout = () => {
         );
 
         if (productsList?.data?.[0]?.data?.cartItems) {
-          const productsData = productsList?.data?.[0]?.data?.cartItems;
+          const productsData = productsList?.data?.[0]?.data?.cartItems?.Table;
+          console.log(productsData,"productsDataproductsData")
           setProductsList(productsData);
-          updateCartCount(productsData?.length ?? 0);
+          updateCartCount(productsData?.length??0);
           setLoading(false);
         }
       } catch (err) {
@@ -76,12 +77,13 @@ const Checkout = () => {
     setTheOrderedAddressList(theCheckoutItem?.Table2[0]);
   }, [orderPlacedStatus]);
 
- 
+ console.log(orderPlacedStatus,"orderPlacedStatus")
+ console.log(cartCount,"cartCount")
 
   return (
     <>
       {loading && <LoadingSpinner />}
-      {orderPlacedStatus === false && cartCount > 0 ? (
+      {(orderPlacedStatus === false && cartCount > 0 )? (
         <div className={`flex flex-col ${isLargerThan576 ? "p-8" : "p-4"} bg-white shadow-lg m-8 `}>
           <div className={`${isLargerThan576 && "px-14" }`}>
 
