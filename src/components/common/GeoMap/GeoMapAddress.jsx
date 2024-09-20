@@ -22,7 +22,7 @@ function GeoMapAddress({ setAddress, setWarning }) {
 
   const [map, setMap] = useState(null);
   const [marker, setMarker] = useState(null);
-  const [geocoder, setGeoCoder] = useState(null);
+  // const [geocoder, setGeoCoder] = useState(null);
   const [autocomplete, setAutoComplete] = useState(null);
   const [places, selectedPlace] = useState(null);
   const [searchedPlace, setSearchedPlace] = useState("");
@@ -61,8 +61,8 @@ function GeoMapAddress({ setAddress, setWarning }) {
         setMap(newMap);
 
         // Setup geocoder
-        const geocoder = new google.maps.Geocoder();
-        setGeoCoder(geocoder);
+        // const geocoder = new google.maps.Geocoder();
+        // setGeoCoder(geocoder);
 
         // Setup bounds
         const cordinateBound = new google.maps.LatLngBounds(
@@ -95,35 +95,35 @@ function GeoMapAddress({ setAddress, setWarning }) {
         setMarker(newMarker);
 
         // Listen for map clicks
-        newMap.addListener("click", (event) => {
-          const latLng = event.latLng;
+        // newMap.addListener("click", (event) => {
+        //   const latLng = event.latLng;
 
-          if (
-            latLng.lat() >= uaeBounds.south &&
-            latLng.lat() <= uaeBounds.north &&
-            latLng.lng() >= uaeBounds.west &&
-            latLng.lng() <= uaeBounds.east
-          ) {
-            geocoder.geocode({ location: latLng }, (results, status) => {
-              console.log(results,"results")
-              if (status === "OK" && results) {
-                console.log(results,"results")
-                // make the address selected from
-                setAddress(results[3] || results[-1]);
-                setSearchedPlace(results[3]?.formatted_address);
-                newMarker.setPosition(latLng);
-                setLocation({ lat: latLng.lat(), lng: latLng.lng() });
-                setWarning("");
-              } else {
-                setWarning("No address found");
-                handleClear();
-              }
-            });
-          } else {
-            setWarning("Selected location is outside the UAE.");
-            handleClear();
-          }
-        });
+        //   if (
+        //     latLng.lat() >= uaeBounds.south &&
+        //     latLng.lat() <= uaeBounds.north &&
+        //     latLng.lng() >= uaeBounds.west &&
+        //     latLng.lng() <= uaeBounds.east
+        //   ) {
+        //     geocoder.geocode({ location: latLng }, (results, status) => {
+        //       console.log(results,"results")
+        //       if (status === "OK" && results) {
+        //         console.log(results,"results")
+        //         // make the address selected from
+        //         setAddress(results[3] || results[-1]);
+        //         setSearchedPlace(results[3]?.formatted_address);
+        //         newMarker.setPosition(latLng);
+        //         setLocation({ lat: latLng.lat(), lng: latLng.lng() });
+        //         setWarning("");
+        //       } else {
+        //         setWarning("No address found");
+        //         handleClear();
+        //       }
+        //     });
+        //   } else {
+        //     setWarning("Selected location is outside the UAE.");
+        //     handleClear();
+        //   }
+        // });
        
         // Listen for autocomplete selection
         gAutoComplete.addListener("place_changed", () => {
@@ -136,7 +136,7 @@ function GeoMapAddress({ setAddress, setWarning }) {
             setAddress(place);
             setWarning("");
             setLocation({ lat: loc.lat(), lng: loc.lng() }); // Update location state
-            setSearchedPlace(place.formatted_address);
+            setSearchedPlace(place?.formatted_address);
           } else {
             setWarning("No details available for input: '" + place.name + "'");
             handleClear();

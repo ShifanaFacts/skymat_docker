@@ -13,6 +13,7 @@ import Appbar from "@/components/common/Appbar";
 import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
 import AuthPopup from "@/components/auth/AuthPopup";
+import "./style.css"
 
 const inter = Inter({ subsets: ["latin"] });
 

@@ -18,13 +18,13 @@ const Appbar = () => {
 
 
   return (
-    <styles.styledElements.FlexContainer style={AppBarStyle} color="#fff" fldir="row" jc="flex-end" p={isLargerThan576 ? "10px 40px" : "10px 10px"}>
-      <styles.styledElements.FlexContainer gap="20px" jc="flex-end">
+    <div className='FlexContainer text-white flex flex-row justify-end px-2 py-2'  style={AppBarStyle} p={isLargerThan576 ? "10px 40px" : "10px 10px"}>
+      <div className='FlexContainer  flex flex-row  justify-end px-2 py-1 gap-2'  gap="20px" jc="flex-end">
         <FaFacebookF style={styles.iconStyle.iconDefaultStyle} onClick={() => window.open('https://www.facebook.com', '_blank')}/>
         <FaInstagram style={styles.iconStyle.iconDefaultStyle} onClick={() => window.open('https://www.instagram.com', '_blank')}/>
         <FaWhatsapp style={styles.iconStyle.iconDefaultStyle} onClick={() => window.open('whatsapp://', '_blank')}/>
-      </styles.styledElements.FlexContainer>
-    </styles.styledElements.FlexContainer>
+      </div>
+    </div>
   )
 }
 
