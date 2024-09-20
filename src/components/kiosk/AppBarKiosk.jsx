@@ -54,8 +54,8 @@ const Appbar = () => {
           }
         );
         if (productsList?.data?.[0]?.data?.cartItems) {
-          const productsData = productsList?.data?.[0]?.data?.cartItems;
-          updateCartCount(productsData?.length ?? 0);
+          const productsData = productsList?.data?.[0]?.data?.cartItems?.Table;
+          updateCartCount(productsData?.length);
         }
       } catch (err) {
         console.error("Error fetching products list: ", err);

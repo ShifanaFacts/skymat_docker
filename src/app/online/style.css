@@ -1,0 +1,8 @@
+.FlexContainer{
+    background: "rgb(56,161,219)";
+    background: "linear-gradient(90deg, rgba(56,161,219,1) 27%, rgba(86,61,145,0.9641106442577031) 100%)";
+    color:"#ffffff";
+    display: "flex";
+    flex-direction: "row";
+    justify-content: "flex-end";
+}
