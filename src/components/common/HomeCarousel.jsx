@@ -24,7 +24,8 @@ const HomeCarousel = (
       >
         {bannerImages.map((img, index) => (
           <div key={index}>
-            <img src={img} alt={index} />
+            <img src={img} 
+            alt="banner image" />
           </div>
         ))}
       </Carousel>

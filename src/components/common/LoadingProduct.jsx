@@ -1,3 +1,5 @@
+'use client'
+
 import React from "react";
 import { Box, Skeleton, SkeletonCircle, SkeletonText,useMediaQuery } from "@chakra-ui/react";
 
