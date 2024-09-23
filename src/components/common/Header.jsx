@@ -18,6 +18,7 @@ import {
   border,
   InputGroup,
   InputLeftElement,
+  Grid,
 } from "@chakra-ui/react";
 import { FaBars } from "react-icons/fa";
 import { RiArrowDropDownLine } from "react-icons/ri";
@@ -50,7 +51,8 @@ import { Checkbox, CheckboxGroup } from "@chakra-ui/react";
 import { useUserContext } from "@/contexts/UserContext";
 import { IoSearchSharp } from "react-icons/io5";
 import OnlineSearchBar from "@/components/common/OnlineSearchBar";
-
+import { FaFilter } from "react-icons/fa";
+import { IoCloseOutline } from "react-icons/io5";
 //
 const iconStyle = {
   display: "flex",
@@ -127,7 +129,7 @@ const ResponsiveHeader = () => {
     },
   ]);
   const [searchText, setSearchText] = useState("");
-  const [searchFilterText, setThesearchFilterText] = useState("");
+  const [filterIconClicked, setFilterIconClicked] = useState(false);
 
   const router = useRouter();
   const pathname = usePathname();
@@ -135,11 +137,7 @@ const ResponsiveHeader = () => {
   // context
   const { cartCount, updateCartCount } = useCartContext();
   const { isLoggedIn, userId } = useUserContext();
-  const {
-    updateFilter,
-    setFilterLoading,
-    filterloading,
-  } = useFilterContext();
+  const { updateFilter, setFilterLoading, filterloading } = useFilterContext();
 
   // function
   const handleCheckboxChange = (e) => {
@@ -298,7 +296,7 @@ const ResponsiveHeader = () => {
 
         if (productsList?.data?.[0]?.data?.cartItems) {
           const productsData = productsList?.data?.[0]?.data?.cartItems;
-          updateCartCount(productsData?.length );
+          updateCartCount(productsData?.length);
         }
       } catch (err) {
         console.error("Error fetching products list: ", err);
@@ -331,7 +329,6 @@ const ResponsiveHeader = () => {
 
   // search called
   const enterClicked = (e) => {
-    
     if (e?.key === "Enter") {
       setFilterLoading(true);
       if (searchText.trim() === "") {
@@ -345,6 +342,12 @@ const ResponsiveHeader = () => {
     }
   };
 
+  //
+  // Function to handle clearing the input field
+  const handleClearSearch = () => {
+    setSearchText("");
+    setFilterIconClicked(false);
+  };
   //
   return (
     <>
@@ -362,17 +365,17 @@ const ResponsiveHeader = () => {
             <>
               <styles.styledElements.FlexContainer width="fit-content">
                 <Link href="/online">
-                <img
-                  src="/assets/images/logo/logo.png"
-                  style={styles.logostyle}
-                />
+                  <img
+                    src="/assets/images/logo/logo.png"
+                    style={styles.logostyle}
+                  />
                 </Link>
               </styles.styledElements.FlexContainer>
-              <Flex align="center" gap={14}>
-                <Flex align="center" gap={14}>
+              <Grid align="center" gap={1} width="100%" display="flex"  justifyContent="space-between" >
+                <Grid display="flex" flexDirection="row" align="center" gap={14}  width="77.84%" justifyContent="right">
                   {headerArray
                     ?.filter((item) => item.media === "sm-md")
-                    ?.map((item,i) => (
+                    ?.map((item, i) => (
                       <Link key={i} style={iconStyle} href={item.link}>
                         <div
                           className={`hover:text-teal-400 
@@ -383,16 +386,64 @@ const ResponsiveHeader = () => {
                         </div>
                       </Link>
                     ))}
-                </Flex>
-              </Flex>
-              {/* -- */}
-              <OnlineSearchBar
-                setSearchText={setSearchText}
-                searchText={searchText}
-                enterClicked={enterClicked}
-                filterloading={filterloading}
-              />
-              {/* -- */}
+                </Grid>
+              
+              <Grid width="22.16%" display="flex" justifyContent="right">
+              {filterIconClicked && (
+                <Box display="flex" alignItems="center">
+                  <OnlineSearchBar
+                    setSearchText={setSearchText}
+                    searchText={searchText}
+                    enterClicked={enterClicked}
+                    filterloading={filterloading}
+                  />
+
+                  <Box
+                    onClick={handleClearSearch}
+                    as="button"
+                    sx={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      padding: "8px",
+                      borderRadius: "md",
+                      transition: "background-color 0.2s",
+                      _hover: {
+                        backgroundColor: "gray.200",
+                      },
+                    }}
+                  >
+                    <IoCloseOutline style={{ fontSize: "22px" }} />
+                  </Box>
+                </Box>
+              )}
+
+              {!searchText && !filterIconClicked && (
+                <Box
+                  onClick={() => setFilterIconClicked(true)}
+                  as="button"
+                  sx={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    padding: "8px",
+                    borderRadius: "md",
+                    transition: "background-color 0.2s",
+                    _hover: {
+                      backgroundColor: "gray.200",
+                    },
+                  }}
+                >
+                  <FaFilter
+                    style={{
+                      ...styles.iconStyle.headerIconsStyle,
+                      fontSize: "22px",
+                    }}
+                  />
+                </Box>
+              )}
+              </Grid>
+              </Grid>
               <Flex align="center" gap={2}>
                 <Link href="/online/cart">
                   <Box
@@ -515,9 +566,9 @@ const ResponsiveHeader = () => {
                   <DrawerHeader>Menu</DrawerHeader>
                   <DrawerBody>
                     <Stack spacing={4}>
-                      {headerArray.map((item,i) => (
+                      {headerArray.map((item, i) => (
                         <Link
-                        key={i}
+                          key={i}
                           onClick={() => {
                             onLeftClose();
                           }}

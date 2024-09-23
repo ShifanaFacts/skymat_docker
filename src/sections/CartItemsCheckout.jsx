@@ -28,7 +28,7 @@ const CartItemsCheckout = ({ productsList, refreshPage, title = "Your Order", w 
             <CheckoutProductCart
               key={index}
               productId={item.SCLS_STOCK_DOCNO}
-              imageUrl={`https://skymat.cloudtb.online/FactsERP_ProductImages/${item?.DED_FILE_NAME}`}
+              imageUrl={item?.DED_FILE_NAME}
               title={item.SCLS_STOCK_DESC}
               description={item.SCLS_STOCK_DESC}
               orderQty={item.SCLS_QTY}
@@ -38,7 +38,7 @@ const CartItemsCheckout = ({ productsList, refreshPage, title = "Your Order", w 
             />
           );
         })}
-      </styles.styledElements.FlexContainer>
+      </styles.styledElements.FlexContainer>ss
     </styles.styledElements.FlexContainer>
   );
 };

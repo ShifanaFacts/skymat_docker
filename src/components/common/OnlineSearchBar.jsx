@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useState,useRef,useEffect } from "react";
 import {
   Input,
@@ -100,10 +102,12 @@ const OnlineSearchBar = ({ setSearchText, enterClicked, searchText }) => {
         <Input
           placeholder="I am Looking for...."
           _hover={{ borderColor: "black" }}
-          _focus={{ borderColor: "black" }}
+          _focus={{ borderColor: "black" ,outline:"none",boxShadow:"none"}}
           onChange={(e) => {
             handleOnChange(e);
           }}
+          outline="none"
+          border="none"
           onKeyDown={(e) => {
             handleClickEnter(e);
           }}

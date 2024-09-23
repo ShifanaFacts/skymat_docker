@@ -1,3 +1,4 @@
+'use client'
 import React, { useState, useEffect } from "react";
 import { VscDebugContinueSmall } from "react-icons/vsc";
 import { FaLocationCrosshairs } from "react-icons/fa6";

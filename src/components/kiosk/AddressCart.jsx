@@ -1,3 +1,4 @@
+'use client'
 import React, { useState, useEffect } from "react";
 import { FaLocationCrosshairs } from "react-icons/fa6";
 import { MdEditLocationAlt } from "react-icons/md";

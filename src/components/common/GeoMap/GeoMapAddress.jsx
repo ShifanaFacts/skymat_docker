@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useRef, useState } from "react";
 import { useJsApiLoader, Loader } from "@react-google-maps/api";
 import { CiSearch } from "react-icons/ci";

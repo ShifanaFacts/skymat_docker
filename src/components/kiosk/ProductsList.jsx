@@ -54,7 +54,7 @@ const ProductsSection = ({ productsList, loading, lastElementRef}) => {
             return (
               <ProductCard
                 key={index}
-                imageUrl={`https://skymat.cloudtb.online/FactsERP_ProductImages/${item?.DED_FILE_NAME}`}
+                imageUrl={item?.DED_FILE_NAME}
                 title={item?.STKMST_DESC}
                 description={item?.STKMST_DESC}
                 price={item?.STKPRICE_PRICE}
