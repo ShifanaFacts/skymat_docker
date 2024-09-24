@@ -45,33 +45,36 @@ const OnlineSearchBar = ({ setSearchText, enterClicked, searchText }) => {
   // Getting products
   const getProducts = async (theTextToSearch) => {
     setListFilterLoading(true);
-    try {
-      const productsListResponse = await axios.post(
-        feAPI_opensection,
-        {
-          containerId: ["GetProductsFromCategory"],
-          loginId: "",
-          categoryId: null,
-          strSearchText: theTextToSearch,
-        },
-        {
-          headers: {
-            "Content-Type": "application/json",
+    if(theTextToSearch){
+      try {
+        const productsListResponse = await axios.post(
+          feAPI_opensection,
+          {
+            containerId: ["GetProductsFromCategory"],
+            loginId: "",
+            categoryId: null,
+            strSearchText: theTextToSearch,
           },
+          {
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
+        );
+  
+        if (productsListResponse?.data?.[0]?.data?.products) {
+          setProductsList(productsListResponse.data[0].data.products);
+          setListFilterLoading(false);
+        } else {
+          setProductsList([]);
+          setListFilterLoading(false);
         }
-      );
-
-      if (productsListResponse?.data?.[0]?.data?.products) {
-        setProductsList(productsListResponse.data[0].data.products);
+      } catch (err) {
         setListFilterLoading(false);
-      } else {
-        setProductsList([]);
-        setListFilterLoading(false);
+        console.error("Error fetching products list: ", err);
       }
-    } catch (err) {
-      setListFilterLoading(false);
-      console.error("Error fetching products list: ", err);
     }
+   
   };
 
   const handleClickEnter = (e) => {
@@ -146,7 +149,7 @@ const OnlineSearchBar = ({ setSearchText, enterClicked, searchText }) => {
                     <Grid
                       templateColumns="repeat(12, 1fr)"
                       gap={2}
-                      alignItems="center"
+                     
                     >
                       <Box gridColumn="span 3">
                         <Image
@@ -159,7 +162,7 @@ const OnlineSearchBar = ({ setSearchText, enterClicked, searchText }) => {
                           fontSize="6px"
                         />
                       </Box>
-                      <Box gridColumn="span 8" fontSize="0.8em">
+                      <Box gridColumn="span 8" fontSize="0.8em" textAlign="left">
                         {product?.STKMST_DESC}
                       </Box>
                       <Box

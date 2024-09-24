@@ -6,8 +6,7 @@ import styled from "styled-components";
 import { FaRegCalendarAlt } from "react-icons/fa";
 import axios from "axios";
 import { useUserContext } from "@/contexts/UserContext";
-import { useMediaQuery } from "@chakra-ui/react";
-
+import { useMediaQuery, Select } from "@chakra-ui/react";
 
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
@@ -42,7 +41,7 @@ const MyOrders = () => {
 
         if (orders?.data?.[0]?.data?.weborders) {
           const theData = orders?.data?.[0]?.data?.weborders;
-          setOrdersList(theData)
+          setOrdersList(theData);
         }
       } catch (err) {
         console.error(err);
@@ -50,10 +49,31 @@ const MyOrders = () => {
       }
     }
   };
-
+  // order list on month
+  const showOrderOnDay = [
+    { id: 1, duration: "Last 3 months" },
+    { id: 2, duration: "Last 6 months" },
+    { id: 3, duration: "All" },
+  ];
   return (
     <styles.styledElements.FlexContainer fldir="column">
-      <h2 style={styles.textStyles.headingStyles}>Order History</h2>
+      <div className="flex flex-row gap-3">
+        <h2 style={styles.textStyles.headingStyles}>Order History</h2>
+
+        <Select
+          cursor="pointer"
+          width="10rem"
+          mb="5px"
+          focusBorderColor="none"
+          borderRadius="0px"
+        >
+          {showOrderOnDay?.map((item, index) => (
+            <option value="option1" cursor="pointer" borderRadius="0px">
+              {item?.duration}
+            </option>
+          ))}
+        </Select>
+      </div>
       <styles.styledElements.FlexContainer
         fldir="column"
         gap="10px"
@@ -64,7 +84,7 @@ const MyOrders = () => {
         <styles.styledElements.FlexContainer
           fldir="column"
           gap="10px"
-          height={isLargerThan576?"400px":"600px"}
+          height={isLargerThan576 ? "400px" : "600px"}
           style={{ overflowY: "scroll" }}
         >
           {ordersList?.length === 0 && (
@@ -80,7 +100,7 @@ const MyOrders = () => {
               <img
                 src="/assets/icons/empty.svg"
                 style={{
-                  height:"200px",
+                  height: "200px",
                   marginBottom: "10px",
                 }}
               />

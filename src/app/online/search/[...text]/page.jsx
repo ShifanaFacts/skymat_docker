@@ -7,7 +7,7 @@ import { useParams } from "next/navigation";
 import { useFilterContext } from "@/contexts/FilterContext";
 import styles from "@/styles/styles";
 import LoadingProductCards from "@/components/common/LoadingProductCards";
-import { SimpleGrid,useMediaQuery } from "@chakra-ui/react";
+import { SimpleGrid, useMediaQuery } from "@chakra-ui/react";
 import Filter from "@/components/common/Filter";
 import ProductCard from "@/components/common/CardNew";
 // constants
@@ -20,29 +20,27 @@ const Searched = () => {
   const [productsList, setProductsList] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [searchParamsText, setSearchParamsText] = useState(params?.text);
+  const [searchParamsText, setSearchParamsText] = useState(
+    params?.text[1] ?? params?.text[0]
+  );
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   // context
-  const {
-    setFilterLoading,
-    filterloading,
-  } = useFilterContext();
-
-  // search 
+  const { setFilterLoading, filterloading } = useFilterContext();
+const  theCategoryId = params?.text[1] ? params?.text[0] : null
+  // search
 
   useEffect(() => {
     getProducts();
   }, []);
   // getting products from selected category from FEAPI
   const getProducts = async () => {
-   
     try {
       const productsList = await axios.post(
         feAPI_opensection,
         {
           containerId: ["GetProductsFromCategory"],
           loginId: "",
-          categoryId: null,
+          categoryId: theCategoryId,
           strSearchText: decodeURIComponent(searchParamsText),
         },
         {
@@ -71,7 +69,7 @@ const Searched = () => {
       console.error("Error fetching products list: ", err);
     }
   };
-  // 
+  //
   if (!filterloading && productsList?.length === 0) {
     return (
       <div
@@ -97,57 +95,57 @@ const Searched = () => {
       </div>
     );
   }
-  // 
+  //
   return (
     <div>
       {/* {filterloading && <LoadingSpinner />} */}
       {error && <p>error</p>}
-      {isLargerThan576 && <div className="px-8 py-3 "> 
-      <p className="text-2xl font-semibold tracking-wider uppercase">Search : {decodeURIComponent(searchParamsText)} ({productsList?.length})</p>
-      </div>}
-      <styles.styledElements.FlexContainer p={styles.paddings.large} gap="40px">
-      {/* filter */}
-      
-      {isLargerThan576 &&<Filter />}
-
-      {/* productslist */}
-      {filterloading ? (
-        <styles.styledElements.FlexContainer>
-          <SimpleGrid
-            columns={3}
-            spacing={6}
-          >
-            <LoadingProductCards gridcolumn="repeat(3, 1fr)"/>
-          </SimpleGrid>
-        </styles.styledElements.FlexContainer>
-      ) : (
-        <styles.styledElements.FlexContainer>
-          {/* <SimpleGrid columns={[1, 2, 3]} spacing="40px">
+      {isLargerThan576 && (
+        <div className="px-8 py-3 justify-center ">
+          <p className="text-2xl font-semibold tracking-wider uppercase">
+            Search : {decodeURIComponent(searchParamsText)} (
+            {productsList?.length})
+          </p>
+        </div>
+      )}
+         <div className="flex flex-row px-1   ">
+              {/* filter */}
+              {theCategoryId && <div className="flex w-3/12">
+                { isLargerThan576 && <Filter />}
+              </div>}
+              <div className={`flex ${theCategoryId?"w-8/12":"w-100%"} `}>
+        {/* productslist */}
+        {filterloading ? (
+          <div className="FlexContainer">
+            <SimpleGrid columns={3} spacing={6}>
+              <LoadingProductCards gridcolumn={theCategoryId?"repeat(3, 1fr)":"repeat(4, 1fr)"} />
+            </SimpleGrid>
+          </div>
+        ) : (
+          <div className="FlexContainer p-8 items-center ">
+            {/* <SimpleGrid columns={[1, 2, 3]} spacing="40px">
                       <ProductCard />
                       {categories.map((category) => (
                           <ItemCard key={category.name} category={category} />
                       ))}
                   </SimpleGrid> */}
-          {isLargerThan576 ? (
-            <SimpleGrid columns={[1, 2, 3]} spacing="40px">
-              {productsList?.map((product, index) => (
-                <ProductCard key={index} product={product} />
-              ))}
-            </SimpleGrid>
-          ) : (
-            <styles.styledElements.FlexContainer
-              style={{ flexWrap: "wrap" }}
-              jc="center"
-              gap="10px"
-            >
-              {productsList?.map((product, index) => (
-                <ProductCard key={index} product={product} />
-              ))}
-            </styles.styledElements.FlexContainer>
-          )}
-        </styles.styledElements.FlexContainer>
-      )}
-    </styles.styledElements.FlexContainer>
+            {isLargerThan576 ? (
+              <SimpleGrid columns={theCategoryId?[1, 2, 3]:[1, 2, 3, 4]} spacing="50px">
+                {productsList?.map((product, index) => (
+                  <ProductCard key={index} product={product} />
+                ))}
+              </SimpleGrid>
+            ) : (
+              <div className="FlexContainer justify-center gap-2 flex-wrap">
+                {productsList?.map((product, index) => (
+                  <ProductCard key={index} product={product} />
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+        </div>
+      </div>
     </div>
   );
 };

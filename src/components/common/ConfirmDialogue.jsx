@@ -1,16 +1,18 @@
-'use client'
-import { useRef } from 'react';
+"use client";
+import { useRef,useState } from "react";
 import {
   Button,
   AlertDialog,
   AlertDialogBody,
-  AlertDialogCloseButton,
   AlertDialogContent,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogOverlay,
   useMediaQuery,
-} from '@chakra-ui/react';
+  Text,
+  Box,
+} from "@chakra-ui/react";
+import { IoMdClose } from "react-icons/io";
 
 const ConfirmDialogue = ({
   isOpen,
@@ -18,11 +20,150 @@ const ConfirmDialogue = ({
   onConfirm,
   title,
   body,
-  confirmText = 'Yes',
-  cancelText = 'No',
+  confirmText,
+  cancelText,
+  cardItem,
+  extraText,
+  setTheItemsCanceled,
+  theItemCanceled
 }) => {
   const cancelRef = useRef();
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+
+  const renderProductDialog = () => (
+    <>
+      <AlertDialogBody
+        display="flex"
+        flexDirection="column"
+        justifyContent="center"
+        padding="2rem"
+        gap={5}
+      >
+        <Box
+          fontSize="1.6em"
+          fontWeight="600"
+          display="flex"
+          justifyContent="flex-end"
+          cursor="pointer"
+          onClick={onClose}
+        >
+          <IoMdClose />
+        </Box>
+        <Text fontSize="1.2em" fontWeight="600">
+          {body}
+        </Text>
+        <Text fontSize="1.1em" color="#aeaeae">
+          {extraText}
+        </Text>
+      </AlertDialogBody>
+      <AlertDialogFooter
+        display="flex"
+        flexDirection="row"
+        justifyContent="space-between"
+      >
+        <Button
+          colorScheme="blue"
+          width="100%"
+          ml={3}
+          onClick={() => {
+            setTheItemsCanceled(true);
+          }}
+        >
+          {confirmText}
+        </Button>
+      </AlertDialogFooter>
+    </>
+  );
+
+  const renderProductCanceled = () => (
+    <>
+      <AlertDialogBody
+        display="flex"
+        flexDirection="column"
+        justifyContent="center"
+        padding="2rem"
+        gap={5}
+      >
+        <Box
+          fontSize="1.6em"
+          fontWeight="600"
+          display="flex"
+          justifyContent="flex-end"
+          cursor="pointer"
+          onClick={onClose}
+        >
+          <IoMdClose />
+        </Box>
+        <Text fontSize="1.2em" fontWeight="600">
+          Cancel Successfull 
+        </Text>
+        <Text fontSize="1.1em" color="#aeaeae">
+          Find out your refund dates,amount in Refund details page
+        </Text>
+      </AlertDialogBody>
+      <AlertDialogFooter
+        display="flex"
+        flexDirection="row"
+        justifyContent="space-between"
+      >
+        <Button
+          colorScheme="blue"
+          width="100%"
+          ml={3}
+          onClick={() => {
+            setTheItemsCanceled("productCanceled");
+          }}
+        >
+          Track Refund
+        </Button>
+      </AlertDialogFooter>
+    </>
+  );
+  const renderProductRetruned = () => (
+    <>
+      <AlertDialogBody
+        display="flex"
+        flexDirection="column"
+        justifyContent="center"
+        padding="2rem"
+        gap={5}
+      >
+        <Box
+          fontSize="1.6em"
+          fontWeight="600"
+          display="flex"
+          justifyContent="flex-end"
+          cursor="pointer"
+          onClick={onClose}
+        >
+          <IoMdClose />
+        </Box>
+        <Text fontSize="1.2em" fontWeight="600">
+          Are you sure you need to retrun the product
+        </Text>
+        <Text fontSize="1.1em" color="#aeaeae">
+        it Can't be undo
+        </Text>
+      </AlertDialogBody>
+      <AlertDialogFooter
+        display="flex"
+        flexDirection="row"
+        justifyContent="space-between"
+      >
+        <Button
+          colorScheme="blue"
+          width="100%"
+          ml={3}
+          onClick={() => {
+            setTheItemsCanceled("productCanceled");
+          }}
+        >
+          Item Return
+        </Button>
+      </AlertDialogFooter>
+    </>
+  );
+console.log(cardItem,"cardItem")
   return (
     <AlertDialog
       motionPreset="slideInBottom"
@@ -30,24 +171,43 @@ const ConfirmDialogue = ({
       onClose={onClose}
       isOpen={isOpen}
       isCentered
-      size={isLargerThan576?"md":"xs"}
+      size={isLargerThan576 ? "lg" : "xs"}
     >
       <AlertDialogOverlay />
-      <AlertDialogContent >
-        <AlertDialogHeader display="flex" justifyContent="center">{title}</AlertDialogHeader>
-        <AlertDialogBody display="flex" justifyContent="center">{body}</AlertDialogBody>
-        <AlertDialogFooter display="flex" flexDirection="row" justifyContent="space-between">
-          <Button ref={cancelRef} onClick={onClose}>
-            {cancelText}
-          </Button>
-          <Button colorScheme="red" ml={3} onClick={onConfirm}>
-            {confirmText}
-          </Button>
-        </AlertDialogFooter>
+      <AlertDialogContent textAlign="center">
+      {(cardItem === "productToBeCancel" && !theItemCanceled)? (
+    renderProductDialog()
+  ) : (cardItem === "productToBeCancel" && theItemCanceled) ? (
+    renderProductCanceled()
+  ) : (cardItem === "productReturn") ? (
+    renderProductRetruned()
+  ) : (
+    <>
+      <AlertDialogHeader display="flex" justifyContent="center">
+        {title}
+      </AlertDialogHeader>
+      <AlertDialogBody display="flex" justifyContent="center">
+        {body}
+      </AlertDialogBody>
+      <AlertDialogFooter
+        display="flex"
+        flexDirection="row"
+        justifyContent="space-between"
+      >
+        <Button ref={cancelRef} onClick={onClose}>
+          {cancelText}
+        </Button>
+        <Button colorScheme="red" ml={3} onClick={onConfirm}>
+          {confirmText}
+        </Button>
+      </AlertDialogFooter>
+    </>
+  )
+}
+
       </AlertDialogContent>
     </AlertDialog>
   );
 };
-
 
 export default ConfirmDialogue;

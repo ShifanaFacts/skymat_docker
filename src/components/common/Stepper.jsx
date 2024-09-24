@@ -84,7 +84,7 @@ const OrderStepper = ({ activeStep }) => {
 
   return (
     <StepperContainer flexDirection={isLargerThan576 ? "row" : "column"}>
-      {steps.map((label, index) => (
+      {steps?.map((label, index) => (
         <Step
           key={label}
           active={index === activeStep}
