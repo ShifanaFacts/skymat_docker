@@ -96,7 +96,7 @@ const ProductCard = ({ product }) => {
     >
       <Link href={`/online/product-details/${product.STKMST_DOCNO}/${product.STKMST_DESC}`}>
       <Image        
-        src={`http://www.s1020922821.onlinehome.us/FactsERP_ProductImages/TRITOSIL_GP.png`}
+        src={product?.DED_FILE_NAME}
         alt={product?.STKMST_DESC}
         borderRadius="md"
         objectFit="cover"
