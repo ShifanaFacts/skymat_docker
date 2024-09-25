@@ -17,11 +17,11 @@ import {
 } from "@chakra-ui/react";
 import { color } from "framer-motion";
 import { useEffect, useState } from "react";
-import { BiHide } from "react-icons/bi";
-import { BiShowAlt } from "react-icons/bi";
+import { BiHide, BiShow } from "react-icons/bi";
 import { PiSmileySadBold } from "react-icons/pi";
 import axios from "axios";
 import { useUserContext } from "@/contexts/UserContext";
+import crypto from "crypto";
 
 const logoStyle = {
   width: "150px",
@@ -39,11 +39,12 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     Password: "",
   });
   const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState(null);
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
 
   // context
-  const {isLoggededIn, setUserId, setIsLoggedIn, setExpiry } = useUserContext();
+  const { isLoggededIn, setUserId, setIsLoggedIn, setExpiry } =
+    useUserContext();
 
   useEffect(() => {
     passwordMatched();
@@ -52,29 +53,44 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
   // functions
 
   const handleSignInChange = (e) => {
+    setError("");
     const theField = e.target.getAttribute("id");
     setSignpData((prev) => {
       return { ...prev, [theField]: e.target.value };
     });
   };
-  const handleLoginClick = async (e) => {
-    e.preventDefault();
-    const res = await axios.post(LOGIN_URL, {
-      Username: signupData.UserName,
-      Password: signupData.Password,
-    });
+  // hashed password
+  const hashPassword = (password) => {
+    return crypto.createHash("sha256").update(password).digest("hex");
+  };
 
-    if (res?.data) {
-      const theToken = res?.data?.token;
-      const expiry = res?.data?.expiration;
-      const userId = res?.data?.un;
-      setUserId(userId);
-      setIsLoggedIn(true);
-      setExpiry(expiry);
-      localStorage.setItem("token", theToken);
-      localStorage.setItem("lgd_un", userId);
-    } else {
-      setError(data.error);
+  // login
+  const handleLoginClick = async (e) => {
+    const hashedPassword = hashPassword(signupData.Password);
+    try {
+      const res = await axios.post(LOGIN_URL, {
+        Username: signupData.UserName,
+        Password: signupData.Password,
+      });
+      if (res?.data) {
+        const theToken = res?.data?.token;
+        const expiry = res?.data?.expiration;
+        const userId = res?.data?.un;
+        setUserId(userId);
+        setIsLoggedIn(true);
+        setExpiry(expiry);
+        localStorage.setItem("token", theToken);
+        localStorage.setItem("lgd_un", userId);
+      } else {
+        setError(res?.data?.error || "An error occurred during login.");
+      }
+    } catch (err) {
+      const errorHandle = err?.response?.data?.title;
+      if (errorHandle === "Unauthorized") {
+        setError("Invalid username or password.");
+      } else {
+        setError("An unexpected error occurred. Please try again later.");
+      }
     }
   };
 
@@ -123,7 +139,6 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
       setPasswordStrong(false);
     }
   };
-
   return (
     <>
       {/* Login Modal */}
@@ -140,7 +155,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
           backdropBlur="2px"
         />
         <ModalContent>
-          <img src="/assets/images/logo/logo.png" style={logoStyle}  alt=""/>
+          <img src="/assets/images/logo/logo.png" style={logoStyle} alt="" />
           {/* <ModalHeader>Login</ModalHeader> */}
           <ModalCloseButton />
           {showSignup ? (
@@ -261,7 +276,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
                   Sign Up
                 </Button>
                 <p style={{ ...styles.textStyles.paragraphStyles }}>
-                  Already have an account?{" "}
+                  Already have an account?
                   <span
                     style={{
                       ...styles.textStyles.paragraphStyles,
@@ -280,6 +295,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
           ) : (
             <ModalBody spacing={4}>
               <Stack spacing={4} marginTop={5}>
+                <p className="text-red-700">{error}</p>
                 <FormControl id="email">
                   <FormLabel style={styles.textStyles.paragraphStyles}>
                     Email
@@ -322,11 +338,14 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
                       outline="none"
                       id="Password"
                       p={0}
-                      type="password"
+                      type={showPassword ? "text" : "password"}
                       placeholder="**********"
                       onChange={handleSignInChange}
                     />
-                    <BiHide />
+                    {showPassword ? (
+                      <BiHide  onClick={() => setShowPassword(false)} cursor="pointer"/>
+                    ) : (<BiShow onClick={() => setShowPassword(true)}  cursor="pointer"/>
+                    )}
                   </styles.styledElements.FlexContainer>
                 </FormControl>
                 <Button

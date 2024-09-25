@@ -7,6 +7,7 @@ const FilterContext = createContext();
 export const FilterProvider = ({ children }) => {
     const [productFilter, setProductFilter] = useState([]);
     const [filterloading, setFilterLoading] = useState(false);
+    const [theInlineLoading, setTheInlineLoading] = useState(false);
 
 
     const updateFilter = (newState) => {
@@ -18,7 +19,9 @@ export const FilterProvider = ({ children }) => {
              productFilter,
               updateFilter,
               setFilterLoading,
-              filterloading
+              filterloading,
+              setTheInlineLoading,
+              theInlineLoading
            
               }}>
             {children}

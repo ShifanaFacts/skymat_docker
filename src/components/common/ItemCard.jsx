@@ -24,8 +24,8 @@ const ItemCard = ({ category }) => {
       }}
       background="linear-gradient(135deg, #1e2a78 0%, #2874f0 100%)"
       cursor="pointer"
-      w={isLargerThan576 ? "300px" : "180px"}
-      h={isLargerThan576 ? "350px" : "200px"}
+      w={isLargerThan576 ? "300px" : "280px"}
+      h={isLargerThan576 ? "350px" : "280px"}
 
       // onClick={() => {
       //   router.push(`/online/shop/${category?.STK_GRP2_DOCNO}/${category?.STK_GRP2_DESC}`)

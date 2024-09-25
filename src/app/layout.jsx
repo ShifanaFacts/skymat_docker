@@ -1,64 +1,35 @@
 "use client";
-import React, { useEffect } from "react";
+import React, { useEffect,useState } from "react";
 
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { useRouter } from "next/navigation";
-// import NProgress from "nprogress";
-// import "./nprogress-custom.css";
-// import "nprogress/nprogress.css"; // Import the nprogress styles
 
 import NextTopLoader from "nextjs-toploader";
 
 const inter = Inter({ subsets: ["latin"] });
-// const OpenSans = Open_Sans({ subsets: ["latin"] });
-
-// NProgress.configure({ showSpinner: false });
+  // context
 
 export default function RootLayout({ children }) {
   const router = useRouter();
-
-  // useEffect(() => {
-  //   const handleStart = () => NProgress.start();
-  //   const handleComplete = () => NProgress.done();
-
-  //   // Wrap router methods to trigger NProgress
-  //   const originalPush = router.push;
-  //   const originalReplace = router.replace;
-  //   const originalBack = router.back;
-
-  //   router.push = async (...args) => {
-  //     handleStart();
-  //     await originalPush(...args);
-  //     handleComplete();
-  //   };
-
-  //   router.replace = async (...args) => {
-  //     handleStart();
-  //     await originalReplace(...args);
-  //     handleComplete();
-  //   };
-
-  //   router.back = async (...args) => {
-  //     handleStart();
-  //     await originalBack(...args);
-  //     handleComplete();
-  //   };
-
-  //   // Cleanup on unmount
-  //   return () => {
-  //     router.push = originalPush;
-  //     router.replace = originalReplace;
-  //     router.back = originalBack;
-  //   };
-  // }, [router]);
-
+  const [loaderColor, setLoaderColor] = useState("#ffffff");
+  useEffect(()=>{
+    const handleScoller=()=>{
+      if(window.scrollY>0){
+        setLoaderColor("linear-gradient(90deg, rgba(56, 161, 219, 1) 27%, rgba(86, 61, 145, 0.96) 100%)")
+      }else{
+        setLoaderColor("#ffffff")
+      }
+    }
+   window.addEventListener("scroll",handleScoller)
+   return()=>{window.addEventListener("scroll",handleScoller)}
+  },[])
   return (
     <html lang="en">
       <body className={inter.className}>
         <NextTopLoader
-          color="#ffffff"
+          color={loaderColor}
           easing="ease"
           speed={200}
           zIndex={1600}

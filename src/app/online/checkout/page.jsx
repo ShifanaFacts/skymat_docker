@@ -22,6 +22,7 @@ const Checkout = () => {
   const [orderPlacedDetails, setOrderPlacedDetails] = useState([]);
   const [theOrderedProductList, setTheOrderedProductList] = useState([]);
   const [theOrderedAddressList, setTheOrderedAddressList] = useState([]);
+  const [theOrderNumber, setTheOrderNumber] = useState(null);
   const [paymentMethod, setPaymentMethod] = useState(null); // payment method is chosen or not
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
@@ -57,7 +58,6 @@ const Checkout = () => {
 
         if (productsList?.data?.[0]?.data?.cartItems) {
           const productsData = productsList?.data?.[0]?.data?.cartItems?.Table;
-          console.log(productsData,"productsDataproductsData")
           setProductsList(productsData);
           updateCartCount(productsData?.length??0);
           setLoading(false);
@@ -75,10 +75,9 @@ const Checkout = () => {
     const theCheckoutItem = orderPlacedDetails?.data?.[0]?.data?.checkoutcart;
     setTheOrderedProductList(theCheckoutItem?.Table1);
     setTheOrderedAddressList(theCheckoutItem?.Table2[0]);
+    setTheOrderNumber(theCheckoutItem?.Table3[0]?.Order_Number);
   }, [orderPlacedStatus]);
 
- console.log(orderPlacedStatus,"orderPlacedStatus")
- console.log(cartCount,"cartCount")
 
   return (
     <>
@@ -115,6 +114,7 @@ const Checkout = () => {
         <OrderPlaced
           theOrderedProductList={theOrderedProductList}
           theOrderedAddressList={theOrderedAddressList}
+          theOrderNumber={theOrderNumber}
         />
       )}
      

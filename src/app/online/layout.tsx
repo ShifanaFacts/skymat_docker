@@ -13,13 +13,13 @@ import Appbar from "@/components/common/Appbar";
 import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
 import AuthPopup from "@/components/auth/AuthPopup";
-import "./style.css"
+import "./style.css";
 
 const inter = Inter({ subsets: ["latin"] });
 
-export default function RootLayout({children}: Readonly<{ children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   const [loginOpen, setLoginOpen] = useState(false);
+  const [authChecked, setAuthChecked] = useState(false); 
 
   const AuthManager = () => {
     const { isLoggedIn } = useUserContext();
@@ -29,7 +29,11 @@ export default function RootLayout({children}: Readonly<{ children: React.ReactN
       } else {
         setLoginOpen(false);
       }
+      setAuthChecked(true); 
     }, [isLoggedIn]);
+
+  
+    if (!authChecked) return null;
 
     return (
       <AuthPopup
@@ -40,27 +44,29 @@ export default function RootLayout({children}: Readonly<{ children: React.ReactN
   };
 
   return (
-    <>
-      <div className={inter.className}>
-        <UserProvider>
-          <Provider>
-            <PrimeReactProvider>
-              <FilterProvider>
-                <CartProvider>
+    <div className={inter.className}>
+      <UserProvider>
+        <Provider>
+          <PrimeReactProvider>
+            <FilterProvider>
+              <CartProvider>
+                <SnackbarProvider>
                   <AuthManager />
-                  {/* <DeliveryLocationPopup/> */}
-                  <SnackbarProvider>
-                    <Appbar />
-                    <Header />
-                   {children}
-                    <Footer />
-                  </SnackbarProvider>
-                </CartProvider>
-              </FilterProvider>
-            </PrimeReactProvider>
-          </Provider>
-        </UserProvider>
-      </div>
-    </>
+                  {/* to make sure not show application in page refresh without login  */}
+                  {authChecked  && (
+                    <>
+                      <Appbar />
+                      <Header />
+                      {children}
+                      <Footer />
+                    </>
+                  )}
+                </SnackbarProvider>
+              </CartProvider>
+            </FilterProvider>
+          </PrimeReactProvider>
+        </Provider>
+      </UserProvider>
+    </div>
   );
 }

@@ -136,7 +136,6 @@ const CartProductCard = ({
       });
     }
   };
-
   return (
     <CardWrapper>
       <styles.styledElements.FlexContainer

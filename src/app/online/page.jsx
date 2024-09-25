@@ -75,7 +75,6 @@ export default function Home() {
 
     return Component ? <Component key={i} {...props} /> : null;
   };
-
   return (
     <>
       <Head>

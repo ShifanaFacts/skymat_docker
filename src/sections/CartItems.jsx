@@ -9,7 +9,7 @@ const CartItems = ({ productsList, refreshPage, title = "Cart Items", w = "80%",
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   // context 
   const { cartCount, updateCartCount } = useCartContext();
-
+  console.log("productsList",productsList)
   return (
     <styles.styledElements.FlexContainer
       shadow={styles.shadows.primary}
@@ -25,7 +25,7 @@ const CartItems = ({ productsList, refreshPage, title = "Cart Items", w = "80%",
       <styles.styledElements.FlexContainer fldir="column" gap="20px">
         {productsList?.length === 0 && (<div style={{ display: "flex", justifyContent: "center", flexDirection: "column", alignItems: "center" }}>
           <img src="/assets/icons/emptyCart.png" style={{ height: "200px", width: "250px" }} alt=""/>
-          <p style={styles.textStyles.paragraphStyles}>Its empty here!</p>
+          <p className="font-semibold text-lg">Your Shopping Cart looking Empty</p>
         </div>)}
         {productsList?.length > 0 && productsList?.map((item, index) => {
           return (
