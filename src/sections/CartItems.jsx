@@ -32,7 +32,7 @@ const CartItems = ({ productsList, refreshPage, title = "Cart Items", w = "80%",
             <CartProductCard
               key={index}
               productId={item.SCLS_STOCK_DOCNO}
-              imageUrl={`http://www.s1020922821.onlinehome.us/FactsERP_ProductImages/TRITOSIL_GP.png`}
+              imageUrl={item?.DED_FILE_NAME}
               title={item.SCLS_STOCK_DESC}
               description={item.SCLS_STOCK_DESC}
               orderQty={item.SCLS_QTY}

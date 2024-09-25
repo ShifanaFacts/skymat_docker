@@ -75,6 +75,7 @@ const CartProductCard = ({
   const [quantity, setQuantity] = useState(orderQty);
   const [productCancelOpen, setProductCancelOpen] = useState(false);
   const [theItemCanceled, setTheItemsCanceled] = useState(false);
+  const [productReturned, setProductRetruned] = useState(false);
   const [thePopUpText, setThePopUpText] = useState("");
 
   const pathname = usePathname()
@@ -167,7 +168,7 @@ const CartProductCard = ({
         {splitTheUrl==="order-details"&&orderStatus===5 && (
           <Box display="flex" justifyContent="flex-end">
             <Button onClick={() =>{ setProductCancelOpen(true);setThePopUpText("productReturn")}} >
-              Return
+              {productReturned?"Return Requested":"Return"}
             </Button>
           </Box>
         )}
@@ -227,6 +228,7 @@ const CartProductCard = ({
         cancelText="No"
         setTheItemsCanceled={setTheItemsCanceled}
         theItemCanceled={theItemCanceled}
+        setProductRetruned={setProductRetruned}
       />
     </CardWrapper>
   );
