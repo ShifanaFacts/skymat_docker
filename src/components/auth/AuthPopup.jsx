@@ -43,7 +43,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
   const [error, setError] = useState(null);
 
   // context
-  const { setUserId, setIsLoggedIn, setExpiry } = useUserContext();
+  const {isLoggededIn, setUserId, setIsLoggedIn, setExpiry } = useUserContext();
 
   useEffect(() => {
     passwordMatched();
