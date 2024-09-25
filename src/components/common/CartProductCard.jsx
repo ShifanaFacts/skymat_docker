@@ -9,9 +9,9 @@ import axios from "axios";
 import { useSnackbar } from "notistack";
 import { useCartContext } from "@/contexts/CartContext";
 import { useUserContext } from "@/contexts/UserContext";
-import { useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
-
+import ConfirmDialogue from "@/components/common/ConfirmDialogue";
 //
 const CardWrapper = styled.div`
   display: flex;
@@ -69,10 +69,17 @@ const CartProductCard = ({
   orderQty,
   refreshPage,
   showRemoveButton = true,
+  orderStatus
 }) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   const [quantity, setQuantity] = useState(orderQty);
-  const router = useRouter();
+  const [productCancelOpen, setProductCancelOpen] = useState(false);
+  const [theItemCanceled, setTheItemsCanceled] = useState(false);
+  const [thePopUpText, setThePopUpText] = useState("");
+
+  const pathname = usePathname()
+  const splitTheUrl = pathname?.split("/")[2]
+ console.log(orderStatus,"orderStatus")
   // context
   const { enqueueSnackbar } = useSnackbar();
   const { updateCartCount } = useCartContext();
@@ -105,7 +112,7 @@ const CartProductCard = ({
 
         if (response?.data[0]?.data?.orders) {
           const theData = response?.data[0]?.data?.orders;
-          updateCartCount(theData?.length );
+          updateCartCount(theData?.length);
           refreshPage();
           enqueueSnackbar("Item removed from cart ", {
             autoHideDuration: 3000,
@@ -149,8 +156,22 @@ const CartProductCard = ({
           />
         </Link>
       </styles.styledElements.FlexContainer>
-
       <DescriptionContainer>
+        {splitTheUrl==="order-details"&& orderStatus<2 && (
+          <Box display="flex" justifyContent="flex-end">
+            <Button onClick={() => {setProductCancelOpen(true);setThePopUpText("productToBeCancel")}} isDisabled={theItemCanceled}>
+              {!theItemCanceled?"Cancel Item":"Canceled"}
+            </Button>
+          </Box>
+        )}
+        {splitTheUrl==="order-details"&&orderStatus===5 && (
+          <Box display="flex" justifyContent="flex-end">
+            <Button onClick={() =>{ setProductCancelOpen(true);setThePopUpText("productReturn")}} >
+              Return
+            </Button>
+          </Box>
+        )}
+
         <Text
           fontWeight="bold"
           fontSize={isLargerThan576 ? "18px" : "16px"}
@@ -193,6 +214,20 @@ const CartProductCard = ({
           )}
         </PriceSection>
       </DescriptionContainer>
+      {/* confirm dialogue */}
+      <ConfirmDialogue
+        cardItem={thePopUpText}
+        extraText="This cannot be undone"
+        isOpen={productCancelOpen}
+        onClose={() => setProductCancelOpen(false)}
+        onConfirm={() => setProductCancelOpen()}
+        title="Cancel Item"
+        body="Are you sure you want to cancel these Items?"
+        confirmText="Cancel Items"
+        cancelText="No"
+        setTheItemsCanceled={setTheItemsCanceled}
+        theItemCanceled={theItemCanceled}
+      />
     </CardWrapper>
   );
 };

@@ -4,7 +4,7 @@ import styles from "@/styles/styles";
 import CartProductCard from "@/components/common/CartProductCard";
 import { useMediaQuery } from "@chakra-ui/react";
 
-const OrderItems = ({ productsList, refreshPage, title = "Order Items", w = "80%" }) => {
+const OrderItems = ({ productsList, refreshPage, title = "Order Items", w = "80%",orderStatus }) => {
     const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
     // context 
 
@@ -37,6 +37,7 @@ const OrderItems = ({ productsList, refreshPage, title = "Order Items", w = "80%
                             rate={item.SALDET_RATE}
                             refreshPage={refreshPage}
                             showRemoveButton={false}
+                            orderStatus={orderStatus}
                         />
                     );
                 })}

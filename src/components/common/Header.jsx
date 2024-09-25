@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect,useRef } from "react";
 import {
   Box,
   Flex,
@@ -19,9 +19,9 @@ import {
   InputGroup,
   InputLeftElement,
   Grid,
+  Select
 } from "@chakra-ui/react";
 import { FaBars } from "react-icons/fa";
-import { RiArrowDropDownLine } from "react-icons/ri";
 import { IoMdCart } from "react-icons/io";
 import { MdFilterListAlt } from "react-icons/md";
 import { HiOutlineUserCircle } from "react-icons/hi2";
@@ -51,8 +51,12 @@ import { Checkbox, CheckboxGroup } from "@chakra-ui/react";
 import { useUserContext } from "@/contexts/UserContext";
 import { IoSearchSharp } from "react-icons/io5";
 import OnlineSearchBar from "@/components/common/OnlineSearchBar";
-import { FaFilter } from "react-icons/fa";
+import { FaSearch } from "react-icons/fa";
 import { IoCloseOutline } from "react-icons/io5";
+import { RiArrowDropDownLine } from "react-icons/ri";
+import { MdManageAccounts } from "react-icons/md";
+import { PiKeyReturnDuotone } from "react-icons/pi";
+import { FaRegAddressCard } from "react-icons/fa6";
 //
 const iconStyle = {
   display: "flex",
@@ -130,6 +134,9 @@ const ResponsiveHeader = () => {
   ]);
   const [searchText, setSearchText] = useState("");
   const [filterIconClicked, setFilterIconClicked] = useState(false);
+  const [showDropDown, setShowDropDown] = useState(false);
+
+  const dropdownRef = useRef(null);
 
   const router = useRouter();
   const pathname = usePathname();
@@ -295,7 +302,7 @@ const ResponsiveHeader = () => {
         );
 
         if (productsList?.data?.[0]?.data?.cartItems) {
-          const productsData = productsList?.data?.[0]?.data?.cartItems;
+          const productsData = productsList?.data?.[0]?.data?.cartItems?.Table;
           updateCartCount(productsData?.length);
         }
       } catch (err) {
@@ -326,11 +333,31 @@ const ResponsiveHeader = () => {
     { id: 7, header: "MY ACCOUNT", link: "/online/user-profile", media: "sm" },
     { id: 8, header: "CART", link: "/online/cart", media: "sm" },
   ];
+  //
+  const profileArray = [
+    {
+      id: 1,
+      header: "PROFILE",
+      link: "/online/user-profile",
+      icon: <HiOutlineUserCircle />,
+    },
+    {
+      id: 2,
+      header: "ADDRESS",
+      link: "/online/our-brands",
+      icon: <FaRegAddressCard />,
+    },
+    {
+      id: 4,
+      header: "RETURN",
+      link: "/online/contact-us",
+      icon: <PiKeyReturnDuotone />,
+    },
+  ];
 
   // search called
   const enterClicked = (e) => {
     if (e?.key === "Enter") {
-      setFilterLoading(true);
       if (searchText.trim() === "") {
         router.push(`/online/shop`);
       } else {
@@ -349,6 +376,18 @@ const ResponsiveHeader = () => {
     setFilterIconClicked(false);
   };
   //
+    // Close dropdown if clicked outside
+    useEffect(() => {
+      function handleClickOutside(event) {
+        if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+            setShowDropDown(false); 
+        }
+      }
+      document.addEventListener("mousedown", handleClickOutside);
+      return () => {
+        document.removeEventListener("mousedown", handleClickOutside);
+      };
+    }, [dropdownRef]);
   return (
     <>
       {/* {showDropDown && <HeaderDrop />} */}
@@ -371,8 +410,21 @@ const ResponsiveHeader = () => {
                   />
                 </Link>
               </styles.styledElements.FlexContainer>
-              <Grid align="center" gap={1} width="100%" display="flex"  justifyContent="space-between" >
-                <Grid display="flex" flexDirection="row" align="center" gap={14}  width="77.84%" justifyContent="right">
+              <Grid
+                align="center"
+                gap={1}
+                width="100%"
+                display="flex"
+                justifyContent="space-between"
+              >
+                <Grid
+                  display="flex"
+                  flexDirection="row"
+                  align="center"
+                  gap={14}
+                  width="77.84%"
+                  justifyContent="right"
+                >
                   {headerArray
                     ?.filter((item) => item.media === "sm-md")
                     ?.map((item, i) => (
@@ -387,62 +439,60 @@ const ResponsiveHeader = () => {
                       </Link>
                     ))}
                 </Grid>
-              
-              <Grid width="22.16%" display="flex" justifyContent="right">
-              {filterIconClicked && (
-                <Box display="flex" alignItems="center">
-                  <OnlineSearchBar
-                    setSearchText={setSearchText}
-                    searchText={searchText}
-                    enterClicked={enterClicked}
-                    filterloading={filterloading}
-                  />
 
-                  <Box
-                    onClick={handleClearSearch}
-                    as="button"
-                    sx={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      padding: "8px",
-                      borderRadius: "md",
-                      transition: "background-color 0.2s",
-                      _hover: {
-                        backgroundColor: "gray.200",
-                      },
-                    }}
-                  >
-                    <IoCloseOutline style={{ fontSize: "22px" }} />
-                  </Box>
-                </Box>
-              )}
+                <Grid width="22.16%" display="flex" justifyContent="right">
+                  {filterIconClicked && (
+                    <Box display="flex" animation="fadeIn 0.3s ease">
+                      <OnlineSearchBar
+                        setSearchText={setSearchText}
+                        searchText={searchText}
+                        enterClicked={enterClicked}
+                        filterloading={filterloading}
+                      />
 
-              {!searchText && !filterIconClicked && (
-                <Box
-                  onClick={() => setFilterIconClicked(true)}
-                  as="button"
-                  sx={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    padding: "8px",
-                    borderRadius: "md",
-                    transition: "background-color 0.2s",
-                    _hover: {
-                      backgroundColor: "gray.200",
-                    },
-                  }}
-                >
-                  <FaFilter
-                    style={{
-                      ...styles.iconStyle.headerIconsStyle,
-                      fontSize: "22px",
-                    }}
-                  />
-                </Box>
-              )}
-              </Grid>
+                      <Box
+                        onClick={handleClearSearch}
+                        as="button"
+                        sx={{
+                          display: "inline-flex",
+                          padding: "8px",
+                          borderRadius: "md",
+                          transition: "background-color 0.2s",
+                          _hover: {
+                            backgroundColor: "gray.200",
+                          },
+                        }}
+                      >
+                        <IoCloseOutline style={{ fontSize: "22px" }} />
+                      </Box>
+                    </Box>
+                  )}
+
+                  {!searchText && !filterIconClicked && (
+                    <Box
+                      onClick={() => setFilterIconClicked(true)}
+                      as="button"
+                      sx={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        padding: "8px",
+                        borderRadius: "md",
+                        transition: "background-color 0.2s",
+                        _hover: {
+                          backgroundColor: "gray.200",
+                        },
+                      }}
+                    >
+                      <FaSearch
+                        style={{
+                          ...styles.iconStyle.headerIconsStyle,
+                          fontSize: "22px",
+                        }}
+                      />
+                    </Box>
+                  )}
+                </Grid>
               </Grid>
               <Flex align="center" gap={2}>
                 <Link href="/online/cart">
@@ -455,35 +505,77 @@ const ResponsiveHeader = () => {
                       padding: "8px",
                       borderRadius: "md",
                       transition: "background-color 0.2s",
+                      position: "relativae",
                       _hover: {
                         backgroundColor: "gray.200",
                       },
                     }}
                   >
                     <IoMdCart style={styles.iconStyle.headerIconsStyle} />
-                    <span style={{ marginLeft: "5px" }}>{cartCount}</span>
+                    <span
+                      style={{
+                        marginLeft: "13px",
+                        position: "absolute",
+                        top: "18px",
+                        backgroundColor: "red",
+                        color: "white",
+                        borderRadius: "50%",
+                        padding: "3px 6px",
+                        fontSize: "12px",
+                        fontWeight: "bold",
+                        lineHeight: 1,
+                      }}
+                    >
+                      {cartCount}
+                    </span>
                   </Box>
                 </Link>
-                <Link href="/online/user-profile">
-                  <Box
-                    as="button"
-                    sx={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      padding: "8px",
-                      borderRadius: "md",
-                      transition: "background-color 0.2s",
-                      _hover: {
-                        backgroundColor: "gray.200",
-                      },
-                    }}
-                  >
-                    <HiOutlineUserCircle
+                {/* account */}
+                <Box
+                  ref={dropdownRef}
+                  as="button"
+                  sx={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexDirection: "row",
+                    padding: "8px",
+                    borderRadius: "md",
+                    transition: "background-color 0.2s",
+                    _hover: {
+                      backgroundColor: "gray.200",
+                    },
+                  }}
+                  onClick={() => setShowDropDown(show =>!show)}
+                >
+                  <MdManageAccounts style={styles.iconStyle.headerIconsStyle} />
+                  <div className="flex flex-col relative">
+                    <RiArrowDropDownLine
                       style={styles.iconStyle.headerIconsStyle}
                     />
-                  </Box>
-                </Link>
+                    <div  
+                   
+                    className={`absolute z-50 top-10 right-0 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 ${
+                        showDropDown ? "block" : "hidden"}`}>
+                      <ul className="py-2 text-sm text-gray-700 dark:text-gray-200 text-left">
+                        {profileArray?.map((item, index) => (
+                          <li href={index}>
+                            <Link
+                              href={item?.link}
+                              className="block px-2 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white  text-left"
+                            >
+                              <div className="flex flex-row items-center gap-2 font-semibold text-md">
+                                <div className="text-[20px]">{item.icon}</div>
+                                <div>{item?.header}</div>
+                              </div>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </Box>
+  
               </Flex>
             </>
           ) : (
@@ -524,13 +616,25 @@ const ResponsiveHeader = () => {
                       padding: "8px",
                       borderRadius: "md",
                       transition: "background-color 0.2s",
+                      position: "relative",
                       _hover: {
                         backgroundColor: "gray.200",
                       },
                     }}
                   >
-                    <IoMdCart style={styles.iconStyle.headerIconsStyle} />
-                    <span style={{ marginLeft: "5px" }}>{cartCount}</span>
+                    <IoMdCart
+                      style={{ ...styles.iconStyle.headerIconsStyle }}
+                    />
+                    <span
+                      style={{
+                        marginLeft: "5px",
+                        position: "absolute",
+                        top: "-10px",
+                        right: "-10px",
+                      }}
+                    >
+                      {cartCount}
+                    </span>
                   </Box>
                 </Link>
                 <Link href="/online/user-profile">

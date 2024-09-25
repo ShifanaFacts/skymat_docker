@@ -181,7 +181,8 @@ const OrderDetails = () => {
                         <span style={spanStyle}>Aug 20, 2024</span>
                     </p>
                 </styles.styledElements.FlexContainer>
-                <OrderItems title="Ordered Items" w="100%" productsList={orderList} />
+                <p className="text-[#7e829b] p-4">Items that have not been shipped can be cancelled here</p>
+                <OrderItems title="Ordered Items" w="100%" productsList={orderList} orderStatus={orderStatus}/>
             </OrderDetailsContainer>
         </>
     );

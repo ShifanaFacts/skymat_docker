@@ -12,7 +12,9 @@ import styled from "styled-components";
 import { CiFilter } from "react-icons/ci";
 import { FiPackage } from "react-icons/fi";
 import { useFilterContext } from '@/contexts/FilterContext';
-
+import axios from "axios";
+import { useParams,useRouter  } from "next/navigation";
+// 
 
 const StyledButton = styled.button`
   display: flex;
@@ -45,6 +47,15 @@ const StyledButton = styled.button`
 
 
 const Filter = () => {
+  const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
+const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
+//
+const params = useParams()
+const router = useRouter()
+const theCategoryId=params?.slug?.[0]??params?.text?.[0]
+console.log(params,"params") 
+// 
+
   const [selectedFilters, setSelectedFilters] = useState([
     {
       "price": [0, 100]
@@ -61,7 +72,10 @@ const Filter = () => {
 
 
   // context
-  const { productFilter, updateFilter } = useFilterContext();
+  const { productFilter, updateFilter,setFilterLoading } = useFilterContext();
+
+  const [filterText, setFilterText ] = useState("");
+  const [listFilterLoading, setListFilterLoading ] = useState(false);
 
   // function
   const handleCheckboxChange = (e) => {
@@ -105,7 +119,15 @@ const Filter = () => {
       return updatedFilters;
     })
   }
+// 
 
+
+  // Getting products
+  const getProducts = async (filterText) => {
+    setFilterLoading(true);
+    router.push(`/online/search/${theCategoryId}/${encodeURIComponent(filterText)}`);
+  };
+// 
   const handleApplyFilterClick = () => {
     updateFilter(selectedFilters)
   }
@@ -195,7 +217,13 @@ const Filter = () => {
       packing: "Canister"
     }
   ];
-
+// 
+const clickEnterButton = (e)=>{
+  if(e?.code==="Enter"){
+    getProducts(filterText)
+  }
+}
+// 
   return (
     <styles.styledElements.FlexContainer
       width="450px"
@@ -212,6 +240,8 @@ const Filter = () => {
       <input
         type="text"
         placeholder="Search for a product"
+        onKeyDown={(e)=>clickEnterButton(e)}
+        onChange={(e)=>setFilterText(e?.target?.value)}
         style={{
           width: "100%",
           padding: "10px",
