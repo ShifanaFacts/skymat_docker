@@ -86,7 +86,7 @@ const DescriptionContainer = styled.div`
 `;
 
 //
-function OrderPlaced({ theOrderedProductList, theOrderedAddressList }) {
+function OrderPlaced({ theOrderedProductList, theOrderedAddressList,theOrderNumber }) {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
   const btnRef = useRef(null);
@@ -109,23 +109,15 @@ function OrderPlaced({ theOrderedProductList, theOrderedAddressList }) {
         Order Placed
       </Text>
       <ButtonContainer flxDir={isLargerThan576 ? "row" : "column"}>
-        <Link href="/online/user-profile">
-          {" "}
+      <Link href={theOrderNumber ? `/online/user-profile/${theOrderNumber}` : "/online/user-profile"}>
           <OrderButton type="order"> View Order Details</OrderButton>
         </Link>
         <Link href="/online/shop">
-          {" "}
           <OrderButton> Continue Shopping </OrderButton>
         </Link>
       </ButtonContainer>
       {theOrderedProductList?.length > 0 && (
         <>
-          {/* --------product list----------- */}
-          <CartItemsCheckout
-            refreshPage=""
-            productsList={theOrderedProductList}
-            cartCountType={theOrderedProductList?.length}
-          />
           {/* ----------address list-------- */}
           {theOrderedAddressList && (
             <CardWrapper>
@@ -182,56 +174,8 @@ function OrderPlaced({ theOrderedProductList, theOrderedAddressList }) {
             productsList={theOrderedProductList}
             cartCountType={theOrderedProductList?.length}
           />
-          {/* ----------address list-------- */}
-          {theOrderedAddressList && (
-            <CardWrapper>
-              <FlexRow>
-                <Text fontSize="sm" color="gray.600" fontWeight="600">
-                  {theOrderedAddressList?.ACCONDET_DOCTYPE?.includes("@")
-                    ? "PickUp Point"
-                    : "Delivery Address"}
-                </Text>
-              </FlexRow>
-              <Divider orientation="horizontal" />
-              <DescriptionContainer>
-                <IconWrapper>
-                  {theOrderedAddressList?.ACCONDET_DOCTYPE?.includes("@") ? (
-                    <FaShop />
-                  ) : (
-                    <HiOutlineLocationMarker fontSize="1.5em" />
-                  )}
-                </IconWrapper>
-                <AddressSection>
-                  <Text fontSize="sm" fontWeight="400" color="gray.600">
-                    Deliver to
-                  </Text>
-                  <Divider orientation="horizontal" />
-                  <Text fontSize="sm" fontWeight="600" color="black.600">
-                    {theOrderedAddressList?.ACCONDET_NAME}
-                  </Text>
-                  <Text fontSize="sm" color="gray.600">
-                    {[
-                      theOrderedAddressList?.ACCONDET_ADDRESS?.includes("/")
-                        ? theOrderedAddressList.ACCONDET_ADDRESS.split("/")[0]
-                        : theOrderedAddressList?.ACCONDET_ADDRESS,
-                      theOrderedAddressList?.ACCONDET_COUNTRY,
-                      theOrderedAddressList?.ACCONDET_STATE,
-                      theOrderedAddressList?.ACCONDET_STREET,
-                    ]
-                      .filter(Boolean)
-                      .join(", ")}
-                  </Text>
-                  <Text
-                    fontWeight="600"
-                    fontSize={isLargerThan576 ? "14px" : "16px"}
-                    mb="2"
-                  >
-                    {theOrderedAddressList?.ACCONDET_MOBILE ?? ""}
-                  </Text>
-                </AddressSection>
-              </DescriptionContainer>
-            </CardWrapper>
-          )}
+        
+   
         </>
       )}
     </styles.styledElements.FlexContainer>

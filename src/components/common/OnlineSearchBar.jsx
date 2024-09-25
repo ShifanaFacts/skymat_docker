@@ -28,7 +28,8 @@ const OnlineSearchBar = ({ setSearchText, enterClicked, searchText }) => {
   const [productsList, setProductsList] = useState([]);
   const [listFilterLoading, setListFilterLoading] = useState(false);
   const [isListVisible, setIsListVisible] = useState(true);
-  const { updateFilter, setFilterLoading, filterloading } = useFilterContext();
+  const { updateFilter, setFilterLoading, filterloading,setTheInlineLoading,
+    theInlineLoading } = useFilterContext();
   const searchBarRef = useRef(null);
 
   useEffect(() => {
@@ -79,6 +80,8 @@ const OnlineSearchBar = ({ setSearchText, enterClicked, searchText }) => {
 
   const handleClickEnter = (e) => {
     if (e.key === "Enter") {
+      setTheInlineLoading(true);
+      setFilterLoading(true);
       setIsListVisible(false);
       enterClicked(e);
     }
@@ -86,15 +89,19 @@ const OnlineSearchBar = ({ setSearchText, enterClicked, searchText }) => {
 
   const handleOnChange = (e) => {
     setSearchText(e.target.value);
-    getProducts(e.target.value);
-    setIsListVisible(true);
+    if(e.target.value===""){
+      setListFilterLoading(false);
+    }else{
+      getProducts(e.target.value);
+      setIsListVisible(true);
+    }
   };
 
   return (
     <Box width="14rem"  ref={searchBarRef}>
       <InputGroup>
         <InputLeftElement pointerEvents="none">
-          {filterloading ? (
+          {theInlineLoading ? (
             <FaSpinner className="animate-spin size-7" />
           ) : listFilterLoading ? (
             <FaSpinner className="animate-spin size-7" />

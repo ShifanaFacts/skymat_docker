@@ -1,11 +1,4 @@
-.FlexContainer{
-    background: "rgb(56,161,219)";
-    background: "linear-gradient(90deg, rgba(56,161,219,1) 27%, rgba(86,61,145,0.9641106442577031) 100%)";
-    color:"#ffffff";
-    display: "flex";
-    flex-direction: "row";
-  
-}
+
 .FlexContainer {
     background: rgb(56, 161, 219);
     background: linear-gradient(90deg, rgba(56, 161, 219, 1) 27%, rgba(86, 61, 145, 0.96) 100%);
@@ -18,18 +11,16 @@
     width: 100%;
     height: fit-content;
     max-width: 400px;
-    padding: var(--padding-medium); 
-    border-radius: var(--radius-small); 
-    box-shadow: var(--shadow-primary); 
+    padding: 10px 20px; 
+    border-radius: 5px; 
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px; 
     position: sticky;
     top: 100px;
-    background: var(--color-white-100); 
+    background: #ffffff; 
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
   
-  .OverviewContainer:hover {
-    box-shadow: var(--shadow-primary); 
-  }
+ 
   
   @media (max-width: 576px) {
     .OverviewContainer {
@@ -93,4 +84,34 @@
     background: rgb(34, 193, 195);
     background: linear-gradient(270deg, rgba(34, 193, 195, 1) 0%, rgba(253, 187, 45, 1) 100%);
   }
+
   
+   .StyledButtonHeader {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-size: 14px;
+    border-radius: 5px;
+    outline: none;
+    border: none;
+    padding: 10px 20px;
+    transition: background-color 0.5s ease-in-out;
+    background: rgb(8, 113, 184);
+    background: linear-gradient(
+      90deg,
+      rgba(8, 113, 184, 0.9052871148459384) 40%,
+      rgba(86, 61, 145, 0.9248949579831933) 61%
+    );
+  
+   
+   }
+  .StyledButtonHeader:hover{
+        background: rgb(86, 61, 145);
+        background: linear-gradient(
+          90deg,
+          rgba(86, 61, 145, 1) 21%,
+          rgba(8, 113, 184, 0.9052871148459384) 73%
+        );
+  }

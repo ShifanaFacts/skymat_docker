@@ -166,7 +166,6 @@ const ConfirmDialogue = ({
       </AlertDialogFooter>
     </>
   );
-console.log(cardItem,"cardItem")
   return (
     <AlertDialog
       motionPreset="slideInBottom"
