@@ -91,7 +91,7 @@ const ResponsiveHeader = () => {
   //
 
   //
-  const isDesktop = useBreakpointValue({ base: false, md: true });
+  const isDesktop = useBreakpointValue({ base: false,lg: true });
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
   const [selectedFilters, setSelectedFilters] = useState([
@@ -334,6 +334,7 @@ const ResponsiveHeader = () => {
       onClickFunction: () => {
         localStorage.removeItem("token");
         localStorage.removeItem('lgd_un');
+        router.push("/online")
         setIsLoggedIn(false)
       },
       icon: <AiOutlineLogout />,

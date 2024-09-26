@@ -7,6 +7,7 @@ import Link from "next/link";
 
 const ItemCard = ({ category }) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+  const [isLargerThan1024px] = useMediaQuery("(min-width: 1024px)");
 
   const router = useRouter();
 
@@ -24,8 +25,8 @@ const ItemCard = ({ category }) => {
       }}
       background="linear-gradient(135deg, #1e2a78 0%, #2874f0 100%)"
       cursor="pointer"
-      w={isLargerThan576 ? "300px" : "280px"}
-      h={isLargerThan576 ? "350px" : "280px"}
+      w={isLargerThan1024px ? "300px" : "280px"}
+      h={isLargerThan1024px ? "350px" : "280px"}
 
       // onClick={() => {
       //   router.push(`/online/shop/${category?.STK_GRP2_DOCNO}/${category?.STK_GRP2_DESC}`)

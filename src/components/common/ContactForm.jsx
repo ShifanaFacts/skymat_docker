@@ -69,7 +69,7 @@ export default function ContactForm() {
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 // 
-  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+  const [isLargerThan1024] = useMediaQuery("(min-width: 1024px)");
   const [contactData, setContactData] = useState({
     name: "",
     email: "",
@@ -169,9 +169,9 @@ const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
         jc="center"
       />
       <styles.styledElements.FlexContainer
-        width={isLargerThan576 ? "600px" : "100%"}
+        width={isLargerThan1024 ? "600px" : "100%"}
         shadow={styles.shadows.primary}
-        p={isLargerThan576 ? styles.paddings.medium : styles.paddings.small}
+        p={isLargerThan1024 ? styles.paddings.medium : styles.paddings.small}
         br={styles.radius.medium}
       >
         <Form>

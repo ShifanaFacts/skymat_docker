@@ -23,7 +23,7 @@ const Searched = () => {
   const [searchParamsText, setSearchParamsText] = useState(
     params?.text[1] ?? params?.text[0]
   );
-  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+  const [isLargerThan576] = useMediaQuery("(min-width: 1024px)");
   // context
   const { setFilterLoading, filterloading ,setTheInlineLoading } = useFilterContext();
 const  theCategoryId = params?.text[1] ? params?.text[0] : null

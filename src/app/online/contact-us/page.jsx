@@ -7,7 +7,7 @@ import SectionHeadings from "@/components/common/SectionHeadings";
 import { useMediaQuery } from "@chakra-ui/react";
 
 export default function ContactPage() {
-  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+  const [isLargerThan1024] = useMediaQuery("(min-width: 1024px)");
 
   // styles
   const MapIframe = styled.iframe`
@@ -15,7 +15,7 @@ export default function ContactPage() {
     height: 400px;
     border: none;
     border-radius: 5px;
-    padding: ${isLargerThan576&&"20px"};
+    padding: ${isLargerThan1024&&"20px"};
     @media (max-width: 768px) {
       width: 100%;
     }
@@ -23,11 +23,11 @@ export default function ContactPage() {
 
   return (
     <styles.styledElements.FlexContainer
-      fldir={isLargerThan576 ? "row" : "column"}
-      ai={isLargerThan576 && "start"}
+      fldir={isLargerThan1024 ? "row" : "column"}
+      ai={isLargerThan1024? "start":"center"}
       gap="20px"
     >
-      <styles.styledElements.FlexContainer jc="center" width="100%">
+      <styles.styledElements.FlexContainer jc="center" ai="center" width="100%">
         <ContactForm />
       </styles.styledElements.FlexContainer>
       <styles.styledElements.FlexContainer

@@ -38,7 +38,8 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 const OrderDetails = () => {
-    const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+    const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
+    const [isLargerThan768] = useMediaQuery("(min-width: 768px)");
     // Assuming you fetch the order status from an API
     const [orderStatus, setOrderStatus] = useState(0);
     const [orderList, setOrderList] = useState([]);
@@ -99,91 +100,64 @@ const OrderDetails = () => {
             return null;
         }
     };
-
+// 
+const orderDetailsArray = [
+    { id: 1, type: "Order ID", value: id, icon: <MdOutlineNumbers />, isDownload: false },
+    {
+      id: 2,
+      type: "Order Document",
+      value: <DownloadPDFButton orderId={id} orderDetails={orderList} />,
+      icon: <TiDocumentText />,
+      isDownload: true,
+    },
+    {
+      id: 3,
+      type: "Order Placed On",
+      value: formattedDate,
+      icon: <CiCalendarDate style={iconStyle} />,
+      isDownload: false,
+    },
+    {
+      id: 4,
+      type: "Estimated Delivery On",
+      value: "Aug 20, 2024",
+      icon: <CiCalendarDate style={iconStyle} />,
+      isDownload: false,
+    },
+  ];
 
     return (
         <>
-            <OrderDetailsContainer>
-                <h2 style={styles.textStyles.headingStyles}>Order details</h2>
-                <OrderStepper activeStep={orderStatus} />
-                <styles.styledElements.FlexContainer
-                    gap="20px"
-                    style={{ marginBottom: "20px" }}
-                    fldir={!isLargerThan576&&"column"}
-                    p={styles.paddings.medium}
-                    br={styles.radius.small}
-                    shadow={styles.shadows.primary}
-                    jc="center"
-                // width="fit-content"
-                >
-                    <p
-                        style={{
-                            ...styles.textStyles.paragraphStyles,
-                            fontSize:!isLargerThan576 && "12px",
-                            fontWeight: "500",
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "5px",
-                        }}
-                    >
-                        <MdOutlineNumbers />
-                        Order ID: <span style={spanStyle}>{id}</span>
-                    </p>{" "}
-                    
-                    <div
-                        style={{
-                            ...styles.textStyles.paragraphStyles,
-                            fontSize:!isLargerThan576 && "12px",
-                            fontWeight: "500",
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "5px",
-                        }}
-                    >
-                        <TiDocumentText />
-                        Order Document:{" "}
-                        <span
-                            style={{
-                                ...spanStyle,
-                                textDecoration: "underline",
-                                cursor: "pointer",
-                            }}
-                        >
-                            <DownloadPDFButton orderId={id} orderDetails={orderList}/>
-                        </span>
-                    </div>{" "}
-               
-                    <p
-                        style={{
-                            ...styles.textStyles.paragraphStyles,
-                            fontSize:!isLargerThan576 && "12px",
-                            fontWeight: "500",
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "5px",
-                        }}
-                    >
-                        <CiCalendarDate style={iconStyle} /> Order Placed On:{" "}
-                        <span style={spanStyle}>{formattedDate}</span>
-                    </p>{" "}
-                    
-                                        <p
-                        style={{
-                            ...styles.textStyles.paragraphStyles,
-                            fontSize:!isLargerThan576 && "12px",
-                            fontWeight: "500",
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "5px",
-                        }}
-                    >
-                        <CiCalendarDate style={iconStyle} /> Estimated Delivery On:{" "}
-                        <span style={spanStyle}>Aug 20, 2024</span>
-                    </p>
-                </styles.styledElements.FlexContainer>
-                <p className="text-[#7e829b] p-4">Items that have not been shipped can be cancelled here</p>
-                <OrderItems title="Ordered Items" w="100%" productsList={orderList} orderStatus={orderStatus}/>
-            </OrderDetailsContainer>
+         <OrderDetailsContainer>
+      <h2 style={styles.textStyles.headingStyles}>Order details</h2>
+      <OrderStepper activeStep={orderStatus} />
+
+      <div 
+       className="flex flex-col sm:flex-row flex-wrap gap-5 p-6  rounded-md justify-center items-start w-fit lg:w-full mb-6"
+       style={{boxShadow:"rgba(0, 0, 0, 0.16) 0px 1px 4px"}}
+      >
+        {orderDetailsArray.map((detail) => (
+          <div
+            key={detail?.id}
+            className="flex items-center gap-2 font-medium text-base flex-row"
+            style={{ fontSize: !isLargerThan768 ? "12px" : "inherit" }}>
+            {detail.icon}
+            <p> {detail.type} :</p>
+              <span
+                style={ detail?.isDownload
+                    ? { ...spanStyle, textDecoration: "underline", cursor: "pointer" }
+                    : spanStyle }>{detail.value} </span>
+          </div>
+        ))}
+      </div>
+      <p className="text-[#7e829b] p-4">Items that have not been shipped can be cancelled here</p>
+      <OrderItems
+        title="Ordered Items"
+        w="100%"
+        productsList={orderList}
+        orderStatus={orderStatus}
+      />
+    </OrderDetailsContainer>
         </>
     );
 };

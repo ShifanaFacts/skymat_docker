@@ -71,9 +71,9 @@ const Cart = () => {
     return (
         <>
             {loading && <LoadingSpinner />}
-            <div className="flex flex-col bg-white p-2 md:p-8" >
+            <div className="flex flex-col bg-white p-5  lg:p-8" >
                 {/* <CartTop/> */}
-                <div className="flex flex-col md:flex-row  justify-between gap-10" >
+                <div className="flex flex-col lg:flex-row items-center lg:items-start justify-between gap-10" >
                     <CartItems refreshPage={refreshPage} productsList={products} />
                     <CartOverview refreshPage={refreshPage}/>
                   
