@@ -6,6 +6,7 @@
     display: flex;
     flex-direction: row;
   }
+
   
   .OverviewContainer {
     width: 100%;
@@ -115,3 +116,44 @@
           rgba(8, 113, 184, 0.9052871148459384) 73%
         );
   }
+
+   .CardWrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  box-shadow: rgba(149, 157, 165, 0.2) 0px 4px 12px;
+  padding: 8px;
+  border-radius: 10px;
+  background: #ffffff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  @media (max-width: 576px) {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+   }
+  .CardWrapper:hover {
+    transform: scale(1.02);
+    box-shadow: rgba(149, 157, 165, 0.3) 0px 8px 16px;
+  }
+
+.DescriptionContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  padding: 0 8px;
+
+  @media (max-width: 576px) {
+    padding: 8px;
+  }
+}
+
+.PriceSection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px;
+  border-radius: 6px;
+  background: #f8f8f8;
+  box-shadow: rgba(149, 157, 165, 0.1) 0px 4px 8px;}

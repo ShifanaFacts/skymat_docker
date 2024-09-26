@@ -1,13 +1,12 @@
 "use client";
 import React from "react";
 import {
-  Box,
   Flex,
   Image,
   Text,
   Heading,
   useMediaQuery,
-  VStack,
+  Box,
   List,
   ListItem,
   Link,
@@ -22,7 +21,6 @@ import { TfiEmail } from "react-icons/tfi";
 import { IoLocationOutline } from "react-icons/io5";
 import { MdLocalPhone } from "react-icons/md";
 import { IoIosLink } from "react-icons/io";
-
 
 const footerLogoStyle = {
   width: "200px",
@@ -39,16 +37,14 @@ const footerContainerStyle = {
 const footerParaStyles = {
   color: styles.colors.black[400],
   fontWeight: "500",
-  fontSize: "14px",
   display: "flex",
   flexDirection: "column",
-  gap: "20px"
+  gap: "20px",
 };
 
 const footerHeadingStyle = {
   color: styles.colors.black[400],
   fontWeight: "500",
-  fontSize: "20px",
   marginBottom: "10px",
   textDecoration: "none",
   textUnderlineOffset: "4px",
@@ -63,132 +59,176 @@ const footerCardStyle = {
 };
 
 const Footer = () => {
-  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+  const [isLargerThan1024] = useMediaQuery("(min-width: 1024px)");
+  const [isLargerThan768] = useMediaQuery("(min-width: 768px)");
 
   return (
-    <Box style={footerContainerStyle}>
-      <Flex
-        direction="row"
-        justify="space-between"
-        align="flex-start"
-        px={isLargerThan576 ? "24px" : "16px"}
-        // py="24px"
-        gap={isLargerThan576 ? "20px" : "40px"}
-      >
-        {isLargerThan576 && (
-          <Flex direction="column" alignItems="start" gap="20px">
+    <div style={footerContainerStyle}>
+      <div className="md:flex md:flex-row px-10">
+        {isLargerThan768 && (
+          <Flex
+            direction="column"
+            alignItems="start"
+            gap="20px"
+            className="w-4/12"
+          >
             <Image src="/assets/images/logo/logo.png" style={footerLogoStyle} />
           </Flex>
         )}
-
-        <FooterColumns isLargerThan576={isLargerThan576} />
-      </Flex>
-    </Box>
+        <div className="md:w-8/12">
+          <FooterColumns isLargerThan1024={isLargerThan1024} />
+        </div>
+      </div>
+    </div>
   );
 };
 
-const FooterColumns = ({ isLargerThan576 }) => {
-  const footerBottonStyle = {};
-
+const FooterColumns = ({ isLargerThan1024 }) => {
   return (
-    <Flex
-      direction={isLargerThan576 ? "row" : "column"}
-      justify="space-between"
-      flex="2"
-      gap="40px"
-      width="100%"
-      // marginTop={isLargerThan576 ? "40px" : "20px"}
-      style={footerBottonStyle}
-    >
-      <VStack
-        align="flex-start"
-        spacing={2}
-        minW="250px"
-        style={footerCardStyle}
-      >
-        <Heading style={footerHeadingStyle}>USEFUL LINKS</Heading>
-        <List style={footerParaStyles}>
+    <div className="flex flex-col  sm:flex-row justify-between  gap-6 ">
+      <Box>
+        <Heading
+          style={footerHeadingStyle}
+          fontSize={isLargerThan1024 ? "20px" : "16px"}
+        >
+          USEFUL LINKS
+        </Heading>
+        <List
+          style={footerParaStyles}
+          fontSize={isLargerThan1024 ? "14px" : "11px"}
+        >
           <ListItem>
-            <Link style={{ display: "flex", gap: "10px", alignItems: "center", color: "#6482AD" }} href="https://www.youtube.com/watch?v=5v2uiYLLQLw" isExternal>
+            <Link
+              style={{
+                display: "flex",
+                gap: "10px",
+                alignItems: "center",
+                color: "#6482AD",
+              }}
+              href="https://www.youtube.com/watch?v=5v2uiYLLQLw"
+              isExternal
+            >
               <IoIosLink style={{ color: "#5F6F65" }} />
               Triton Middle East LLC. Cover
             </Link>
           </ListItem>
           <ListItem>
-            <Link style={{ display: "flex", gap: "10px", alignItems: "center", color: "#6482AD" }} href="https://www.youtube.com/watch?v=A7iQUlAOEXU" isExternal>
+            <Link
+              style={{
+                display: "flex",
+                gap: "10px",
+                alignItems: "center",
+                color: "#6482AD",
+              }}
+              href="https://www.youtube.com/watch?v=A7iQUlAOEXU"
+              isExternal
+            >
               <IoIosLink style={{ color: "#5F6F65" }} />
               Triton Middle East LLC.
             </Link>
           </ListItem>
         </List>
-      </VStack>
+      </Box>
 
-      <VStack
-        align="flex-start"
-        spacing={2}
-        minW="250px"
-        style={footerCardStyle}
-      >
-        <Heading style={footerHeadingStyle}>CONTACT INFO</Heading>
-        <List style={footerParaStyles}>
+      <Box>
+        <Heading
+          style={footerHeadingStyle}
+          fontSize={isLargerThan1024 ? "20px" : "16px"}
+        >
+          CONTACT INFO
+        </Heading>
+        <List
+          style={footerParaStyles}
+          fontSize={isLargerThan1024 ? "14px" : "11px"}
+        >
           <ListItem>
-            <Link style={{ display: "flex", gap: "10px", alignItems: "center" }} href="https://maps.app.goo.gl/nvphCSwccnJZfH6i9" isExternal>
+            <Link
+              style={{ display: "flex", gap: "10px", alignItems: "center" }}
+              href="https://maps.app.goo.gl/nvphCSwccnJZfH6i9"
+              isExternal
+            >
               <IoLocationOutline style={{ color: "#387F39" }} />
               UMM AL QUWAIN
             </Link>
           </ListItem>
           <ListItem>
-            <Link style={{ display: "flex", gap: "10px", alignItems: "center" }} href="" isExternal>
+            <Link
+              style={{ display: "flex", gap: "10px", alignItems: "center" }}
+              href=""
+              isExternal
+            >
               <MdLocalPhone style={{ color: "#5F6F65" }} />
               06 76 72327
             </Link>
           </ListItem>
           <ListItem>
-            <Link style={{ display: "flex", gap: "10px", alignItems: "center" }} href="mailto:" isExternal>
-              <TfiEmail style={{
-                color: "#522258"
-              }} />
+            <Link
+              style={{ display: "flex", gap: "10px", alignItems: "center" }}
+              href="mailto:"
+              isExternal
+            >
+              <TfiEmail
+                style={{
+                  color: "#522258",
+                }}
+              />
               info@skymat.co
             </Link>
           </ListItem>
         </List>
-      </VStack>
-      <VStack
-        align="flex-start"
-        spacing={2}
-        minW="250px"
-        style={footerCardStyle}
-      >
-        <Heading style={footerHeadingStyle}>CONNECT WITH US</Heading>
-        <List style={footerParaStyles}>
+      </Box>
+      <Box>
+        <Heading
+          style={footerHeadingStyle}
+          fontSize={isLargerThan1024 ? "20px" : "16px"}
+        >
+          CONNECT WITH US
+        </Heading>
+        <List
+          style={footerParaStyles}
+          fontSize={isLargerThan1024 ? "14px" : "11px"}
+        >
           <ListItem>
-            <Link style={{ display: "flex", gap: "10px", alignItems: "center" }} href="https://www.facebook.com" isExternal>
+            <Link
+              style={{ display: "flex", gap: "10px", alignItems: "center" }}
+              href="https://www.facebook.com"
+              isExternal
+            >
               <FaFacebookF style={{ color: "#1877F2" }} />
               Facebook
             </Link>
           </ListItem>
           <ListItem>
-            <Link style={{ display: "flex", gap: "10px", alignItems: "center" }} href="whatsapp://" isExternal>
+            <Link
+              style={{ display: "flex", gap: "10px", alignItems: "center" }}
+              href="whatsapp://"
+              isExternal
+            >
               <FaWhatsapp style={{ color: "#25D366" }} />
               WhatsApp
             </Link>
           </ListItem>
           <ListItem>
-            <Link style={{ display: "flex", gap: "10px", alignItems: "center" }} href="https://www.instagram.com" isExternal>
-              <FaInstagram style={{
-                color: "#fff",
-                borderRadius: '2px',
-                background: "rgb(249,206,52)",
-                background: "linear-gradient(84deg, rgba(249,206,52,1) 0%, rgba(239,52,119,1) 55%, rgba(98,40,215,1) 100%)"
-
-              }} />
+            <Link
+              style={{ display: "flex", gap: "10px", alignItems: "center" }}
+              href="https://www.instagram.com"
+              isExternal
+            >
+              <FaInstagram
+                style={{
+                  color: "#fff",
+                  borderRadius: "2px",
+                  background: "rgb(249,206,52)",
+                  background:
+                    "linear-gradient(84deg, rgba(249,206,52,1) 0%, rgba(239,52,119,1) 55%, rgba(98,40,215,1) 100%)",
+                }}
+              />
               Instagram
             </Link>
           </ListItem>
         </List>
-      </VStack>
-      
-    </Flex>
+      </Box>
+    </div>
   );
 };
 

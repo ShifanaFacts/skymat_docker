@@ -14,7 +14,7 @@ const CartItems = ({ productsList, refreshPage, title = "Cart Items", w = "80%",
     <styles.styledElements.FlexContainer
       shadow={styles.shadows.primary}
       fldir="column"
-      width={isLargerThan576 ? w : "100%"}
+      width="100%"
       p={isLargerThan576 ? styles.paddings.medium : styles.paddings.small}
       overflow="hidden"
       br={styles.radius.small}

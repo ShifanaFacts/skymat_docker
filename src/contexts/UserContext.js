@@ -9,7 +9,6 @@ export const UserProvider = ({ children }) => {
     const [expiry, setExpiry] = useState("");
     const [locationConfigured, setLocationConfigured] = useState(false);
     const [kioskLocation,setKioskLocation] = useState(false);
-    console.log(isLoggedIn,"isLoggedIn")
     useEffect(() => {
         const token = localStorage.getItem("token");
         const kioskLocation = localStorage.getItem("kiosk_loc");

@@ -68,7 +68,7 @@ function PickupPointSelection({
   const { enqueueSnackbar } = useSnackbar();
   const [pickupPointSelected, setPickupPointSelected] = useState(null);
   const [addrAlreadySelected, setAddrAlreadySelected] = useState("");
-  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+  const [isLargerThan768] = useMediaQuery("(min-width: 768px)");
   const [formData, setFormData] = useState({
         ADDRTYPE:"PPM",
         ACCONDET_NAME: "",
@@ -155,9 +155,9 @@ const assignSavedValues=(item)=>{
       <ModalHeader
         style={{
           display: "flex",
-          flexDirection: isLargerThan576 ? "row" : "column",
+          flexDirection: isLargerThan768 ? "row" : "column",
           justifyContent: "space-between",
-          alignItems: isLargerThan576 ? "center" : "flex-start",
+          alignItems: isLargerThan768 ? "center" : "flex-start",
           gap: "1rem",
         }}
       >
@@ -169,7 +169,7 @@ const assignSavedValues=(item)=>{
       <ModalBody
         style={{
           display: "flex",
-          flexDirection: isLargerThan576 ? "row" : "column",
+          flexDirection: isLargerThan768 ? "row" : "column",
           gap: "10px",
         }}
         ref={modalBodyRef}

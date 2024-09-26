@@ -7,7 +7,8 @@ import SectionHeadings from "@/components/common/SectionHeadings";
 import { useMediaQuery } from "@chakra-ui/react";
 
 const CategoriesPage = ({ productCategories }) => {
-  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+  const [isLargerThan576] = useMediaQuery("(min-width: 1024px)");
+  const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
   return (
     <styles.styledElements.FlexContainer
       fldir="column"
@@ -21,8 +22,8 @@ const CategoriesPage = ({ productCategories }) => {
         jc="center"
       />
       <styles.styledElements.FlexContainer jc="center">
-        {isLargerThan576 ? (
-          <SimpleGrid columns={[1, 2, 3, 4]} spacing="40px">
+        {isLargerThan480 ? (
+          <SimpleGrid columns={isLargerThan576?[1, 2,3,4]:[1, 2]} spacing="40px">
             {productCategories?.map((category, index) => (
               <ItemCard key={index} category={category} />
             ))}

@@ -227,7 +227,7 @@ const clickEnterButton = (e)=>{
 // 
   return (
     <styles.styledElements.FlexContainer
-      width="450px"
+      width="100%"
       shadow={styles.shadows.primary}
       p={styles.paddings.medium}
       fldir="column"

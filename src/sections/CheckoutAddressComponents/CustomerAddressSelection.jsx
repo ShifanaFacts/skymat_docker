@@ -33,7 +33,7 @@ const AddressInput = styled.div`
 const LabelText = styled(Text)`
   font-size: 1em;
   font-weight: 600;
-  flex: ${(props) => (props.isLargerThan576 ? "0.2" : "0.3")};
+  flex: ${(props) => (props.isLargerThan768 ? "0.2" : "0.3")};
 `;
 const WarningText = styled(Text)`
   font-size: ${(props) => props.fs || "1em"};
@@ -69,7 +69,7 @@ function CustomerAddressSelection({
   const [emailWarining, setEmailWarning] = useState("");
   const [mobileWarning, setMobileWarning] = useState("");
   const [missingFieldWarning, setMissingFieldWarning] = useState(false);
-  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+  const [isLargerThan768] = useMediaQuery("(min-width: 768px)");
   const [formData, setFormData] = useState({
     ACCONDET_DOCTYPE: "",
     ACCONDET_DOCNO: "",
@@ -341,15 +341,15 @@ function CustomerAddressSelection({
       <ModalHeader
         style={{
           display: "flex",
-          flexDirection: isLargerThan576 ? "row" : "column",
+          flexDirection: isLargerThan768 ? "row" : "column",
           justifyContent: "space-between",
-          alignItems: isLargerThan576 ? "center" : "flex-start",
+          alignItems: isLargerThan768 ? "center" : "flex-start",
           gap: "1rem",
         }}
       >
         <Text>Add New Address </Text>
-        {warning && !isLargerThan576 && <WarningText>{warning}</WarningText>}
-        {missingFieldWarning && !isLargerThan576 && (
+        {warning && !isLargerThan768 && <WarningText>{warning}</WarningText>}
+        {missingFieldWarning && !isLargerThan768 && (
           <WarningText>{missingFieldWarning}</WarningText>
         )}
 
@@ -376,7 +376,7 @@ function CustomerAddressSelection({
       <ModalBody
         style={{
           display: "flex",
-          flexDirection: isLargerThan576 ? "row" : "column",
+          flexDirection: isLargerThan768 ? "row" : "column",
           gap: "10px",
         }}
         ref={modalBodyRef}
@@ -398,12 +398,12 @@ function CustomerAddressSelection({
             padding: "10px 0px",
           }}
         >
-          {warning && isLargerThan576 && <WarningText>{warning}</WarningText>}
-          {missingFieldWarning && isLargerThan576 && (
+          {warning && isLargerThan768 && <WarningText>{warning}</WarningText>}
+          {missingFieldWarning && isLargerThan768 && (
             <WarningText>{missingFieldWarning}</WarningText>
           )}
           <AddressInput>
-            <LabelText isLargerThan576={isLargerThan576}>Name</LabelText>
+            <LabelText isLargerThan768={isLargerThan768}>Name</LabelText>
             <AddrInput
               name="ACCONDET_NAME"
               value={formData.ACCONDET_NAME}
@@ -412,7 +412,7 @@ function CustomerAddressSelection({
             />
           </AddressInput>
           <AddressInput>
-            <LabelText isLargerThan576={isLargerThan576}>Mobile</LabelText>
+            <LabelText isLargerThan768={isLargerThan768}>Mobile</LabelText>
             <FlexCol>
               <InputGroup>
                 <InputLeftAddon children="+971" />
@@ -429,7 +429,7 @@ function CustomerAddressSelection({
             </FlexCol>
           </AddressInput>
           <AddressInput>
-            <LabelText isLargerThan576={isLargerThan576}>Email</LabelText>
+            <LabelText isLargerThan768={isLargerThan768}>Email</LabelText>
             <FlexCol>
               <Input
                 name="ACCONDET_EMAIL"
@@ -444,7 +444,7 @@ function CustomerAddressSelection({
           </AddressInput>
 
           <AddressInput>
-            <LabelText isLargerThan576={isLargerThan576}>Address</LabelText>
+            <LabelText isLargerThan768={isLargerThan768}>Address</LabelText>
             <AddrInput
               name="ACCONDET_ADDRESS"
               value={formData.ACCONDET_ADDRESS}
@@ -453,7 +453,7 @@ function CustomerAddressSelection({
             />
           </AddressInput>
           <AddressInput>
-            <LabelText isLargerThan576={isLargerThan576}>Country</LabelText>
+            <LabelText isLargerThan768={isLargerThan768}>Country</LabelText>
             <AddrInput
               name="ACCONDET_COUNTRY"
               value={formData.ACCONDET_COUNTRY}
@@ -463,7 +463,7 @@ function CustomerAddressSelection({
             />
           </AddressInput>
           <AddressInput>
-            <LabelText isLargerThan576={isLargerThan576}>State</LabelText>
+            <LabelText isLargerThan768={isLargerThan768}>State</LabelText>
             <AddrInput
               name="ACCONDET_STATE"
               value={formData.ACCONDET_STATE}
@@ -472,7 +472,7 @@ function CustomerAddressSelection({
             />
           </AddressInput>
           <AddressInput>
-            <LabelText isLargerThan576={isLargerThan576}>Street</LabelText>
+            <LabelText isLargerThan768={isLargerThan768}>Street</LabelText>
             <AddrInput
               name="ACCONDET_STREET"
               value={formData.ACCONDET_STREET}
@@ -481,7 +481,7 @@ function CustomerAddressSelection({
             />
           </AddressInput>
           <AddressInput>
-            <LabelText isLargerThan576={isLargerThan576}>ZIP Code</LabelText>
+            <LabelText isLargerThan768={isLargerThan768}>ZIP Code</LabelText>
             <AddrInput
               name="ACCONDET_ZIPCODE"
               value={formData.ACCONDET_ZIPCODE}
