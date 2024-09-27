@@ -6,7 +6,7 @@ import HorizonatlScrollables from "@/components/common/HorizonatlScrollables";
 
 const HomeCarousel = (
   {
-    bannerImages,
+    bannerImages = [],
     showCardOnTop = false
   }
   
@@ -22,7 +22,7 @@ const HomeCarousel = (
         dynamicHeight={false}
         centerMode={true}
       >
-        {bannerImages.map((img, index) => (
+        {bannerImages?.map((img, index) => (
           <div key={index}>
             <img src={img} 
             alt="banner image" />

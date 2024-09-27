@@ -4,6 +4,7 @@ import GradientCard from "@/components/common/NewProductsCard";
 import AboutSection from "@/sections/HomeAbout";
 import Head from "next/head";
 import HomeCarousel from "@/components/common/HomeCarousel";
+import FlexContainer from "@/components/common/FlexContainer";
 import VideoBanner from "@/components/common/Video";
 import TestimonialSection from "@/sections/TestimonialSection";
 import BlogsSection from "@/sections/BlogsSection";
@@ -26,6 +27,7 @@ const componentMap = {
   "Gradient Card": GradientCard,
   "Blogs Section": BlogsSection,
   "Testimonial Section": TestimonialSection,
+  "Flex Container": FlexContainer
 };
 
 export default function Home() {
