@@ -99,7 +99,7 @@ const ProductCard = ({ product }) => {
         src={product?.DED_FILE_NAME}
         alt={product?.STKMST_DESC}
         borderRadius="md"
-        objectFit="cover"
+        objectFit="contain"
         w="full"
         h={isLargerThan576?"230px":"130px"}
         style={{ cursor: "pointer" }}

@@ -137,9 +137,7 @@ const page = () => {
         const theData = response?.data?.[0]?.data?.productdetails;
         setProductDetails(theData?.Table);
         setRelatedProducts(theData?.Table1);
-        setProductVarientImage(
-          "http://www.s1020922821.onlinehome.us/FactsERP_ProductImages/TRITOSIL_GP.png"
-        );
+        // setProductVarientImage(theData?.Table?.[0]?.DED_FILE_NAME);
       }
     } catch (err) {
       console.log(err);
