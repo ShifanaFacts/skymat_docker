@@ -21,7 +21,7 @@ const Cart = () => {
   const [triggerRefresh, setTriggerRefresh] = useState(0);
   
 
-  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+
   // context
   const { cartCount, updateCartCount,setGrandTotal } = useCartContext();
   const { isLoggedIn, userId } = useUserContext();
@@ -72,14 +72,14 @@ const Cart = () => {
   return (
     <>
       {loading && <LoadingSpinner />}
-      <div className="universal-flex md:flex-row p-5">
+      <div className="flex   lg:flex-row p-5 w-full">
         {/* <CartTop/> */}
-        <div className="flex justify-between flex-col md:flex-row gap-[15px] w-full" >
-          <div className="flex flex-col gap-5 md:w-9/12 ">
+        <div className="flex justify-between flex-col lg:flex-row gap-[15px] w-full" >
+          <div className="flex flex-col gap-5 lg:w-9/12 ">
             <AddressCart /> 
             <KioskCart refreshPage={refreshPage} productsList={products} />
           </div>
-          <div className="md:w-3/12"> 
+          <div className="lg:w-3/12"> 
           <KioskCartOverView refreshPage={refreshPage} />
           </div>
       </div>

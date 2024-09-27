@@ -162,9 +162,9 @@ const OnlineSearchBar = ({ setSearchText, enterClicked, searchText }) => {
                         <Image
                           src={`https://skymat.cloudtb.online/FactsERP_Thumbnail/tritorod.png`}
                           alt={product?.STKMST_DESC}
-                          objectFit="cover"
+                          objectFit="fill"
                           w="100%"
-                          h="100%"
+                          h="300px"
                           filter="brightness(0.7) contrast(1.2)"
                           fontSize="6px"
                         />

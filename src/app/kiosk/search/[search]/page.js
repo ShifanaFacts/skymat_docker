@@ -9,37 +9,11 @@ import { useFilterContext } from "@/contexts/FilterContext";
 import { useSnackbar } from "notistack";
 import axios from "axios";
 import { useUserContext } from "@/contexts/UserContext";
-import LoadingProductCards from "@/components/common/LoadingProductCards"
-import { useParams } from 'next/navigation'
-// 
+import LoadingProductCards from "@/components/common/LoadingProductCards";
+import { useParams } from "next/navigation";
+import ProductsSection from "@/components/kiosk/ProductsList"
 //
-
-const CardsContainer = styled.div`
-  display: flex;
-  gap: 40px;
-  flex-wrap: wrap;
-  padding: ${styles.paddings.small};
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-  justify-content: center;
-
-  /* Small devices (phones) */
-  @media (max-width: 576px) {
-    gap: 10px;
-  }
-  /* Medium devices (tablets) */
-  @media (min-width: 768px) {
-  }
-  /* Large devices (desktops) */
-  @media (min-width: 992px) {
-  }
-  /* Extra large devices (large desktops) */
-  @media (min-width: 1200px) {
-  }
-  /* XXL devices (extra large desktops) */
-  @media (min-width: 1400px) {
-  }
-`;
+//
 
 const SearchProductListPage = () => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
@@ -47,17 +21,11 @@ const SearchProductListPage = () => {
 
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   const { userId } = useUserContext();
-  const {
-    updateFilter,
-    setFilterLoading,
-    filterloading,
-  } = useFilterContext();
+  const { updateFilter, setFilterLoading, filterloading } = useFilterContext();
   const [filterProductList, setFilterProductList] = useState([]);
   const { enqueueSnackbar } = useSnackbar();
-  const params = useParams()
-  const searchFilterText = params?.search
-
-
+  const params = useParams();
+  const searchFilterText = params?.search;
 
   const handleSearch = async () => {
     try {
@@ -104,38 +72,12 @@ const SearchProductListPage = () => {
   // effects that loads when the component mounts
   return (
     <>
-     {filterloading ? <LoadingProductCards gridcolumn="repeat(4, 1fr)"/>:(
-        <styles.styledElements.FlexContainer
-        // ai="center"
-        p={isLargerThan576 ? styles.paddings.large : styles.paddings.small}
-        gap={isLargerThan576 ? "20px" : "10px"}
-        fldir="column"
-      >
-        <p className="text-transform uppercase px-10 font-semibold text-2xl text-white tracking-wider">
-          search :
-          {filterProductList?.length > 0 ?  decodeURIComponent(searchFilterText) : "Not Found"}(
-          {filterProductList?.length})
-        </p>
-        <CardsContainer>
-          {filterProductList?.map((item, index) => {
-            return (
-              <ProductCard
-                key={index}
-                imageUrl={item?.DED_FILE_NAME}
-                title={item?.STKMST_DESC}
-                description={item?.STKMST_DESC}
-                price={item?.STKPRICE_PRICE}
-                productCode={item?.STKMST_DOCNO}
-                productRate={item?.STKPRICE_PRICE}
-              />
-            );
-          })}
-        </CardsContainer>
-      </styles.styledElements.FlexContainer>
-     )}
-     {/* ------------------ */}
-    
-     
+      {filterloading ? (
+        <LoadingProductCards />
+      ) : (
+    <ProductsSection productsList={filterProductList} filterProductList={filterProductList} searchFilterText={searchFilterText}/>
+      )}
+      {/* ------------------ */}
     </>
   );
 };
