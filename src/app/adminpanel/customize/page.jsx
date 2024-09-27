@@ -16,6 +16,7 @@ import HomeCarousel from "@/components/common/HomeCarousel";
 import AboutSection from "@/sections/HomeAbout";
 import SectionHeadings from "@/components/common/SectionHeadings";
 import GradientCard from "@/components/common/NewProductsCard";
+import FlexContainer from "@/components/common/FlexContainer";
 import BlogsSection from "@/sections/BlogsSection";
 import TestimonialSection from "@/sections/TestimonialSection";
 import { DndProvider } from "react-dnd";
@@ -26,7 +27,6 @@ import axios from "axios";
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
-// Mapping component IDs to actual components
 const componentMap = {
   "Video Banner": VideoBanner,
   "Home Carousel": HomeCarousel,
@@ -35,27 +35,43 @@ const componentMap = {
   "Gradient Card": GradientCard,
   "Blogs Section": BlogsSection,
   "Testimonial Section": TestimonialSection,
+  "Flex Container": FlexContainer,
 };
 
-// List of available components for adding
 const availableComponents = [
   { id: "1", title: "Video Banner" },
-  { id: "2", title: "Home Carousel" },
+  {
+    id: "2",
+    title: "Home Carousel",
+    props: {
+      bannerImages: ["image.jpg","two.jpg"],
+      showCardOnTop: false,
+    },
+  },
   { id: "3", title: "About Section" },
   {
     id: "4",
     title: "Section Headings",
     props: {
       title: "",
-      showBBs: false,
-      showBT: true,
+      showBottomBorder: false,
+      showTopBorder: true,
       secondTitle: null,
-      jc: "start",
+      placeTitle: "start",
     },
   },
   { id: "5", title: "Gradient Card" },
   { id: "6", title: "Blogs Section" },
   { id: "7", title: "Testimonial Section" },
+  {
+    id: "8",
+    title: "Flex Container",
+    props: {
+      fldir: "column",
+      jc: "space-between",
+      children: ['Blogs Section', 'Testimonial Section'],
+    },
+  },
 ];
 
 const AdminPanel = () => {
@@ -63,8 +79,9 @@ const AdminPanel = () => {
   const [selectedComponent, setSelectedComponent] = useState(null);
   const [updatedProps, setUpdatedProps] = useState({});
   const [newComponentId, setNewComponentId] = useState("");
-  const [newBannerImage, setNewBannerImage] = useState("");
-  const [btnText, setAddBtnText] = useState("Add Image");
+  const [newItem, setnewItem] = useState("");
+  const [btnText, setAddBtnText] = useState("Add");
+
 
   useEffect(() => {
     const getLayout = async () => {
@@ -98,7 +115,6 @@ const AdminPanel = () => {
 
   const saveLayoutData = async () => {
     try {
-      // const updatedLayoutData = JSON.stringify(components);
       await axios.post(
         feAPI_opensection,
         {
@@ -118,7 +134,6 @@ const AdminPanel = () => {
     }
   };
 
-  // Move component within the list
   const moveItem = (fromIndex, toIndex) => {
     const updatedComponents = [...components];
     const [movedItem] = updatedComponents.splice(fromIndex, 1);
@@ -126,10 +141,8 @@ const AdminPanel = () => {
     setComponents(updatedComponents);
   };
 
-  // Helper function
   const isEmpty = (obj) => Object.keys(obj).length === 0;
 
-  // Handle prop changes for the selected component
   const handlePropChange = (e) => {
     const { name, type, value, checked } = e.target;
     setUpdatedProps({
@@ -137,7 +150,6 @@ const AdminPanel = () => {
       [name]: type === "checkbox" ? checked : value,
     });
   };
-  // Apply updated props to the selected component
   const applyPropsToComponent = () => {
     setComponents(
       components.map((comp) =>
@@ -148,26 +160,26 @@ const AdminPanel = () => {
     );
     setSelectedComponent(null);
     setUpdatedProps({});
-    setAddBtnText('Add Image')
-    setNewBannerImage("")
+    setAddBtnText("Add");
+    setnewItem("");
   };
 
   const handleDeleteClick = (Arr, i) => {
     Arr.splice(i, 1);
     setUpdatedProps({
       ...updatedProps,
-      bannerImages: Arr
-    })
+      bannerImages: Arr,
+    });
   };
 
-  const addNewBannerImage = (img, Arr) => {
+  const addNewItem = (img, propKey,Arr) => {
     setUpdatedProps({
       ...updatedProps,
-      bannerImages: [...Arr, img]
-    })
+      [propKey]: [...Arr, img],
+    });
 
-    setAddBtnText('Success! Click apply changes to see the effect')
-  }
+    setAddBtnText("Success! Click apply changes to see the effect");
+  };
 
   // /////////////////////////////////////
   const renderInput = (propKey, propValue) => {
@@ -220,11 +232,8 @@ const AdminPanel = () => {
     }
 
     if (Array.isArray(propValue)) {
-      // Example for handling arrays, if necessar
-
       return (
         <div style={{ marginBottom: "20px" }}>
-          {/* Dropdown for selecting existing values */}
 
           {propValue?.map((value, index) => {
             return (
@@ -233,12 +242,12 @@ const AdminPanel = () => {
                   display: "flex",
                   alignItems: "center",
                   gap: "5px",
-                  overflowX: "scroll"
+                  overflowX: "scroll",
                 }}
               >
                 <button
                   onClick={() => {
-                    handleDeleteClick(propValue, index)
+                    handleDeleteClick(propValue, index);
                   }}
                   style={{
                     borderRadius: "3px",
@@ -268,12 +277,10 @@ const AdminPanel = () => {
                 >
                   {value}
                 </div>
-
               </div>
             );
           })}
 
-          {/* Input field to add a new value */}
           <div
             style={{
               display: "flex",
@@ -284,15 +291,14 @@ const AdminPanel = () => {
           >
             <input
               type="text"
-              value={newBannerImage}
-              onChange={(e) => setNewBannerImage(e.target.value)}
+              value={newItem}
+              onChange={(e) => setnewItem(e.target.value)}
               placeholder={`Add new ${propKey}`}
               style={{ marginRight: "10px", padding: "10px" }}
             />
             <button
-
               onClick={() => {
-                addNewBannerImage(newBannerImage, propValue)
+                addNewItem(newItem, propKey,propValue);
               }}
               style={{
                 background: "#0070f3",
@@ -325,7 +331,6 @@ const AdminPanel = () => {
   };
   /////////////////////////////////////////
 
-  // Add a new component below the clicked component
   const addNewComponentBelow = (index) => {
     if (newComponentId) {
       const newComponentData = availableComponents.find(
@@ -348,7 +353,6 @@ const AdminPanel = () => {
     }
   };
 
-  // Delete a component
   const deleteComponent = (id) => {
     const updatedComponents = components.filter((comp) => comp.id !== id);
     setComponents(updatedComponents);
@@ -397,7 +401,6 @@ const AdminPanel = () => {
           )}
         </Box>
 
-        {/* Main content area */}
         <VStack
           spacing={4}
           p={2}
@@ -412,9 +415,8 @@ const AdminPanel = () => {
             DRAG AND DROP TO RE-ORDER THE ELEMENTS
           </Text>
 
-          {/* Render components */}
           <VStack spacing={2} flex={1} align="stretch">
-            {components.map((comp, index) => (
+            {components?.map((comp, index) => (
               <>
                 <DraggableComponent
                   key={comp.id}
@@ -432,12 +434,11 @@ const AdminPanel = () => {
                   >
                     {comp.props
                       ? React.createElement(
-                        componentMap[comp.title],
-                        comp.props
-                      )
+                          componentMap[comp.title],
+                          comp.props
+                        )
                       : React.createElement(componentMap[comp.title])}
 
-                    {/* {isEmpty(comp.props) === false && ( */}
                     <Button
                       sx={{
                         marginTop: "10px",
@@ -488,7 +489,6 @@ const AdminPanel = () => {
             ))}
           </VStack>
 
-          {/* Save changes */}
           <Button
             style={{
               padding: "30px 20px",

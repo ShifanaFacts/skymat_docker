@@ -11,23 +11,23 @@ const borderStyle = {
 
 const SectionHeadings = ({
     title,
-    showBBs = false,
-    showBT = true,
+    showBottomBorder = false,
+    showTopBorder = false,
     secondTitle = null,
-    jc = "start",
+    placeTitle = "center",
 }) => {
     const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
     return (
         <>
-            {showBT && (
+            {showTopBorder && (
                 <styles.styledElements.FlexContainer
                     height="1px"
                     style={borderStyle}
                 ></styles.styledElements.FlexContainer>
             )}
 
-            <styles.styledElements.FlexContainer p={isLargerThan576 ? "10px 40px" : "10px 20px"} jc={isLargerThan576?jc:"center"}>
+            <styles.styledElements.FlexContainer p={isLargerThan576 ? "10px 40px" : "10px 20px"} jc={isLargerThan576?placeTitle:"center"}>
                 <h3
                     style={{
                         color: "#000",
@@ -50,7 +50,7 @@ const SectionHeadings = ({
                 </h3>)}
 
             </styles.styledElements.FlexContainer>
-            {showBBs && (
+            {showBottomBorder && (
                 <styles.styledElements.FlexContainer
                     height="1px"
                     style={borderStyle}
