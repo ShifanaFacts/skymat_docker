@@ -38,7 +38,7 @@ const CartItemsCheckout = ({ productsList, refreshPage, title = "Your Order", w 
             />
           );
         })}
-      </styles.styledElements.FlexContainer>ss
+      </styles.styledElements.FlexContainer>
     </styles.styledElements.FlexContainer>
   );
 };

@@ -10,10 +10,10 @@ const UserProfile = () => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
   return (
-    <styles.styledElements.FlexContainer gap="20px" fldir={isLargerThan576 ? "row" : "column"} jc={isLargerThan576 ? "space-between" : "center"} p={isLargerThan576 ? styles.paddings.large : styles.paddings.medium}>
+    <div className="flex flex-col md:flex-row gap-5 justify-center items-center md:justify-between p-5 md:p-8"  p={isLargerThan576 ? styles.paddings.large : styles.paddings.medium}>
       <UserCard />
       <MyOrders />
-    </styles.styledElements.FlexContainer>
+    </div>
   );
 };
 

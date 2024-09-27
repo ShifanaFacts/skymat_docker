@@ -57,6 +57,7 @@ import { RiArrowDropDownLine } from "react-icons/ri";
 import { MdManageAccounts } from "react-icons/md";
 import { PiKeyReturnDuotone } from "react-icons/pi";
 import { FaRegAddressCard } from "react-icons/fa6";
+import { AiOutlineLogout } from "react-icons/ai";
 //
 const iconStyle = {
   display: "flex",
@@ -72,34 +73,6 @@ const headerStyle = {
   zIndex: 1000,
 };
 
-const StyledButton = styled.button`
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  align-items: center;
-  color: #fff;
-  font-size: 14px;
-  border-radius: 5px;
-  outline: none;
-  border: none;
-  padding: 10px 20px;
-  transition: background-color 0.5s ease-in-out;
-  background: rgb(8, 113, 184);
-  background: linear-gradient(
-    90deg,
-    rgba(8, 113, 184, 0.9052871148459384) 40%,
-    rgba(86, 61, 145, 0.9248949579831933) 61%
-  );
-
-  &:hover {
-    background: rgb(86, 61, 145);
-    background: linear-gradient(
-      90deg,
-      rgba(86, 61, 145, 1) 21%,
-      rgba(8, 113, 184, 0.9052871148459384) 73%
-    );
-  }
-`;
 
 const ResponsiveHeader = () => {
   const {
@@ -118,7 +91,7 @@ const ResponsiveHeader = () => {
   //
 
   //
-  const isDesktop = useBreakpointValue({ base: false, md: true });
+  const isDesktop = useBreakpointValue({ base: false,lg: true });
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
   const [selectedFilters, setSelectedFilters] = useState([
@@ -143,8 +116,9 @@ const ResponsiveHeader = () => {
   const params = useParams();
   // context
   const { cartCount, updateCartCount } = useCartContext();
-  const { isLoggedIn, userId } = useUserContext();
-  const { updateFilter, setFilterLoading, filterloading } = useFilterContext();
+  const { setIsLoggedIn, userId } = useUserContext();
+  const { updateFilter, setFilterLoading, filterloading ,setTheInlineLoading,
+    theInlineLoading } = useFilterContext();
 
   // function
   const handleCheckboxChange = (e) => {
@@ -353,6 +327,18 @@ const ResponsiveHeader = () => {
       link: "/online/contact-us",
       icon: <PiKeyReturnDuotone />,
     },
+    {
+      id: 4,
+      header: "Log Out",
+      link: "",
+      onClickFunction: () => {
+        localStorage.removeItem("token");
+        localStorage.removeItem('lgd_un');
+        router.push("/online")
+        setIsLoggedIn(false)
+      },
+      icon: <AiOutlineLogout />,
+    },
   ];
 
   // search called
@@ -362,9 +348,10 @@ const ResponsiveHeader = () => {
         router.push(`/online/shop`);
       } else {
         router.push(`/online/search/${encodeURIComponent(searchText)}`);
+        
       }
-      if (searchText === decodeURIComponent(params.text)) {
-        setFilterLoading(false);
+      if (searchText === decodeURIComponent(params?.text)) {
+        setTheInlineLoading(false);
       }
     }
   };
@@ -554,19 +541,19 @@ const ResponsiveHeader = () => {
                       style={styles.iconStyle.headerIconsStyle}
                     />
                     <div  
-                   
+                  //  -----------------dropdown----------------------
                     className={`absolute z-50 top-10 right-0 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 ${
                         showDropDown ? "block" : "hidden"}`}>
                       <ul className="py-2 text-sm text-gray-700 dark:text-gray-200 text-left">
                         {profileArray?.map((item, index) => (
-                          <li href={index}>
+                          <li href={index} onClick={item?.onClickFunction}>
                             <Link
                               href={item?.link}
                               className="block px-2 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white  text-left"
                             >
                               <div className="flex flex-row items-center gap-2 font-semibold text-md">
                                 <div className="text-[20px]">{item.icon}</div>
-                                <div>{item?.header}</div>
+                                <div >{item?.header}</div>
                               </div>
                             </Link>
                           </li>
@@ -616,47 +603,78 @@ const ResponsiveHeader = () => {
                       padding: "8px",
                       borderRadius: "md",
                       transition: "background-color 0.2s",
-                      position: "relative",
+                      position: "relativae",
                       _hover: {
                         backgroundColor: "gray.200",
                       },
                     }}
                   >
-                    <IoMdCart
-                      style={{ ...styles.iconStyle.headerIconsStyle }}
-                    />
+                    <IoMdCart style={styles.iconStyle.headerIconsStyle} />
                     <span
                       style={{
-                        marginLeft: "5px",
+                        marginLeft: "13px",
                         position: "absolute",
-                        top: "-10px",
-                        right: "-10px",
+                        top: "18px",
+                        backgroundColor: "red",
+                        color: "white",
+                        borderRadius: "50%",
+                        padding: "3px 6px",
+                        fontSize: "12px",
+                        fontWeight: "bold",
+                        lineHeight: 1,
                       }}
                     >
                       {cartCount}
                     </span>
                   </Box>
                 </Link>
-                <Link href="/online/user-profile">
-                  <Box
-                    as="button"
-                    sx={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      padding: "8px",
-                      borderRadius: "md",
-                      transition: "background-color 0.2s",
-                      _hover: {
-                        backgroundColor: "gray.200",
-                      },
-                    }}
-                  >
-                    <HiOutlineUserCircle
+               
+                  {/* account */}
+                <Box
+                  ref={dropdownRef}
+                  as="button"
+                  sx={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexDirection: "row",
+                    padding: "8px",
+                    borderRadius: "md",
+                    transition: "background-color 0.2s",
+                    _hover: {
+                      backgroundColor: "gray.200",
+                    },
+                  }}
+                  onClick={() => setShowDropDown(show =>!show)}
+                >
+                  <MdManageAccounts style={styles.iconStyle.headerIconsStyle} />
+                  <div className="flex flex-col relative">
+                    <RiArrowDropDownLine
                       style={styles.iconStyle.headerIconsStyle}
                     />
-                  </Box>
-                </Link>
+                    <div  
+                  //  -----------------dropdown----------------------
+                    className={`absolute z-50 top-10 right-0 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 ${
+                        showDropDown ? "block" : "hidden"}`}>
+                      <ul className="py-2 text-sm text-gray-700 dark:text-gray-200 text-left">
+                        {profileArray?.map((item, index) => (
+                          <li href={index} onClick={item?.onClickFunction}>
+                            <Link
+                              href={item?.link}
+                              className="block px-2 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white  text-left"
+                            >
+                              <div className="flex flex-row items-center gap-2 font-semibold text-md">
+                                <div className="text-[20px]">{item.icon}</div>
+                                <div >{item?.header}</div>
+                              </div>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </Box>
+              
               </Flex>
 
               <Drawer
@@ -872,10 +890,10 @@ const ResponsiveHeader = () => {
                         })}
                       </styles.styledElements.FlexContainer>
                     </styles.styledElements.FlexContainer>
-                    <StyledButton onClick={handleApplyFilterClick}>
+                    <div className="StyledButtonHeader" onClick={handleApplyFilterClick}>
                       Apply Filters
                       <CiFilter style={{ fontSize: "20px" }} />
-                    </StyledButton>
+                    </div>
                   </styles.styledElements.FlexContainer>
 
                   {/* </DrawerBody> */}

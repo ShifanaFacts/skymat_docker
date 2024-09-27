@@ -9,7 +9,7 @@ import axios from "axios";
 import { useCartContext } from "@/contexts/CartContext";
 import LoadingSpinner from "@/components/animated/Spinner";
 import { useUserContext } from "@/contexts/UserContext";
-
+import GradientCard from "@/components/common/NewProductsCard";
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
@@ -33,7 +33,6 @@ const Cart = () => {
     const refreshPage = () => {
         setTriggerRefresh((prev) => prev + 1);
     };
-    console.log(cartCount,"cartCount")
     const getCartDetails = async () => {
         setLoading(true);
         if (userId) {
@@ -72,21 +71,16 @@ const Cart = () => {
     return (
         <>
             {loading && <LoadingSpinner />}
-            <styles.styledElements.FlexContainer
-                p={isLargerThan576 ? styles.paddings.large : styles.paddings.small}
-                fldir="column"
-                bgc={styles.colors.white[200]}
-            >
+            <div className="flex flex-col bg-white p-5  lg:p-8" >
                 {/* <CartTop/> */}
-                <styles.styledElements.FlexContainer
-                    jc="space-between"
-                    fldir={isLargerThan576 ? "row" : "column"}
-                    gap="20px"
-                >
+                <div className="flex flex-col lg:flex-row items-center lg:items-start justify-between gap-10" >
                     <CartItems refreshPage={refreshPage} productsList={products} />
                     <CartOverview refreshPage={refreshPage}/>
-                </styles.styledElements.FlexContainer>
-            </styles.styledElements.FlexContainer>
+                  
+                </div>  
+                <p className="font-bold text-2xl tracking-wide pt-3">Recommended for you</p>
+                <GradientCard/>
+            </div>
         </>
     );
 };

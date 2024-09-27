@@ -2,8 +2,7 @@
 import React, { useState } from "react";
 import styles from "@/styles/styles";
 import CheckoutAddressCard from "./CheckoutAddressComponents/CheckoutAddressCard";
-import { useMediaQuery } from "@chakra-ui/react";
-import { useCartContext } from '@/contexts/CartContext';
+
 
 const CheckoutAddress = ({ title = "Shipping Address" }) => {
   // context 

@@ -18,7 +18,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 const ProductCard = ({ product }) => {
-  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+  const [isLargerThan1024] = useMediaQuery("(min-width: 1024px)");
 
   // context
   const { userId, isLoggedIn } = useUserContext();
@@ -81,19 +81,13 @@ const ProductCard = ({ product }) => {
   };
 
   return (
-    <styles.styledElements.FlexContainer
-      fldir="column"
-      // p={styles.paddings.small}
-      p="10px 20px"
-      br={styles.radius.medium}
-      borderRadius="md"
-      overflow="hidden"
-      shadow={styles.shadows.primary}
-      transition="transform 0.2s ease-in-out"
-      bgc="#fff"
-      width={isLargerThan576 ? "300px" : "180px"}
-      height={isLargerThan576?"480px":"380px"}
-    >
+    <div
+    className={`flex flex-col p-2.5 sm:p-5 rounded-md overflow-hidden shadow-md
+       transition-transform duration-200 ease-in-out bg-white lg:w-72 sm:w-60 w-80 `}
+    style={{
+      boxShadow: "rgba(0, 0, 0, 0.16) 0px 1px 4px", 
+    }}
+  >
       <Link href={`/online/product-details/${product.STKMST_DOCNO}/${product.STKMST_DESC}`}>
       <Image        
         src={product?.DED_FILE_NAME}
@@ -101,31 +95,30 @@ const ProductCard = ({ product }) => {
         borderRadius="md"
         objectFit="contain"
         w="full"
-        h={isLargerThan576?"230px":"130px"}
         style={{ cursor: "pointer" }}
+        className="lg:h-64 sm:h-60 h-72"
       />
       </Link>
       <styles.styledElements.FlexContainer
         fldir="column"
-        jc="space-between"
         height="100%"
       >
         <Tooltip label={product?.STKMST_DESC}>
           <h2
             style={{
               ...styles.textStyles.subheadingStyles,
-              fontSize: !isLargerThan576 && "12px",
+              fontSize: !isLargerThan1024 && "12px",
               fontWeight: "500",
-              //   maxHeight: isLargerThan576 ? "50px" : "20px",
+              //   maxHeight: isLargerThan1024 ? "50px" : "20px",
               whiteSpace: "wrap",
               textOverflow: "ellipsis",
-              marginBottom: isLargerThan576 ? "0" : "20px",
+              marginBottom: isLargerThan1024 ? "0" : "20px",
             }}
           >
             {product?.STKMST_DESC}
           </h2>
         </Tooltip>
-        {/* {isLargerThan576 && (
+        {/* {isLargerThan1024 && (
           <p
             style={{
               ...styles.textStyles.paragraphStyles,
@@ -150,14 +143,15 @@ const ProductCard = ({ product }) => {
             fontWeight: "bold",
             color: styles.colors.black[600],
           }}
+          m="3px 0px"
         >
           AED {product?.STKPRICE_PRICE}
         </styles.styledElements.FlexContainer>
         <styles.styledElements.FlexContainer
           ai="center"
           jc="space-between"
-          gap={isLargerThan576 ? "0" : "10px"}
-          fldir={isLargerThan576 ? "row" : "column"}
+          gap={isLargerThan1024 ? "0" : "10px"}
+          fldir={isLargerThan1024 ? "row" : "column"}
         >
           {/* <IoIosRemove style={{ color: "#000",cursor:"pointer" }} /> */}
           <Input
@@ -166,7 +160,7 @@ const ProductCard = ({ product }) => {
             placeholder="Qty"
             min="1"
             defaultValue="1"
-            w={isLargerThan576 ? "70px" : "100%"}
+            w={isLargerThan1024 ? "70px" : "100%"}
             textAlign="center"
             onChange={handleQuantityChange}
           />
@@ -175,7 +169,7 @@ const ProductCard = ({ product }) => {
           <GlassButton text="ADD TO CART" onClick={handleAddClick} />
         </styles.styledElements.FlexContainer>
       </styles.styledElements.FlexContainer>
-    </styles.styledElements.FlexContainer>
+    </div>
   );
 };
 

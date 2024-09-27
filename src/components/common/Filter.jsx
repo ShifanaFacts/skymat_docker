@@ -124,7 +124,7 @@ console.log(params,"params")
 
   // Getting products
   const getProducts = async (filterText) => {
-    setFilterLoading(true);
+    
     router.push(`/online/search/${theCategoryId}/${encodeURIComponent(filterText)}`);
   };
 // 
@@ -220,13 +220,14 @@ console.log(params,"params")
 // 
 const clickEnterButton = (e)=>{
   if(e?.code==="Enter"){
+    setFilterLoading(true);
     getProducts(filterText)
   }
 }
 // 
   return (
     <styles.styledElements.FlexContainer
-      width="450px"
+      width="100%"
       shadow={styles.shadows.primary}
       p={styles.paddings.medium}
       fldir="column"

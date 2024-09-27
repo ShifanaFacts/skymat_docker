@@ -83,7 +83,9 @@ const DeliveryAddressModal = ({
   const { userId } = useUserContext();
   const { enqueueSnackbar } = useSnackbar();
   // hooks
-  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+  const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
+  const [isLargerThan768] = useMediaQuery("(min-width: 768px)");
+  const [isLargerThan1024] = useMediaQuery("(min-width: 1024px)");
   const [theSelectedAddress, setTheSeletedAddress] = useState(null);
   const [openDeleteDialogue, setOpenDeleteDialogue] = useState(false);
   // function
@@ -147,7 +149,7 @@ const DeliveryAddressModal = ({
       <Modal
         isOpen={isOpenAddress}
         onClose={onCloseAddress}
-        size={isLargerThan576 ? "6xl" : "sm"}
+        size={isLargerThan1024 ? "6xl":isLargerThan768 ? "3xl" :isLargerThan480 ? "lg": "sm"}
         scrollBehavior={scrollBehavior}
         finalFocusRef={finalFocusRef}
       >
@@ -157,10 +159,10 @@ const DeliveryAddressModal = ({
             <ModalHeader
               style={{
                 display: "flex",
-                flexDirection: isLargerThan576 ? "row" : "column",
+                flexDirection: isLargerThan768 ? "row" : "column",
                 justifyContent: "space-between",
-                alignItems: isLargerThan576 ? "center" : "flex-start",
-                gap: "1rem",
+                alignItems: isLargerThan768 ? "center" : "flex-start",
+                gap: "1rem"
               }}
             >
               <Text>Select Delivery Address</Text>
@@ -321,8 +323,8 @@ const DeliveryAddressModal = ({
 
             <ModalFooter
               display="flex"
-              flexDirection={isLargerThan576 ? "row" : "column"}
-              justifyContent={isLargerThan576 && "space-between"}
+              flexDirection={isLargerThan768 ? "row" : "column"}
+              justifyContent={isLargerThan768 && "space-between"}
               gap="2rem"
             >
               <FlexRowFooter>

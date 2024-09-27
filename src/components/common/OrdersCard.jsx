@@ -43,7 +43,7 @@ const OrdersCard = ({ order }) => {
             p={styles.paddings.small}
         >
             {isLargerThan576 && (
-                <styles.styledElements.FlexContainer jc="start" width="100px">
+                <styles.styledElements.FlexContainer jc="start" width="36px">
                     <StyledImage src="/assets/icons/box.png" />
                 </styles.styledElements.FlexContainer>
             )}
@@ -99,7 +99,6 @@ const OrdersCard = ({ order }) => {
                             color: styles.colors.blue[600],
                             fontWeight: "500",
                             border: "1px solid #fcfcfc",
-                            padding: isLargerThan576&&styles.paddings.small,
                             borderRadius: styles.radius.small,
                             textDecoration: "underline",
                             cursor: "pointer",

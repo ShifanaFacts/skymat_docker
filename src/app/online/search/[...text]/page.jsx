@@ -23,9 +23,9 @@ const Searched = () => {
   const [searchParamsText, setSearchParamsText] = useState(
     params?.text[1] ?? params?.text[0]
   );
-  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+  const [isLargerThan576] = useMediaQuery("(min-width: 1024px)");
   // context
-  const { setFilterLoading, filterloading } = useFilterContext();
+  const { setFilterLoading, filterloading ,setTheInlineLoading } = useFilterContext();
 const  theCategoryId = params?.text[1] ? params?.text[0] : null
   // search
 
@@ -60,13 +60,16 @@ const  theCategoryId = params?.text[1] ? params?.text[0] : null
         // STK_GRP2_DOCNO
         setProductsList(productsData);
         setFilterLoading(false);
+        setTheInlineLoading(false);
       } else {
         setFilterLoading(false);
+        setTheInlineLoading(false);
       }
     } catch (err) {
       setFilterLoading(false);
       setError("Error fetching products list.");
       console.error("Error fetching products list: ", err);
+      setTheInlineLoading(false);
     }
   };
   //
@@ -108,6 +111,7 @@ const  theCategoryId = params?.text[1] ? params?.text[0] : null
           </p>
         </div>
       )}
+      {/* it changes with category searching and global searching */}
          <div className="flex flex-row px-1   ">
               {/* filter */}
               {theCategoryId && <div className="flex w-3/12">
@@ -116,27 +120,21 @@ const  theCategoryId = params?.text[1] ? params?.text[0] : null
               <div className={`flex ${theCategoryId?"w-8/12":"w-100%"} `}>
         {/* productslist */}
         {filterloading ? (
-          <div className="FlexContainer">
+          <div className="">
             <SimpleGrid columns={3} spacing={6}>
               <LoadingProductCards gridcolumn={theCategoryId?"repeat(3, 1fr)":"repeat(4, 1fr)"} />
             </SimpleGrid>
           </div>
         ) : (
-          <div className="FlexContainer p-8 items-center ">
-            {/* <SimpleGrid columns={[1, 2, 3]} spacing="40px">
-                      <ProductCard />
-                      {categories.map((category) => (
-                          <ItemCard key={category.name} category={category} />
-                      ))}
-                  </SimpleGrid> */}
+          <div className="flex  px-8  ">
             {isLargerThan576 ? (
-              <SimpleGrid columns={theCategoryId?[1, 2, 3]:[1, 2, 3, 4]} spacing="50px">
+              <SimpleGrid columns={theCategoryId?[1, 2, 3]:[1, 2, 3, 4]} spacing="24px" display="flex"  flexFlow="wrap" gap={theCategoryId?"20px":"80px"}>
                 {productsList?.map((product, index) => (
                   <ProductCard key={index} product={product} />
                 ))}
               </SimpleGrid>
             ) : (
-              <div className="FlexContainer justify-center gap-2 flex-wrap">
+              <div className="flex justify-center gap-2 flex-wrap">
                 {productsList?.map((product, index) => (
                   <ProductCard key={index} product={product} />
                 ))}

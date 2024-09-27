@@ -25,7 +25,8 @@ const ConfirmDialogue = ({
   cardItem,
   extraText,
   setTheItemsCanceled,
-  theItemCanceled
+  theItemCanceled,
+  setProductRetruned
 }) => {
   const cancelRef = useRef();
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
@@ -111,6 +112,7 @@ const ConfirmDialogue = ({
           width="100%"
           ml={3}
           onClick={() => {
+            onClose();
             setTheItemsCanceled("productCanceled");
           }}
         >
@@ -155,7 +157,8 @@ const ConfirmDialogue = ({
           width="100%"
           ml={3}
           onClick={() => {
-            setTheItemsCanceled("productCanceled");
+            onClose();
+            setProductRetruned(true);
           }}
         >
           Item Return
@@ -163,7 +166,6 @@ const ConfirmDialogue = ({
       </AlertDialogFooter>
     </>
   );
-console.log(cardItem,"cardItem")
   return (
     <AlertDialog
       motionPreset="slideInBottom"

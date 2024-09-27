@@ -13,48 +13,6 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import ConfirmDialogue from "@/components/common/ConfirmDialogue";
 //
-const CardWrapper = styled.div`
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  box-shadow: rgba(149, 157, 165, 0.2) 0px 4px 12px;
-  padding: 8px;
-  border-radius: 10px;
-  background: #ffffff;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  &:hover {
-    transform: scale(1.02);
-    box-shadow: rgba(149, 157, 165, 0.3) 0px 8px 16px;
-  }
-
-  @media (max-width: 576px) {
-    flex-direction: column;
-    align-items: stretch;
-    width: 100%;
-  }
-`;
-
-const DescriptionContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  flex: 1;
-  padding: 0 8px;
-
-  @media (max-width: 576px) {
-    padding: 8px;
-  }
-`;
-
-const PriceSection = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 4px;
-  border-radius: 6px;
-  background: #f8f8f8;
-  box-shadow: rgba(149, 157, 165, 0.1) 0px 4px 8px;
-`;
 
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
@@ -69,17 +27,18 @@ const CartProductCard = ({
   orderQty,
   refreshPage,
   showRemoveButton = true,
-  orderStatus
+  orderStatus,
 }) => {
-  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+  const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
   const [quantity, setQuantity] = useState(orderQty);
   const [productCancelOpen, setProductCancelOpen] = useState(false);
   const [theItemCanceled, setTheItemsCanceled] = useState(false);
+  const [productReturned, setProductRetruned] = useState(false);
   const [thePopUpText, setThePopUpText] = useState("");
 
-  const pathname = usePathname()
-  const splitTheUrl = pathname?.split("/")[2]
- console.log(orderStatus,"orderStatus")
+  const pathname = usePathname();
+  const splitTheUrl = pathname?.split("/")[2];
+  console.log(orderStatus, "orderStatus");
   // context
   const { enqueueSnackbar } = useSnackbar();
   const { updateCartCount } = useCartContext();
@@ -135,46 +94,91 @@ const CartProductCard = ({
       });
     }
   };
-
   return (
-    <CardWrapper>
-      <styles.styledElements.FlexContainer
-        jc={!isLargerThan576 && "center"}
-        width={isLargerThan576 ? "fit-content" : "100%"}
+    <div className="flex flex-col sm:flex-row  w-full sm:gap-4">
+      {!isLargerThan480 && (
+        <div className="flex justify-end">
+          {splitTheUrl === "order-details" && orderStatus < 2 && (
+            <Box display="flex" justifyContent="flex-end">
+              <Button
+                onClick={() => {
+                  setProductCancelOpen(true);
+                  setThePopUpText("productToBeCancel");
+                }}
+                isDisabled={theItemCanceled}
+              >
+                {!theItemCanceled ? "Cancel Item" : "Canceled"}
+              </Button>
+            </Box>
+          )}
+          {splitTheUrl === "order-details" && orderStatus === 5 && (
+            <Box display="flex" justifyContent="flex-end">
+              <Button
+                onClick={() => {
+                  setProductCancelOpen(true);
+                  setThePopUpText("productReturn");
+                }}
+              >
+                {productReturned ? "Return Requested" : "Return"}
+              </Button>
+            </Box>
+          )}
+        </div>
+      )}
+      <div
+        className=" flex justify-center sm:w-fit w-[100%] p-5 sm:p-1"
+        jc={!isLargerThan480 && "center"}
+        width={isLargerThan480 ? "fit-content" : "100%"}
       >
         <Link href={`/online/product-details/${productId}/${description}`}>
           <Image
             src={imageUrl}
             alt={title}
             // boxSize={{ base: "100%", md: "150px" }}
-            boxSize={isLargerThan576 ? "200px" : "200px"}
+            boxSize={isLargerThan480 ? "100px" : "200px"}
             objectFit="cover"
             borderRadius="md"
             mr={{ base: 0, md: 4 }}
             mb={{ base: 4, md: 0 }}
             cursor="pointer"
+            className="sm:box-size-10px"
           />
         </Link>
-      </styles.styledElements.FlexContainer>
-      <DescriptionContainer>
-        {splitTheUrl==="order-details"&& orderStatus<2 && (
-          <Box display="flex" justifyContent="flex-end">
-            <Button onClick={() => {setProductCancelOpen(true);setThePopUpText("productToBeCancel")}} isDisabled={theItemCanceled}>
-              {!theItemCanceled?"Cancel Item":"Canceled"}
-            </Button>
-          </Box>
-        )}
-        {splitTheUrl==="order-details"&&orderStatus===5 && (
-          <Box display="flex" justifyContent="flex-end">
-            <Button onClick={() =>{ setProductCancelOpen(true);setThePopUpText("productReturn")}} >
-              Return
-            </Button>
-          </Box>
+      </div>
+      <div className="w-full ">
+        {isLargerThan480 && (
+          <>
+            {splitTheUrl === "order-details" && orderStatus < 2 && (
+              <Box display="flex" justifyContent="flex-end">
+                <Button
+                  onClick={() => {
+                    setProductCancelOpen(true);
+                    setThePopUpText("productToBeCancel");
+                  }}
+                  isDisabled={theItemCanceled}
+                >
+                  {!theItemCanceled ? "Cancel Item" : "Canceled"}
+                </Button>
+              </Box>
+            )}
+            {splitTheUrl === "order-details" && orderStatus === 5 && (
+              <Box display="flex" justifyContent="flex-end">
+                <Button
+                  onClick={() => {
+                    setProductCancelOpen(true);
+                    setThePopUpText("productReturn");
+                  }}
+                >
+                  {productReturned ? "Return Requested" : "Return"}
+                </Button>
+              </Box>
+            )}
+          </>
         )}
 
         <Text
           fontWeight="bold"
-          fontSize={isLargerThan576 ? "18px" : "16px"}
+          fontSize={isLargerThan480 ? "18px" : "16px"}
           mb="2"
         >
           {title}
@@ -182,7 +186,7 @@ const CartProductCard = ({
         <Text fontSize="sm" color="gray.600">
           {description}
         </Text>
-        <PriceSection>
+        <div className="PriceSection">
           <Input
             type="number"
             min="1"
@@ -212,8 +216,8 @@ const CartProductCard = ({
               Remove Item
             </Button>
           )}
-        </PriceSection>
-      </DescriptionContainer>
+        </div>
+      </div>
       {/* confirm dialogue */}
       <ConfirmDialogue
         cardItem={thePopUpText}
@@ -227,8 +231,9 @@ const CartProductCard = ({
         cancelText="No"
         setTheItemsCanceled={setTheItemsCanceled}
         theItemCanceled={theItemCanceled}
+        setProductRetruned={setProductRetruned}
       />
-    </CardWrapper>
+    </div>
   );
 };
 

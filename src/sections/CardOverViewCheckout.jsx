@@ -98,6 +98,7 @@ const StyledButton1 = styled.button`
   outline: none;
   border: none;
   padding: 10px 20px;
+  width:100%;
   transition: background-color 0.5s ease-in-out;
   background: rgb(34, 193, 195);
   background: linear-gradient(
@@ -233,11 +234,12 @@ const CardOverViewCheckout = ({
         ) : (
           <DisabledButton>Place Order</DisabledButton>
         )}
-
+      <Link href="/online/cart">
         <StyledButton1>
-          <Link href="/online/cart">Back To Cart</Link>
+         Back To Cart
           <VscDebugReverseContinue style={{ fontSize: "20px" }} />
         </StyledButton1>
+        </Link>
       </ButtonContainer>
     </div>
   );

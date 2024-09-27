@@ -96,7 +96,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 const page = () => {
-  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+  const [isLargerThan768] = useMediaQuery("(min-width: 768px)");
 
   const [productDetails, setProductDetails] = useState([]);
   const [relatedProducts, setRelatedProducts] = useState([]);
@@ -186,25 +186,26 @@ const page = () => {
   //
   return (
     <>
-      {isLargerThan576 && (
+      {isLargerThan768 && (
         <GoBackBtn onClick={() => router.back()}>
           <IoArrowBackSharp style={{ fontSize: "22px" }} />
           GO BACK
         </GoBackBtn>
       )}
       <styles.styledElements.FlexContainer
-        fldir={isLargerThan576 ? "row" : "column"}
-        p={isLargerThan576 ? styles.paddings.large : styles.paddings.small}
-        gap="20px"
+        fldir={isLargerThan768 ? "row" : "column"}
+        p={isLargerThan768 ? styles.paddings.large : styles.paddings.small}
+        gap="20px" 
+        ai="center"
       >
         <ProductDetailsImage productVarientImage={productVarientImage} />
-        {!isLargerThan576 && <VarientImageComponent />}
+        {!isLargerThan768 && <VarientImageComponent />}
         <styles.styledElements.FlexContainer
           fldir="column"
-          width={isLargerThan576 ? "60%" : "100%"}
-          gap={isLargerThan576 ? "40px" : "20px"}
+          width={isLargerThan768 ? "60%" : "100%"}
+          gap={isLargerThan768 ? "40px" : "20px"}
           // shadow={styles.shadows.primary}
-          p={isLargerThan576 ? styles.paddings.medium : styles.paddings.small}
+          p={isLargerThan768 ? styles.paddings.medium : styles.paddings.small}
         >
           <styles.styledElements.FlexContainer fldir="column">
             <h2
@@ -230,7 +231,7 @@ const page = () => {
           <styles.styledElements.FlexContainer ai="center" gap="10px">
             <span
               style={{
-                fontSize: isLargerThan576 ? "22px" : "18px",
+                fontSize: isLargerThan768 ? "22px" : "18px",
                 fontWeight: "600",
               }}
             >
@@ -242,14 +243,14 @@ const page = () => {
           <styles.styledElements.FlexContainer
             ai="center"
             gap="10px"
-            fldir={!isLargerThan576 && "column"}
+            fldir={!isLargerThan768 && "column"}
           >
             <StyledButton
               onClick={handleAddToCartClick}
               background="#38a1db"
               hoverColor="#2b91ca"
-              fs={isLargerThan576 ? "18px" : "14px"}
-              width={isLargerThan576 ? "auto" : "100%"}
+              fs={isLargerThan768 ? "18px" : "14px"}
+              width={isLargerThan768 ? "auto" : "100%"}
             >
               ADD TO CART
               <MdAddShoppingCart style={{ fontSize: "18px" }} />
@@ -257,20 +258,20 @@ const page = () => {
             <StyledButton
               background="#525ea9"
               hoverColor="#4554ad"
-              width={isLargerThan576 ? "auto" : "100%"}
-              fs={isLargerThan576 ? "18px" : "14px"}
+              width={isLargerThan768 ? "auto" : "100%"}
+              fs={isLargerThan768 ? "18px" : "14px"}
             >
               DOWNLOAD TDA
               <IoDocumentTextOutline style={{ fontSize: "18px" }} />
             </StyledButton>
           </styles.styledElements.FlexContainer>
-          {isLargerThan576 && <VarientImageComponent />}
+          {isLargerThan768 && <VarientImageComponent />}
         </styles.styledElements.FlexContainer>
       </styles.styledElements.FlexContainer>
       {/* Similar Products Section */}
       <styles.styledElements.FlexContainer
         fldir="column"
-        p={isLargerThan576 ? styles.paddings.xlarge : styles.paddings.medium}
+        p={isLargerThan768 ? styles.paddings.xlarge : styles.paddings.medium}
       >
         <h3 style={styles.textStyles.headingStyles}>Related Products</h3>
         <StyledContainer>
