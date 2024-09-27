@@ -255,6 +255,7 @@ const FlexContainer = styled.div.withConfig({
   padding: ${({ p = "0" }) => p};
   margin: ${({ m = "0" }) => m};
   width: ${({ width = "100%" }) => width};
+  max-width: ${({ maxWidth = "100%" }) => maxWidth};
   height: ${({ height = "auto" }) => height};
   background-color: ${({ bgc = "transparent" }) => bgc};
   color: ${({ color = "inherit" }) => color};

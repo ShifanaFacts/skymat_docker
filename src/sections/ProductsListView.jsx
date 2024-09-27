@@ -46,11 +46,11 @@ const ProductsListView = ({ productsList, loading }) => {
     {/* filter */}
     {isLargerThan576 ? (
       <div className="flex w-full  p-8 gap-4">
-        <div className="w-8/12">
+        <div >
           <Filter />
         </div>
   
-        <div className="w-1/12 flex flex-wrap gap-10">
+        <div className=" flex flex-wrap gap-10">
           {productsList?.map((product, index) => (
             <ProductCard key={index} product={product} />
           ))}
