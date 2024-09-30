@@ -13,13 +13,7 @@ import {
   DrawerContent,
   DrawerHeader,
   DrawerOverlay,
-  position,
-  Input,
-  border,
-  InputGroup,
-  InputLeftElement,
-  Grid,
-  Select
+  Grid
 } from "@chakra-ui/react";
 import { FaBars } from "react-icons/fa";
 import { IoMdCart } from "react-icons/io";
@@ -58,6 +52,7 @@ import { MdManageAccounts } from "react-icons/md";
 import { PiKeyReturnDuotone } from "react-icons/pi";
 import { FaRegAddressCard } from "react-icons/fa6";
 import { AiOutlineLogout } from "react-icons/ai";
+import { useSnackbar } from "notistack";
 //
 const iconStyle = {
   display: "flex",
@@ -91,14 +86,15 @@ const ResponsiveHeader = () => {
   //
 
   //
-  const isDesktop = useBreakpointValue({ base: false,lg: true });
-  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
-
+  const isDesktop = useBreakpointValue({ base: false,xl: true });
+  const [isLargerThan1536] = useMediaQuery("(min-width: 1536px)");
+  const { enqueueSnackbar } = useSnackbar();
+  const uniqueToken = localStorage?.getItem("token")
   const [selectedFilters, setSelectedFilters] = useState([
     {
       price: [0, 100],
     },
-    {
+    { 
       color: [],
     },
     {
@@ -115,7 +111,7 @@ const ResponsiveHeader = () => {
   const pathname = usePathname();
   const params = useParams();
   // context
-  const { cartCount, updateCartCount } = useCartContext();
+  const { cartCount, updateCartCount ,setUserLogin} = useCartContext();
   const { setIsLoggedIn, userId } = useUserContext();
   const { updateFilter, setFilterLoading, filterloading ,setTheInlineLoading,
     theInlineLoading } = useFilterContext();
@@ -284,14 +280,25 @@ const ResponsiveHeader = () => {
       }
     }
   };
+  // show logout option only if it is logged in 
   useEffect(() => {
     if (userId) {
       getCartDetails();
-    } else {
-      console.error("login to view your cart count");
     }
-  }, [userId]);
+  }, [userId,uniqueToken]);
   //
+  const logoutIndicateFunction=()=>{
+    setUserLogin(false)
+    localStorage.removeItem("token");
+    localStorage.removeItem('lgd_un');
+    router.push("/online")
+    setIsLoggedIn(false)
+    enqueueSnackbar("Logged Out", {
+      autoHideDuration: 3000,
+      variant: "success",
+    });
+  }
+  // 
   const headerArray = [
     { id: 1, header: "HOME", link: "/online", media: "sm-md" },
     {
@@ -323,22 +330,13 @@ const ResponsiveHeader = () => {
     },
     {
       id: 4,
-      header: "RETURN",
-      link: "/online/contact-us",
-      icon: <PiKeyReturnDuotone />,
-    },
-    {
-      id: 4,
-      header: "Log Out",
-      link: "",
+      header:uniqueToken? "Log Out":"Log In",
+      link: "", 
       onClickFunction: () => {
-        localStorage.removeItem("token");
-        localStorage.removeItem('lgd_un');
-        router.push("/online")
-        setIsLoggedIn(false)
+        uniqueToken? logoutIndicateFunction(): setUserLogin(true);
       },
       icon: <AiOutlineLogout />,
-    },
+    }
   ];
 
   // search called
@@ -383,7 +381,7 @@ const ResponsiveHeader = () => {
         bg="#fff"
         color="#000"
         py={4}
-        px={isLargerThan576 ? styles.paddings.xlarge : "10px"}
+        px={isLargerThan1536 ? styles.paddings.xlarge : "10px"}
         style={headerStyle}
       >
         <Flex align="center" justify="space-between">

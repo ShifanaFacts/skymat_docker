@@ -8,6 +8,7 @@ import { PrimeReactProvider } from 'primereact/api';
 import { FilterProvider } from '@/contexts/FilterContext';
 import { CartProvider } from '@/contexts/CartContext';
 import { UserProvider, useUserContext } from '@/contexts/UserContext';
+import { useCartContext } from '@/contexts/CartContext';
 import { SnackbarProvider } from 'notistack';
 import Appbar from "@/components/common/Appbar";
 import Header from "@/components/common/Header";
@@ -23,14 +24,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
   const AuthManager = () => {
     const { isLoggedIn } = useUserContext();
+    const { useLogin } = useCartContext();
+    
     useEffect(() => {
-      if (!isLoggedIn) {
+      if (!isLoggedIn && useLogin) {
         setLoginOpen(true);
       } else {
         setLoginOpen(false);
       }
       setAuthChecked(true); 
-    }, [isLoggedIn]);
+    }, [isLoggedIn,useLogin]);
 
   
     if (!authChecked) return null;
@@ -42,7 +45,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       />
     );
   };
-
   return (
     <div className={inter.className}>
       <UserProvider>
@@ -52,15 +54,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <CartProvider>
                 <SnackbarProvider>
                   <AuthManager />
-                  {/* to make sure not show application in page refresh without login  */}
-                  {authChecked  && (
-                    <>
                       <Appbar />
                       <Header />
                       {children}
                       <Footer />
-                    </>
-                  )}
                 </SnackbarProvider>
               </CartProvider>
             </FilterProvider>

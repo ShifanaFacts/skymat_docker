@@ -168,6 +168,7 @@ const ProductCard = forwardRef(({
       });
     }
   };
+  console.log(imageUrl,"imageUrl")
   return (
     <CardWrapper ref={ref}>
       <DescriptionContainer>
@@ -197,12 +198,14 @@ const ProductCard = forwardRef(({
               </Skeleton>
               </Box>
             )}
+            <Link  href={`/kiosk/product-details/${productCode}/${description}`}>
             <StyledImage
               src={imageUrl}
-              alt={title}
+              alt={title} 
               style={{ display: isLoading ? "none" : "block" }}
               onLoad={handleImageLoad}
             />
+            </Link>
           </Box>
           <Box height="60px" overflow="visible" position="relative" display="flex" justifyContent="center" alignItems="center">
           <Text
