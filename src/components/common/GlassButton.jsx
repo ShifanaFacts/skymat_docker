@@ -9,7 +9,7 @@ const GlassButton = ({ text, onClick }) => {
 
     const buttonStyle = {
         width:isLargerThan576?"auto":"100%",
-        padding: isLargerThan576?'12px 36px':'10px 20px',
+        padding: '10px 20px',
         fontSize: '14px',
         fontWeight: 'bold',
         color: '#ffffff',

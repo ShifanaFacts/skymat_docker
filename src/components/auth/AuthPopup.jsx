@@ -15,14 +15,13 @@ import {
   useDisclosure,
   useToast,
 } from "@chakra-ui/react";
-import { color } from "framer-motion";
 import { useEffect, useState } from "react";
 import { BiHide, BiShow } from "react-icons/bi";
-import { PiSmileySadBold } from "react-icons/pi";
 import axios from "axios";
 import { useUserContext } from "@/contexts/UserContext";
 import crypto from "crypto";
-
+import { useCartContext } from "@/contexts/CartContext";
+// 
 const logoStyle = {
   width: "150px",
 };
@@ -42,9 +41,10 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
 
+
   // context
-  const { isLoggededIn, setUserId, setIsLoggedIn, setExpiry } =
-    useUserContext();
+  const { isLoggededIn, setUserId, setIsLoggedIn, setExpiry } =useUserContext();
+  const { setUserLogin} = useCartContext();
 
   useEffect(() => {
     passwordMatched();
@@ -153,11 +153,11 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
           backdropFilter="auto"
           backdropInvert="80%"
           backdropBlur="2px"
-        />
+        />  
         <ModalContent>
           <img src="/assets/images/logo/logo.png" style={logoStyle} alt="" />
           {/* <ModalHeader>Login</ModalHeader> */}
-          <ModalCloseButton />
+          <ModalCloseButton onClick={()=>setUserLogin(false)}/>
           {showSignup ? (
             <ModalBody>
               <Stack spacing={4} marginTop={5}>

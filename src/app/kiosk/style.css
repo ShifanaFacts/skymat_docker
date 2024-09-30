@@ -3,13 +3,13 @@
   }
 
 .mainComponentBg{
-  background: rgb(29,215,245);
-  background: linear-gradient(
+  background: rgb(82, 149, 235) 0%;
+  /* background: linear-gradient(
     142deg,
     rgba(29, 215, 245, 1) 0%,
     rgba(151, 59, 235, 1) 66%,
     rgba(83, 81, 255, 0.9837184873949579) 100%  
-  );
+  ); */
   height: auto;
   min-height: 100vh;
   padding: 40px 0px;

@@ -121,8 +121,8 @@ const  theCategoryId = params?.text[1] ? params?.text[0] : null
         {/* productslist */}
         {filterloading ? (
           <div className="">
-            <SimpleGrid columns={3} spacing={6}>
-              <LoadingProductCards gridcolumn={theCategoryId?"repeat(3, 1fr)":"repeat(4, 1fr)"} />
+            <SimpleGrid  spacing={6}>
+              <LoadingProductCards  />
             </SimpleGrid>
           </div>
         ) : (

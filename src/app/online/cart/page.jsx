@@ -21,9 +21,9 @@ const Cart = () => {
 
     const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
     // context
-    const {  updateCartCount,setGrandTotal,cartCount  } = useCartContext();
-    const {  userId } = useUserContext();
-
+    const {  updateCartCount,setGrandTotal,cartCount ,setUserLogin } = useCartContext();
+    const {  userId,setIsLoggedIn } = useUserContext();
+    const uniqueToken = localStorage.getItem("token");
     useEffect(() => {
         getCartDetails();
     }, [triggerRefresh, userId]);
@@ -34,8 +34,10 @@ const Cart = () => {
         setTriggerRefresh((prev) => prev + 1);
     };
     const getCartDetails = async () => {
-        setLoading(true);
-        if (userId) {
+        setUserLogin(true)
+        if (uniqueToken) {
+            setIsLoggedIn(true)
+           setLoading(true);
             try {
                 const productsList = await axios.post(
                     feAPI_opensection,
@@ -65,6 +67,7 @@ const Cart = () => {
             }
         }else{
             setLoading(false);
+            setIsLoggedIn(false)
         }
     };
 
