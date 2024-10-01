@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState, Suspense } from "react"; 
+import React, { useEffect, useState, Suspense } from "react";
 import { useRouter } from "next/navigation";
 import styles from "@/styles/styles";
 import CartOverview from "@/sections/CartOverview";
@@ -24,35 +24,41 @@ const Cart = () => {
     const [triggerRefresh, setTriggerRefresh] = useState(0);
     const [showSuccessPopup, setShowSuccessPopup] = useState(false);
     const [uniqueToken, setUniqueToken] = useState(false);
-
-    const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+    const [paymentStatus, setPaymentStatus] = useState(false);
+    const [orderid, setOrderid] = useState(false);
 
     // hooks
     const router = useRouter();
     const searchParams = useSearchParams();
-    const paymentStatus = searchParams.get('payment');
-    const orderid = searchParams.get('order_id');
 
     useEffect(() => {
         const token = localStorage.getItem("token");
         if (token) {
             setUniqueToken(token);
+        };
+        const py_method = searchParams.get('payment');
+        if (py_method) {
+            setPaymentStatus(py_method);
+        }
+        const ord_id = searchParams.get('order_id');
+        if (ord_id) {
+            setOrderid(ord_id);
         }
     }, []);
 
     useEffect(() => {
-        if (paymentStatus === 'Success') {
+        if (paymentStatus === 'success') {
             setShowSuccessPopup(true);
         }
     }, [paymentStatus]);
 
     // context
     const { updateCartCount, setGrandTotal, cartCount, setUserLogin } = useCartContext();
-    const { userId, setIsLoggedIn ,isLoggedIn} = useUserContext();
+    const { userId, setIsLoggedIn, isLoggedIn } = useUserContext();
 
     useEffect(() => {
         getCartDetails();
-    }, [triggerRefresh, userId,isLoggedIn]);
+    }, [triggerRefresh, userId, isLoggedIn]);
 
     // functions
     const refreshPage = () => {
@@ -99,13 +105,13 @@ const Cart = () => {
 
     return (
         <Suspense fallback={<LoadingSpinner />}> {/* Wrap your component with Suspense */}
-            <PaymentSuccessPopup 
-                isVisible={showSuccessPopup} 
+            <PaymentSuccessPopup
+                isVisible={showSuccessPopup}
                 onClose={() => {
                     setShowSuccessPopup(false);
                     router.replace('/online/cart');
-                }} 
-                orderId={orderid} 
+                }}
+                orderId={orderid}
             />
             {loading && <LoadingSpinner />}
             <div className="flex flex-col bg-white p-5 lg:p-8">
