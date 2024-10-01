@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState, Suspense } from "react"; // Import Suspense
+import React, { useEffect, useState, Suspense } from "react"; 
 import { useRouter } from "next/navigation";
 import styles from "@/styles/styles";
 import CartOverview from "@/sections/CartOverview";
@@ -48,11 +48,11 @@ const Cart = () => {
 
     // context
     const { updateCartCount, setGrandTotal, cartCount, setUserLogin } = useCartContext();
-    const { userId, setIsLoggedIn } = useUserContext();
+    const { userId, setIsLoggedIn ,isLoggedIn} = useUserContext();
 
     useEffect(() => {
         getCartDetails();
-    }, [triggerRefresh, userId]);
+    }, [triggerRefresh, userId,isLoggedIn]);
 
     // functions
     const refreshPage = () => {
