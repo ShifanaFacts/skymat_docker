@@ -94,13 +94,14 @@ const Checkout = () => {
                 refreshPage={refreshPage}
                 productsList={productsList}
               />
-              <CheckoutPaymentTypes
+           
+            </div>
+            <div className={`flex flex-col w-full ${isLargerThan576 ? "w-3/12" : "w-full"}`}>
+            <CheckoutPaymentTypes
                 refreshPage={refreshPage}
                 setPaymentMethod={setPaymentMethod}
                 paymentMethod={paymentMethod}
               />
-            </div>
-            <div className={`flex flex-col w-full ${isLargerThan576 ? "w-3/12" : "w-full"}`}>
               <CardOverViewCheckout
                 refreshPage={refreshPage}
                 paymentMethod={paymentMethod}

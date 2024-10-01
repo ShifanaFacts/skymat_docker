@@ -9,6 +9,7 @@ export async function POST(request) {
     const body = await request.json();
     const userID = body?.userId;
 
+    // Check if userID is provided
     if (!userID) {
       return NextResponse.json({ error: "Invalid user ID" }, { status: 400 });
     }
@@ -32,17 +33,19 @@ export async function POST(request) {
         );
 
         if (!response.ok) {
-          throw new Error("Failed to generate session token");
+          const errorText = await response.text();
+          console.error("Session Token Error Response:", errorText);
+          throw new Error("Failed to generate session token: " + errorText);
         }
 
         const result = await response.json();
         return result;
       } catch (error) {
-        return null;
+        console.error("Error generating session token:", error.message);
+        throw new Error("Unable to generate session token");
       }
     };
 
-    // Generate the session token
     const sessionTokenResponse = await generateSessionToken();
     if (!sessionTokenResponse || sessionTokenResponse.response_code !== "200") {
       return NextResponse.json(
@@ -51,33 +54,32 @@ export async function POST(request) {
       );
     }
 
-    // Fetch cart details
+    // Function to get cart details
     let cartTotal = null;
     const getCartDetails = async () => {
-      if (userID) {
-        try {
-          const productsList = await axios.post(
-            feAPI_opensection,
-            {
-              containerId: ["GetCartDetails"],
-              customerID: userID,
+      try {
+        const productsList = await axios.post(
+          feAPI_opensection,
+          {
+            containerId: ["GetCartDetails"],
+            customerID: userID,
+          },
+          {
+            headers: {
+              "Content-Type": "application/json",
             },
-            {
-              headers: {
-                "Content-Type": "application/json",
-              },
-            }
-          );
-
-          if (productsList?.data?.[0]?.data?.cartItems) {
-            const cartOverview =
-              productsList?.data?.[0]?.data?.cartItems?.Table1;
-            cartTotal = cartOverview;
           }
-        } catch (err) {
-          console.error("Error fetching products list: ", err);
-          throw new Error("Failed to fetch cart details");
+        );
+
+        if (productsList?.data?.[0]?.data?.cartItems) {
+          const cartOverview = productsList?.data?.[0]?.data?.cartItems?.Table1;
+          cartTotal = cartOverview;
+        } else {
+          throw new Error("No cart items found");
         }
+      } catch (err) {
+        console.error("Error fetching cart details: ", err.message);
+        throw new Error("Failed to fetch cart details");
       }
     };
 
@@ -90,14 +92,14 @@ export async function POST(request) {
       );
     }
 
-    // Payment details object
+    // data for the payment link request
     const postData = {
       versionNo: "VER4.0.0",
       invoice_id: "00001",
       refid: "9000036987",
       SessionToken: sessionTokenResponse?.token,
       mobileNo: "0558993906",
-      amount: cartTotal?.[0]?.CART_TOTAL,
+      amount: cartTotal?.[0]?.CART_TOTAL?.toString(),
       custCode: "9779635760",
       emailId: "abhijith@facts.ae",
       addlNote1: "",
@@ -105,10 +107,11 @@ export async function POST(request) {
       addlNote3: "",
       addlNote4: "",
       callBackUrl: "https://skymat.vercel.app/api/pg/mswipe",
-      requestId: "10401",
+      requestId: Math.floor(Math.random() * 1000000000).toString(),
       linkValidity: "20",
     };
 
+    //generate payment link
     const paymentResponse = await fetch(
       "https://gwuaeuat.mswipedemo.com:8112/IPG/IPGEpg/GetPaymentLink",
       {
@@ -121,20 +124,17 @@ export async function POST(request) {
       }
     );
 
-    if (paymentResponse) {
-      return NextResponse.json(paymentResponse);
-      const errorDetails = await paymentResponse.json();
-      console.error("Payment link error:", errorDetails);
-      return NextResponse.json(
-        { error: "Failed to fetch payment link", details: errorDetails },
-        { status: 500 }
-      );
+    if (!paymentResponse.ok) {
+      const errorText = await paymentResponse.text();
+      console.error("Payment Link Error Response:", errorText);
+      throw new Error("Failed to generate payment link: " + errorText);
     }
 
     const result = await paymentResponse.json();
     return NextResponse.json(result);
+
   } catch (error) {
-    console.error("Error processing payment:", error);
+    console.error("Error processing payment:", error.message);
     return NextResponse.json(
       { error: "Failed to process payment", details: error.message },
       { status: 500 }

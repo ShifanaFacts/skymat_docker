@@ -16,7 +16,6 @@ export const CartProvider = ({ children }) => {
     const updateCartCount = (newState) => {
         setCartCount(newState);
     };
-console.log(useLogin,"useLogin")
 
     return (
         <CartContext.Provider value={{

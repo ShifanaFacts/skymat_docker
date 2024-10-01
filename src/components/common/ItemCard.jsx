@@ -34,7 +34,7 @@ const ItemCard = ({ category }) => {
     >
       <Image
         // src={category.image}
-        src={`http://www.s1020922821.onlinehome.us/FactsERP_ProductImages/TRITOSIL_GP.png`}
+        src={`https://skymat.cloud/FactsERP_ProductImages/TRITOSIL_GP.png`}
         alt={category?.STK_GRP2_DESC}
         objectFit="cover"
         w="100%"

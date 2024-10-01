@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import styles from "@/styles/styles";
 import CartOverview from "@/sections/CartOverview";
 import CartItems from "@/sections/CartItems";
@@ -10,6 +11,9 @@ import { useCartContext } from "@/contexts/CartContext";
 import LoadingSpinner from "@/components/animated/Spinner";
 import { useUserContext } from "@/contexts/UserContext";
 import GradientCard from "@/components/common/NewProductsCard";
+import { useSearchParams } from "next/navigation";
+import PaymentSuccessPopup from '@/components/common/PaymentSuccess/PaymentSuccess';
+
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
@@ -18,11 +22,31 @@ const Cart = () => {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [triggerRefresh, setTriggerRefresh] = useState(0);
+    const [showSuccessPopup, setShowSuccessPopup] = useState(false);
 
     const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+
+
+
+
+    // hooks
+    const router = useRouter();
+    const searchParams = useSearchParams();
+    const paymentStatus = searchParams.get('payment');
+    const orderid = searchParams.get('order_id');
+
+    useEffect(() => {
+        if (paymentStatus) {
+            if (paymentStatus === 'Success') {
+                setShowSuccessPopup(true)
+            }
+        }
+    }, [paymentStatus]);
+
+
     // context
-    const {  updateCartCount,setGrandTotal,cartCount ,setUserLogin } = useCartContext();
-    const {  userId,setIsLoggedIn } = useUserContext();
+    const { updateCartCount, setGrandTotal, cartCount, setUserLogin } = useCartContext();
+    const { userId, setIsLoggedIn } = useUserContext();
     const uniqueToken = localStorage.getItem("token");
     useEffect(() => {
         getCartDetails();
@@ -37,7 +61,7 @@ const Cart = () => {
         setUserLogin(true)
         if (uniqueToken) {
             setIsLoggedIn(true)
-           setLoading(true);
+            setLoading(true);
             try {
                 const productsList = await axios.post(
                     feAPI_opensection,
@@ -65,7 +89,7 @@ const Cart = () => {
                 setLoading(false);
                 console.error("Error fetching products list: ", err);
             }
-        }else{
+        } else {
             setLoading(false);
             setIsLoggedIn(false)
         }
@@ -73,16 +97,20 @@ const Cart = () => {
 
     return (
         <>
+        <PaymentSuccessPopup isVisible={showSuccessPopup} onClose ={()=>{
+            setShowSuccessPopup(false);
+            router.replace('/online/cart')
+            }} orderId={orderid}/>
             {loading && <LoadingSpinner />}
             <div className="flex flex-col bg-white p-5  lg:p-8" >
                 {/* <CartTop/> */}
                 <div className="flex flex-col lg:flex-row items-center lg:items-start justify-between gap-10" >
                     <CartItems refreshPage={refreshPage} productsList={products} />
-                    <CartOverview refreshPage={refreshPage}/>
-                  
-                </div>  
+                    <CartOverview refreshPage={refreshPage} />
+
+                </div>
                 <p className="font-bold text-2xl tracking-wide pt-3">Recommended for you</p>
-                <GradientCard/>
+                <GradientCard />
             </div>
         </>
     );
