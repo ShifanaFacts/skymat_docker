@@ -23,11 +23,11 @@ const Checkout = () => {
   const [theOrderedProductList, setTheOrderedProductList] = useState([]);
   const [theOrderedAddressList, setTheOrderedAddressList] = useState([]);
   const [theOrderNumber, setTheOrderNumber] = useState(null);
-  const [paymentMethod, setPaymentMethod] = useState(null); // payment method is chosen or not
+  const [paymentMethod, setPaymentMethod] = useState(null); 
   const [isLargerThan576] = useMediaQuery("(min-width: 1024px)");
 
   // context
-  const { cartCount, updateCartCount } = useCartContext();
+  const { cartCount, updateCartCount, cartSubTotal, tax, grandTotal } = useCartContext();
   const {  userId } = useUserContext();
   const [cartIsEmptyPopUp, setCartIsEmptyPopUp] = useState(false);
 
