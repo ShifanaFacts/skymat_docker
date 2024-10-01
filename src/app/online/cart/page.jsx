@@ -29,21 +29,21 @@ const Cart = () => {
 
     // hooks
     const router = useRouter();
-    const searchParams = useSearchParams();
+    // const searchParams = useSearchParams();
 
     useEffect(() => {
         const token = localStorage.getItem("token");
         if (token) {
             setUniqueToken(token);
         };
-        const py_method = searchParams.get('payment');
-        if (py_method) {
-            setPaymentStatus(py_method);
-        }
-        const ord_id = searchParams.get('order_id');
-        if (ord_id) {
-            setOrderid(ord_id);
-        }
+        // const py_method = searchParams.get('payment');
+        // if (py_method) {
+        //     setPaymentStatus(py_method);
+        // }
+        // const ord_id = searchParams.get('order_id');
+        // if (ord_id) {
+        //     setOrderid(ord_id);
+        // }
     }, []);
 
     useEffect(() => {
