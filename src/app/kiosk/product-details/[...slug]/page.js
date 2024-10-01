@@ -122,8 +122,8 @@ const page = () => {
     {
       productId: "123",
       varientImages: [
-        "http://www.s1020922821.onlinehome.us/FactsERP_ProductImages/TRITOSIL_GP.png",
-        "http://www.s1020922821.onlinehome.us/FactsERP_ProductImages/TRITOSIL_GP.png"
+        "https://skymat.cloud/FactsERP_ProductImages/TRITOSIL_GP.png",
+        "https://skymat.cloud/FactsERP_ProductImages/TRITOSIL_GP.png",
       ],
     },
   ];
