@@ -27,7 +27,7 @@ const KioskCart = ({ productsList, refreshPage, title = "Cart Items" }) => {
       </h2>
 
       {/* Cart item list */}
-      <div className=" flex flex-col gap-3 rounded-md bg-white">
+      <div className=" flex flex-col gap-3 rounded-md ">
         {productsList?.length === 0 && (
           <div
             style={{

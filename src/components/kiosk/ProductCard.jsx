@@ -112,7 +112,7 @@ const ProductCard = forwardRef(({
     orderType: "PUT",
   });
   // context
-  const { userId, isLoggedIn } = useUserContext();
+  const { userId, isLoggedIn,setTriedLogin } = useUserContext();
   const { cartCount, updateCartCount } = useCartContext();
 
   //
@@ -134,7 +134,9 @@ const ProductCard = forwardRef(({
   };
 
   const handleAddClick = async (e) => {
-    if (isLoggedIn && userId) {
+    const tokenPresent = localStorage?.getItem("token")
+
+    if (tokenPresent) {
       try {
         const response = await axios.post(
           feAPI_opensection,
@@ -162,13 +164,9 @@ const ProductCard = forwardRef(({
         console.error("Error occured while placing order: ", err);
       }
     } else {
-      enqueueSnackbar("Please login to place order", {
-        autoHideDuration: 3000,
-        variant: "error",
-      });
+      setTriedLogin(true);
     }
   };
-  console.log(imageUrl,"imageUrl")
   return (
     <CardWrapper ref={ref}>
       <DescriptionContainer>

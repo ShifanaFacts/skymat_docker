@@ -6,7 +6,7 @@ const CartContext = createContext();
 
 export const CartProvider = ({ children }) => {
     const [cartCount, setCartCount] = useState(0);
-    const [useLogin, setUserLogin] = useState(false);
+   
     const [cartSubTotal, setCartSubTotal] = useState(0);
     const [tax, setTax] = useState(0);
     const [grandTotal, setGrandTotal] = useState(0);
@@ -16,7 +16,6 @@ export const CartProvider = ({ children }) => {
     const updateCartCount = (newState) => {
         setCartCount(newState);
     };
-console.log(useLogin,"useLogin")
 
     return (
         <CartContext.Provider value={{
@@ -32,8 +31,7 @@ console.log(useLogin,"useLogin")
             setTheAddressUID ,
             delry_loc_type,
             the_addr_UID,
-            setUserLogin,
-            useLogin
+           
 
         }}>
             {children}

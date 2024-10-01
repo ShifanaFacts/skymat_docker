@@ -23,7 +23,7 @@ const ProductCard = ({ product }) => {
   const [isLargerThan768] = useMediaQuery("(min-width: 768px)");
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
   // context
-  const { userId, isLoggedIn } = useUserContext();
+  const { userId, isLoggedIn, setTriedLogin } = useUserContext();
   const [submitData, setSubmitData] = useState({
     productCode: product?.STKMST_DOCNO,
     orderQuantity: 1,
@@ -33,7 +33,7 @@ const ProductCard = ({ product }) => {
 
   const router = useRouter();
   const { enqueueSnackbar } = useSnackbar();
-  const { updateCartCount, setUserLogin } = useCartContext();
+  const { updateCartCount } = useCartContext();
 
   // functions
   const handleQuantityChange = (e) => {
@@ -74,7 +74,7 @@ const ProductCard = ({ product }) => {
         console.error("Error occured while placing order: ", err);
       }
     } else {
-      setUserLogin(true);
+      setTriedLogin(true);
       enqueueSnackbar("Please login to place order", {
         autoHideDuration: 3000,
         variant: "error",

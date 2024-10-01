@@ -30,7 +30,8 @@ const CartOverview = ({ refreshPage }) => {
   const { enqueueSnackbar } = useSnackbar();
 
   return (
-    <div className="OverviewContainer" >
+    <div className="w-full px-4 py-2 rounded-md sticky bg-white  transition-transform duration-200 ease-in-out shadow-lg" 
+    style={{boxShadow:"rgba(0, 0, 0, 0.16) 0px 1px 4px"}}>
       <div className="SummarySection">
         <Text fontSize="lg" fontWeight="bold" mb={2}>
           CART TOTALS

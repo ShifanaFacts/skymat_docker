@@ -9,6 +9,8 @@ import VideoBanner from "@/components/common/Video";
 import TestimonialSection from "@/sections/TestimonialSection";
 import BlogsSection from "@/sections/BlogsSection";
 import SectionHeadings from "@/components/common/SectionHeadings";
+import { useMediaQuery } from "@chakra-ui/react";
+// 
 
 const FlexContainer = ({ children }) => {
   const componentMap = {
@@ -22,8 +24,10 @@ const FlexContainer = ({ children }) => {
     "Flex Container": FlexContainer,
   };
 
+  const [isLargerThan576] = useMediaQuery("(min-width: 1536px)");
+
   return (
-    <styles.styledElements.FlexContainer fldir="row">
+    <styles.styledElements.FlexContainer fldir={isLargerThan576?"row":"column"} >
       {children.map((child, index) => {
         const Component = componentMap[child];
         return Component ? <Component key={index} /> : null;

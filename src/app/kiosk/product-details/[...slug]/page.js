@@ -147,7 +147,8 @@ const page = () => {
     }
   };
   const handleAddToCartClick = () => {
-    if (isLoggedIn) {
+    const tokenPresent = localStorage?.getItem("token")
+    if (tokenPresent) {
       enqueueSnackbar("logged in ", {
         autoHideDuration: 3000,
         variant: "success",

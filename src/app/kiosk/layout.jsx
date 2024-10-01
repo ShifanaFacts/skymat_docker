@@ -14,7 +14,9 @@ import Appbar from "@/components/kiosk/AppBarKiosk";
 import OrderIdPopup from "@/components/kiosk/OrderIdPopup";
 import DeliveryLocationPopup from "@/components/common/DeliveryLocationPopup"
 import "./style.css";
+import { useCartContext } from '@/contexts/CartContext';
 
+//  
 const inter = Inter({ subsets: ["latin"] });
 export default function KioskLayout({ children }) {
   const [loginOpen, setLoginOpen] = useState(false);
@@ -42,14 +44,15 @@ export default function KioskLayout({ children }) {
   };
 
   const AuthManager = () => {
-    const { isLoggedIn } = useUserContext();
+    const { isLoggedIn,triedLogin } = useUserContext();
+    
     useEffect(() => {
-      if (!isLoggedIn) {
+      if (!isLoggedIn && triedLogin) {
         setLoginOpen(true);
       } else {
         setLoginOpen(false);
       }
-    }, [isLoggedIn]);
+    }, [isLoggedIn,triedLogin]);
 
     return (
       <AuthPopup

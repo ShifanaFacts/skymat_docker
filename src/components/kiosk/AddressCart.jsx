@@ -7,13 +7,14 @@ import { useUserContext } from "@/contexts/UserContext";
 import { useSnackbar } from "notistack";
 import axios from "axios";
 import { Radio, RadioGroup, Stack } from "@chakra-ui/react";
+import { BsNutFill } from "react-icons/bs";
 function AddressCart({ showPickPoint = false,getCloseClick }) {
   //hooks
   const [selectedAddress, setSelectedAddress] = useState(null);
   const [editAddress, setEditAddress] = useState(false);
   const [pickupPointAddress, setPickupPointAddress] = useState([]);
   const [pickPoints, setPickPoints] = useState([]);
-  const [value, setValue] = useState("1000");
+  const [value, setValue] = useState(null);
 
   // constants
   const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
@@ -22,44 +23,8 @@ function AddressCart({ showPickPoint = false,getCloseClick }) {
   // context
   const { userId } = useUserContext();
   const { enqueueSnackbar } = useSnackbar();
-  // fetch customer address list
-  const GetCustomerAddress = async () => {
-    if (userId) {
-      try {
-        const response = await axios.post(
-          feAPI_opensection,
-          {
-            containerId: ["GetContactDetailsList"],
-            userloginid: userId,
-          },
-          {
-            headers: {
-              "Content-Type": "application/json",
-            },
-          }
-        );
-
-        if (response?.data) {
-          const PickupPointList =
-            response?.data[0]?.data?.contactDetails?.Table1;
-          setPickupPointAddress(PickupPointList);
-          setSelectedAddress(PickupPointList[0]);
-        }
-      } catch (err) {
-        enqueueSnackbar(`Something went wrong ${err}`, {
-          autoHideDuration: 3000,
-          variant: "error",
-          anchorOrigin: { vertical: "bottom", horizontal: "right" },
-        });
-      }
-    } else {
-      enqueueSnackbar("Please login again", {
-        autoHideDuration: 3000,
-        variant: "warning",
-        anchorOrigin: { vertical: "bottom", horizontal: "right" },
-      });
-    }
-  };
+  // fetch customer address list  
+  
 
   const GetPickUpPoints = async () => {
     try {
@@ -77,6 +42,9 @@ function AddressCart({ showPickPoint = false,getCloseClick }) {
 
       if (response?.data?.[0]?.data?.pickuppoints) {
         const theData = response?.data?.[0]?.data?.pickuppoints;
+        const defaultAddress = theData?.find(item=>item?.PPM_DOCNO=== localStorage.getItem("kiosk_loc"))
+        setPickupPointAddress(theData);
+        setSelectedAddress(defaultAddress);
         setPickPoints(theData);
       }
     } catch (err) {
@@ -86,12 +54,9 @@ function AddressCart({ showPickPoint = false,getCloseClick }) {
   // rendering
   useEffect(() => {
     GetPickUpPoints();
-    if (userId) {
-      GetCustomerAddress();
-    }
-  }, [userId]);
+  }, [userId,value]);
 
-
+// 
   const handleConfirmLocationClick = ()=>{
     localStorage.setItem("kiosk_loc", value);
     getCloseClick()
@@ -132,16 +97,16 @@ function AddressCart({ showPickPoint = false,getCloseClick }) {
               fontSize="1.5em"
               cursor="pointer"
               onClick={() => setEditAddress(true)}
+              color="#66319c"
             />
           </div>
           <div className="flex flex-row items-center gap-8 bg-white p-2 rounded-md shadow-md">
             <p>
-              <FaLocationCrosshairs fontSize="2em" />
+              <FaLocationCrosshairs fontSize="2em"  color="#66319c" />
             </p>
             <div className="flex flex-col gap-3">
               <p>{selectedAddress?.PPM_NAME}</p>
               <p>
-                {" "}
                 {[selectedAddress?.PPM_ADDRESS, selectedAddress?.PPM_STREET]
                   .filter(Boolean)
                   .join(",")}

@@ -11,8 +11,7 @@
   .OverviewContainer {
     width: 100%;
     height: fit-content;
-    max-width: 400px;
-    padding: 10px 20px; 
+     padding: 10px 20px; 
     border-radius: 5px; 
     box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px; 
     position: sticky;

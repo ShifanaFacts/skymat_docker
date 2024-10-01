@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect,useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   Box,
   Flex,
@@ -13,7 +13,7 @@ import {
   DrawerContent,
   DrawerHeader,
   DrawerOverlay,
-  Grid
+  Grid,
 } from "@chakra-ui/react";
 import { FaBars } from "react-icons/fa";
 import { IoMdCart } from "react-icons/io";
@@ -68,7 +68,6 @@ const headerStyle = {
   zIndex: 1000,
 };
 
-
 const ResponsiveHeader = () => {
   const {
     isOpen: isLeftOpen,
@@ -86,15 +85,15 @@ const ResponsiveHeader = () => {
   //
 
   //
-  const isDesktop = useBreakpointValue({ base: false,xl: true });
+  const isDesktop = useBreakpointValue({ base: false, xl: true });
   const [isLargerThan1536] = useMediaQuery("(min-width: 1536px)");
   const { enqueueSnackbar } = useSnackbar();
-  const uniqueToken = localStorage?.getItem("token")
+
   const [selectedFilters, setSelectedFilters] = useState([
     {
       price: [0, 100],
     },
-    { 
+    {
       color: [],
     },
     {
@@ -106,15 +105,25 @@ const ResponsiveHeader = () => {
   const [showDropDown, setShowDropDown] = useState(false);
 
   const dropdownRef = useRef(null);
-
+  // 
+  const [uniqueToken, setUniqueToken] = useState(null);
+  useEffect(()=>{
+    setUniqueToken(localStorage?.getItem("token"));
+  },[])
+  // 
   const router = useRouter();
   const pathname = usePathname();
   const params = useParams();
   // context
-  const { cartCount, updateCartCount ,setUserLogin} = useCartContext();
-  const { setIsLoggedIn, userId } = useUserContext();
-  const { updateFilter, setFilterLoading, filterloading ,setTheInlineLoading,
-    theInlineLoading } = useFilterContext();
+  const { cartCount, updateCartCount } = useCartContext();
+  const { setIsLoggedIn, userId, setTriedLogin, triedLogin } = useUserContext();
+  const {
+    updateFilter,
+    setFilterLoading,
+    filterloading,
+    setTheInlineLoading,
+    theInlineLoading,
+  } = useFilterContext();
 
   // function
   const handleCheckboxChange = (e) => {
@@ -256,49 +265,49 @@ const ResponsiveHeader = () => {
   //
 
   const getCartDetails = async () => {
-    if (userId) {
-      try {
-        const productsList = await axios.post(
-          feAPI_opensection,
-          {
-            containerId: ["GetCartDetails"],
-            customerID: userId,
+    try {
+      const productsList = await axios.post(
+        feAPI_opensection,
+        {
+          containerId: ["GetCartDetails"],
+          customerID: userId,
+        },
+        {
+          headers: {
+            "Content-Type": "application/json",
           },
-          {
-            headers: {
-              "Content-Type": "application/json",
-            },
-          }
-        );
-
-        if (productsList?.data?.[0]?.data?.cartItems) {
-          const productsData = productsList?.data?.[0]?.data?.cartItems?.Table;
-          updateCartCount(productsData?.length);
         }
-      } catch (err) {
-        console.error("Error fetching products list: ", err);
+      );
+
+      if (productsList?.data?.[0]?.data?.cartItems) {
+        const productsData = productsList?.data?.[0]?.data?.cartItems?.Table;
+        updateCartCount(productsData?.length);
       }
+    } catch (err) {
+      console.error("Error fetching products list: ", err);
     }
   };
-  // show logout option only if it is logged in 
+  // show logout option only if it is logged in
   useEffect(() => {
-    if (userId) {
+    if (uniqueToken) {
       getCartDetails();
+    } else {
+      updateCartCount(0);
     }
-  }, [userId,uniqueToken]);
+  }, [triedLogin, uniqueToken]);
   //
-  const logoutIndicateFunction=()=>{
-    setUserLogin(false)
+  const logoutIndicateFunction = () => {
+    router.push("/online");
+    setTriedLogin(false);
     localStorage.removeItem("token");
-    localStorage.removeItem('lgd_un');
-    router.push("/online")
-    setIsLoggedIn(false)
+    localStorage.removeItem("lgd_un");
+    setIsLoggedIn(false);
     enqueueSnackbar("Logged Out", {
       autoHideDuration: 3000,
       variant: "success",
     });
-  }
-  // 
+  };
+  //
   const headerArray = [
     { id: 1, header: "HOME", link: "/online", media: "sm-md" },
     {
@@ -330,13 +339,13 @@ const ResponsiveHeader = () => {
     },
     {
       id: 4,
-      header:uniqueToken? "Log Out":"Log In",
-      link: "", 
+      header: uniqueToken ? "Log Out" : "Log In",
+      link: "",
       onClickFunction: () => {
-        uniqueToken? logoutIndicateFunction(): setUserLogin(true);
+        uniqueToken ? logoutIndicateFunction() : setTriedLogin(true);
       },
       icon: <AiOutlineLogout />,
-    }
+    },
   ];
 
   // search called
@@ -346,7 +355,6 @@ const ResponsiveHeader = () => {
         router.push(`/online/shop`);
       } else {
         router.push(`/online/search/${encodeURIComponent(searchText)}`);
-        
       }
       if (searchText === decodeURIComponent(params?.text)) {
         setTheInlineLoading(false);
@@ -361,18 +369,18 @@ const ResponsiveHeader = () => {
     setFilterIconClicked(false);
   };
   //
-    // Close dropdown if clicked outside
-    useEffect(() => {
-      function handleClickOutside(event) {
-        if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-            setShowDropDown(false); 
-        }
+  // Close dropdown if clicked outside
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setShowDropDown(false);
       }
-      document.addEventListener("mousedown", handleClickOutside);
-      return () => {
-        document.removeEventListener("mousedown", handleClickOutside);
-      };
-    }, [dropdownRef]);
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [dropdownRef]);
   return (
     <>
       {/* {showDropDown && <HeaderDrop />} */}
@@ -424,22 +432,43 @@ const ResponsiveHeader = () => {
                       </Link>
                     ))}
                 </Grid>
+                
+                  <Grid width="22.16%" display="flex" justifyContent="right">
+                    {filterIconClicked && (
+                      <Box display="flex" animation="fadeIn 0.3s ease">
+                        <OnlineSearchBar
+                          setSearchText={setSearchText}
+                          searchText={searchText}
+                          enterClicked={enterClicked}
+                          filterloading={filterloading}
+                        />
 
-                <Grid width="22.16%" display="flex" justifyContent="right">
-                  {filterIconClicked && (
-                    <Box display="flex" animation="fadeIn 0.3s ease">
-                      <OnlineSearchBar
-                        setSearchText={setSearchText}
-                        searchText={searchText}
-                        enterClicked={enterClicked}
-                        filterloading={filterloading}
-                      />
+                        <Box
+                          onClick={handleClearSearch}
+                          as="button"
+                          sx={{
+                            display: "inline-flex",
+                            padding: "8px",
+                            borderRadius: "md",
+                            transition: "background-color 0.2s",
+                            _hover: {
+                              backgroundColor: "gray.200",
+                            },
+                          }}
+                        >
+                          <IoCloseOutline style={{ fontSize: "22px" }} />
+                        </Box>
+                      </Box>
+                    )}
 
+                    {!searchText && !filterIconClicked && (
                       <Box
-                        onClick={handleClearSearch}
+                        onClick={() => setFilterIconClicked(true)}
                         as="button"
                         sx={{
                           display: "inline-flex",
+                          alignItems: "center",
+                          justifyContent: "center",
                           padding: "8px",
                           borderRadius: "md",
                           transition: "background-color 0.2s",
@@ -448,36 +477,18 @@ const ResponsiveHeader = () => {
                           },
                         }}
                       >
-                        <IoCloseOutline style={{ fontSize: "22px" }} />
+                        {pathname?.includes("shop") && (
+                        <FaSearch
+                          style={{
+                            ...styles.iconStyle.headerIconsStyle,
+                            fontSize: "22px",
+                          }}
+                        />
+                      )}
                       </Box>
-                    </Box>
-                  )}
-
-                  {!searchText && !filterIconClicked && (
-                    <Box
-                      onClick={() => setFilterIconClicked(true)}
-                      as="button"
-                      sx={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        padding: "8px",
-                        borderRadius: "md",
-                        transition: "background-color 0.2s",
-                        _hover: {
-                          backgroundColor: "gray.200",
-                        },
-                      }}
-                    >
-                      <FaSearch
-                        style={{
-                          ...styles.iconStyle.headerIconsStyle,
-                          fontSize: "22px",
-                        }}
-                      />
-                    </Box>
-                  )}
-                </Grid>
+                    )}
+                  </Grid>
+                
               </Grid>
               <Flex align="center" gap={2}>
                 <Link href="/online/cart">
@@ -531,17 +542,19 @@ const ResponsiveHeader = () => {
                       backgroundColor: "gray.200",
                     },
                   }}
-                  onClick={() => setShowDropDown(show =>!show)}
+                  onClick={() => setShowDropDown((show) => !show)}
                 >
                   <MdManageAccounts style={styles.iconStyle.headerIconsStyle} />
                   <div className="flex flex-col relative">
                     <RiArrowDropDownLine
                       style={styles.iconStyle.headerIconsStyle}
                     />
-                    <div  
-                  //  -----------------dropdown----------------------
-                    className={`absolute z-50 top-10 right-0 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 ${
-                        showDropDown ? "block" : "hidden"}`}>
+                    <div
+                      //  -----------------dropdown----------------------
+                      className={`absolute z-50 top-10 right-0 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 ${
+                        showDropDown ? "block" : "hidden"
+                      }`}
+                    >
                       <ul className="py-2 text-sm text-gray-700 dark:text-gray-200 text-left">
                         {profileArray?.map((item, index) => (
                           <li href={index} onClick={item?.onClickFunction}>
@@ -551,7 +564,7 @@ const ResponsiveHeader = () => {
                             >
                               <div className="flex flex-row items-center gap-2 font-semibold text-md">
                                 <div className="text-[20px]">{item.icon}</div>
-                                <div >{item?.header}</div>
+                                <div>{item?.header}</div>
                               </div>
                             </Link>
                           </li>
@@ -560,7 +573,6 @@ const ResponsiveHeader = () => {
                     </div>
                   </div>
                 </Box>
-  
               </Flex>
             </>
           ) : (
@@ -626,8 +638,8 @@ const ResponsiveHeader = () => {
                     </span>
                   </Box>
                 </Link>
-               
-                  {/* account */}
+
+                {/* account */}
                 <Box
                   ref={dropdownRef}
                   as="button"
@@ -643,17 +655,19 @@ const ResponsiveHeader = () => {
                       backgroundColor: "gray.200",
                     },
                   }}
-                  onClick={() => setShowDropDown(show =>!show)}
+                  onClick={() => setShowDropDown((show) => !show)}
                 >
                   <MdManageAccounts style={styles.iconStyle.headerIconsStyle} />
                   <div className="flex flex-col relative">
                     <RiArrowDropDownLine
                       style={styles.iconStyle.headerIconsStyle}
                     />
-                    <div  
-                  //  -----------------dropdown----------------------
-                    className={`absolute z-50 top-10 right-0 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 ${
-                        showDropDown ? "block" : "hidden"}`}>
+                    <div
+                      //  -----------------dropdown----------------------
+                      className={`absolute z-50 top-10 right-0 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 ${
+                        showDropDown ? "block" : "hidden"
+                      }`}
+                    >
                       <ul className="py-2 text-sm text-gray-700 dark:text-gray-200 text-left">
                         {profileArray?.map((item, index) => (
                           <li href={index} onClick={item?.onClickFunction}>
@@ -663,7 +677,7 @@ const ResponsiveHeader = () => {
                             >
                               <div className="flex flex-row items-center gap-2 font-semibold text-md">
                                 <div className="text-[20px]">{item.icon}</div>
-                                <div >{item?.header}</div>
+                                <div>{item?.header}</div>
                               </div>
                             </Link>
                           </li>
@@ -672,7 +686,6 @@ const ResponsiveHeader = () => {
                     </div>
                   </div>
                 </Box>
-              
               </Flex>
 
               <Drawer
@@ -888,7 +901,10 @@ const ResponsiveHeader = () => {
                         })}
                       </styles.styledElements.FlexContainer>
                     </styles.styledElements.FlexContainer>
-                    <div className="StyledButtonHeader" onClick={handleApplyFilterClick}>
+                    <div
+                      className="StyledButtonHeader"
+                      onClick={handleApplyFilterClick}
+                    >
                       Apply Filters
                       <CiFilter style={{ fontSize: "20px" }} />
                     </div>

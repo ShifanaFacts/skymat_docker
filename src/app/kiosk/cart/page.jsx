@@ -19,15 +19,21 @@ const Cart = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [triggerRefresh, setTriggerRefresh] = useState(0);
-  
+
 
 
   // context
   const { cartCount, updateCartCount,setGrandTotal } = useCartContext();
   const { isLoggedIn, userId } = useUserContext();
-
+  // 
+ 
+  // 
   useEffect(() => {
-    getCartDetails();
+    const token = localStorage?.getItem("token");
+    if (token && userId) {
+      getCartDetails();
+    }
+    updateCartCount(0);
   }, [triggerRefresh, userId]);
 
   // functions
@@ -37,8 +43,8 @@ const Cart = () => {
   };
 
   const getCartDetails = async () => {
-    setLoading(true);
     if (userId) {
+    setLoading(true);
       try {
         const productsList = await axios.post(
           feAPI_opensection,
@@ -68,18 +74,19 @@ const Cart = () => {
       }
     }
   };
+  // 
 
   return (
     <>
-      {loading && <LoadingSpinner />}
-      <div className="flex   lg:flex-row p-5 w-full">
+      {/* {loading && <LoadingSpinner />} */}
+      <div className="flex lg:flex-row px-5 w-full flex-col">
         {/* <CartTop/> */}
         <div className="flex justify-between flex-col lg:flex-row gap-[15px] w-full" >
-          <div className="flex flex-col gap-5 lg:w-9/12 ">
+          <div className="flex flex-col gap-3 lg:w-8/12 ">
             <AddressCart /> 
             <KioskCart refreshPage={refreshPage} productsList={products} />
           </div>
-          <div className="lg:w-3/12"> 
+          <div className="lg:w-4/12 lg:fixed  right-0 z-10" > 
           <KioskCartOverView refreshPage={refreshPage} />
           </div>
       </div>

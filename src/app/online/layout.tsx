@@ -23,17 +23,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const [authChecked, setAuthChecked] = useState(false); 
 
   const AuthManager = () => {
-    const { isLoggedIn } = useUserContext();
-    const { useLogin } = useCartContext();
+    const { isLoggedIn,triedLogin } = useUserContext();
     
     useEffect(() => {
-      if (!isLoggedIn && useLogin) {
+      if (!isLoggedIn && triedLogin) {
         setLoginOpen(true);
       } else {
         setLoginOpen(false);
       }
       setAuthChecked(true); 
-    }, [isLoggedIn,useLogin]);
+    }, [isLoggedIn,triedLogin]);
 
   
     if (!authChecked) return null;
