@@ -8,11 +8,11 @@ export const UserProvider = ({ children }) => {
     const [isLoggedIn, setIsLoggedIn] = useState(false);
     const [expiry, setExpiry] = useState("");
     const [locationConfigured, setLocationConfigured] = useState(false);
-    const [kioskLocation,setKioskLocation] = useState(false);
+    const [kioskLocation, setKioskLocation] = useState(false);
     useEffect(() => {
         const token = localStorage.getItem("token");
         const kioskLocation = localStorage.getItem("kiosk_loc");
-        console.log(isLoggedIn,"isLoggedIn")
+        console.log(isLoggedIn, "isLoggedIn")
         if (token) {
             const base64Url = token.split('.')[1];
             const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
@@ -43,7 +43,7 @@ export const UserProvider = ({ children }) => {
             setExpiry(null);
         }
 
-        if(kioskLocation){
+        if (kioskLocation) {
             setKioskLocation(kioskLocation);
             setLocationConfigured(true);
         }
@@ -51,7 +51,7 @@ export const UserProvider = ({ children }) => {
 
     return (
         <UserContext.Provider value={{
-            userId, setUserId, isLoggedIn, setIsLoggedIn, expiry, setExpiry,locationConfigured,kioskLocation
+            userId, setUserId, isLoggedIn, setIsLoggedIn, expiry, setExpiry, locationConfigured, kioskLocation
         }}>
             {children}
         </UserContext.Provider>
