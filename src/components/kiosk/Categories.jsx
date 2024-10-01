@@ -75,14 +75,14 @@ const Categories = () => {
       ) : (
         <div className="flex items-center justify-center flex-wrap gap-7 w-[85%] m-auto ">
           {productCategories?.map((item, index) => (
-            <Link href={`/kiosk/categories/${item?.STK_GRP2_DOCNO}`}>
+            <Link href={`/kiosk/categories/${item?.STK_GRP1_DOCNO}`}>
               <div
                 className=" kiosk-category-gradient sm:w-[500px] md:w-[600px] md:h-[180px] w-80 h-40
          cursor-pointer rounded-2xl  flex flex-row justify-center items-center px-[30px] shadow-lg transition-transform duration-300 ease-in-out"
                 key={index}
               >
                 <div className="text-[30px] text-white flex-grow text-center">
-                  {item?.STK_GRP2_DESC}
+                  {item?.STK_GRP1_DESC}
                 </div>
                 <IoIosArrowForward
                   style={{ color: "#fff", fontSize: "42px" }}

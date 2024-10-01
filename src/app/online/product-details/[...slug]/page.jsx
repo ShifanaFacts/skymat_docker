@@ -281,7 +281,7 @@ const page = () => {
                 <ProductCard
                   key={index}
                   imageUrl={item.imageUrl}
-                  title={item.STK_GRP2_DESC}
+                  title={item.STK_GRP1_DESC}
                   description={item.STKMST_DESC}
                   price={item.STKPRICE_PRICE}
                 />

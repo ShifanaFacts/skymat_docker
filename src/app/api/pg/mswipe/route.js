@@ -69,7 +69,10 @@ export async function POST(request) {
         if (TransID) {
             const response = await checkoutCart();
             if (response) {
-                return NextResponse.redirect(`/online/cart?payment=${Status}&order_id=${OrderID}`);
+                return new Response(JSON.stringify(
+                   { response: response}
+                ))
+                // return NextResponse.redirect(`/online/cart?payment=${Status}&order_id=${OrderID}`);
             } else {
                 return new Response(
                     JSON.stringify({ error: "Failed to checkout cart" }),

@@ -106,7 +106,7 @@ export async function POST(request) {
       addlNote2: "",
       addlNote3: "",
       addlNote4: "",
-      callBackUrl: "https://skymat.vercel.app/api/pg/mswipe",
+      callBackUrl: "http://localhost:3000/api/pg/mswipe",
       requestId: Math.floor(Math.random() * 1000000000).toString(),
       linkValidity: "20",
     };

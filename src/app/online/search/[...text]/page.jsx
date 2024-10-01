@@ -56,8 +56,8 @@ const  theCategoryId = params?.text[1] ? params?.text[0] : null
         //STKMST_MAXQTY
         // STKMST_MINQTY
         // STKPRICE_PRICE
-        // STK_GRP2_DESC
-        // STK_GRP2_DOCNO
+        // STK_GRP1_DESC
+        // STK_GRP1_DOCNO
         setProductsList(productsData);
         setFilterLoading(false);
         setTheInlineLoading(false);
