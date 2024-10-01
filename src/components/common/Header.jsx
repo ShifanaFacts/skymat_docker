@@ -89,7 +89,7 @@ const ResponsiveHeader = () => {
   const isDesktop = useBreakpointValue({ base: false,xl: true });
   const [isLargerThan1536] = useMediaQuery("(min-width: 1536px)");
   const { enqueueSnackbar } = useSnackbar();
-  const uniqueToken = localStorage?.getItem("token")
+  const uniqueToken = localStorage.getItem("token");
   const [selectedFilters, setSelectedFilters] = useState([
     {
       price: [0, 100],
@@ -656,7 +656,7 @@ const ResponsiveHeader = () => {
                         showDropDown ? "block" : "hidden"}`}>
                       <ul className="py-2 text-sm text-gray-700 dark:text-gray-200 text-left">
                         {profileArray?.map((item, index) => (
-                          <li href={index} onClick={item?.onClickFunction}>
+                          <li key={index} onClick={item?.onClickFunction}>
                             <Link
                               href={item?.link}
                               className="block px-2 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white  text-left"
