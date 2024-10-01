@@ -14,7 +14,7 @@ const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 const Products = () => {
   const [productsList, setProductsList] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
   const router = useRouter();
@@ -37,9 +37,7 @@ const Products = () => {
   }, [categoryId, userId]);
   // getting products from selected category from FEAPI
   const getProducts = async (categoryId) => {
-  
-    if (userId) {
-      setLoading(true);
+      // setLoading(true);
       try {
         const productsList = await axios.post(
           feAPI_opensection,
@@ -71,7 +69,6 @@ const Products = () => {
         setError("Error fetching products list.");
         console.error("Error fetching products list: ", err);
       }
-    }
   };
   
   return (

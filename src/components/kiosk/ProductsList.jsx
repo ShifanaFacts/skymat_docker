@@ -1,39 +1,18 @@
 "use client";
-import React, { useRef, useEffect,useState } from "react";
+import React, { useRef, useEffect, useState } from "react";
 import styles from "@/styles/styles";
 import ProductCard from "@/components/kiosk/ProductCard";
 import styled from "styled-components";
 import { useMediaQuery } from "@chakra-ui/react";
 import LoadingSpinner from "@/components/animated/Spinner";
+import { usePathname } from "next/navigation";
 
-const CardsContainer = styled.div`
-  display: flex;
-  gap: 40px;
-  flex-wrap: wrap;
-  padding: ${styles.paddings.small};
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-  justify-content: center;
-
-  /* Small devices (phones) */
-  @media (max-width: 576px) {
-    gap: 10px;
-  }
-  /* Medium devices (tablets) */
-  @media (min-width: 768px) {
-  }
-  /* Large devices (desktops) */
-  @media (min-width: 992px) {
-  }
-  /* Extra large devices (large desktops) */
-  @media (min-width: 1200px) {
-  }
-  /* XXL devices (extra large desktops) */
-  @media (min-width: 1400px) {
-  }
-`;
-
-const ProductsSection = ({ productsList, loading, lastElementRef}) => {
+const ProductsSection = ({
+  productsList,
+  loading,
+  filterProductList,
+  searchFilterText,
+}) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
   if (loading) {
@@ -41,32 +20,49 @@ const ProductsSection = ({ productsList, loading, lastElementRef}) => {
   }
   // effects that loads when the component mounts
 
+  // distinuish between search and produt list page
+  const params = usePathname();
+  const checkSearchIsSearchUI = params?.includes("search");
+
   return (
     <>
       <styles.styledElements.FlexContainer
-        ai="center"
         p={isLargerThan576 ? styles.paddings.large : styles.paddings.small}
         gap={isLargerThan576 ? "20px" : "10px"}
         fldir="column"
       >
-        <CardsContainer>
-          {productsList?.map((item, index) => {
-            return (
-              <ProductCard
-                key={index}
-                imageUrl={item?.DED_FILE_NAME}
-                title={item?.STKMST_DESC}
-                description={item?.STKMST_DESC}
-                price={item?.STKPRICE_PRICE}
-                productCode={item?.STKMST_DOCNO}
-                productRate={item?.STKPRICE_PRICE}
-               ref={index === productsList.length - 1 ? lastElementRef : null}
-              />
-            );
-          })}
-        </CardsContainer>
+        {checkSearchIsSearchUI && (
+          <p className="text-transform uppercase px-10 font-semibold text-2xl text-white tracking-wider">
+            search :
+            {filterProductList?.length && filterProductList?.length > 0
+              ? decodeURIComponent(searchFilterText)
+              : "Not Found"}
+            ({filterProductList?.length})
+          </p>
+        )}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr)) ",
+            gap: "20px",
+          }}
+          className="md:px-6 "
+        >
+          {productsList?.map((item, index) => (
+            <ProductCard
+              key={index}
+              imageUrl={item?.DED_FILE_NAME}
+              title={item?.STKMST_DESC}
+              description={item?.STKMST_DESC}
+              price={item?.STKPRICE_PRICE}
+              productCode={item?.STKMST_DOCNO}
+              productRate={item?.STKPRICE_PRICE}
+            />
+          ))}
+        </div>
         {loading && <LoadingSpinner />}
       </styles.styledElements.FlexContainer>
+      
     </>
   );
 };

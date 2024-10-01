@@ -19,7 +19,9 @@ const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 const ProductCard = ({ product }) => {
   const [isLargerThan1024] = useMediaQuery("(min-width: 1024px)");
-
+  const [isLargerThan1536] = useMediaQuery("(min-width: 1536px)");
+  const [isLargerThan768] = useMediaQuery("(min-width: 768px)");
+  const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
   // context
   const { userId, isLoggedIn } = useUserContext();
   const [submitData, setSubmitData] = useState({
@@ -31,7 +33,7 @@ const ProductCard = ({ product }) => {
 
   const router = useRouter();
   const { enqueueSnackbar } = useSnackbar();
-  const { updateCartCount } = useCartContext();
+  const { updateCartCount, setUserLogin } = useCartContext();
 
   // functions
   const handleQuantityChange = (e) => {
@@ -44,7 +46,6 @@ const ProductCard = ({ product }) => {
   };
 
   const handleAddClick = async (e) => {
-    e.preventDefault();
     if (isLoggedIn && userId) {
       try {
         const response = await axios.post(
@@ -73,6 +74,7 @@ const ProductCard = ({ product }) => {
         console.error("Error occured while placing order: ", err);
       }
     } else {
+      setUserLogin(true);
       enqueueSnackbar("Please login to place order", {
         autoHideDuration: 3000,
         variant: "error",
@@ -81,95 +83,84 @@ const ProductCard = ({ product }) => {
   };
 
   return (
-    <div
-    className={`flex flex-col p-2.5 sm:p-5 rounded-md overflow-hidden shadow-md
-       transition-transform duration-200 ease-in-out bg-white lg:w-72 sm:w-60 w-80 `}
-    style={{
-      boxShadow: "rgba(0, 0, 0, 0.16) 0px 1px 4px", 
-    }}
-  >
-      <Link href={`/online/product-details/${product.STKMST_DOCNO}/${product.STKMST_DESC}`}>
-      <Image        
-        src={product?.DED_FILE_NAME}
-        alt={product?.STKMST_DESC}
-        borderRadius="md"
-        objectFit="contain"
-        w="full"
-        style={{ cursor: "pointer" }}
-        className="lg:h-64 sm:h-60 h-72"
-      />
-      </Link>
-      <styles.styledElements.FlexContainer
-        fldir="column"
-        height="100%"
+   
+      <div
+      className={`flex flex-col 2xl:flex-col md:flex-row p-2.5 md:p-5 rounded-md overflow-hidden shadow-md
+               transition-transform duration-200 ease-in-out bg-white sm:w-[16rem] w-full md:w-full 2xl:w-[17rem] items-center `}
+        style={{
+          boxShadow: "rgba(0, 0, 0, 0.16) 0px 1px 4px",
+        }}
       >
-        <Tooltip label={product?.STKMST_DESC}>
-          <h2
-            style={{
-              ...styles.textStyles.subheadingStyles,
-              fontSize: !isLargerThan1024 && "12px",
-              fontWeight: "500",
-              //   maxHeight: isLargerThan1024 ? "50px" : "20px",
-              whiteSpace: "wrap",
-              textOverflow: "ellipsis",
-              marginBottom: isLargerThan1024 ? "0" : "20px",
-            }}
-          >
-            {product?.STKMST_DESC}
-          </h2>
-        </Tooltip>
-        {/* {isLargerThan1024 && (
-          <p
-            style={{
-              ...styles.textStyles.paragraphStyles,
-              textAlign: "start",
-              maxHeight: "20px",
-              overflow: "hidden",
-              whiteSpace: "nowrap",
-              textOverflow: "ellipsis",
-            }}
-          >
-            {product?.STKMST_DESC}
-          </p>
-        )} */}
+        <Link
+      href={`/online/product-details/${product.STKMST_DOCNO}/${product.STKMST_DESC}`}
+     >
+        <Image
+          src={product?.DED_FILE_NAME}
+          alt={product?.STKMST_DESC}
+          borderRadius="md"
+          objectFit="contain"
+          boxSize={isLargerThan480  && "200px" }
+          // w={!isLargerThan480  && "full" }
+          style={{ cursor: "pointer" }}
+          className="lg:h-64 sm:h-60 h-72"
+        />
+           </Link>
+        <div className="flex flex-col h-full justify-center w-full">
+          <Tooltip label={product?.STKMST_DESC}>
+            <h2
+              style={{
+                ...styles.textStyles.subheadingStyles,
+                fontSize: (isLargerThan480 || isLargerThan1536) ? "15px" : "20px",
+                fontWeight: "500",
+                marginBottom: isLargerThan1024 ? "0" : "20px",
+                maxWidth:"100%" ,
+              }}
+            >
+              {isLargerThan1536
+                ? product?.STKMST_DESC?.length > 30
+                  ? `${product.STKMST_DESC.slice(0, 30)}...`
+                  : product?.STKMST_DESC
+                : product?.STKMST_DESC}
 
-        <styles.styledElements.FlexContainer
-          bgc="#D1E9F6"
-          jc="center"
-          p={styles.paddings.small}
-          br={styles.radius.small}
-          style={{
-            fontSize: "14px",
-            fontWeight: "bold",
-            color: styles.colors.black[600],
-          }}
-          m="3px 0px"
-        >
-          AED {product?.STKPRICE_PRICE}
-        </styles.styledElements.FlexContainer>
-        <styles.styledElements.FlexContainer
-          ai="center"
-          jc="space-between"
-          gap={isLargerThan1024 ? "0" : "10px"}
-          fldir={isLargerThan1024 ? "row" : "column"}
-        >
-          {/* <IoIosRemove style={{ color: "#000",cursor:"pointer" }} /> */}
-          <Input
-            type="number"
-            size="sm"
-            placeholder="Qty"
-            min="1"
-            defaultValue="1"
-            w={isLargerThan1024 ? "70px" : "100%"}
-            textAlign="center"
-            onChange={handleQuantityChange}
-          />
-          {/* <IoAddSharp style={{ color: "#000",cursor:"pointer" }} /> */}
-          {/* <StyledButton onClick={handleAddClick}>Add to Cart</StyledButton> */}
-          <GlassButton text="ADD TO CART" onClick={handleAddClick} />
-        </styles.styledElements.FlexContainer>
-      </styles.styledElements.FlexContainer>
-    </div>
+              {/* Truncate text beyond 10 characters */}
+            </h2>
+          </Tooltip>
+
+          <Box display="flex" flexDirection="column" gap="10px">
+            <div className=" flex flex-col  p-2 rounded-md justify-center items-center"
+              style={{
+                fontSize: "14px",
+                fontWeight: "bold",
+                color: styles.colors.black[600],
+                background:"#D1E9F6"
+              }}
+              m="3px 0px"
+            >
+              AED {product?.STKPRICE_PRICE}
+            </div>
+            <div
+            className="flex lg:flex-row flex-col gap-2 justify-between w-full"
+             
+            >
+              {/* <IoIosRemove style={{ color: "#000",cursor:"pointer" }} /> */}
+              <Input
+                type="number"
+                size="sm"
+                placeholder="Qty"
+                min="1"
+                defaultValue="1"
+                w={isLargerThan1024 ? "70px" : "100%"}
+                textAlign="center"
+                onChange={handleQuantityChange}
+              />
+              {/* <IoAddSharp style={{ color: "#000",cursor:"pointer" }} /> */}
+              {/* <StyledButton onClick={handleAddClick}>Add to Cart</StyledButton> */}
+              <GlassButton text="ADD TO CART" onClick={handleAddClick} />
+            </div>
+          </Box>
+        </div>
+      </div>
+  
   );
 };
 

@@ -17,13 +17,14 @@ import { useCartContext } from "@/contexts/CartContext";
 // Styled components
 const CardWrapper = styled(Box)`
   background: #08080854;
+  flexBasis: 200px;
   display: flex;
   flex-direction: column;
   min-width: 330px;
   max-width: 330px;
   box-shadow: ${styles.shadows.primary};
-  padding: ${styles.paddings.medium};
-  border-radius: ${styles.radius.large};
+  padding: 10px;
+  border-radius: ${styles.radius.small};
   cursor: pointer;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 
@@ -43,7 +44,7 @@ const StyledImage = styled.img`
   width: 100%;
   height: 250px;
   border-radius: ${styles.radius.small};
-  object-fit: cover;
+  object-fit: contain;
 
   @media (max-width: 576px) {
     width: 100%;
@@ -53,8 +54,9 @@ const StyledImage = styled.img`
 const DescriptionContainer = styled(Box)`
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 10px;
   flex: 1;
+  justify-content:space-between;
 
   @media (max-width: 576px) {
     padding-left: 0;
@@ -166,13 +168,16 @@ const ProductCard = forwardRef(({
       });
     }
   };
+  console.log(imageUrl,"imageUrl")
   return (
     <CardWrapper ref={ref}>
       <DescriptionContainer>
         <Link href="/kiosk/product-details">
           <Box
             display="flex"
-            justifyContent="center"
+            justifyContent="center "
+            background="#fff"
+            borderRadius="3px"
           >
             {isLoading && (
                 <Box
@@ -193,24 +198,31 @@ const ProductCard = forwardRef(({
               </Skeleton>
               </Box>
             )}
+            <Link  href={`/kiosk/product-details/${productCode}/${description}`}>
             <StyledImage
               src={imageUrl}
-              alt={title}
+              alt={title} 
               style={{ display: isLoading ? "none" : "block" }}
               onLoad={handleImageLoad}
             />
+            </Link>
           </Box>
+          <Box height="60px" overflow="visible" position="relative" display="flex" justifyContent="center" alignItems="center">
           <Text
-            fontSize={isLargerThan576 ? "lg" : "md"}
-            fontWeight="bold"
-            color="#fff"
-            marginTop="20px"
+             fontSize={isLargerThan576 ? "md" : "sm"}
+             fontWeight="bold"
+             color="#fff"
+             margin="20px 0px"
+             height="100%" 
+            display="flex" 
+            alignItems="center" 
+            justifyContent="center" 
+            whiteSpace="normal" 
+            lineHeight="1.2" 
           >
-            {title}
-          </Text>
-          <Text fontSize="sm" color="#fff">
-            {description}
-          </Text>
+             {title}
+             </Text>
+          </Box>
           <Box display="flex" flexDirection="column" gap="10px">
             <DetailBox>
               <Text
@@ -230,7 +242,7 @@ const ProductCard = forwardRef(({
             </DetailBox>
           </Box>
         </Link>
-        <Box display="flex" flexDirection={"column"} gap="10px" mt="10px">
+        <Box display="flex" flexDirection={"column"} gap="10px" mt="5px">
           <DynamicButton bgc="#38a1db" hvc="#218bc5" onClick={handleAddClick}>
             Add to cart
             <MdAddShoppingCart size="18px" />

@@ -88,16 +88,15 @@ const Appbar = () => {
 
     // search called
     const filterSearchCall = () => {
-        setFilterLoading(true);
         if (dynamicFilterText?.trim() === "") {
-          router.push(`/kiosk/categories`);
+          return null
         } else {
           router.push(`/kiosk/search/${dynamicFilterText}`);
-        }
-        if (dynamicFilterText === decodeURIComponent(searchFilterText)) {
-          setFilterLoading(false);
-        }else{
-          setFilterLoading(true);
+          if (dynamicFilterText === decodeURIComponent(searchFilterText)) {
+            setFilterLoading(false);
+          }else{
+            setFilterLoading(true);
+          }
         }
     };
   

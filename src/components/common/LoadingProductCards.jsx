@@ -66,15 +66,15 @@ const ProdctLoading = () => {
   );
 };
 // ----------------------------------------------------------
-const LoadingProductCards = ({gridcolumn}) => {
+const LoadingProductCards = () => {
   const loadingItems = Array.from({ length: 8 });
 
   return (
-    <Box display="grid" gridTemplateColumns={gridcolumn} gap={6}>
+    <div className="flex flex-row flex-wrap flex-between gap-7 justify-center">
       {loadingItems.map((_, index) => (
         <ProdctLoading key={index} />
       ))}
-    </Box>
+    </div>
   );
 };
 

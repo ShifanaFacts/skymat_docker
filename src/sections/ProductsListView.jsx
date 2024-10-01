@@ -7,10 +7,14 @@ import Filter from "@/components/common/Filter";
 import ProductCard from "@/components/common/CardNew";
 import NoData from "@/components/common/NoData";
 import { useRouter } from "next/navigation";
-import { useMediaQuery } from "@chakra-ui/react";
+import { useMediaQuery, Image, Box, Input } from "@chakra-ui/react";
+import GlassButton from "@/components/common/GlassButton";
+//
 
 const ProductsListView = ({ productsList, loading }) => {
-  const [isLargerThan576] = useMediaQuery("(min-width: 1024px)");
+  const [isLargerThan1536] = useMediaQuery("(min-width: 1536px)");
+  const [isLargerThan768] = useMediaQuery("(min-width: 768px)");
+  const [isLargerThan1024] = useMediaQuery("(min-width: 1024px)");
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
 
   const router = useRouter();
@@ -42,29 +46,27 @@ const ProductsListView = ({ productsList, loading }) => {
   }
 
   return (
-    <div >
-    {/* filter */}
-    {isLargerThan576 ? (
-      <div className="flex w-full  p-8 gap-4">
-        <div className="w-8/12">
-          <Filter />
+    <div>
+      {/* filter */}
+      {isLargerThan768 ? (
+        <div className="flex  2xl:p-8 gap-4 p-2">
+          <div>
+            <Filter />
+          </div>
+          <div className="flex flex-wrap  gap-3 px-2">
+            {productsList?.map((product, index) => (
+              <ProductCard key={index} product={product} />
+            ))}
+          </div>
         </div>
-  
-        <div className="w-1/12 flex flex-wrap gap-10">
+      ) : (
+        <div className=" flex flex-wrap  p-4 gap-7  justify-center">
           {productsList?.map((product, index) => (
             <ProductCard key={index} product={product} />
           ))}
         </div>
-      </div>
-    ) : (
-      <div className=" flex flex-wrap gap-3 p-4  justify-center ">
-        {productsList?.map((product, index) => (
-          <ProductCard key={index} product={product} />
-        ))}
-      </div>
-    )}
-  </div>
-  
+      )}
+    </div>
   );
 };
 
