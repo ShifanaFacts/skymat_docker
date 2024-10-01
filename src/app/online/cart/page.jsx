@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, Suspense } from "react"; // Import Suspense
 import { useRouter } from "next/navigation";
 import styles from "@/styles/styles";
 import CartOverview from "@/sections/CartOverview";
@@ -27,9 +27,6 @@ const Cart = () => {
 
     const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
-
-
-
     // hooks
     const router = useRouter();
     const searchParams = useSearchParams();
@@ -39,18 +36,15 @@ const Cart = () => {
     useEffect(() => {
         const token = localStorage.getItem("token");
         if (token) {
-            setUniqueToken(token)
+            setUniqueToken(token);
         }
-    }, [])
+    }, []);
 
     useEffect(() => {
-        if (paymentStatus) {
-            if (paymentStatus === 'Success') {
-                setShowSuccessPopup(true)
-            }
+        if (paymentStatus === 'Success') {
+            setShowSuccessPopup(true);
         }
     }, [paymentStatus]);
-
 
     // context
     const { updateCartCount, setGrandTotal, cartCount, setUserLogin } = useCartContext();
@@ -61,14 +55,14 @@ const Cart = () => {
     }, [triggerRefresh, userId]);
 
     // functions
-
     const refreshPage = () => {
         setTriggerRefresh((prev) => prev + 1);
     };
+
     const getCartDetails = async () => {
-        setUserLogin(true)
+        setUserLogin(true);
         if (uniqueToken) {
-            setIsLoggedIn(true)
+            setIsLoggedIn(true);
             setLoading(true);
             try {
                 const productsList = await axios.post(
@@ -99,28 +93,31 @@ const Cart = () => {
             }
         } else {
             setLoading(false);
-            setIsLoggedIn(false)
+            setIsLoggedIn(false);
         }
     };
 
     return (
-        <>
-            <PaymentSuccessPopup isVisible={showSuccessPopup} onClose={() => {
-                setShowSuccessPopup(false);
-                router.replace('/online/cart')
-            }} orderId={orderid} />
+        <Suspense fallback={<LoadingSpinner />}> {/* Wrap your component with Suspense */}
+            <PaymentSuccessPopup 
+                isVisible={showSuccessPopup} 
+                onClose={() => {
+                    setShowSuccessPopup(false);
+                    router.replace('/online/cart');
+                }} 
+                orderId={orderid} 
+            />
             {loading && <LoadingSpinner />}
-            <div className="flex flex-col bg-white p-5  lg:p-8" >
+            <div className="flex flex-col bg-white p-5 lg:p-8">
                 {/* <CartTop/> */}
-                <div className="flex flex-col lg:flex-row items-center lg:items-start justify-between gap-10" >
+                <div className="flex flex-col lg:flex-row items-center lg:items-start justify-between gap-10">
                     <CartItems refreshPage={refreshPage} productsList={products} />
                     <CartOverview refreshPage={refreshPage} />
-
                 </div>
                 <p className="font-bold text-2xl tracking-wide pt-3">Recommended for you</p>
                 <GradientCard />
             </div>
-        </>
+        </Suspense>
     );
 };
 
