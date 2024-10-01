@@ -23,6 +23,7 @@ const Cart = () => {
     const [loading, setLoading] = useState(true);
     const [triggerRefresh, setTriggerRefresh] = useState(0);
     const [showSuccessPopup, setShowSuccessPopup] = useState(false);
+    const [uniqueToken, setUniqueToken] = useState(false);
 
     const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
@@ -36,6 +37,13 @@ const Cart = () => {
     const orderid = searchParams.get('order_id');
 
     useEffect(() => {
+        const token = localStorage.getItem("token");
+        if (token) {
+            setUniqueToken(token)
+        }
+    }, [])
+
+    useEffect(() => {
         if (paymentStatus) {
             if (paymentStatus === 'Success') {
                 setShowSuccessPopup(true)
@@ -47,7 +55,7 @@ const Cart = () => {
     // context
     const { updateCartCount, setGrandTotal, cartCount, setUserLogin } = useCartContext();
     const { userId, setIsLoggedIn } = useUserContext();
-    const uniqueToken = localStorage.getItem("token");
+
     useEffect(() => {
         getCartDetails();
     }, [triggerRefresh, userId]);
@@ -97,10 +105,10 @@ const Cart = () => {
 
     return (
         <>
-        <PaymentSuccessPopup isVisible={showSuccessPopup} onClose ={()=>{
-            setShowSuccessPopup(false);
-            router.replace('/online/cart')
-            }} orderId={orderid}/>
+            <PaymentSuccessPopup isVisible={showSuccessPopup} onClose={() => {
+                setShowSuccessPopup(false);
+                router.replace('/online/cart')
+            }} orderId={orderid} />
             {loading && <LoadingSpinner />}
             <div className="flex flex-col bg-white p-5  lg:p-8" >
                 {/* <CartTop/> */}
