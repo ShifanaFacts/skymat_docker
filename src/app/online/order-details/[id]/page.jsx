@@ -11,10 +11,9 @@ import OrderItems from "@/sections/OrderItems";
 import { useParams } from "next/navigation";
 import { useUserContext } from "@/contexts/UserContext";
 import axios from "axios";
-import { format } from 'date-fns';
-import DownloadPDFButton from '@/components/common/DownloadPDF';
+import { format } from "date-fns";
+import DownloadPDFButton from "@/components/common/DownloadPDF";
 import { useMediaQuery } from "@chakra-ui/react";
-
 
 const OrderDetailsContainer = styled.div`
   margin: 20px;
@@ -25,12 +24,12 @@ const OrderDetailsContainer = styled.div`
 `;
 
 const spanStyle = {
-    fontWeight: "500",
-    color: styles.colors.blue[600],
+  fontWeight: "500",
+  color: styles.colors.blue[600],
 };
 
 const iconStyle = {
-    fontSize: "20px",
+  fontSize: "20px",
 };
 
 // constants
@@ -38,71 +37,63 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 const OrderDetails = () => {
-    const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
-    const [isLargerThan768] = useMediaQuery("(min-width: 768px)");
-    // Assuming you fetch the order status from an API
-    const [orderStatus, setOrderStatus] = useState(0);
-    const [orderList, setOrderList] = useState([]);
-    const [formattedDate, setFormattedDate] = useState('');
+  const [isLargerThan768] = useMediaQuery("(min-width: 768px)");
+  // Assuming you fetch the order status from an API
+  const [orderStatus, setOrderStatus] = useState(0);
+  const [orderList, setOrderList] = useState([]);
+  const [formattedDate, setFormattedDate] = useState("");
 
-    const { id } = useParams();
-    // context
-    const { userId } = useUserContext();
+  const { id } = useParams();
+  // context
+  const { userId } = useUserContext();
 
-    useEffect(() => {
-        if (id && userId) {
-            getOrderDetails(id);
+  useEffect(() => {
+    if (id && userId) {
+      getOrderDetails(id);
+    }
+  }, [id, userId]);
+
+
+
+  const getOrderDetails = async (id) => {
+    try {
+      const response = await axios.post(
+        feAPI_opensection,
+        {
+          containerId: ["GetOrdersDetails"],
+          customerID: userId,
+          orderId: id,
+        },
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
         }
-    }, [id, userId]);
+      );
 
-    // useEffect(() => {
-    //     const fetchOrderStatus = async () => {
-    //         const response = {
-    //             status: 1,
-    //         };
-    //         setOrderStatus(response.status);
-    //     };
-
-    //     fetchOrderStatus();
-    // }, []);
-
-
-
-    // functions
-
-    const getOrderDetails = async (id) => {
-        try {
-            const response = await axios.post(
-                feAPI_opensection,
-                {
-                    containerId: ["GetOrdersDetails"],
-                    customerID: userId,
-                    orderId: id,
-                },
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
-
-            if (response) {
-              const theData = response?.data?.[0]?.data?.webordersdetails;
-                setOrderList(theData);
-                if (theData?.[0]?.SALDET_DOCDATE) {
-                    const date = new Date(theData?.[0]?.SALDET_DOCDATE);
-                    const Dateformatted = format(date, "MMMM do, yyyy, h:mm a");
-                    setFormattedDate(Dateformatted);
-                }
-            }
-        } catch (error) {
-            console.error(error);
-            return null;
+      if (response) {
+        const theData = response?.data?.[0]?.data?.webordersdetails;
+        setOrderList(theData);
+        if (theData?.[0]?.SALDET_DOCDATE) {
+          const date = new Date(theData?.[0]?.SALDET_DOCDATE);
+          const Dateformatted = format(date, "MMMM do, yyyy, h:mm a");
+          setFormattedDate(Dateformatted);
         }
-    };
-// 
-const orderDetailsArray = [
-    { id: 1, type: "Order ID", value: id, icon: <MdOutlineNumbers />, isDownload: false },
+      }
+    } catch (error) {
+      console.error(error);
+      return null;
+    }
+  };
+  //
+  const orderDetailsArray = [
+    {
+      id: 1,
+      type: "Order ID",
+      value: id,
+      icon: <MdOutlineNumbers />,
+      isDownload: false,
+    },
     {
       id: 2,
       type: "Order Document",
@@ -126,40 +117,52 @@ const orderDetailsArray = [
     },
   ];
 
-    return (
-        <>
-         <OrderDetailsContainer>
-      <h2 style={styles.textStyles.headingStyles}>Order details</h2>
-      <OrderStepper activeStep={orderStatus} />
+  return (
+    <>
+      <OrderDetailsContainer>
+        <h2 style={styles.textStyles.headingStyles}>Order details</h2>
+        <OrderStepper activeStep={orderStatus} />
 
-      <div 
-       className="flex flex-col sm:flex-row flex-wrap gap-5 p-6  rounded-md justify-center items-start w-fit lg:w-full mb-6"
-       style={{boxShadow:"rgba(0, 0, 0, 0.16) 0px 1px 4px"}}
-      >
-        {orderDetailsArray.map((detail) => (
-          <div
-            key={detail?.id}
-            className="flex items-center gap-2 font-medium text-base flex-row"
-            style={{ fontSize: !isLargerThan768 ? "12px" : "inherit" }}>
-            {detail.icon}
-            <p> {detail.type} :</p>
+        <div
+          className="flex flex-col sm:flex-row flex-wrap gap-5 p-6  rounded-md justify-center items-start w-fit lg:w-full mb-6"
+          style={{ boxShadow: "rgba(0, 0, 0, 0.16) 0px 1px 4px" }}
+        >
+          {orderDetailsArray.map((detail) => (
+            <div
+              key={detail?.id}
+              className="flex items-center gap-2 font-medium text-base flex-row"
+              style={{ fontSize: !isLargerThan768 ? "12px" : "inherit" }}
+            >
+              {detail.icon}
+              <p> {detail.type} :</p>
               <span
-                style={ detail?.isDownload
-                    ? { ...spanStyle, textDecoration: "underline", cursor: "pointer" }
-                    : spanStyle }>{detail.value} </span>
-          </div>
-        ))}
-      </div>
-      <p className="text-[#7e829b] p-4">Items that have not been shipped can be cancelled here</p>
-      <OrderItems
-        title="Ordered Items"
-        w="100%"
-        productsList={orderList}
-        orderStatus={orderStatus}
-      />
-    </OrderDetailsContainer>
-        </>
-    );
+                style={
+                  detail?.isDownload
+                    ? {
+                        ...spanStyle,
+                        textDecoration: "underline",
+                        cursor: "pointer",
+                      }
+                    : spanStyle
+                }
+              >
+                {detail.value}{" "}
+              </span>
+            </div>
+          ))}
+        </div>
+        <p className="text-[#7e829b] p-4">
+          Items that have not been shipped can be cancelled here
+        </p>
+        <OrderItems
+          title="Ordered Items"
+          w="100%"
+          productsList={orderList}
+          orderStatus={orderStatus}
+        />
+      </OrderDetailsContainer>
+    </>
+  );
 };
 
 export default OrderDetails;

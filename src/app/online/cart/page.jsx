@@ -23,40 +23,35 @@ const Cart = () => {
   const [paymentStatus, setPaymentStatus] = useState(false);
   const [orderid, setOrderid] = useState(null);
 
-  const { enqueueSnackbar } = useSnackbar();
-  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
-
-  const { updateCartCount, setGrandTotal, cartCount, setUserLogin } = useCartContext();
-  const { userId, setIsLoggedIn, isLoggedIn } = useUserContext();
+// 
+  const { updateCartCount, setGrandTotal, cartCount } = useCartContext();
+  const { userId, setIsLoggedIn, isLoggedIn, setTriedLogin } = useUserContext();
   
-  const [uniqueToken, setUniqueToken] = useState(null);
-
+// 
   useEffect(() => {
-    const token = localStorage?.getItem("token");
     if (token) {
-      setUniqueToken(token);
       setIsLoggedIn(true);
     } else {
       redirect("/online");
     }
   }, []);
-
+// 
   useEffect(() => {
     if (paymentStatus === 'success') {
       setShowSuccessPopup(true);
     }
   }, [paymentStatus]);
-
+// 
   useEffect(() => {
     getCartDetails();
   }, [triggerRefresh, userId, isLoggedIn]);
-
+// 
   const refreshPage = () => {
     setTriggerRefresh((prev) => prev + 1);
   };
 
   const getCartDetails = async () => {
-    if (uniqueToken) {
+    if (hasToken) {
       setLoading(true);
       try {
         const { data } = await axios.post(

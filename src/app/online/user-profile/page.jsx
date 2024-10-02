@@ -27,7 +27,7 @@ const UserProfile = () => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
   return (
-    <div className="flex flex-col md:flex-row gap-5 justify-center items-center md:justify-between p-5 md:p-8"  p={isLargerThan576 ? styles.paddings.large : styles.paddings.medium}>
+    <div className="flex flex-col md:flex-row gap-5 justify-center items-center md:justify-between p-5 md:p-8" >
       <UserCard />
       <MyOrders />
     </div>

@@ -43,12 +43,7 @@ const KioskCartOverView = ({ refreshPage }) => {
   // hooks
   const [checkout, setChekckOut] = useState(false);
   const [orderNumber, setTheOrderNumber] = useState(null);
-  const [uniqueToken, setUniqueToken] = useState(null);
-  //
-  useEffect(()=>{
-    const token = localStorage?.getItem("token");
-    setUniqueToken(token)
-  },[])
+
   // 
   const checkoutCart = async () => {
     if (userId) {
@@ -145,7 +140,7 @@ const KioskCartOverView = ({ refreshPage }) => {
       </div>
 
       <div className="flex flex-col gap-2">
-        { uniqueToken && <div className={`${StyledButtons} kiosk-checkout-gradient py-20`}
+        { hasToken && <div className={`${StyledButtons} kiosk-checkout-gradient py-20`}
             onClick={checkoutCart}>
              Checkout Cart
             <MdShoppingCartCheckout style={{ fontSize: "20px" }} />
