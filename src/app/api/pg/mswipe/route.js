@@ -30,6 +30,8 @@ export async function POST(request) {
             );
         }
 
+        console.log("Payment Callback Data:", data);
+
         const { OrderID, PaymentID, Status, InvoiceID, TransID } = data;
         if (!OrderID || !PaymentID || !Status || !InvoiceID || !TransID) {
             return new Response(
@@ -43,7 +45,6 @@ export async function POST(request) {
             );
         }
 
-        // Checkout Cart function
         const checkoutCart = async () => {
             try {
                 const response = await axios.post(
@@ -59,21 +60,12 @@ export async function POST(request) {
                     }
                 );
 
-                return response; 
+                if (response) {
+                    // Redirecting the user to a success page after payment
+                    return NextResponse.redirect(`/online/cart?payment=${Status}&order_id=${OrderID}`);
+                }
             } catch (err) {
                 console.error("Error checkoutCart:", err.message);
-                return null; // Indicate failure
-            }
-        };
-
-        if (TransID) {
-            const response = await checkoutCart();
-            if (response) {
-                return new Response(JSON.stringify(
-                   { response: response}
-                ))
-                // return NextResponse.redirect(`/online/cart?payment=${Status}&order_id=${OrderID}`);
-            } else {
                 return new Response(
                     JSON.stringify({ error: "Failed to checkout cart" }),
                     {
@@ -84,6 +76,10 @@ export async function POST(request) {
                     }
                 );
             }
+        };
+
+        if (TransID) {
+            await checkoutCart();
         } else {
             return new Response(
                 JSON.stringify({ error: "Missing transaction ID" }),
@@ -95,7 +91,19 @@ export async function POST(request) {
                 }
             );
         }
-     
+
+        return new Response(
+            JSON.stringify({
+                message: "Callback processed successfully",
+                data: data,
+            }),
+            {
+                status: 200,
+                headers: {
+                    "Content-Type": "application/json",
+                },
+            }
+        );
     } catch (error) {
         console.error("Error processing callback:", error.message);
 
