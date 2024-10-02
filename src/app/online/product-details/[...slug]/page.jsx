@@ -119,8 +119,8 @@ const page = () => {
     {
       productId: "123",
       varientImages: [
-        "http://www.s1020922821.onlinehome.us/FactsERP_ProductImages/TRITOSIL_GP.png",
-        "http://www.s1020922821.onlinehome.us/FactsERP_ProductImages/TRITOSIL_GP.png"
+        "https://skymat.cloud/FactsERP_ProductImages/TRITOSIL_GP.png",
+        "https://skymat.cloud/FactsERP_ProductImages/TRITOSIL_GP.png",
       ],
     },
   ];
@@ -281,7 +281,7 @@ const page = () => {
                 <ProductCard
                   key={index}
                   imageUrl={item.imageUrl}
-                  title={item.STK_GRP2_DESC}
+                  title={item.STK_GRP1_DESC}
                   description={item.STKMST_DESC}
                   price={item.STKPRICE_PRICE}
                 />

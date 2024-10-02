@@ -143,7 +143,7 @@ const GradientCard = ({ listFor = "Newly launched" }) => {
           return (
             <ProductCard
               key={index}
-              imageUrl="http://www.s1020922821.onlinehome.us/FactsERP_ProductImages/TRITOSIL_GP.png"
+              imageUrl="https://skymat.cloud/FactsERP_ProductImages/TRITOSIL_GP.png"
               title={item.title}
               description={item.description}
               price={item.price}

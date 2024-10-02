@@ -68,7 +68,7 @@ const MyOrders = () => {
           borderRadius="0px"
         >
           {showOrderOnDay?.map((item, index) => (
-            <option value="option1" cursor="pointer" borderRadius="0px">
+            <option key={index} value="option1" cursor="pointer" borderRadius="0px">
               {item?.duration}
             </option>
           ))}

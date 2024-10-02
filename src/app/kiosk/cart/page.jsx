@@ -19,14 +19,9 @@ const Cart = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [triggerRefresh, setTriggerRefresh] = useState(0);
-
-
-
   // context
   const { cartCount, updateCartCount,setGrandTotal } = useCartContext();
   const { isLoggedIn, userId } = useUserContext();
-  // 
- 
   // 
   useEffect(() => {
     const token = localStorage?.getItem("token");

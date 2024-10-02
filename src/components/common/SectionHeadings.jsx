@@ -27,7 +27,7 @@ const SectionHeadings = ({
                 ></styles.styledElements.FlexContainer>
             )}
 
-            <styles.styledElements.FlexContainer p={isLargerThan576 ? "10px 40px" : "10px 20px"} jc={isLargerThan576?placeTitle:"center"}>
+            <styles.styledElements.FlexContainer p={isLargerThan576 ? "10px 40px" : "10px 20px"} jc={isLargerThan576 ? placeTitle : "center"}>
                 <h3
                     style={{
                         color: "#000",
@@ -56,12 +56,6 @@ const SectionHeadings = ({
                     style={borderStyle}
                 ></styles.styledElements.FlexContainer>
             )}
-            {/* {!isLargerThan576 && (
-                <styles.styledElements.FlexContainer
-                    height="1px"
-                    style={borderStyle}
-                ></styles.styledElements.FlexContainer>
-            )} */}
         </>
     );
 };

@@ -1,23 +1,108 @@
+import { NextResponse } from "next/server";
+import axios from "axios";
+
+const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
+const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
+
 export async function POST(request) {
     try {
-        const data = await request.json(); 
+        const contentType = request.headers.get("Content-Type") || "";
 
-        console.log('Payment Callback Data:', data);
+        let data;
 
+        if (contentType.includes("application/json")) {
+            data = await request.json();
+        } else if (contentType.includes("application/x-www-form-urlencoded")) {
+            const formData = await request.formData();
+            data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+        } else {
+            return new Response(
+                JSON.stringify({ error: "Unsupported content type" }),
+                {
+                    status: 400,
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                }
+            );
+        }
+
+        const { OrderID, PaymentID, Status, InvoiceID, TransID } = data;
+        if (!OrderID || !PaymentID || !Status || !InvoiceID || !TransID) {
+            return new Response(
+                JSON.stringify({ error: "Missing required fields" }),
+                {
+                    status: 400,
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                }
+            );
+        }
+
+        // Checkout Cart function
+        const checkoutCart = async () => {
+            try {
+                const response = await axios.post(
+                    feAPI_opensection,
+                    {
+                        containerId: ["PGcheckout"],
+                        txnId: TransID ?? "",
+                    },
+                    {
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                    }
+                );
+
+                return response; 
+            } catch (err) {
+                console.error("Error checkoutCart:", err.message);
+                return null; // Indicate failure
+            }
+        };
+
+        if (TransID) {
+            const response = await checkoutCart();
+            if (response) {
+                return new Response(JSON.stringify(
+                   { response: response}
+                ))
+                // return NextResponse.redirect(`/online/cart?payment=${Status}&order_id=${OrderID}`);
+            } else {
+                return new Response(
+                    JSON.stringify({ error: "Failed to checkout cart" }),
+                    {
+                        status: 500,
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                    }
+                );
+            }
+        } else {
+            return new Response(
+                JSON.stringify({ error: "Missing transaction ID" }),
+                {
+                    status: 400,
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                }
+            );
+        }
      
-        return new Response(JSON.stringify({ message: 'Callback received' }), {
-            status: 200,
-            headers: {
-                'Content-Type': 'application/json',
-            },
-        });
     } catch (error) {
-        console.error('Error processing callback:', error);
+        console.error("Error processing callback:", error.message);
 
-        return new Response(JSON.stringify({ error: 'Internal Server Error' }), {
+        return new Response(JSON.stringify({ error: "Internal Server Error" }), {
             status: 500,
             headers: {
-                'Content-Type': 'application/json',
+                "Content-Type": "application/json",
             },
         });
     }

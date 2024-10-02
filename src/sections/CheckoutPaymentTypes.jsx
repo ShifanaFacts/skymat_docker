@@ -53,8 +53,8 @@ const CheckoutPaymentTypes = ({
 
 
   return (
-    <styles.styledElements.FlexContainer fldir="column">
-      <h2 style={styles.textStyles.subHeadingStyles}>Payment Method</h2>
+    <styles.styledElements.FlexContainer fldir="column" style={{marginBottom:"20px"}}>
+      <h2 style={styles.textStyles.subHeadingStyles}>Choose Payment Method</h2>
 
       <styles.styledElements.FlexContainer gap="10px">
         {paymentTypes?.length > 0 &&

@@ -75,7 +75,7 @@ const Categories = () => {
         <div className="flex flex-wrap justify-center items-center gap-4 w-[100%] "  >
 
           {productCategories?.map((item, index) => (
-            <Link href={`/kiosk/categories/${item?.STK_GRP2_DOCNO}`}>
+            <Link href={`/kiosk/categories/${item?.STK_GRP1_DOCNO}`}>
               <div
                 className=" kiosk-category-gradient sm:w-[500px] xl:w-[600px]  md:h-[180px]  h-40
                 cursor-pointer rounded-2xl  flex flex-row justify-center items-center px-[30px] shadow-lg transition-transform duration-300 ease-in-out"

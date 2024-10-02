@@ -13,6 +13,8 @@ import { useRouter } from "next/navigation";
 import { VscDebugReverseContinue } from "react-icons/vsc";
 import Link from "next/link";
 // Styled components
+
+
 const CheckoutOverViewContainer = styled(Box)`
   display: flex;
   flex-direction: column;
@@ -98,7 +100,7 @@ const StyledButton1 = styled.button`
   outline: none;
   border: none;
   padding: 10px 20px;
-  width:100%;
+  width: 100%;
   transition: background-color 0.5s ease-in-out;
   background: rgb(34, 193, 195);
   background: linear-gradient(
@@ -124,7 +126,7 @@ const CardOverViewCheckout = ({
   refreshPage,
   paymentMethod,
   setOrderPlacedStatus,
-  setOrderPlacedDetails
+  setOrderPlacedDetails,
 }) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
@@ -144,16 +146,12 @@ const CardOverViewCheckout = ({
   const { enqueueSnackbar } = useSnackbar();
   // functions
   const checkoutCart = async () => {
-    if (userId) {
+    if (paymentMethod === "Debit/Credit Card") {
       try {
-        const response = await axios.post(
-          feAPI_opensection,
+        const paymentLinkResponse = await axios.post(
+          "/api/pg/generate_payment_link",
           {
-            containerId: ["CheckoutCart"],
-            strUserId: userId,
-            strDeliveryDate: new Date(),
-            delry_loc_type: delry_loc_type,
-            the_addr_UID: the_addr_UID,
+            userId: userId,
           },
           {
             headers: {
@@ -161,64 +159,145 @@ const CardOverViewCheckout = ({
             },
           }
         );
-
-        if (
-          response?.data?.[0]?.data?.checkoutcart?.Table?.[0]?.Checkoutstatus ==
-          1
-        ) {
-          // router.push("/online/order-placed");
-          setOrderPlacedStatus(true);
-          setOrderPlacedDetails(response)
-          enqueueSnackbar("Checkout successful", {
-            autoHideDuration: 3000,
-            variant: "success",
-            anchorOrigin: { vertical: "bottom", horizontal: "right" },
-          });
-          setTimeout(() => {
-            refreshPage();
-          }, 3000);
+  
+        const { ResponseCode, SMSLink, Txn_ID } = paymentLinkResponse?.data || {};
+  
+        if (Txn_ID && Txn_ID !=="") {
+          try {
+            const saveTransactionIdResponse = await axios.post(
+              feAPI_opensection,
+              {
+                containerId: ["UpdateShoppingCart"],
+                strUserId: userId,
+                paymentMethod: paymentMethod,
+                txnId: Txn_ID,
+              },
+              {
+                headers: {
+                  "Content-Type": "application/json",
+                },
+              }
+            );
+            
+            // Log the update response for debugging purposes
+            console.log(saveTransactionIdResponse, "Update Shopping Cart Response");
+  
+            if (SMSLink) {
+              // Redirect to payment link if available
+              router.replace(SMSLink);
+            } else {
+              throw new Error("Payment link is missing");
+            }
+          } catch (err) {
+            console.error("Failed to save transaction ID:", err.message);
+            enqueueSnackbar("Failed to save transaction ID. Please try again", {
+              autoHideDuration: 3000,
+              variant: "error",
+              anchorOrigin: { vertical: "bottom", horizontal: "right" },
+            });
+          }
         } else {
-          enqueueSnackbar("Checkout failed, please try again", {
+          enqueueSnackbar("Failed to generate payment link. Please try again", {
             autoHideDuration: 3000,
             variant: "error",
             anchorOrigin: { vertical: "bottom", horizontal: "right" },
           });
         }
       } catch (err) {
-        enqueueSnackbar("Something went wrong", {
+        console.error("Error generating payment link:", err.message);
+        enqueueSnackbar("Failed to generate payment link. Please try again", {
           autoHideDuration: 3000,
           variant: "error",
           anchorOrigin: { vertical: "bottom", horizontal: "right" },
         });
       }
-    } else {
-      alert("Something went wrong, please try again");
+    }
+  
+    if (paymentMethod === "Cash On Delivery") {
+      if (userId) {
+        try {
+          const response = await axios.post(
+            feAPI_opensection,
+            {
+              containerId: ["CheckoutCart"],
+              strUserId: userId,
+              strDeliveryDate: new Date().toISOString(),
+              delry_loc_type: delry_loc_type,
+              the_addr_UID: the_addr_UID,
+            },
+            {
+              headers: {
+                "Content-Type": "application/json",
+              },
+            }
+          );
+  
+          const checkoutStatus = response?.data?.[0]?.data?.checkoutcart?.Table?.[0]?.Checkoutstatus;
+  
+          if (checkoutStatus === 1) {
+            setOrderPlacedStatus(true);
+            setOrderPlacedDetails(response.data);
+            enqueueSnackbar("Checkout successful", {
+              autoHideDuration: 3000,
+              variant: "success",
+              anchorOrigin: { vertical: "bottom", horizontal: "right" },
+            });
+  
+            // Refresh the page after a successful checkout
+            setTimeout(() => {
+              refreshPage();
+            }, 3000);
+          } else {
+            enqueueSnackbar("Checkout failed, please try again", {
+              autoHideDuration: 3000,
+              variant: "error",
+              anchorOrigin: { vertical: "bottom", horizontal: "right" },
+            });
+          }
+        } catch (err) {
+          console.error("Error during checkout:", err.message);
+          enqueueSnackbar("Something went wrong. Please try again", {
+            autoHideDuration: 3000,
+            variant: "error",
+            anchorOrigin: { vertical: "bottom", horizontal: "right" },
+          });
+        }
+      } else {
+        alert("Something went wrong, please try again");
+      }
     }
   };
-
+  
   return (
     <div className="flex flex-col w-full max-w-[400] sm:w-full">
-      <h2 style={styles.textStyles.subHeadingStyles}>Order Summary</h2>
       <div className="relative  bg-white transition-transform duration-200 ease-in-out shadow-lg hover:shadow-md p-4 rounded-sm">
         <SummarySection>
           <Text fontSize="md" fontWeight="bold" mb={2}>
-            Order Details
+            Order Summary
           </Text>
           <Box display="flex" justifyContent="space-between" py={1}>
-            <Text fontSize="sm">Subtotal</Text>
+            <Text fontSize="sm">Items:</Text>
             <Text fontSize="sm">{cartCount} Nos.</Text>
           </Box>
           <Box display="flex" justifyContent="space-between" py={1}>
-            <Text fontSize="sm">Shipping Fee</Text>
-            <Text fontSize="sm">AED {cartSubTotal}</Text>
-          </Box>
-          <hr className="border-gray-800" />
-          <Box display="flex" justifyContent="space-between" py={1}>
+            <Text fontSize="sm">Sub Total (Excl.tax):</Text>
             <Text fontSize="sm">
-              {" "}
-              <span style={{ fontWeight: "600" }}>Total</span> Incl. VAT
+              AED {(grandTotal - (5 * grandTotal) / 100)?.toFixed(2)}
             </Text>
-            <Text fontSize="sm">AED {cartSubTotal}</Text>
+          </Box>
+          <Box display="flex" justifyContent="space-between" py={1}>
+            <Text fontSize="sm">Tax (5% VAT):</Text>
+            <Text fontSize="sm">
+              AED {((5 * grandTotal) / 100)?.toFixed(2)}
+            </Text>
+          </Box>
+          <Box display="flex" justifyContent="space-between" py={1}>
+            <Text fontSize="sm" fontWeight="bold">
+              Total (Incl.tax):
+            </Text>
+            <Text fontSize="sm" fontWeight="bold">
+              AED {grandTotal?.toFixed(2)}
+            </Text>
           </Box>
         </SummarySection>
       </div>
@@ -227,18 +306,18 @@ const CardOverViewCheckout = ({
         {paymentMethod ? (
           <StyledButton
             onClick={checkoutCart}
-            // onClick={()=>router.push("/online/checkout")}
+          // onClick={()=>router.push("/online/checkout")}
           >
             Place Order
           </StyledButton>
         ) : (
           <DisabledButton>Place Order</DisabledButton>
         )}
-      <Link href="/online/cart">
-        <StyledButton1>
-         Back To Cart
-          <VscDebugReverseContinue style={{ fontSize: "20px" }} />
-        </StyledButton1>
+        <Link href="/online/cart">
+          <StyledButton1>
+            Back To Cart
+            <VscDebugReverseContinue style={{ fontSize: "20px" }} />
+          </StyledButton1>
         </Link>
       </ButtonContainer>
     </div>

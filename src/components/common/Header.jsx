@@ -115,15 +115,19 @@ const ResponsiveHeader = () => {
   const pathname = usePathname();
   const params = useParams();
   // context
-  const { cartCount, updateCartCount } = useCartContext();
-  const { setIsLoggedIn, userId, setTriedLogin, triedLogin } = useUserContext();
-  const {
-    updateFilter,
-    setFilterLoading,
-    filterloading,
-    setTheInlineLoading,
-    theInlineLoading,
-  } = useFilterContext();
+  const { cartCount, updateCartCount, setUserLogin } = useCartContext();
+  const { setIsLoggedIn, userId } = useUserContext();
+  const { updateFilter, setFilterLoading, filterloading, setTheInlineLoading,
+    theInlineLoading } = useFilterContext();
+
+
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (token) {
+      setUniqueToken(token)
+    }
+  }, [])
 
   // function
   const handleCheckboxChange = (e) => {
@@ -294,11 +298,10 @@ const ResponsiveHeader = () => {
     } else {
       updateCartCount(0);
     }
-  }, [triedLogin, uniqueToken]);
+  }, [userId, uniqueToken]);
   //
   const logoutIndicateFunction = () => {
-    router.push("/online");
-    setTriedLogin(false);
+    setUserLogin(false)
     localStorage.removeItem("token");
     localStorage.removeItem("lgd_un");
     setIsLoggedIn(false);
@@ -342,7 +345,7 @@ const ResponsiveHeader = () => {
       header: uniqueToken ? "Log Out" : "Log In",
       link: "",
       onClickFunction: () => {
-        uniqueToken ? logoutIndicateFunction() : setTriedLogin(true);
+        uniqueToken? logoutIndicateFunction(): setUserLogin(true);
       },
       icon: <AiOutlineLogout />,
     },
@@ -355,6 +358,7 @@ const ResponsiveHeader = () => {
         router.push(`/online/shop`);
       } else {
         router.push(`/online/search/${encodeURIComponent(searchText)}`);
+
       }
       if (searchText === decodeURIComponent(params?.text)) {
         setTheInlineLoading(false);
@@ -542,7 +546,7 @@ const ResponsiveHeader = () => {
                       backgroundColor: "gray.200",
                     },
                   }}
-                  onClick={() => setShowDropDown((show) => !show)}
+                  onClick={() => setShowDropDown(show => !show)}
                 >
                   <MdManageAccounts style={styles.iconStyle.headerIconsStyle} />
                   <div className="flex flex-col relative">
@@ -551,10 +555,7 @@ const ResponsiveHeader = () => {
                     />
                     <div
                       //  -----------------dropdown----------------------
-                      className={`absolute z-50 top-10 right-0 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 ${
-                        showDropDown ? "block" : "hidden"
-                      }`}
-                    >
+                      className={`absolute z-50 top-10 right-0 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 ${showDropDown ? "block" : "hidden"}`}>
                       <ul className="py-2 text-sm text-gray-700 dark:text-gray-200 text-left">
                         {profileArray?.map((item, index) => (
                           <li href={index} onClick={item?.onClickFunction}>
@@ -573,6 +574,7 @@ const ResponsiveHeader = () => {
                     </div>
                   </div>
                 </Box>
+
               </Flex>
             </>
           ) : (
@@ -655,7 +657,7 @@ const ResponsiveHeader = () => {
                       backgroundColor: "gray.200",
                     },
                   }}
-                  onClick={() => setShowDropDown((show) => !show)}
+                  onClick={() => setShowDropDown(show => !show)}
                 >
                   <MdManageAccounts style={styles.iconStyle.headerIconsStyle} />
                   <div className="flex flex-col relative">
@@ -664,13 +666,10 @@ const ResponsiveHeader = () => {
                     />
                     <div
                       //  -----------------dropdown----------------------
-                      className={`absolute z-50 top-10 right-0 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 ${
-                        showDropDown ? "block" : "hidden"
-                      }`}
-                    >
+                      className={`absolute z-50 top-10 right-0 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 ${showDropDown ? "block" : "hidden"}`}>
                       <ul className="py-2 text-sm text-gray-700 dark:text-gray-200 text-left">
                         {profileArray?.map((item, index) => (
-                          <li href={index} onClick={item?.onClickFunction}>
+                          <li key={index} onClick={item?.onClickFunction}>
                             <Link
                               href={item?.link}
                               className="block px-2 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white  text-left"
@@ -686,6 +685,7 @@ const ResponsiveHeader = () => {
                     </div>
                   </div>
                 </Box>
+              
               </Flex>
 
               <Drawer
@@ -738,7 +738,7 @@ const ResponsiveHeader = () => {
                     gap="20px"
                     height="fit-content"
                     position="sticky"
-                    // top="100px"
+                  // top="100px"
                   >
                     {/* search */}
                     <input

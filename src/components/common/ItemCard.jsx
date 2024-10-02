@@ -12,7 +12,7 @@ const ItemCard = ({ category }) => {
   const router = useRouter();
 
   return (
-    <Link href={`/online/shop/${category?.STK_GRP2_DOCNO}/${category?.STK_GRP2_DESC}`}>
+    <Link href={`/online/shop/${category?.STK_GRP1_DOCNO}/${category?.STK_GRP1_DESC}`}>
     <Box
       position="relative"
       overflow="hidden"
@@ -29,13 +29,13 @@ const ItemCard = ({ category }) => {
       h={isLargerThan1024px ? "350px" : "280px"}
 
       // onClick={() => {
-      //   router.push(`/online/shop/${category?.STK_GRP2_DOCNO}/${category?.STK_GRP2_DESC}`)
+      //   router.push(`/online/shop/${category?.STK_GRP1_DOCNO}/${category?.STK_GRP1_DESC}`)
       // }}
     >
       <Image
         // src={category.image}
-        src={`http://www.s1020922821.onlinehome.us/FactsERP_ProductImages/TRITOSIL_GP.png`}
-        alt={category?.STK_GRP2_DESC}
+        src={`https://skymat.cloud/FactsERP_ProductImages/TRITOSIL_GP.png`}
+        alt={category?.STK_GRP1_DESC}
         objectFit="cover"
         w="100%"
         h="100%"
@@ -57,7 +57,7 @@ const ItemCard = ({ category }) => {
         backdropFilter="blur(10px)"
       >
     
-        <Text>{category?.STK_GRP2_DESC}</Text>
+        <Text>{category?.STK_GRP1_DESC}</Text>
       </Box>
       <Box
         position="absolute"
