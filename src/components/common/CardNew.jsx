@@ -38,8 +38,7 @@ const ProductCard = ({ product }) => {
   const [quantity, setQuantity] = useState(1);
   // functions
   const handleQuantityChange = (e) => {
-    e.stopPropagation();
-    e.preventDefault();
+   
     setSubmitData((prev) => ({
       ...prev,
       orderQuantity: Number(e.target.value),
