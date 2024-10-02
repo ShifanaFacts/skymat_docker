@@ -37,7 +37,7 @@ const KioskCartOverView = ({ refreshPage }) => {
 
   // context
   const { cartCount, cartSubTotal, tax, grandTotal } = useCartContext();
-  const { isLoggedIn, userId } = useUserContext();
+  const { isLoggedIn, userId ,hasToken} = useUserContext();
 
   const { enqueueSnackbar } = useSnackbar();
   // hooks

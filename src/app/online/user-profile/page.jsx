@@ -6,25 +6,26 @@ import UserCard from "../../../components/common/UserCard";
 import MyOrders from '@/sections/MyOrders';
 import { useLayoutEffect } from 'react';
 import { redirect } from 'next/navigation';
+import { useUserContext } from "@/contexts/UserContext";
 import { useSnackbar } from "notistack";
+import { usePathname } from "next/navigation";
 // 
 
 const UserProfile = () => {
 // 
   const { enqueueSnackbar } = useSnackbar();  
+  const {hasToken,triedLogin,setTriedLogin} = useUserContext();
+  const pathname = usePathname()
   // 
   useLayoutEffect(() => {
-    const isAuth = localStorage.getItem("token");
-    if(!isAuth){
-      enqueueSnackbar("Login to view your profile", {
-        autoHideDuration: 3000,
-        variant: "success",
-      });
-      redirect("/online")
+    if(!hasToken){
+      setTriedLogin(true)
+      if(pathname!=="/online"){
+        redirect("/online")
+      }
     }
   }, [])
 
-  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
   return (
     <div className="flex flex-col md:flex-row gap-5 justify-center items-center md:justify-between p-5 md:p-8" >

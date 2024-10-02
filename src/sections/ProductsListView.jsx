@@ -12,10 +12,8 @@ import GlassButton from "@/components/common/GlassButton";
 //
 
 const ProductsListView = ({ productsList, loading }) => {
-  const [isLargerThan1536] = useMediaQuery("(min-width: 1536px)");
   const [isLargerThan768] = useMediaQuery("(min-width: 768px)");
-  const [isLargerThan1024] = useMediaQuery("(min-width: 1024px)");
-  const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
+  
 
   const router = useRouter();
 
