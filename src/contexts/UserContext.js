@@ -10,12 +10,13 @@ export const UserProvider = ({ children }) => {
     const [locationConfigured, setLocationConfigured] = useState(false);
     const [kioskLocation,setKioskLocation] = useState(false);
     const [triedLogin, setTriedLogin] = useState(false);
+   
     const [hasToken, setHasToken] = useState(null);
     useEffect(() => {
         const token = localStorage?.getItem("token");
         setHasToken(token)
-        const kioskLocation = localStorage.getItem("kiosk_loc");
-        console.log(isLoggedIn, "isLoggedIn")
+        const kioskLocation = localStorage?.getItem("kiosk_loc");
+        
         if (token) {
             const base64Url = token.split('.')[1];
             const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
@@ -50,7 +51,7 @@ export const UserProvider = ({ children }) => {
             setKioskLocation(kioskLocation);
             setLocationConfigured(true);
         }
-    }, [isLoggedIn]);
+        }, [isLoggedIn]);
 
     return (
         <UserContext.Provider value={{
