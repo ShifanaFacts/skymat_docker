@@ -95,7 +95,7 @@ const ProductCard = ({ product }) => {
 
   return (
    
-      <div  className={`flex flex-col xl:flex-col md:flex-row p-2.5 md:p-5 rounded-md overflow-hidden shadow-md  xl:h-[400px]
+      <div  className={`flex flex-col xl:flex-col md:flex-row p-2.5 md:p-5 rounded-md overflow-hidden shadow-md 
                transition-transform duration-200 ease-in-out bg-white sm:w-[16rem] w-full md:w-full xl:w-[17rem] items-center `}
         style={{ boxShadow: "rgba(0, 0, 0, 0.16) 0px 1px 4px" }}>
         <Link href={`/online/product-details/${product.STKMST_DOCNO}/${product.STKMST_DESC}`}>
