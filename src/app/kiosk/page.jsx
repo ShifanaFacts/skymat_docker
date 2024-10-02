@@ -8,7 +8,7 @@ const Kiosk = () => {
   const router = useRouter();
   useEffect(() => {
     router.push('/kiosk/categories')
-  })
+  },[])
 };
 
 export default Kiosk;

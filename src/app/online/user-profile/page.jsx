@@ -4,9 +4,26 @@ import styles from "@/styles/styles";
 import { useMediaQuery } from "@chakra-ui/react";
 import UserCard from "../../../components/common/UserCard";
 import MyOrders from '@/sections/MyOrders';
-import styled from "styled-components";
+import { useLayoutEffect } from 'react';
+import { redirect } from 'next/navigation';
+import { useSnackbar } from "notistack";
+// 
 
 const UserProfile = () => {
+// 
+  const { enqueueSnackbar } = useSnackbar();  
+  // 
+  useLayoutEffect(() => {
+    const isAuth = localStorage.getItem("token");
+    if(!isAuth){
+      enqueueSnackbar("Login to view your profile", {
+        autoHideDuration: 3000,
+        variant: "success",
+      });
+      redirect("/online")
+    }
+  }, [])
+
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
   return (

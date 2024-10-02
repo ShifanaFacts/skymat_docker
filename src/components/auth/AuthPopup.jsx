@@ -43,8 +43,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
 
 
   // context
-  const { isLoggededIn, setUserId, setIsLoggedIn, setExpiry } =useUserContext();
-  const { setUserLogin} = useCartContext();
+  const { isLoggededIn, setUserId, setIsLoggedIn, setExpiry,setTriedLogin } =useUserContext();
 
   useEffect(() => {
     passwordMatched();
@@ -157,7 +156,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
         <ModalContent>
           <img src="/assets/images/logo/logo.png" style={logoStyle} alt="" />
           {/* <ModalHeader>Login</ModalHeader> */}
-          <ModalCloseButton onClick={()=>setUserLogin(false)}/>
+          <ModalCloseButton onClick={()=>setTriedLogin(false)}/>
           {showSignup ? (
             <ModalBody>
               <Stack spacing={4} marginTop={5}>
