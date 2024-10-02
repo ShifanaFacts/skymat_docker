@@ -10,9 +10,10 @@ export const UserProvider = ({ children }) => {
     const [locationConfigured, setLocationConfigured] = useState(false);
     const [kioskLocation,setKioskLocation] = useState(false);
     const [triedLogin, setTriedLogin] = useState(false);
-
+    const [hasToken, setHasToken] = useState(null);
     useEffect(() => {
-        const token = localStorage.getItem("token");
+        const token = localStorage?.getItem("token");
+        setHasToken(token)
         const kioskLocation = localStorage.getItem("kiosk_loc");
         console.log(isLoggedIn, "isLoggedIn")
         if (token) {
@@ -49,13 +50,14 @@ export const UserProvider = ({ children }) => {
             setKioskLocation(kioskLocation);
             setLocationConfigured(true);
         }
-    }, []);
+    }, [triedLogin,isLoggedIn]);
 
     return (
         <UserContext.Provider value={{
             userId, setUserId, isLoggedIn, setIsLoggedIn, expiry, setExpiry,locationConfigured,kioskLocation,
             setTriedLogin,
-            triedLogin
+            triedLogin,
+            hasToken
 
         }}>
             {children}

@@ -40,16 +40,13 @@ const Appbar = () => {
 
   const { enqueueSnackbar } = useSnackbar();
   const { cartCount, updateCartCount } = useCartContext();
-  const { setIsLoggedIn, userId,setTriedLogin,triedLogin } = useUserContext();
+  const { setIsLoggedIn, userId,setTriedLogin,triedLogin,hasToken } = useUserContext();
   const [dynamicFilterText, setDynamicFilterText] = useState("");
   const { updateFilter, setFilterLoading, filterloading } = useFilterContext();
   const [showDropDown, setShowDropDown] = useState(false);
   const dropdownRef=useRef() 
 
-  const [uniqueToken, setUniqueToken] = useState(null);
-  useEffect(()=>{
-    setUniqueToken(localStorage?.getItem("token"));
-  },[])
+  
   // 
   const logoutIndicateFunction=()=>{
     router.push("/kiosk")
@@ -66,10 +63,10 @@ const Appbar = () => {
   const profileArray = [
     {
       id:1,
-      header: uniqueToken ? "Log Out" : "Log In",
+      header: hasToken ? "Log Out" : "Log In",
       link: "",
       onClickFunction: () => {
-        uniqueToken ? logoutIndicateFunction() : setTriedLogin(true);
+        hasToken ? logoutIndicateFunction() : setTriedLogin(true);
       },
       icon: <AiOutlineLogout />,
     },
@@ -101,16 +98,17 @@ const Appbar = () => {
   };
 // 
   useEffect(() => {
-    const timeoutId = setTimeout(() => {
+    if(hasToken){
       getCartDetails();
-    }, 100);
-
-    return () => clearTimeout(timeoutId);
-  }, [userId]);
+    }else{
+      updateCartCount(0)
+    }
+  }, [userId,hasToken]);
 
   const handleChange = (e) => {
     setDynamicFilterText(e.target.value);
   };
+  // 
   const clearInput = () => {
     router.push("/kiosk/categories/");
     setDynamicFilterText("");
@@ -132,10 +130,7 @@ const Appbar = () => {
 
   //
   return (
-    <div
-      style={AppBarStyle}
-      className="universal-flex justify-between gap-3 py-2 px-2 md:py-[20px] md:px-[40px] text-white"
-    >
+    <div style={AppBarStyle} className="universal-flex justify-between gap-3 py-2 px-2 md:py-[20px] md:px-[40px] text-white">
       <div className="flex flex-row items-center gap-2">
         <IoMdArrowRoundBack
           className="text-[50px] cursor-pointer"

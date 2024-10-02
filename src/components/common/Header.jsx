@@ -106,36 +106,24 @@ const ResponsiveHeader = () => {
 
   const dropdownRef = useRef(null);
   // 
-  const [uniqueToken, setUniqueToken] = useState(null);
-  useEffect(()=>{
-    setUniqueToken(localStorage?.getItem("token"));
-  },[])
-  // 
   const router = useRouter();
   const pathname = usePathname();
   const params = useParams();
   // context
-  const { cartCount, updateCartCount, setUserLogin } = useCartContext();
-  const { setIsLoggedIn, userId } = useUserContext();
+  const { cartCount, updateCartCount } = useCartContext();
+  const { setIsLoggedIn, userId , setTriedLogin,hasToken,triedLogin} = useUserContext();
   const { updateFilter, setFilterLoading, filterloading, setTheInlineLoading,
     theInlineLoading } = useFilterContext();
 
 
-
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (token) {
-      setUniqueToken(token)
-    }
-  }, [])
   // show logout option only if it is logged in
   useEffect(() => {
-    if (uniqueToken) {
+    if (hasToken) {
       getCartDetails();
     } else {
       updateCartCount(0);
     }
-  }, [userId, uniqueToken]);
+  }, [userId, hasToken,triedLogin]);
   // function
   const handleCheckboxChange = (e) => {
     const filterTitle = e.target.getAttribute("name");
@@ -301,7 +289,7 @@ const ResponsiveHeader = () => {
 
   //
   const logoutIndicateFunction = () => {
-    setUserLogin(false)
+   setTriedLogin(false)
     localStorage.removeItem("token");
     localStorage.removeItem("lgd_un");
     setIsLoggedIn(false);
@@ -342,10 +330,10 @@ const ResponsiveHeader = () => {
     },
     {
       id: 4,
-      header: uniqueToken ? "Log Out" : "Log In",
+      header: hasToken ? "Log Out" : "Log In",
       link: "",
       onClickFunction: () => {
-        uniqueToken? logoutIndicateFunction(): setUserLogin(true);
+        hasToken? logoutIndicateFunction(): setTriedLogin(true);
       },
       icon: <AiOutlineLogout />,
     },

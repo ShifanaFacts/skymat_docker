@@ -39,14 +39,7 @@ const StyledContainer = styled.div`
   padding: ${styles.paddings.large};
 `;
 
-const SimilarProductCard = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: ${styles.paddings.medium};
-  border: 1px solid ${styles.colors.gray[200]};
-  border-radius: ${styles.radius.small};
-`;
+
 
 const PriceButton = styled.button`
   appearance: none;
@@ -195,7 +188,7 @@ const page = () => {
       <styles.styledElements.FlexContainer
         fldir={isLargerThan768 ? "row" : "column"}
         p={isLargerThan768 ? styles.paddings.large : styles.paddings.small}
-        gap="20px" 
+        gap="20px"
         ai="center"
       >
         <ProductDetailsImage productVarientImage={productVarientImage} />

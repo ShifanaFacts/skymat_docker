@@ -72,7 +72,7 @@ const Categories = () => {
       {productFilter &&  productFilter?.length>0 ? (
         <ProductsSection productsList={productFilter} />
       ) : (
-        <div className="flex flex-wrap justify-center items-center gap-4 w-[100%] "  >
+        <div className="flex flex-wrap justify-center items-center gap-4 xl:gap-10 w-[100%] "  >
 
           {productCategories?.map((item, index) => (
             <Link href={`/kiosk/categories/${item?.STK_GRP1_DOCNO}`}>
@@ -82,7 +82,7 @@ const Categories = () => {
                 key={index}
               >
                 <div className="text-[30px] text-white flex-grow text-center text-nowrap">
-                  {item?.STK_GRP2_DESC}
+                  {item?.STK_GRP1_DESC}
                 </div>
                 <IoIosArrowForward
                   style={{ color: "#fff", fontSize: "42px" }}
