@@ -12,15 +12,16 @@ import GlassButton from "@/components/common/GlassButton";
 import { Tooltip } from "@chakra-ui/react";
 import { useMediaQuery } from "@chakra-ui/react";
 import Link from "next/link";
+import { GoPlusCircle } from "react-icons/go";
+import { AiOutlineMinusCircle } from "react-icons/ai";
 
 // constants
-const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
+const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;  
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 const ProductCard = ({ product }) => {
   const [isLargerThan1024] = useMediaQuery("(min-width: 1024px)");
   const [isLargerThan1536] = useMediaQuery("(min-width: 1536px)");
-  const [isLargerThan768] = useMediaQuery("(min-width: 768px)");
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
   // context
   const { userId, isLoggedIn, setTriedLogin } = useUserContext();
@@ -34,11 +35,10 @@ const ProductCard = ({ product }) => {
   const router = useRouter();
   const { enqueueSnackbar } = useSnackbar();
   const { updateCartCount } = useCartContext();
-
+  const [quantity, setQuantity] = useState(1);
   // functions
   const handleQuantityChange = (e) => {
-    e.stopPropagation();
-    e.preventDefault();
+   
     setSubmitData((prev) => ({
       ...prev,
       orderQuantity: Number(e.target.value),
@@ -81,31 +81,35 @@ const ProductCard = ({ product }) => {
       });
     }
   };
+  // 
+    // Increment the quantity
+    const handleIncrement = () => {
+      setQuantity(prev => prev + 1);
+    };
+  
+    // Decrement the quantity
+    const handleDecrement = () => {
+      setQuantity(prev => (prev > 1 ? prev - 1 : 1));
+    };
+  // 
 
   return (
    
-      <div
-      className={`flex flex-col 2xl:flex-col md:flex-row p-2.5 md:p-5 rounded-md overflow-hidden shadow-md
-               transition-transform duration-200 ease-in-out bg-white sm:w-[16rem] w-full md:w-full 2xl:w-[17rem] items-center `}
-        style={{
-          boxShadow: "rgba(0, 0, 0, 0.16) 0px 1px 4px",
-        }}
-      >
-        <Link
-      href={`/online/product-details/${product.STKMST_DOCNO}/${product.STKMST_DESC}`}
-     >
+      <div  className={`flex flex-col xl:flex-col md:flex-row p-2.5 md:p-5 rounded-md overflow-hidden shadow-md  xl:h-[400px]
+               transition-transform duration-200 ease-in-out bg-white sm:w-[16rem] w-full md:w-full xl:w-[17rem] items-center `}
+        style={{ boxShadow: "rgba(0, 0, 0, 0.16) 0px 1px 4px" }}>
+        <Link href={`/online/product-details/${product.STKMST_DOCNO}/${product.STKMST_DESC}`}>
         <Image
           src={product?.DED_FILE_NAME}
           alt={product?.STKMST_DESC}
           borderRadius="md"
           objectFit="contain"
           boxSize={isLargerThan480  && "200px" }
-          // w={!isLargerThan480  && "full" }
           style={{ cursor: "pointer" }}
           className="lg:h-64 sm:h-60 h-72"
         />
            </Link>
-        <div className="flex flex-col h-full justify-center w-full">
+        <div className="flex flex-col  justify-center w-full">
           <Tooltip label={product?.STKMST_DESC}>
             <h2
               style={{
@@ -126,7 +130,7 @@ const ProductCard = ({ product }) => {
             </h2>
           </Tooltip>
 
-          <Box display="flex" flexDirection="column" gap="10px">
+          <div className="flex flex-col gap-4" >
             <div className=" flex flex-col  p-2 rounded-md justify-center items-center"
               style={{
                 fontSize: "14px",
@@ -138,26 +142,28 @@ const ProductCard = ({ product }) => {
             >
               AED {product?.STKPRICE_PRICE}
             </div>
-            <div
-            className="flex lg:flex-row flex-col gap-2 justify-between w-full"
-             
-            >
-              {/* <IoIosRemove style={{ color: "#000",cursor:"pointer" }} /> */}
-              <Input
-                type="number"
-                size="sm"
-                placeholder="Qty"
-                min="1"
-                defaultValue="1"
-                w={isLargerThan1024 ? "70px" : "100%"}
-                textAlign="center"
-                onChange={handleQuantityChange}
-              />
-              {/* <IoAddSharp style={{ color: "#000",cursor:"pointer" }} /> */}
+            <div  className="flex  flex-col sm:flex-row xl:flex-col   gap-4 justify-between w-full" >
+             <div className="flex flex-row justify-center gap-6">
+            <Button onClick={handleDecrement} size="sm">
+            <AiOutlineMinusCircle />
+            </Button>
+            <Input
+              type="number"
+              size="sm"
+              value={quantity}
+              onChange={(e) => handleQuantityChange(Number(e.target.value))}
+              textAlign="center"
+              width="70px"
+              min="1"
+            />
+            <Button onClick={handleIncrement} size="sm">
+              <GoPlusCircle />
+            </Button>
+          </div>
               {/* <StyledButton onClick={handleAddClick}>Add to Cart</StyledButton> */}
               <GlassButton text="ADD TO CART" onClick={handleAddClick} />
             </div>
-          </Box>
+          </div>
         </div>
       </div>
   

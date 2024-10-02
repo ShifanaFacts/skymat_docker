@@ -25,16 +25,16 @@ const Cart = () => {
 
 // 
   const { updateCartCount, setGrandTotal, cartCount } = useCartContext();
-  const { userId, setIsLoggedIn, isLoggedIn, setTriedLogin } = useUserContext();
+  const { userId, setIsLoggedIn, isLoggedIn, setTriedLogin,hasToken } = useUserContext();
   
 // 
   useEffect(() => {
-    if (token) {
+    if (hasToken) {
       setIsLoggedIn(true);
     } else {
       redirect("/online");
     }
-  }, []);
+  }, [hasToken]);
 // 
   useEffect(() => {
     if (paymentStatus === 'success') {

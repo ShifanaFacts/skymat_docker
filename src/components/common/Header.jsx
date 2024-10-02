@@ -289,7 +289,7 @@ const ResponsiveHeader = () => {
 
   //
   const logoutIndicateFunction = () => {
-   setTriedLogin(false)
+    setTriedLogin(false)
     localStorage.removeItem("token");
     localStorage.removeItem("lgd_un");
     setIsLoggedIn(false);
@@ -576,7 +576,7 @@ const ResponsiveHeader = () => {
               />
 
               <Flex align="center" gap={2}>
-                <Box
+                 {pathname?.includes("shop") && (    <Box
                   as="button"
                   onClick={onRightOpen}
                   sx={{
@@ -592,7 +592,8 @@ const ResponsiveHeader = () => {
                   }}
                 >
                   <MdFilterListAlt style={styles.iconStyle.headerIconsStyle} />
-                </Box>
+                </Box>)}
+            
                 <Link href="/online/cart">
                   <Box
                     as="button"
@@ -675,7 +676,7 @@ const ResponsiveHeader = () => {
                 </Box>
               
               </Flex>
-
+{/* ----------------------------- */}
               <Drawer
                 placement="left"
                 onClose={onLeftClose}
