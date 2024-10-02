@@ -50,7 +50,7 @@ export const UserProvider = ({ children }) => {
             setKioskLocation(kioskLocation);
             setLocationConfigured(true);
         }
-    }, [triedLogin,isLoggedIn]);
+    }, [isLoggedIn]);
 
     return (
         <UserContext.Provider value={{

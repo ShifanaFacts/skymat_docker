@@ -123,7 +123,7 @@ const ResponsiveHeader = () => {
     } else {
       updateCartCount(0);
     }
-  }, [userId, hasToken,triedLogin]);
+  }, [hasToken]);
   // function
   const handleCheckboxChange = (e) => {
     const filterTitle = e.target.getAttribute("name");
