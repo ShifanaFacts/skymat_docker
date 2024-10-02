@@ -128,7 +128,14 @@ const ResponsiveHeader = () => {
       setUniqueToken(token)
     }
   }, [])
-
+  // show logout option only if it is logged in
+  useEffect(() => {
+    if (uniqueToken) {
+      getCartDetails();
+    } else {
+      updateCartCount(0);
+    }
+  }, [userId, uniqueToken]);
   // function
   const handleCheckboxChange = (e) => {
     const filterTitle = e.target.getAttribute("name");
@@ -291,14 +298,7 @@ const ResponsiveHeader = () => {
       console.error("Error fetching products list: ", err);
     }
   };
-  // show logout option only if it is logged in
-  useEffect(() => {
-    if (uniqueToken) {
-      getCartDetails();
-    } else {
-      updateCartCount(0);
-    }
-  }, [userId, uniqueToken]);
+
   //
   const logoutIndicateFunction = () => {
     setUserLogin(false)

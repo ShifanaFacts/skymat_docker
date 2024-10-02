@@ -43,9 +43,11 @@ const KioskCartOverView = ({ refreshPage }) => {
   // hooks
   const [checkout, setChekckOut] = useState(false);
   const [orderNumber, setTheOrderNumber] = useState(null);
+  const [uniqueToken, setUniqueToken] = useState(null);
   //
   useEffect(()=>{
-    const uniqueToken = localStorage?.getItem("token");
+    const token = localStorage?.getItem("token");
+    setUniqueToken(token)
   },[])
   // 
   const checkoutCart = async () => {
