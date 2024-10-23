@@ -109,7 +109,7 @@ const ProductCard = ({ imageUrl, title, description, price }) => {
 
   const handleAddToCartClick = () => {
     if (isLoggedIn) {
-      () => enqueueSnackbar("already logged in !");
+      () => enqueueSnackbar("already logged in!");
     } else {
       () => enqueueSnackbar("please login to continue!");
     }

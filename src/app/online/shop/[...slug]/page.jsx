@@ -28,49 +28,46 @@ const Products = () => {
   const categoryId = params?.slug?.[0];
 
   useEffect(() => {
-  }, [productFilter]);
-
-  useEffect(() => {
     if (categoryId) {
       getProducts(categoryId);
     }
   }, [categoryId, userId]);
   // getting products from selected category from FEAPI
   const getProducts = async (categoryId) => {
-      // setLoading(true);
-      try {
-        const productsList = await axios.post(
-          feAPI_opensection,
-          {
-            containerId: ["GetProductsFromCategory"],
-            loginId: userId,
-            categoryId: Number(categoryId),
+    setLoading(true);
+    try {
+      const productsList = await axios.post(
+        feAPI_opensection,
+        {
+          containerId: ["GetProductsFromCategory"],
+          loginId: userId,
+          categoryId: Number(categoryId),
+        },
+        {
+          headers: {
+            "Content-Type": "application/json",
           },
-          {
-            headers: {
-              "Content-Type": "application/json",
-            },
-          }
-        );
-
-        if (productsList?.data?.[0]?.data?.products) {
-          const productsData = productsList?.data?.[0]?.data?.products;
-          // STKMST_DESC
-          //STKMST_MAXQTY
-          // STKMST_MINQTY
-          // STKPRICE_PRICE
-          // STK_GRP1_DESC
-          // STK_GRP1_DOCNO
-          setProductsList(productsData);
-          setLoading(false);
         }
-      } catch (err) {
+      );
+
+      if (productsList?.data?.[0]?.data?.products) {
+        const productsData = productsList?.data?.[0]?.data?.products;
+        // STKMST_DESC
+        //STKMST_MAXQTY
+        // STKMST_MINQTY
+        // STKPRICE_PRICE
+        // STK_GRP1_DESC
+        // STK_GRP1_DOCNO
+        setProductsList(productsData);
         setLoading(false);
-        setError("Error fetching products list.");
-        console.error("Error fetching products list: ", err);
       }
+    } catch (err) {
+      setLoading(false);
+      setError("Error fetching products list.");
+      console.error("Error fetching products list: ", err);
+    }
   };
-  
+
   return (
     <>
       {loading && <LoadingSpinner />}

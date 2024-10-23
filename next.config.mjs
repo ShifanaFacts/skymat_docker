@@ -4,7 +4,7 @@ const nextConfig = {
       {
         protocol: 'https',
         hostname: 'www.skymat.cloud',
-      },
+      }
     ],
   },
 };
