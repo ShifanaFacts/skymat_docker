@@ -256,11 +256,14 @@ const ProductCard = ({ product }) => {
             />
           </Flex>
 
-          {/* Add to Cart Button */}
-          <GlassButton
-            text="ADD TO CART"
-            onClick={handleAddClick}
-          />
+          {
+            isLoggedIn && (
+              <GlassButton
+                text="ADD TO CART"
+                onClick={handleAddClick}
+              />
+            )
+          }
 
         </Flex>
       </Flex>

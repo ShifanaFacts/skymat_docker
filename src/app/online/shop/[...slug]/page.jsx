@@ -21,7 +21,7 @@ const Products = () => {
   const params = useParams();
 
   // context
-  const { productFilter, updateFilter } = useFilterContext();
+  const { productFilter, updateFilter,setTriggerFilter,triggerFilter } = useFilterContext();
   const { userId, isLoggedIn } = useUserContext();
 
   //   category id from URL
@@ -31,7 +31,7 @@ const Products = () => {
     if (categoryId) {
       getProducts(categoryId);
     }
-  }, [categoryId, userId]);
+  }, [categoryId, userId, triggerFilter]);
   // getting products from selected category from FEAPI
   const getProducts = async (categoryId) => {
     setLoading(true);
@@ -42,6 +42,8 @@ const Products = () => {
           containerId: ["GetProductsFromCategory"],
           loginId: userId,
           categoryId: Number(categoryId),
+          strSearchText: productFilter?.[0]?.search?.length > 0 && productFilter?.[0]?.search,
+          filters: productFilter
         },
         {
           headers: {
@@ -52,12 +54,6 @@ const Products = () => {
 
       if (productsList?.data?.[0]?.data?.products) {
         const productsData = productsList?.data?.[0]?.data?.products;
-        // STKMST_DESC
-        //STKMST_MAXQTY
-        // STKMST_MINQTY
-        // STKPRICE_PRICE
-        // STK_GRP1_DESC
-        // STK_GRP1_DOCNO
         setProductsList(productsData);
         setLoading(false);
       }
@@ -68,11 +64,15 @@ const Products = () => {
     }
   };
 
+  // 
+  const appliedFilter = () => {
+    setTriggerFilter((prev) => prev + 1)
+  }
+
   return (
     <>
       {loading && <LoadingSpinner />}
-      {error && <p>error</p>}
-      <ProductsListView productsList={productsList} loading={loading} />;
+      <ProductsListView productsList={productsList} loading={loading} appliedFilter={appliedFilter} />;
     </>
   );
 };

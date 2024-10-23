@@ -10,11 +10,12 @@ import { Checkbox, CheckboxGroup } from "@chakra-ui/react";
 import styles from "@/styles/styles";
 import styled from "styled-components";
 import { CiFilter } from "react-icons/ci";
+import { GrPowerReset } from "react-icons/gr";
 import { FiPackage } from "react-icons/fi";
-import { useFilterContext } from '@/contexts/FilterContext';
+import { useFilterContext } from "@/contexts/FilterContext";
 import axios from "axios";
 import { useParams, useRouter } from "next/navigation";
-// 
+//
 
 const StyledButton = styled.button`
   display: flex;
@@ -45,51 +46,48 @@ const StyledButton = styled.button`
   }
 `;
 
-
-const Filter = ({priceDetails}) => {
+const Filter = ({ priceDetails, appliedFilter, fromHeader = false }) => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
   const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
   //
-  const params = useParams()
-  const router = useRouter()
-  const theCategoryId = params?.slug?.[0] ?? params?.text?.[0]
-  // 
-
-
-
+  const params = useParams();
+  const router = useRouter();
+  const theCategoryId = params?.slug?.[0] ?? params?.text?.[0];
+  //
 
   // context
   const { productFilter, updateFilter, setFilterLoading } = useFilterContext();
 
   const [filterText, setFilterText] = useState("");
+  const [filterColors, setFilterColors] = useState([]);
   const [price, setPrice] = useState({
     min: 12,
-    max: 14
-  })
+    max: 14,
+  });
   const [selectedFilters, setSelectedFilters] = useState([
     {
-      'search': ""
+      search: "",
     },
     {
-      "price": [0, 100]
+      price: [],
     },
     {
-      "color": [
-      ]
+      color: [],
     },
-    // {
-    //   "packing": [
-    //   ]
-    // }
-  ])
+  ]);
   const [listFilterLoading, setListFilterLoading] = useState(false);
 
-  useEffect(()=>{
-    setPrice({
-      min: priceDetails?.min,
-      max: priceDetails?.max
-    })
-  },[priceDetails])
+  useEffect(() => {
+    if (priceDetails) {
+      // Update price state
+      setPrice({
+        min: priceDetails?.min,
+        max: priceDetails?.max,
+      });
+    }
+
+    getFilterColors()
+  }, [priceDetails]);
 
   // function
   const handleCheckboxChange = (e) => {
@@ -97,10 +95,10 @@ const Filter = ({priceDetails}) => {
     const filterValue = e.target.getAttribute("id");
     let updatedFilters = [...selectedFilters];
 
-   
-
     // Find the index of the filter
-    const filterIndex = updatedFilters.findIndex(filter => Object.keys(filter)[0] === filterTitle);
+    const filterIndex = updatedFilters.findIndex(
+      (filter) => Object.keys(filter)[0] === filterTitle
+    );
 
     if (filterIndex === -1) {
       // If the filter doesn't exist, add it
@@ -110,7 +108,7 @@ const Filter = ({priceDetails}) => {
       let valuesArray = updatedFilters[filterIndex][filterTitle];
       if (valuesArray.includes(filterValue)) {
         // If the value is already selected, remove it
-        valuesArray = valuesArray.filter(value => value !== filterValue);
+        valuesArray = valuesArray.filter((value) => value !== filterValue);
         if (valuesArray.length === 0) {
           // If no values left, remove the entire filter
           updatedFilters.splice(filterIndex, 1);
@@ -120,7 +118,10 @@ const Filter = ({priceDetails}) => {
         }
       } else {
         // If the value is not in the array, add it
-        updatedFilters[filterIndex][filterTitle] = [...valuesArray, filterValue];
+        updatedFilters[filterIndex][filterTitle] = [
+          ...valuesArray,
+          filterValue,
+        ];
       }
     }
 
@@ -131,125 +132,63 @@ const Filter = ({priceDetails}) => {
   const handlePriceChange = (e) => {
     setSelectedFilters((prev) => {
       const updatedFilters = [...prev];
-      updatedFilters[0]['price'] = e;
+      updatedFilters[0]["price"] = e;
       return updatedFilters;
-    })
-  }
-  // 
-
+    });
+  };
 
   // Getting products
   const getProducts = async (filterText) => {
-
-    router.push(`/online/search/${theCategoryId}/${encodeURIComponent(filterText)}`);
+    router.push(
+      `/online/search/${theCategoryId}/${encodeURIComponent(filterText)}`
+    );
   };
-  // 
+  //
   const handleApplyFilterClick = () => {
-    updateFilter(selectedFilters)
-  }
-  // dummy jSON
-  const colors = [
-    {
-      color: "Red",
-      hexcode: "#FF0000"
-    },
-    {
-      color: "Green",
-      hexcode: "#00FF00"
-    },
-    {
-      color: "Blue",
-      hexcode: "#0000FF"
-    },
-    {
-      color: "Yellow",
-      hexcode: "#FFFF00"
-    },
-    {
-      color: "Purple",
-      hexcode: "#800080"
-    },
-    {
-      color: "Orange",
-      hexcode: "#FFA500"
-    },
-    {
-      color: "Pink",
-      hexcode: "#FFC0CB"
-    },
-    {
-      color: "Brown",
-      hexcode: "#A52A2A"
-    },
-    {
-      color: "Black",
-      hexcode: "#000000"
-    },
-    {
-      color: "White",
-      hexcode: "#FFFFFF"
-    }
-  ];
+    updateFilter(selectedFilters);
+    appliedFilter();
+  };
 
-  // const packing = [
-  //   {
-  //     id: 1,
-  //     packing: "Box"
-  //   },
-  //   {
-  //     id: 2,
-  //     packing: "Bag"
-  //   },
-  //   {
-  //     id: 3,
-  //     packing: "Crate"
-  //   },
-  //   {
-  //     id: 4,
-  //     packing: "Pallet"
-  //   },
-  //   {
-  //     id: 5,
-  //     packing: "Carton"
-  //   },
-  //   {
-  //     id: 6,
-  //     packing: "Envelope"
-  //   },
-  //   {
-  //     id: 7,
-  //     packing: "Wrapper"
-  //   },
-  //   {
-  //     id: 8,
-  //     packing: "Bottle"
-  //   },
-  //   {
-  //     id: 9,
-  //     packing: "Tin"
-  //   },
-  //   {
-  //     id: 10,
-  //     packing: "Canister"
-  //   }
-  // ];
-  // 
+  const handleResetClick = () => {
+    updateFilter([{ search: "" }, { price: [] }, { color: [] }]);
+    setSelectedFilters([{ search: "" }, { price: [] }, { color: [] }]);
+    setFilterText("");
+    setPrice({
+      min: priceDetails?.min,
+      max: priceDetails?.max,
+    });
+    appliedFilter();
+  };
   const clickEnterButton = (e) => {
     if (e?.code === "Enter") {
       setFilterLoading(true);
-      getProducts(filterText)
+      getProducts(filterText);
     }
-  }
-  // 
+  };
+
+  const getFilterColors = async () => {
+    try {
+      const colors = await axios.post(feAPI_opensection, {
+        containerId: ["GetFilterColors"],
+      });
+
+      if(colors){
+        const productColors = colors?.data?.[0]?.data?.colors;
+        setFilterColors(productColors)
+      }
+    } catch (err) {
+      console.error("Error fetching filter colors", err);
+    }
+  };
   return (
     <styles.styledElements.FlexContainer
-      width="300px"
-      shadow={styles.shadows.primary}
+      width={fromHeader ? "100%" : "300px"}
+      shadow={!fromHeader && styles.shadows.primary}
       p={styles.paddings.medium}
       fldir="column"
       br={styles.radius.medium}
       gap="20px"
-      height="fit-content"
+      height={fromHeader ? "100%" : "fit-content"}
       position="sticky"
       top="100px"
     >
@@ -261,10 +200,10 @@ const Filter = ({priceDetails}) => {
         onChange={(e) => {
           setSelectedFilters((prev) => {
             const updatedFilters = [...prev];
-            updatedFilters[0]['search'] = e?.target?.value;
+            updatedFilters[0]["search"] = e?.target?.value;
             return updatedFilters;
-          })
-          setFilterText(e?.target?.value)
+          });
+          setFilterText(e?.target?.value);
         }}
         style={{
           width: "100%",
@@ -304,39 +243,55 @@ const Filter = ({priceDetails}) => {
       {/* color */}
       <styles.styledElements.FlexContainer
         fldir="column"
-        style={{ borderTop: "1px solid lightgrey" }}
+        style={{
+          borderTop: "1px solid lightgrey",
+          marginBottom: fromHeader && "auto",
+        }}
         gap="5px"
       >
         <h4 style={{ ...styles.textStyles.paragraphStyles, marginTop: "5px" }}>
           COLOR
         </h4>
-        <styles.styledElements.FlexContainer fldir="column" style={{ maxHeight: "150px", overflowY: "scroll" }}>
-          {colors?.map((item, index) => {
-            return (
-              <styles.styledElements.FlexContainer ai="center" key={index}>
-                <div
-                  style={{
-                    width: "20px",
-                    height: "20px",
-                    backgroundColor: item?.hexcode,
-                    borderRadius: "30%",
-                    margin: "5px",
-                    cursor: "pointer",
-                    boxShadow: "5px 5px 15px #d9d9d9, -5px -5px 15px #ffffff"
-                  }}
-                />
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    width: "100%",
-                  }}
-                >
-                  <p style={{ fontSize: "12px" }}>{item?.color}</p>
-                  <Checkbox style={{ marginRight: "10px" }} name="color" id={item?.color} onChange={handleCheckboxChange}></Checkbox>
-                </div>
-              </styles.styledElements.FlexContainer>
-            )
+        <styles.styledElements.FlexContainer
+          fldir="column"
+          style={{
+            maxHeight: fromHeader ? "100%" : "150px",
+            overflowY: "scroll",
+          }}
+        >
+          {filterColors?.map((item, index) => {
+            if(item?.STK_GRP8_UD_LABEL1){
+              return (
+                <styles.styledElements.FlexContainer ai="center" key={index}>
+                  <div
+                    style={{
+                      width: "20px",
+                      height: "20px",
+                      backgroundColor: item?.STK_GRP8_UD_LABEL1,
+                      borderRadius: "30%",
+                      margin: "5px",
+                      cursor: "pointer",
+                      boxShadow: "5px 5px 15px #d9d9d9, -5px -5px 15px #ffffff",
+                    }}
+                  />
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      width: "100%",
+                    }}
+                  >
+                    <p style={{ fontSize: "12px" }}>{item?.STK_GRP8_DESC}</p>
+                    <Checkbox
+                      style={{ marginRight: "10px" }}
+                      name="color"
+                      id={item?.STK_GRP8_DOCNO}
+                      onChange={handleCheckboxChange}
+                    ></Checkbox>
+                  </div>
+                </styles.styledElements.FlexContainer>
+              );
+            }
           })}
         </styles.styledElements.FlexContainer>
       </styles.styledElements.FlexContainer>
@@ -372,6 +327,10 @@ const Filter = ({priceDetails}) => {
       <StyledButton onClick={handleApplyFilterClick}>
         Apply Filters
         <CiFilter style={{ fontSize: "20px" }} />
+      </StyledButton>
+      <StyledButton onClick={handleResetClick}>
+        Reset Filters
+        <GrPowerReset style={{ fontSize: "20px" }} />
       </StyledButton>
     </styles.styledElements.FlexContainer>
   );

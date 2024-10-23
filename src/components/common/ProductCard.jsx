@@ -2,6 +2,7 @@
 
 import React from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import styled from "styled-components";
 import { Box, Text, useMediaQuery } from "@chakra-ui/react";
 import { MdAddShoppingCart } from "react-icons/md";
@@ -12,79 +13,66 @@ import styles from "@/styles/styles";
 import { useUserContext } from "@/contexts/UserContext";
 import { enqueueSnackbar } from "notistack";
 import Link from "next/link";
+
 // Styled components
 const CardWrapper = styled(Box)`
   display: flex;
   flex-direction: column;
-  min-width: 330px;
-  max-width: 330px;
-  box-shadow: ${styles.shadows.primary}; // Using styles
-  padding: ${styles.paddings.medium}; // Using styles
-  border-radius: ${styles.radius.medium}; // Using styles
-  cursor: pointer;
+  min-width: 280px; /* Reduced minimum width for compact design */
+  max-width: 280px; /* Fixed width for uniformity */
+  box-shadow: ${styles.shadows.primary};
+  padding: 16px; /* Consistent padding */
+  border-radius: ${styles.radius.medium};
+  background-color: #ffffff; /* White background for better contrast */
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 
   &:hover {
-    transform: scale(1.02);
-    box-shadow: ${styles.shadows.primary}; // Using styles
+    transform: scale(1.03);
+    box-shadow: ${styles.shadows.primary}; /* Consistent hover effect */
   }
 
   @media (max-width: 576px) {
-    flex-direction: column;
-    align-items: start;
-    min-width: 100%;
+    min-width: 100%; /* Responsive adjustment */
   }
 `;
 
 const StyledImage = styled.img`
-  width: 250px;
-  height: auto;
-  border-radius: ${styles.radius.medium}; // Using styles
-  object-fit: cover;
-
-  @media (max-width: 576px) {
-    width: 100%;
-    height: 200px;
-  }
+  width: 100%; /* Full width for better responsiveness */
+  height: 200px; /* Fixed height for consistency */
+  border-radius: ${styles.radius.medium};
+  object-fit: contain;
+  margin-bottom: 10px; /* Margin for spacing */
 `;
 
 const DescriptionContainer = styled(Box)`
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  width: 100%;
-  ${"" /* flex: 1; */}
-
-  @media (max-width: 576px) {
-    padding-left: 0;
-  }
+  gap: 8px; /* Reduced gap for compactness */
 `;
 
 const DetailBox = styled(Box)`
   display: flex;
-  width: 100%;
-  flex-direction: row;
   justify-content: space-between;
-  background: #fff;
-  padding: ${styles.paddings.medium}; // Using styles
-  border-radius: ${styles.radius.medium}; // Using styles
-  box-shadow: ${styles.shadows.primary}; // Using styles
-  font-size: 14px;
-  font-weight: 600;
+  background: #f9f9f9; /* Light gray background for details */
+  padding: 8px; /* Consistent padding */
+  border-radius: ${styles.radius.small};
+  box-shadow: ${styles.shadows.light}; /* Light shadow for detail boxes */
+  font-size: 14px; /* Consistent font size */
+  font-weight: 500; /* Slightly lighter font weight */
 `;
 
 const DynamicButton = styled.button`
   color: #fff;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
-  display: flex;
-  gap: 10px;
+  font-size: 14px; /* Slightly larger font size */
+  gap: 8px; /* Consistent gap */
   border-radius: 5px;
   outline: none;
   border: none;
-  padding: 10px 20px;
-  transition: background-color 0.5s ease-in-out;
+  padding: 10px 15px; /* Slightly adjusted padding */
+  transition: background-color 0.3s ease-in-out;
   background: ${(props) => props.bgc};
 
   &:hover {
@@ -95,93 +83,64 @@ const DynamicButton = styled.button`
 const ProductCard = ({ imageUrl, title, description, price }) => {
   const router = useRouter();
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+  const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
 
   // context
   const { userId, isLoggedIn } = useUserContext();
 
-  // styles
-
-  // functions
-
-  const handleClick = () => {
-    router.push(`/online/product-details`);
-  };
-
   const handleAddToCartClick = () => {
     if (isLoggedIn) {
-      () => enqueueSnackbar("already logged in!");
+      enqueueSnackbar("Item added to cart!", { variant: "success" });
     } else {
-      () => enqueueSnackbar("please login to continue!");
+      enqueueSnackbar("Please log in to continue!", { variant: "warning" });
     }
   };
 
   return (
     <CardWrapper>
-        <Link href="/online/product-details">
-      <Box
-        display="flex"
-        justifyContent="center"
-        width={!isLargerThan576 && "100%"}
-        // onClick={handleClick}
-      >
-        <StyledImage src='https://skymat.cloud/FactsERP_ProductImages/TRITOSIL_GP.png' alt={title} />
-      </Box>
-      <DescriptionContainer>
-        <Text fontSize={isLargerThan576 ? "lg" : "md"} fontWeight="bold" mt={5}>
-          {title}
-        </Text>
-        <Text
-          fontSize="sm"
-          color="gray.600"
-          style={{
-            maxHeight: "6em",
-            textOverflow: "ellipsis",
-            overflow: "hidden",
-            // whiteSpace: "nowrap",
-        
-            // textAlign:"justify"
-          }}
-        >{description}</Text>
-        <Box
-          display="flex"
-          flexDirection="column"
-          gap="10px"
-          width={!isLargerThan576 && "100%"}
-        >
+      <Link href="/online/product-details">
+        <StyledImage src={imageUrl} alt={title} />
+
+        <DescriptionContainer>
+          <Text fontSize={isLargerThan576 ? "lg" : "md"} fontWeight="bold">
+            {title}
+          </Text>
+          <Text fontSize="sm" color="gray.600" noOfLines={3}>
+            {description}
+          </Text>
           <DetailBox>
-            <Text style={{ display: "flex", gap: "5px", alignItems: "center" }}>
+            <Text display="flex" alignItems="center" gap="4px">
               <FaRegMoneyBillAlt /> Price:
             </Text>
             <Text>${price}</Text>
           </DetailBox>
           <DetailBox>
-            <Text style={{ display: "flex", gap: "5px", alignItems: "center" }}>
+            <Text display="flex" alignItems="center" gap="4px">
               <BsInboxes /> Stock:
             </Text>
             <Text>899</Text>
           </DetailBox>
-        </Box>
-        <Box
-          display="flex"
-          flexDirection={isLargerThan576 ? "row" : "column"}
-          gap="10px"
-          mt="10px"
-        >
-          <DynamicButton
-            bgc="#38a1db"
-            hvc="#218bc5"
-            onClick={handleAddToCartClick}
-          >
-            Add to cart
-            <MdAddShoppingCart size="18px" />
-          </DynamicButton>
-          <DynamicButton bgc="#5b4595" hvc="#5538a1">
-            Specifications
-            <IoDocumentTextOutline size="18px" />
-          </DynamicButton>
-        </Box>
-      </DescriptionContainer>
+        </DescriptionContainer>
       </Link>
+      <Box
+        display="flex"
+        flexDirection={"column"}
+        gap="10px"
+        mt="10px"
+      >
+        <DynamicButton
+          bgc="#38a1db"
+          hvc="#218bc5"
+          onClick={handleAddToCartClick}
+        >
+          Add to cart
+          <MdAddShoppingCart size="18px" />
+        </DynamicButton>
+        <DynamicButton bgc="#5b4595" hvc="#5538a1">
+          Specifications
+          <IoDocumentTextOutline size="18px" />
+        </DynamicButton>
+      </Box>
     </CardWrapper>
   );
 };

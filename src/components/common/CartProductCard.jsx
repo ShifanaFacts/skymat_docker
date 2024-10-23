@@ -1,8 +1,6 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Flex, Image, Text, Button, Input, Box } from "@chakra-ui/react";
-import styled from "styled-components";
-import styles from "@/styles/styles";
 import { MdDelete } from "react-icons/md";
 import { useMediaQuery } from "@chakra-ui/react";
 import axios from "axios";
@@ -12,9 +10,7 @@ import { useUserContext } from "@/contexts/UserContext";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import ConfirmDialogue from "@/components/common/ConfirmDialogue";
-//
 
-// constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
@@ -33,17 +29,15 @@ const CartProductCard = ({
   const [quantity, setQuantity] = useState(orderQty);
   const [productCancelOpen, setProductCancelOpen] = useState(false);
   const [theItemCanceled, setTheItemsCanceled] = useState(false);
-  const [productReturned, setProductRetruned] = useState(false);
+  const [productReturned, setProductReturned] = useState(false);
   const [thePopUpText, setThePopUpText] = useState("");
 
   const pathname = usePathname();
   const splitTheUrl = pathname?.split("/")[2];
-  // context
   const { enqueueSnackbar } = useSnackbar();
   const { updateCartCount } = useCartContext();
   const { userId } = useUserContext();
 
-  // functions
   const handleQuantityChange = (e) => {
     setQuantity(Number(e.target.value));
   };
@@ -93,113 +87,89 @@ const CartProductCard = ({
       });
     }
   };
+
   return (
-    <div className="flex flex-col sm:flex-row  w-full sm:gap-4 bg-white rounded-md">
-      {!isLargerThan480 && (
-        <div className="flex justify-end">
-          {splitTheUrl === "order-details" && orderStatus < 2 && (
-            <Box display="flex" justifyContent="flex-end">
-              <Button
-                onClick={() => {
-                  setProductCancelOpen(true);
-                  setThePopUpText("productToBeCancel");
-                }}
-                isDisabled={theItemCanceled}
-              >
-                {!theItemCanceled ? "Cancel Item" : "Canceled"}
-              </Button>
-            </Box>
-          )}
-          {splitTheUrl === "order-details" && orderStatus === 5 && (
-            <Box display="flex" justifyContent="flex-end">
-              <Button
-                onClick={() => {
-                  setProductCancelOpen(true);
-                  setThePopUpText("productReturn");
-                }}
-              >
-                {productReturned ? "Return Requested" : "Return"}
-              </Button>
-            </Box>
-          )}
-        </div>
-      )}
-      <div
-        className=" flex justify-center sm:w-fit w-[100%] p-5 sm:p-1 "
-        jc={!isLargerThan480 && "center"}
-        width={isLargerThan480 ? "fit-content" : "100%"}
+    <Flex
+      direction={isLargerThan480 ? "row" : "column"}
+      w="full"
+      gap={2}
+      bg="white"
+      rounded="md"
+      p={3}
+      boxShadow="sm"
+      align="center" // Align center to ensure vertical alignment
+    >
+      {/* Conditional Buttons */}
+      <Box display="flex" justifyContent="flex-end" width="full" mb={2}>
+        {splitTheUrl === "order-details" && orderStatus < 2 && (
+          <Button
+            onClick={() => {
+              setProductCancelOpen(true);
+              setThePopUpText("productToBeCancel");
+            }}
+            isDisabled={theItemCanceled}
+            size="sm"
+            variant="outline"
+            mr={2} // Margin for spacing
+          >
+            {!theItemCanceled ? "Cancel Item" : "Canceled"}
+          </Button>
+        )}
+        {splitTheUrl === "order-details" && orderStatus === 5 && (
+          <Button
+            onClick={() => {
+              setProductCancelOpen(true);
+              setThePopUpText("productReturn");
+            }}
+            size="sm"
+            variant="outline"
+          >
+            {productReturned ? "Return Requested" : "Return"}
+          </Button>
+        )}
+      </Box>
+
+      <Flex
+        justifyContent="center"
+        w={isLargerThan480 ? "auto" : "100%"}
+        mb={2}
       >
         <Link href={`/online/product-details/${productId}/${description}`}>
           <Image
             src={imageUrl}
             alt={title}
-            // boxSize={{ base: "100%", md: "150px" }}
-            boxSize={isLargerThan480 ? "100px" : "200px"}
+            boxSize={isLargerThan480 ? "100px" : "150px"}
             objectFit="cover"
             borderRadius="md"
-            mr={{ base: 0, md: 4 }}
-            mb={{ base: 4, md: 0 }}
             cursor="pointer"
-            className="sm:box-size-10px"
           />
         </Link>
-      </div>
-      <div className="w-full ">
-        {isLargerThan480 && (
-          <>
-            {splitTheUrl === "order-details" && orderStatus < 2 && (
-              <Box display="flex" justifyContent="flex-end">
-                <Button
-                  onClick={() => {
-                    setProductCancelOpen(true);
-                    setThePopUpText("productToBeCancel");
-                  }}
-                  isDisabled={theItemCanceled}
-                >
-                  {!theItemCanceled ? "Cancel Item" : "Canceled"}
-                </Button>
-              </Box>
-            )}
-            {splitTheUrl === "order-details" && orderStatus === 5 && (
-              <Box display="flex" justifyContent="flex-end">
-                <Button
-                  onClick={() => {
-                    setProductCancelOpen(true);
-                    setThePopUpText("productReturn");
-                  }}
-                >
-                  {productReturned ? "Return Requested" : "Return"}
-                </Button>
-              </Box>
-            )}
-          </>
-        )}
+      </Flex>
 
-        <Text
-          fontWeight="bold"
-          fontSize={isLargerThan480 ? "18px" : "16px"}
-          mb="2"
-        >
+      <Flex direction="column" w="full">
+        <Text fontWeight="bold" fontSize={{ base: "14px", md: "16px" }} mb={1}>
           {title}
         </Text>
-        <Text fontSize="sm" color="gray.600">
+        <Text fontSize="xs" color="gray.600" mb={1}> {/* Margin for spacing */}
           {description}
         </Text>
-        <div className="PriceSection flex flex-row w-full px-5 ">
-          <Input
+        <Flex direction={isLargerThan480 ? "row" : "column"} alignItems="center" justifyContent="space-between" mt={2}>
+          {/* <Input
             type="number"
             min="1"
             disabled
             value={quantity}
             onChange={handleQuantityChange}
             size="sm"
-            width="60px"
+            width={isLargerThan480 ? "50px" : "100%"}
             textAlign="center"
             borderRadius="md"
             borderColor="gray.300"
-            mr="4"
-          />
-          <div className="flex flex-row justify-between  w-full items-center">
+            mr={2}
+          /> */}
+          <Text fontWeight="bold" fontSize="sm">
+            Quantity:  {quantity}
+          </Text>
           <Text fontWeight="bold" fontSize="sm">
             Subtotal: AED {rate * quantity}
           </Text>
@@ -207,34 +177,33 @@ const CartProductCard = ({
             <Button
               colorScheme="red"
               size="sm"
+              width={isLargerThan480 && '100%'}
               leftIcon={<MdDelete />}
-              mt={{ base: "2", md: "0" }}
-              onClick={(e) => {
-                handleRemoveItem(productId);
-              }}
+              onClick={() => handleRemoveItem(productId)}
+              ml={isLargerThan480 && 2} // Margin for spacing
             >
               Remove Item
             </Button>
           )}
-          </div>
-        </div>
-      </div>
-      {/* confirm dialogue */}
+        </Flex>
+      </Flex>
+
+      {/* Confirm Dialogue */}
       <ConfirmDialogue
         cardItem={thePopUpText}
         extraText="This cannot be undone"
         isOpen={productCancelOpen}
         onClose={() => setProductCancelOpen(false)}
-        onConfirm={() => setProductCancelOpen()}
+        onConfirm={() => setProductCancelOpen(false)}
         title="Cancel Item"
         body="Are you sure you want to cancel these Items?"
         confirmText="Cancel Items"
         cancelText="No"
         setTheItemsCanceled={setTheItemsCanceled}
         theItemCanceled={theItemCanceled}
-        setProductRetruned={setProductRetruned}
+        setProductRetruned={setProductReturned}
       />
-    </div>
+    </Flex>
   );
 };
 

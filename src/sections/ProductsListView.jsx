@@ -6,7 +6,7 @@ import ProductCard from "@/components/common/CardNew";
 import { useRouter } from "next/navigation";
 import { useMediaQuery, Box, Grid } from "@chakra-ui/react";
 
-const ProductsListView = ({ productsList, loading }) => {
+const ProductsListView = ({ productsList, loading, appliedFilter }) => {
   const [isLargerThan1024] = useMediaQuery("(min-width: 1024px)");
   const [isLargerThan768] = useMediaQuery("(min-width: 768px)");
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
@@ -16,30 +16,30 @@ const ProductsListView = ({ productsList, loading }) => {
   const noDataContent = () => {
     if (!loading && productsList?.length === 0) {
       return (
-        <div
-          style={{
-            display: "flex",
-            gap: "10px",
-            justifyContent: "center",
-            alignItems: "center",
-            padding: "20px",
-            flexDirection: "column",
-          }}
-        >
-          <img
-            src="/assets/icons/empty.svg"
-            style={{ width: "300px" }}
-            alt="No products found"
-          />
-          <p style={styles.textStyles.paragraphStyles}>
-            Nothing found!{" "}
-            <span
-              style={{ cursor: "pointer", color: "blue" }}
-              onClick={() => router.back()}
-            >
-              GO BACK
-            </span>
-          </p>
+        <div style={{
+          width: '100%',
+          display: "flex",
+          justifyContent: "center",
+        }}>
+          <div
+            style={{
+              display: "flex",
+              gap: "10px",
+              justifyContent: "center",
+              alignItems: "center",
+              padding: "20px",
+              flexDirection: "column",
+            }}
+          >
+            <img
+              src="/assets/icons/empty.svg"
+              style={{ width: "300px" }}
+              alt="No products found"
+            />
+            <p style={styles.textStyles.paragraphStyles}>
+              Nothing found!{" "}
+            </p>
+          </div>
         </div>
       );
     }
@@ -50,21 +50,21 @@ const ProductsListView = ({ productsList, loading }) => {
   return (
     <div>
       {/* No data state */}
-      {noDataContent()}
+
 
       {/* Product cards and filter */}
       <div className="flex 2xl:p-8 gap-4 p-2">
+
         {isLargerThan768 && (
           <Box>
-            <Filter priceDetails={{ min: 12, max: 22 }} />
+            <Filter priceDetails={{ min: 12, max: 22 }} appliedFilter={appliedFilter} />
           </Box>
         )}
+        {noDataContent()}
         <Grid
           templateColumns={
             isLargerThan1024
               ? "repeat(auto-fill, minmax(280px, 1fr))"
-              : isLargerThan768
-                ? "repeat(4, 1fr)"
                 : isLargerThan576
                   ? "repeat(3, 1fr)"
                   : "repeat(2, 1fr)"
