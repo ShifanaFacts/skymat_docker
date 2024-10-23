@@ -4,8 +4,7 @@ import styles from "@/styles/styles";
 import Filter from "@/components/common/Filter";
 import ProductCard from "@/components/common/CardNew";
 import { useRouter } from "next/navigation";
-import { useMediaQuery, Image, Box, Input } from "@chakra-ui/react";
-//
+import { useMediaQuery } from "@chakra-ui/react";
 
 const ProductsListView = ({ productsList, loading }) => {
   const [isLargerThan768] = useMediaQuery("(min-width: 768px)");
@@ -17,7 +16,6 @@ const ProductsListView = ({ productsList, loading }) => {
       <ProductCard key={index} product={product} />
     ));
   }, [productsList]);
-
 
   // Memoize the no data state JSX
   const noDataContent = useMemo(() => {
@@ -59,13 +57,12 @@ const ProductsListView = ({ productsList, loading }) => {
       {isLargerThan768 ? (
         <div className="flex 2xl:p-8 gap-4 p-2">
           <div>
-            <Filter priceDetails={{min:12,max:22}} />
+            <Filter priceDetails={{ min: 12, max: 22 }} />
           </div>
           <div className="flex flex-wrap gap-3 px-2">
             {renderedProductCards}
           </div>
-          </div>
-        </div>
+        </div> // Fixed closing div here
       ) : (
         <div className="flex flex-wrap p-4 gap-7 justify-center">
           {renderedProductCards}
