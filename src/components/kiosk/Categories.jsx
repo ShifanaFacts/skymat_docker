@@ -65,23 +65,23 @@ const Categories = () => {
 
   if (loading) return <LoadingProduct />;
   if (error) return <p>{error}</p>;
-
-  console.log(productFilter, "productFilter");
+ 
 
   return (
    <>
       {productFilter &&  productFilter?.length>0 ? (
         <ProductsSection productsList={productFilter} />
       ) : (
-        <div className="flex items-center justify-center flex-wrap gap-7 w-[85%] m-auto ">
+        <div className="flex flex-wrap justify-center items-center gap-4 xl:gap-10 w-[100%] "  >
+
           {productCategories?.map((item, index) => (
             <Link href={`/kiosk/categories/${item?.STK_GRP1_DOCNO}`}>
               <div
-                className=" kiosk-category-gradient sm:w-[500px] md:w-[600px] md:h-[180px] w-80 h-40
-         cursor-pointer rounded-2xl  flex flex-row justify-center items-center px-[30px] shadow-lg transition-transform duration-300 ease-in-out"
+                className=" kiosk-category-gradient sm:w-[500px] xl:w-[600px]  md:h-[180px]  h-40
+                cursor-pointer rounded-2xl  flex flex-row justify-center items-center px-[30px] shadow-lg transition-transform duration-300 ease-in-out"
                 key={index}
               >
-                <div className="text-[30px] text-white flex-grow text-center">
+                <div className="text-[30px] text-white flex-grow text-center text-nowrap">
                   {item?.STK_GRP1_DESC}
                 </div>
                 <IoIosArrowForward
@@ -90,19 +90,11 @@ const Categories = () => {
               </div>
             </Link>
           ))}
-          {[...Array(2)].map((_, i) => (
-            <div
-              className="kiosk-category-gradient w-[600px] h-[180px]
-         cursor-pointer rounded-lg flex justify-center items-center px-[30px] shadow-lg transition-transform duration-300 ease-in-out"
-              key={`hidden-${i}`}
-              style={{ visibility: "hidden" }}
-            >
-              <div className="text-[30px] text-white flex-grow text-center" />
-              <IoIosArrowForward style={{ color: "#fff", fontSize: "42px" }} />
-            </div>
-          ))}
+            <div className=" sm:w-[500px] xl:w-[600px]    h-2 flex flex-row " > </div>
           </div>
+          
       )}
+    
     </>
   );
 };

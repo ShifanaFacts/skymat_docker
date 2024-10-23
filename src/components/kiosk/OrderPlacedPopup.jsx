@@ -68,30 +68,12 @@ function OrderPlacedPopup({
                   <p
                     className={`mb-4 text-2xl md:text-3xl tracking-wide text-emerald-500 ${header}`}
                   >
-                   #{orderNumber}
+                 <span className="text-[0.9em] font-medium">Order Number:</span>  #{orderNumber}
                   </p>
                 </div>
-                {/* <div
-                  className={`rounded-md px-4 w-full
-                   py-5 flex flex-col gap-2 shadow-md 
-                    cursor-pointer hover:scale-[1.02]
-                     transition-transform duration-200 ease-in-out }`}
-                >
-                  <p>Pickup Point </p>
-                  <div className="flex flex-col w-full">
-                 
-                    <p>
-                      {[
-                        selectedAddress?.PPM_ADDRESS,
-                        selectedAddress?.PPM_STREET,
-                      ]
-                        .filter(Boolean)
-                        .join(",")}
-                    </p>
-                  </div>
-                </div> */}
+          
                 <div
-                  className={` kiosk-continue-gradient w-3/12 mt-4 flex justify-center items-center rounded-md`}
+                  className={` kiosk-continue-gradient w-8/12 mt-4 flex justify-center items-center rounded-md`}
                 >
                   <Link href="/kiosk/categories">Continue Shopping</Link>
                   <VscDebugContinueSmall style={{ fontSize: "20px" }} />

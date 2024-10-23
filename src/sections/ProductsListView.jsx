@@ -4,7 +4,8 @@ import styles from "@/styles/styles";
 import Filter from "@/components/common/Filter";
 import ProductCard from "@/components/common/CardNew";
 import { useRouter } from "next/navigation";
-import { useMediaQuery } from "@chakra-ui/react";
+import { useMediaQuery, Image, Box, Input } from "@chakra-ui/react";
+//
 
 const ProductsListView = ({ productsList, loading }) => {
   const [isLargerThan768] = useMediaQuery("(min-width: 768px)");
@@ -62,6 +63,7 @@ const ProductsListView = ({ productsList, loading }) => {
           </div>
           <div className="flex flex-wrap gap-3 px-2">
             {renderedProductCards}
+          </div>
           </div>
         </div>
       ) : (

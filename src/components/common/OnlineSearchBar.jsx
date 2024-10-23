@@ -147,40 +147,36 @@ const OnlineSearchBar = ({ setSearchText, enterClicked, searchText }) => {
                   key={index}
                   p={1}
                   borderBottom="1px"
-                  borderColor="gray.100"
+                  gap="2px"
+                  borderColor="gray.100" 
+                 
                 >
                   <Link
                     href={`/online/product-details/${product.STKMST_DOCNO}/${product.STKMST_DESC}`}
                     onClick={() => setSearchText("")}
                   >
-                    <Grid
-                      templateColumns="repeat(12, 1fr)"
-                      gap={2}
-                     
+                    <div 
+                     className="flex flex-row"
                     >
-                      <Box gridColumn="span 3">
+                      <div className="w-2/12">
                         <Image
                           src={`https://skymat.cloudtb.online/FactsERP_Thumbnail/tritorod.png`}
                           alt={product?.STKMST_DESC}
                           objectFit="fill"
-                          w="100%"
-                          h="300px"
                           filter="brightness(0.7) contrast(1.2)"
                           fontSize="6px"
                         />
-                      </Box>
-                      <Box gridColumn="span 8" fontSize="0.8em" textAlign="left">
+                      </div>
+                      <div className="w-8/12 text-[0.8em] items-left text-left" >
                         {product?.STKMST_DESC}
-                      </Box>
-                      <Box
-                        gridColumn="span 1"
-                        cursor="pointer"
-                        fontSize="1.5em"
-                        color="gray.400"
+                      </div>
+                      <div
+                       className="w-2/12 cursor-pointer text-[1.5em] text-gray-400  "
+                       
                       >
                         <IoIosArrowDropright />
-                      </Box>
-                    </Grid>
+                      </div>
+                    </div>
                   </Link>
                 </ListItem>
               ))}

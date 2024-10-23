@@ -38,7 +38,6 @@ const CartProductCard = ({
 
   const pathname = usePathname();
   const splitTheUrl = pathname?.split("/")[2];
-  console.log(orderStatus, "orderStatus");
   // context
   const { enqueueSnackbar } = useSnackbar();
   const { updateCartCount } = useCartContext();
@@ -95,7 +94,7 @@ const CartProductCard = ({
     }
   };
   return (
-    <div className="flex flex-col sm:flex-row  w-full sm:gap-4">
+    <div className="flex flex-col sm:flex-row  w-full sm:gap-4 bg-white rounded-md">
       {!isLargerThan480 && (
         <div className="flex justify-end">
           {splitTheUrl === "order-details" && orderStatus < 2 && (
@@ -126,7 +125,7 @@ const CartProductCard = ({
         </div>
       )}
       <div
-        className=" flex justify-center sm:w-fit w-[100%] p-5 sm:p-1"
+        className=" flex justify-center sm:w-fit w-[100%] p-5 sm:p-1 "
         jc={!isLargerThan480 && "center"}
         width={isLargerThan480 ? "fit-content" : "100%"}
       >
@@ -186,7 +185,7 @@ const CartProductCard = ({
         <Text fontSize="sm" color="gray.600">
           {description}
         </Text>
-        <div className="PriceSection">
+        <div className="PriceSection flex flex-row w-full px-5 ">
           <Input
             type="number"
             min="1"
@@ -200,6 +199,7 @@ const CartProductCard = ({
             borderColor="gray.300"
             mr="4"
           />
+          <div className="flex flex-row justify-between  w-full items-center">
           <Text fontWeight="bold" fontSize="sm">
             Subtotal: AED {rate * quantity}
           </Text>
@@ -216,6 +216,7 @@ const CartProductCard = ({
               Remove Item
             </Button>
           )}
+          </div>
         </div>
       </div>
       {/* confirm dialogue */}

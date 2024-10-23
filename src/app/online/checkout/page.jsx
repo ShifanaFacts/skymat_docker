@@ -88,7 +88,7 @@ const Checkout = () => {
           <div className={`${isLargerThan576 && "px-14" }`}>
 
           <div className={`flex ${isLargerThan576 ? "flex-row" : "flex-col"} gap-4`}>
-            <div className={`flex flex-col gap-4 w-full ${isLargerThan576 ? "w-9/12" : "w-full"}`}>
+            <div className={`flex flex-col gap-4 ${isLargerThan576 ? "w-8/12" : "w-full"}`}>
               <CheckoutAddress refreshPage={refreshPage} />
               <CartItemsCheckout
                 refreshPage={refreshPage}
@@ -96,7 +96,7 @@ const Checkout = () => {
               />
            
             </div>
-            <div className={`flex flex-col w-full ${isLargerThan576 ? "w-3/12" : "w-full"}`}>
+            <div className={`flex flex-col  ${isLargerThan576 ? "w-4/12" : "w-full"}`}>
             <CheckoutPaymentTypes
                 refreshPage={refreshPage}
                 setPaymentMethod={setPaymentMethod}

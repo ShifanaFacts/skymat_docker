@@ -30,7 +30,7 @@ const DeliveryLocationPopup = ({ isOpen, onClose }) => {
     return (
         showPopup && (
             <Shimmer>
-                <AddressCart showPickPoint={isOpen} getCloseClick={getCloseClick}/>
+                <AddressCart showPickPoint={isOpen} getCloseClick={getCloseClick} showPopup={showPopup}/>
             </Shimmer>
         )
     );
