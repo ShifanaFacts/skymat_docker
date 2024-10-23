@@ -30,8 +30,6 @@ export async function POST(request) {
             );
         }
 
-        console.log("Payment Callback Data:", data);
-
         const { OrderID, PaymentID, Status, InvoiceID, TransID } = data;
         if (!OrderID || !PaymentID || !Status || !InvoiceID || !TransID) {
             return new Response(

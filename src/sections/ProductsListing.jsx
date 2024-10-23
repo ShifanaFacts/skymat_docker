@@ -6,8 +6,6 @@ import styled from "styled-components";
 import { useMediaQuery } from "@chakra-ui/react";
 
 
-
-
 const CardsContainer = styled.div`
   display: flex;
   gap: 20px;

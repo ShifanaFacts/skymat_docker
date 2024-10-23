@@ -179,9 +179,7 @@ const CardOverViewCheckout = ({
               }
             );
             
-            // Log the update response for debugging purposes
-            console.log(saveTransactionIdResponse, "Update Shopping Cart Response");
-  
+            // Log the update response for debugging purposes  
             if (SMSLink) {
               // Redirect to payment link if available
               router.replace(SMSLink);

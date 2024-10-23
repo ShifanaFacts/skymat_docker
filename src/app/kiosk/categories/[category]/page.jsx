@@ -60,7 +60,6 @@ const CategoryDetails = () => {
               ...prevProducts,
               ...productsData,
             ]);
-            console.log(productsData, "productsData");
           } else {
             setProductsList(productsData);
           }

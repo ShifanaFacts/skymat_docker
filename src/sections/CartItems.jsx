@@ -9,7 +9,6 @@ const CartItems = ({ productsList, refreshPage, title = "Cart Items", w = "80%",
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   // context 
   const { cartCount, updateCartCount } = useCartContext();
-  console.log("productsList",productsList)
   return (
     <styles.styledElements.FlexContainer
       shadow={styles.shadows.primary}
