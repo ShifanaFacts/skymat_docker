@@ -11,22 +11,23 @@ const BannerContainer = styled.div`
   overflow: hidden;
   display: flex;
   justify-content: center;
-  object-fit: center;
   align-items: center;
 
   @media (max-width: 576px) {
     background: none;
-     height: 330px;
+    height: 330px;
   }
 `;
-const Video = styled.video`
+
+const Iframe = styled.iframe`
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  border: none; /* Remove the default iframe border */
 `;
+
 const BannerOverlay = styled.div`
   position: absolute;
   top: 0;
@@ -41,21 +42,21 @@ const BannerOverlay = styled.div`
   text-align: center;
   z-index: 1;
 `;
+
 const Title = styled.h1`
   font-size: 3rem;
   margin: 0;
 `;
 
-const VideoBanner = ({videoSource="/assets/videos/video.mp4"}) => {
+const VideoBanner = ({ videoId = "A7iQUlAOEXU"}) => {
+  const videoSource = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}`;
 
   return (
     <BannerContainer>
-      <Video 
+      <Iframe 
         src={videoSource}
-        autoPlay 
-        loop 
-        muted 
-        playsInline 
+        allow="autoplay; encrypted-media" 
+        allowFullScreen 
         title="skymat"
       />
       {/* <BannerOverlay>
