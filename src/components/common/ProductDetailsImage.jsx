@@ -66,6 +66,12 @@ const ProductDetailsImage = ({ productVarientImage }) => {
             width={500}
             height={500}
           />
+          // <img
+          //   src={productVarientImage}
+          //   alt="Product Details"
+          //   width="100%"
+          //   height="200px"
+          // />
         )}
 
       

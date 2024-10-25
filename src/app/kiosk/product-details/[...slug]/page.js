@@ -137,10 +137,12 @@ const page = () => {
       });
 
       if (response) {
+
+        console.log(response,'response')
         const theData = response?.data?.[0]?.data?.productdetails;
         setProductDetails(theData?.Table);
         setRelatedProducts(theData?.Table1);
-        // setProductVarientImage(theData?.Table?.[0]?.DED_FILE_NAME);
+        setProductVarientImage(theData?.Table?.[0]?.DED_FILE_NAME);
       }
     } catch (err) {
       console.log(err);

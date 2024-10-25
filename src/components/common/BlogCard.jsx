@@ -7,7 +7,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useMediaQuery } from "@chakra-ui/react";
 
-const BlogCard = ({ page = "home" }) => {
+const BlogCard = ({ page = "home",blog }) => {
     const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
     const router = useRouter();
@@ -29,10 +29,10 @@ const BlogCard = ({ page = "home" }) => {
             br={styles.radius.medium}
             ai="center"
             style={{ cursor: "pointer" }}
-            onClick={() => router.push("/online/blogs/01")}
+            onClick={() => router.push(`/online/blogs/${blog?.BlogID}`)}
         >
             <StyledBlogTileImage
-                src="/assets/images/blogs/image1.webp"
+                src={blog?.ImageURL}
                 alt="Blog image"
                 width={220}
                 height={220}
@@ -45,11 +45,11 @@ const BlogCard = ({ page = "home" }) => {
                 gap={isLargerThan576 ? "0" : "10px"}
             >
                 <p style={{ ...styles.textStyles.paragraphStyles }}>
-                    Date : 08 November, 2022
+                    Date : {blog?.BlogDate}
                 </p>
                 {!isLargerThan576 && (
                     <p style={{ ...styles.textStyles.paragraphStyles }}>
-                        Author : Abhijith K Rajendran
+                        Author : {blog?.Author}
                     </p>
                 )}
                 <h2
@@ -59,11 +59,11 @@ const BlogCard = ({ page = "home" }) => {
                         color: "#000",
                     }}
                 >
-                    Polyurethane is considered one of the best waterproofing materials.
+                    {blog?.BlogTitle}
                 </h2>
                 {isLargerThan576 && (
                     <p style={{ ...styles.textStyles.paragraphStyles }}>
-                        Author : Abhijith K Rajendran
+                        Author : {blog?.Author}
                     </p>
                 )}
             </styles.styledElements.FlexContainer>

@@ -60,6 +60,7 @@ const Filter = ({ priceDetails, appliedFilter, fromHeader = false }) => {
 
   const [filterText, setFilterText] = useState("");
   const [filterColors, setFilterColors] = useState([]);
+  const [triggerRefresh, setTriggerRefresh] = useState(0);
   const [price, setPrice] = useState({
     min: 12,
     max: 14,
@@ -86,8 +87,8 @@ const Filter = ({ priceDetails, appliedFilter, fromHeader = false }) => {
       });
     }
 
-    getFilterColors()
-  }, [priceDetails]);
+    getFilterColors();
+  }, [priceDetails, triggerRefresh]);
 
   // function
   const handleCheckboxChange = (e) => {
@@ -158,6 +159,7 @@ const Filter = ({ priceDetails, appliedFilter, fromHeader = false }) => {
       max: priceDetails?.max,
     });
     appliedFilter();
+    setTriggerRefresh((prev) => prev + 1);
   };
   const clickEnterButton = (e) => {
     if (e?.code === "Enter") {
@@ -172,9 +174,9 @@ const Filter = ({ priceDetails, appliedFilter, fromHeader = false }) => {
         containerId: ["GetFilterColors"],
       });
 
-      if(colors){
+      if (colors) {
         const productColors = colors?.data?.[0]?.data?.colors;
-        setFilterColors(productColors)
+        setFilterColors(productColors);
       }
     } catch (err) {
       console.error("Error fetching filter colors", err);
@@ -260,7 +262,7 @@ const Filter = ({ priceDetails, appliedFilter, fromHeader = false }) => {
           }}
         >
           {filterColors?.map((item, index) => {
-            if(item?.STK_GRP8_UD_LABEL1){
+            if (item?.STK_GRP8_UD_LABEL1) {
               return (
                 <styles.styledElements.FlexContainer ai="center" key={index}>
                   <div

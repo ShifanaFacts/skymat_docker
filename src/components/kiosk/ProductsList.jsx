@@ -57,6 +57,7 @@ const ProductsSection = ({
               price={item?.STKPRICE_PRICE}
               productCode={item?.STKMST_DOCNO}
               productRate={item?.STKPRICE_PRICE}
+              product={item}
             />
           ))}
         </div>

@@ -7,6 +7,8 @@ import SectionHeadings from '@/components/common/SectionHeadings';
 
 
 const BlogsPage = () => {
+
+    
     return (
         <>
             <SectionHeadings title="BLOGS" showBBs={false} showBT={false} jc="center" />

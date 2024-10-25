@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useState,forwardRef  } from "react";
+import React, { useState, forwardRef,useEffect } from "react";
 import { useRouter } from "next/navigation";
 import styled from "styled-components";
-import { Box, Text, useMediaQuery, Skeleton } from "@chakra-ui/react";
+import { Box, Text, useMediaQuery, Skeleton, Select,IconButton,Input } from "@chakra-ui/react";
 import { MdAddShoppingCart } from "react-icons/md";
 import { IoDocumentTextOutline } from "react-icons/io5";
 import { FaRegMoneyBillAlt } from "react-icons/fa";
+import { AiOutlineMinusCircle, AiOutlinePlusCircle } from "react-icons/ai"; // Import minus and plus icons
 import { BsInboxes } from "react-icons/bs";
 import styles from "@/styles/styles";
 import { useUserContext } from "@/contexts/UserContext";
@@ -102,21 +103,31 @@ const ProductCard = forwardRef(({
   price,
   productCode,
   productRate,
+  product
 }, ref) => {
   const router = useRouter();
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   const [submitData, setSubmitData] = useState({
     productCode: productCode,
     orderQuantity: 1,
-    productRate: productRate,
     orderType: "PUT",
   });
+  const [itemPrice, setItemPrice] = useState("");
+  const [priceNqty, setPriceNqty] = useState([]);
+  const [quantity, setQuantity] = useState(1);
+
   // context
-  const { userId, isLoggedIn,setTriedLogin } = useUserContext();
+  const { userId, isLoggedIn, setTriedLogin } = useUserContext();
   const { cartCount, updateCartCount } = useCartContext();
 
   //
   const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const parsedPrice = JSON.parse(product?.prc);
+    setItemPrice(parsedPrice?.[0]?.STKPRICE_PRICE);
+    setPriceNqty(parsedPrice ?? []);
+  }, [product]);
 
   const handleImageLoad = () => {
     setIsLoading(false);
@@ -133,6 +144,15 @@ const ProductCard = forwardRef(({
     }
   };
 
+  const handleQuantityChange = (e) => {
+    const value = Number(e.target.value);
+    setQuantity(value > 0 ? value : 1);
+    setSubmitData((prev) => ({
+      ...prev,
+      orderQuantity: value,
+    }));
+  };
+
   const handleAddClick = async (e) => {
     const tokenPresent = localStorage?.getItem("token")
 
@@ -143,6 +163,7 @@ const ProductCard = forwardRef(({
           {
             containerId: ["handleOrders"],
             ...submitData,
+            productRate:Number(itemPrice),
             customerID: userId,
           },
           {
@@ -153,7 +174,7 @@ const ProductCard = forwardRef(({
         );
         if (response?.data?.[0]?.data?.orders) {
           const theData = response?.data?.[0]?.data?.orders;
-          updateCartCount(theData?.length );
+          updateCartCount(theData?.length);
           enqueueSnackbar("Item added to cart ", {
             autoHideDuration: 3000,
             variant: "success",
@@ -167,10 +188,30 @@ const ProductCard = forwardRef(({
       setTriedLogin(true);
     }
   };
+
+  
+  // Increment and Decrement Handlers
+  const handleIncrement = () => {
+    setQuantity((prev) => prev + 1);
+    setSubmitData((prev) => ({
+      ...prev,
+      orderQuantity: quantity + 1,
+    }));
+  };
+
+  const handleDecrement = () => {
+    if (quantity > 1) {
+      setQuantity((prev) => prev - 1);
+      setSubmitData((prev) => ({
+        ...prev,
+        orderQuantity: quantity - 1,
+      }));
+    }
+  };
   return (
     <CardWrapper ref={ref}>
       <DescriptionContainer>
-        <Link href="/kiosk/product-details">
+      
           <Box
             display="flex"
             justifyContent="center "
@@ -178,48 +219,48 @@ const ProductCard = forwardRef(({
             borderRadius="3px"
           >
             {isLoading && (
-                <Box
+              <Box
                 position="relative"
                 className="animate-pulse"
               >
-              <Skeleton height="250px" width="250px" border="1px solid">
-                <Box
-                  position="absolute"
-                  top="50%"
-                  left="50%"
-                  transform="translate(-50%, -50%)"
-                  color="gray.500"
-                  fontSize="lg"
-                >
-                  <p>Loading...</p>
-                </Box>
-              </Skeleton>
+                <Skeleton height="250px" width="250px" border="1px solid">
+                  <Box
+                    position="absolute"
+                    top="50%"
+                    left="50%"
+                    transform="translate(-50%, -50%)"
+                    color="gray.500"
+                    fontSize="lg"
+                  >
+                    <p>Loading...</p>
+                  </Box>
+                </Skeleton>
               </Box>
             )}
-            <Link  href={`/kiosk/product-details/${productCode}/${description}`}>
-            <StyledImage
-              src={imageUrl}
-              alt={title} 
-              style={{ display: isLoading ? "none" : "block" }}
-              onLoad={handleImageLoad}
-            />
+            <Link href={`/kiosk/product-details/${productCode}/${description}`}>
+              <StyledImage
+                src={imageUrl}
+                alt={title}
+                style={{ display: isLoading ? "none" : "block" }}
+                onLoad={handleImageLoad}
+              />
             </Link>
           </Box>
           <Box height="60px" overflow="visible" position="relative" display="flex" justifyContent="center" alignItems="center">
-          <Text
-             fontSize={isLargerThan576 ? "md" : "sm"}
-             fontWeight="bold"
-             color="#fff"
-             margin="20px 0px"
-             height="100%" 
-            display="flex" 
-            alignItems="center" 
-            justifyContent="center" 
-            whiteSpace="normal" 
-            lineHeight="1.2" 
-          >
-             {title}
-             </Text>
+            <Text
+              fontSize={isLargerThan576 ? "md" : "sm"}
+              fontWeight="bold"
+              color="#fff"
+              margin="20px 0px"
+              height="100%"
+              display="flex"
+              alignItems="center"
+              justifyContent="center"
+              whiteSpace="normal"
+              lineHeight="1.2"
+            >
+              {title}
+            </Text>
           </Box>
           <Box display="flex" flexDirection="column" gap="10px">
             <DetailBox>
@@ -228,18 +269,87 @@ const ProductCard = forwardRef(({
               >
                 <FaRegMoneyBillAlt /> Price:
               </Text>
-              <Text>AED {price}</Text>
+              <Text>AED {Number(itemPrice)?.toFixed(2)}</Text>
             </DetailBox>
-            <DetailBox>
-              <Text
+           
+            <DetailBox style={{padding:"0px"}}>
+              {/* <Text
                 style={{ display: "flex", gap: "5px", alignItems: "center" }}
               >
                 <BsInboxes /> Stock:
               </Text>
-              <Text>899</Text>
+              <Text>899</Text> */}
+              <Select
+                backgroundColor="#fff"
+                border="2px solid #F1F5F9"
+                borderRadius="lg"
+                textAlign="start"
+                fontWeight="500"
+                fontSize={["sm", "md"]}
+                color="gray.800"
+                variant="filled" //
+                _hover={{ backgroundColor: "#fff" }}
+                _focus={{ borderColor: "blue.500", boxShadow: "0 0 0 1px blue.500" }}
+                onChange={(e) => {
+                  const selectedQty = e.target.value;
+                  const filteredPrice = priceNqty?.find(
+                    (item) => item.STKPRICE_UNIT_DOCNO === selectedQty
+                  );
+                  if (filteredPrice) {
+                    setItemPrice(filteredPrice.STKPRICE_PRICE);
+                  }
+                }}
+              >
+                {priceNqty?.map((item, i) => {
+                  return (
+                    <option key={i} value={item.STKPRICE_UNIT_DOCNO}>
+                      {item.STKPRICE_UNIT_DOCNO}
+                    </option>
+                  );
+                })}
+              </Select>
+            </DetailBox>
+            <DetailBox style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:"10px",padding:"5px"}}>
+            <IconButton
+              icon={<AiOutlineMinusCircle />}
+              onClick={handleDecrement}
+              aria-label="Decrease quantity"
+              size="md"
+              variant="solid"
+              backgroundColor="gray.200"
+              color="gray.600"
+              borderRadius="md"
+              _hover={{ backgroundColor: "gray.300", color: "gray.700" }}
+              _active={{ backgroundColor: "gray.400", color: "gray.800" }}
+              boxShadow="sm"
+            />
+
+            <Input
+              type="number"
+              size="sm"
+              value={quantity}
+              textAlign="center"
+              onChange={handleQuantityChange}
+              width="100%"
+              min="1"
+              borderRadius="md"
+            />
+            <IconButton
+              icon={<AiOutlinePlusCircle />}
+              onClick={handleIncrement}
+              aria-label="Increase quantity"
+              size="md"
+              variant="solid"
+              backgroundColor="gray.200"
+              color="gray.600"
+              borderRadius="md"
+              _hover={{ backgroundColor: "gray.300", color: "gray.700" }}
+              _active={{ backgroundColor: "gray.400", color: "gray.800" }}
+              boxShadow="sm"
+            />
             </DetailBox>
           </Box>
-        </Link>
+        
         <Box display="flex" flexDirection={"column"} gap="10px" mt="5px">
           <DynamicButton bgc="#38a1db" hvc="#218bc5" onClick={handleAddClick}>
             Add to cart
@@ -254,5 +364,5 @@ const ProductCard = forwardRef(({
     </CardWrapper>
   );
 });
-ProductCard.displayName = 'ProductCard'; 
+ProductCard.displayName = 'ProductCard';
 export default ProductCard;

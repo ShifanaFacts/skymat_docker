@@ -1,9 +1,15 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import styles from "@/styles/styles";
 import styled from "styled-components";
-import Image from 'next/image';
+import Image from "next/image";
+import { useParams } from "next/navigation";
+import axios from "axios";
+
+// constants
+const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
+const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 const StyledBlogImage = styled(Image)`
   width: 100%;
@@ -34,7 +40,7 @@ const BlogMeta = styled.div`
 const BlogContent = styled.div`
   display: flex;
   flex-direction: column;
-  gap:20px;
+  gap: 20px;
 `;
 
 const BlogTags = styled.div`
@@ -44,24 +50,44 @@ const BlogTags = styled.div`
 `;
 
 const BlogDetailPage = () => {
+  const [blogdata, setBlog] = useState({});
+  const blogId = useParams()?.id;
+
+  useEffect(() => {
+    blogId && getBlog();
+  }, [blogId]);
+
+  const getBlog = async () => {
+    try {
+      const response = await axios.post(feAPI_opensection, {
+        containerId: ["GetBlogs"],
+        blogId: blogId,
+      });
+      if (response?.data?.[0]?.data?.blogs) {
+        const blog = response?.data?.[0]?.data?.blogs[0];
+        setBlog(blog);
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   return (
     <BlogDetailContainer>
       <StyledBlogImage
-        src="/assets/images/blogs/image1.webp"
+        src={blogdata?.ImageURL}
         alt="Blog image"
         width={900}
         height={400}
         loading="lazy"
       />
-      <BlogTitle>
-        Polyurethane is considered one of the best waterproofing materials.
-      </BlogTitle>
+      <BlogTitle>{blogdata?.BlogTitle} </BlogTitle>
       <BlogMeta>
-        <p>Date: 08 November, 2022</p>
-        <p>Author: Abhijith K Rajendran</p>
+        <p>Date: {blogdata?.BlogDate && new Date(blogdata?.BlogDate).toDateString()}</p>
+        <p>Author: {blogdata?.Author}</p>
       </BlogMeta>
       <BlogContent>
-        <p style={{ ...styles.textStyles.paragraphStyles, fontSize: "16px", textAlign: "justify" }}>
+        {/* <p style={{ ...styles.textStyles.paragraphStyles, fontSize: "16px", textAlign: "justify" }}>
           Polyurethane waterproofing is widely regarded as one of the most effective waterproofing solutions available in the construction industry. Its application creates a seamless and durable membrane that provides exceptional resistance to water ingress.
         </p>
         <p style={{ ...styles.textStyles.paragraphStyles, fontSize: "16px", textAlign: "justify" }}>
@@ -72,14 +98,18 @@ const BlogDetailPage = () => {
         </p>
         <p style={{ ...styles.textStyles.paragraphStyles, fontSize: "16px", textAlign: "justify" }}>
           The application process typically involves the use of specialized equipment to spray or apply the polyurethane in liquid form, which then cures to form a tough, rubber-like membrane. This membrane can be further reinforced with additional layers or coatings to enhance its durability and lifespan.
-        </p>
-        <p style={{ ...styles.textStyles.paragraphStyles, fontSize: "16px", textAlign: "justify" }}>
-          Overall, polyurethane waterproofing is a reliable and long-lasting solution that provides superior protection against water damage, helping to extend the life of structures and reduce maintenance costs over time.
+        </p> */}
+        <p
+          style={{
+            ...styles.textStyles.paragraphStyles,
+            fontSize: "16px",
+            textAlign: "justify",
+          }}
+        >
+          {blogdata?.Content}
         </p>
       </BlogContent>
-      <BlogTags>
-        Tags: #Waterproofing #Construction #Polyurethane
-      </BlogTags>
+      {/* <BlogTags>Tags: #Waterproofing #Construction #Polyurethane</BlogTags> */}
     </BlogDetailContainer>
   );
 };

@@ -3,8 +3,12 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'www.skymat.cloud',
-      }
+        hostname: 'skymat.cloud',
+      },
+      {
+        protocol: 'https',
+        hostname: 'img.freepik.com',
+      },
     ],
   },
 };

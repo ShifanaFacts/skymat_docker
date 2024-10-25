@@ -33,7 +33,6 @@ const ProductCard = ({ product }) => {
   const [submitData, setSubmitData] = useState({
     productCode: product?.STKMST_DOCNO,
     orderQuantity: 1,
-    productRate: product?.STKPRICE_PRICE,
     orderType: "PUT",
   });
   const [quantity, setQuantity] = useState(1);
@@ -65,6 +64,7 @@ const ProductCard = ({ product }) => {
           {
             containerId: ["handleOrders"],
             ...submitData,
+            productRate:Number(itemPrice),
             customerID: userId,
           },
           {

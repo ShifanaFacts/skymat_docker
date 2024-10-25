@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState,useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import { MdShoppingCartCheckout } from "react-icons/md";
 import { VscDebugContinueSmall } from "react-icons/vsc";
@@ -32,19 +32,19 @@ const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 const KioskCartOverView = ({ refreshPage }) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
-  
+
   const router = useRouter();
 
   // context
   const { cartCount, cartSubTotal, tax, grandTotal } = useCartContext();
-  const { isLoggedIn, userId ,hasToken} = useUserContext();
+  const { isLoggedIn, userId, hasToken } = useUserContext();
 
   const { enqueueSnackbar } = useSnackbar();
   // hooks
   const [checkout, setChekckOut] = useState(false);
   const [orderNumber, setTheOrderNumber] = useState(null);
 
-  // 
+  //
   const checkoutCart = async () => {
     if (userId) {
       if (cartCount > 0) {
@@ -140,12 +140,15 @@ const KioskCartOverView = ({ refreshPage }) => {
       </div>
 
       <div className="flex flex-col gap-2">
-        { hasToken && <div className={`${StyledButtons} kiosk-checkout-gradient py-20`}
-            onClick={checkoutCart}>
-             Checkout Cart
+        {hasToken && (
+          <div
+            className={`${StyledButtons} kiosk-checkout-gradient py-20`}
+            onClick={checkoutCart}
+          >
+            Checkout Cart
             <MdShoppingCartCheckout style={{ fontSize: "20px" }} />
           </div>
-        }
+        )}
         <div className={`${StyledButtons} kiosk-continue-gradient py-20`}>
           <Link href="/online/shop">Continue Shopping</Link>
           <VscDebugContinueSmall style={{ fontSize: "20px" }} />
