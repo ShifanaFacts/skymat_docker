@@ -40,10 +40,10 @@ export async function POST(request) {
                     { headers: { "Content-Type": "application/json" } }
                 );
                 if (response?.statusText === "OK") {
-                    return NextResponse.redirect(`http://localhost:3000/online/payment/${Status}/${OrderID}`);
+                    return NextResponse.redirect(`https://facts.skymat.me/online/payment/${Status}/${OrderID}`);
                 } else {
                     console.log("error")
-                    return NextResponse.redirect(`http://localhost:3000/online/payment/failed/${OrderID}`);
+                    return NextResponse.redirect(`https://facts.skymat.me/online/payment/failed/${OrderID}`);
                     return new Response(JSON.stringify({ error: "Failed to checkout cart" }), {
                         status: 500,
                         headers: { "Content-Type": "application/json" },
