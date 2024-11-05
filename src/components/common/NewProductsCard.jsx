@@ -3,7 +3,8 @@ import styles from "@/styles/styles";
 import React, { useState } from "react";
 import styled from "styled-components";
 import "react-multi-carousel/lib/styles.css";
-import ProductCard from "@/components/common/ProductCard";
+// import ProductCard from "@/components/common/ProductCard";
+import ProductCard from "@/components/common/CardNew";
 import { useEffect, useRef } from "react";
 import { useMediaQuery } from "@chakra-ui/react";
 
@@ -12,12 +13,12 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 const Gradient = styled.div`
-  gap:20px;
+  gap: 20px;
   border-radius: ${styles.radius.small};
-  background:#fff;
+  background: #fff;
   padding: ${styles.paddings.medium};
   display: flex;
-  overflow-x:scroll;
+  overflow-x: scroll;
 
   /* Small devices (phones) */
   @media (max-width: 576px) {
@@ -32,28 +33,25 @@ const GradientCard = ({ listFor = "Newly launched" }) => {
 
   const getProducts = async () => {
     try {
-
       const productsList = await axios.post(
         feAPI_opensection,
         {
           containerId: ["GetProducts"],
           listFor: listFor,
-
         },
         {
           headers: {
             "Content-Type": "application/json",
           },
         }
-      )
+      );
 
       if (productsList) {
       }
-
     } catch (err) {
       console.error(err);
     }
-  }
+  };
 
   useEffect(() => {
     const container = containerRef.current;
@@ -99,55 +97,164 @@ const GradientCard = ({ listFor = "Newly launched" }) => {
 
   const products = [
     {
-      imageUrl: "/assets/images/product/product2.jpg",
-      title: "Product Name",
-      description:
-        "Product descripion .........................",
-      price: "100",
+      STKMST_DOCTYPE: "STK",
+      STKMST_DOCNO: "SM1004",
+      STK_GRP1_DOCNO: "112",
+      STK_GRP1_DESC: "SEALANTS",
+      STKMST_DESC: "ACRYLIC SEALANT EASYSEAL 100 GREY (24 NOS/BOX)",
+      STKMST_MINQTY: 0.0,
+      STKMST_MAXQTY: 0.0,
+      STKPRICE_PRICE: 56.0,
+      DED_FILE_NAME:
+        "https://skymat.cloud/FactsERP_ProductImages/Easyseal-EZ100STKSM1004.jpg",
+      prc:
+        '[{"STKPRICE_PRICE":56.000,"STKPRICE_UNIT_DOCNO":"BOX","STKPRICE_CURR_DOCNO":"AED","STKPRICE_PRICE_DOCNO":"WEB_PRICE"},{"STKPRICE_PRICE":2.330,"STKPRICE_UNIT_DOCNO":"NOS","STKPRICE_CURR_DOCNO":"AED","STKPRICE_PRICE_DOCNO":"WEB_PRICE"}]',
     },
     {
-      imageUrl: "/assets/images/product/product2.jpg",
-      title: "Product Name",
-      description:
-        "Product descripion .........................",
-      price: "100",
+      STKMST_DOCTYPE: "STK",
+      STKMST_DOCNO: "SM1004",
+      STK_GRP1_DOCNO: "112",
+      STK_GRP1_DESC: "SEALANTS",
+      STKMST_DESC: "ACRYLIC SEALANT EASYSEAL 100 GREY (24 NOS/BOX)",
+      STKMST_MINQTY: 0.0,
+      STKMST_MAXQTY: 0.0,
+      STKPRICE_PRICE: 56.0,
+      DED_FILE_NAME:
+        "https://skymat.cloud/FactsERP_ProductImages/Easyseal-EZ100STKSM1004.jpg",
+      prc:
+        '[{"STKPRICE_PRICE":56.000,"STKPRICE_UNIT_DOCNO":"BOX","STKPRICE_CURR_DOCNO":"AED","STKPRICE_PRICE_DOCNO":"WEB_PRICE"},{"STKPRICE_PRICE":2.330,"STKPRICE_UNIT_DOCNO":"NOS","STKPRICE_CURR_DOCNO":"AED","STKPRICE_PRICE_DOCNO":"WEB_PRICE"}]',
     },
     {
-      imageUrl: "/assets/images/product/product2.jpg",
-      title: "Product Name",
-      description:
-        "Product descripion .........................",
-      price: "100",
+      STKMST_DOCTYPE: "STK",
+      STKMST_DOCNO: "SM1004",
+      STK_GRP1_DOCNO: "112",
+      STK_GRP1_DESC: "SEALANTS",
+      STKMST_DESC: "ACRYLIC SEALANT EASYSEAL 100 GREY (24 NOS/BOX)",
+      STKMST_MINQTY: 0.0,
+      STKMST_MAXQTY: 0.0,
+      STKPRICE_PRICE: 56.0,
+      DED_FILE_NAME:
+        "https://skymat.cloud/FactsERP_ProductImages/Easyseal-EZ100STKSM1004.jpg",
+      prc:
+        '[{"STKPRICE_PRICE":56.000,"STKPRICE_UNIT_DOCNO":"BOX","STKPRICE_CURR_DOCNO":"AED","STKPRICE_PRICE_DOCNO":"WEB_PRICE"},{"STKPRICE_PRICE":2.330,"STKPRICE_UNIT_DOCNO":"NOS","STKPRICE_CURR_DOCNO":"AED","STKPRICE_PRICE_DOCNO":"WEB_PRICE"}]',
     },
     {
-      imageUrl: "/assets/images/product/product2.jpg",
-      title: "Product Name",
-      description:
-        "Product descripion .........................",
-      price: "100",
+      STKMST_DOCTYPE: "STK",
+      STKMST_DOCNO: "SM1004",
+      STK_GRP1_DOCNO: "112",
+      STK_GRP1_DESC: "SEALANTS",
+      STKMST_DESC: "ACRYLIC SEALANT EASYSEAL 100 GREY (24 NOS/BOX)",
+      STKMST_MINQTY: 0.0,
+      STKMST_MAXQTY: 0.0,
+      STKPRICE_PRICE: 56.0,
+      DED_FILE_NAME:
+        "https://skymat.cloud/FactsERP_ProductImages/Easyseal-EZ100STKSM1004.jpg",
+      prc:
+        '[{"STKPRICE_PRICE":56.000,"STKPRICE_UNIT_DOCNO":"BOX","STKPRICE_CURR_DOCNO":"AED","STKPRICE_PRICE_DOCNO":"WEB_PRICE"},{"STKPRICE_PRICE":2.330,"STKPRICE_UNIT_DOCNO":"NOS","STKPRICE_CURR_DOCNO":"AED","STKPRICE_PRICE_DOCNO":"WEB_PRICE"}]',
     },
-    
     {
-      imageUrl: "/assets/images/product/product2.jpg",
-      title: "Product Name",
-      description:
-        "Product descripion .........................",
-      price: "100",
+      STKMST_DOCTYPE: "STK",
+      STKMST_DOCNO: "SM1004",
+      STK_GRP1_DOCNO: "112",
+      STK_GRP1_DESC: "SEALANTS",
+      STKMST_DESC: "ACRYLIC SEALANT EASYSEAL 100 GREY (24 NOS/BOX)",
+      STKMST_MINQTY: 0.0,
+      STKMST_MAXQTY: 0.0,
+      STKPRICE_PRICE: 56.0,
+      DED_FILE_NAME:
+        "https://skymat.cloud/FactsERP_ProductImages/Easyseal-EZ100STKSM1004.jpg",
+      prc:
+        '[{"STKPRICE_PRICE":56.000,"STKPRICE_UNIT_DOCNO":"BOX","STKPRICE_CURR_DOCNO":"AED","STKPRICE_PRICE_DOCNO":"WEB_PRICE"},{"STKPRICE_PRICE":2.330,"STKPRICE_UNIT_DOCNO":"NOS","STKPRICE_CURR_DOCNO":"AED","STKPRICE_PRICE_DOCNO":"WEB_PRICE"}]',
+    },
+    {
+      STKMST_DOCTYPE: "STK",
+      STKMST_DOCNO: "SM1004",
+      STK_GRP1_DOCNO: "112",
+      STK_GRP1_DESC: "SEALANTS",
+      STKMST_DESC: "ACRYLIC SEALANT EASYSEAL 100 GREY (24 NOS/BOX)",
+      STKMST_MINQTY: 0.0,
+      STKMST_MAXQTY: 0.0,
+      STKPRICE_PRICE: 56.0,
+      DED_FILE_NAME:
+        "https://skymat.cloud/FactsERP_ProductImages/Easyseal-EZ100STKSM1004.jpg",
+      prc:
+        '[{"STKPRICE_PRICE":56.000,"STKPRICE_UNIT_DOCNO":"BOX","STKPRICE_CURR_DOCNO":"AED","STKPRICE_PRICE_DOCNO":"WEB_PRICE"},{"STKPRICE_PRICE":2.330,"STKPRICE_UNIT_DOCNO":"NOS","STKPRICE_CURR_DOCNO":"AED","STKPRICE_PRICE_DOCNO":"WEB_PRICE"}]',
+    },
+    {
+      STKMST_DOCTYPE: "STK",
+      STKMST_DOCNO: "SM1004",
+      STK_GRP1_DOCNO: "112",
+      STK_GRP1_DESC: "SEALANTS",
+      STKMST_DESC: "ACRYLIC SEALANT EASYSEAL 100 GREY (24 NOS/BOX)",
+      STKMST_MINQTY: 0.0,
+      STKMST_MAXQTY: 0.0,
+      STKPRICE_PRICE: 56.0,
+      DED_FILE_NAME:
+        "https://skymat.cloud/FactsERP_ProductImages/Easyseal-EZ100STKSM1004.jpg",
+      prc:
+        '[{"STKPRICE_PRICE":56.000,"STKPRICE_UNIT_DOCNO":"BOX","STKPRICE_CURR_DOCNO":"AED","STKPRICE_PRICE_DOCNO":"WEB_PRICE"},{"STKPRICE_PRICE":2.330,"STKPRICE_UNIT_DOCNO":"NOS","STKPRICE_CURR_DOCNO":"AED","STKPRICE_PRICE_DOCNO":"WEB_PRICE"}]',
+    },
+    {
+      STKMST_DOCTYPE: "STK",
+      STKMST_DOCNO: "SM1004",
+      STK_GRP1_DOCNO: "112",
+      STK_GRP1_DESC: "SEALANTS",
+      STKMST_DESC: "ACRYLIC SEALANT EASYSEAL 100 GREY (24 NOS/BOX)",
+      STKMST_MINQTY: 0.0,
+      STKMST_MAXQTY: 0.0,
+      STKPRICE_PRICE: 2.33,
+      DED_FILE_NAME:
+        "https://skymat.cloud/FactsERP_ProductImages/Easyseal-EZ100STKSM1004.jpg",
+      prc:
+        '[{"STKPRICE_PRICE":56.000,"STKPRICE_UNIT_DOCNO":"BOX","STKPRICE_CURR_DOCNO":"AED","STKPRICE_PRICE_DOCNO":"WEB_PRICE"},{"STKPRICE_PRICE":2.330,"STKPRICE_UNIT_DOCNO":"NOS","STKPRICE_CURR_DOCNO":"AED","STKPRICE_PRICE_DOCNO":"WEB_PRICE"}]',
+    },
+    {
+      STKMST_DOCTYPE: "STK",
+      STKMST_DOCNO: "SM1005",
+      STK_GRP1_DOCNO: "112",
+      STK_GRP1_DESC: "SEALANTS",
+      STKMST_DESC: "ACRYLIC SEALANT EASYSEAL 100 WHITE (24 NOS/BOX)",
+      STKMST_MINQTY: 0.0,
+      STKMST_MAXQTY: 0.0,
+      STKPRICE_PRICE: 56.0,
+      DED_FILE_NAME:
+        "https://skymat.cloud/FactsERP_ProductImages/Easyseal-EZ100STKSM1005.jpg",
+      prc:
+        '[{"STKPRICE_PRICE":56.000,"STKPRICE_UNIT_DOCNO":"BOX","STKPRICE_CURR_DOCNO":"AED","STKPRICE_PRICE_DOCNO":"WEB_PRICE"},{"STKPRICE_PRICE":2.330,"STKPRICE_UNIT_DOCNO":"NOS","STKPRICE_CURR_DOCNO":"AED","STKPRICE_PRICE_DOCNO":"WEB_PRICE"}]',
+    },
+    {
+      STKMST_DOCTYPE: "STK",
+      STKMST_DOCNO: "SM1005",
+      STK_GRP1_DOCNO: "112",
+      STK_GRP1_DESC: "SEALANTS",
+      STKMST_DESC: "ACRYLIC SEALANT EASYSEAL 100 WHITE (24 NOS/BOX)",
+      STKMST_MINQTY: 0.0,
+      STKMST_MAXQTY: 0.0,
+      STKPRICE_PRICE: 2.33,
+      DED_FILE_NAME:
+        "https://skymat.cloud/FactsERP_ProductImages/Easyseal-EZ100STKSM1005.jpg",
+      prc:
+        '[{"STKPRICE_PRICE":56.000,"STKPRICE_UNIT_DOCNO":"BOX","STKPRICE_CURR_DOCNO":"AED","STKPRICE_PRICE_DOCNO":"WEB_PRICE"},{"STKPRICE_PRICE":2.330,"STKPRICE_UNIT_DOCNO":"NOS","STKPRICE_CURR_DOCNO":"AED","STKPRICE_PRICE_DOCNO":"WEB_PRICE"}]',
     },
   ];
 
   return (
-    <styles.styledElements.FlexContainer fldir="column" gap="20px" p={styles.paddings.medium}>
+    <styles.styledElements.FlexContainer
+      fldir="column"
+      gap="20px"
+      p={styles.paddings.medium}
+    >
       <Gradient ref={containerRef}>
         {products?.map((item, index) => {
           return (
-            <ProductCard
-              key={index}
-              imageUrl="https://skymat.cloud/FactsERP_ProductImages/TRITOSIL_GP.png"
-              title={item.title}
-              description={item.description}
-              price={item.price}
-            />
+            <ProductCard key={index} product={item} cardminWidth="250px" />
+            // <ProductCard
+            //   key={index}
+            //   imageUrl="https://skymat.cloud/FactsERP_ProductImages/TRITOSIL_GP.png"
+            //   title={item.title}
+            //   description={item.description}
+            //   price={item.price}
+            // />
           );
         })}
       </Gradient>

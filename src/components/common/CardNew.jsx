@@ -25,7 +25,7 @@ import Link from "next/link";
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
-const ProductCard = ({ product }) => {
+const ProductCard = ({ product,cardminWidth=null }) => {
   const [isLargerThan1024] = useMediaQuery("(min-width: 1024px)");
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
 
@@ -119,6 +119,7 @@ const ProductCard = ({ product }) => {
       backgroundColor="white"
       boxShadow="rgba(0, 0, 0, 0.08) 0px 4px 12px"
       borderRadius="12px"
+      minW={cardminWidth && cardminWidth}
       maxW={isLargerThan1024 ? "280px" : "100%"}
       w="100%"
       h="100%"

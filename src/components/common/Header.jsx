@@ -403,19 +403,39 @@ const ResponsiveHeader = () => {
                       //  -----------------dropdown----------------------
                       className={`absolute z-50 top-10 right-0 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 ${showDropDown ? "block" : "hidden"}`}>
                       <ul className="py-2 text-sm text-gray-700 dark:text-gray-200 text-left">
-                        {profileArray?.map((item, index) => (
-                          <li href={index} onClick={item?.onClickFunction}>
-                            <Link
-                              href={item?.link}
-                              className="block px-2 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white  text-left"
-                            >
-                              <div className="flex flex-row items-center gap-2 font-semibold text-md">
-                                <div className="text-[20px]">{item.icon}</div>
-                                <div>{item?.header}</div>
-                              </div>
-                            </Link>
-                          </li>
-                        ))}
+                        {profileArray?.map((item, index) => {
+
+                          if (item?.header === "Log In") {
+                            return (
+                              <li key={index} onClick={item?.onClickFunction}>
+                                <Link
+                                  href={item?.link}
+                                  className="block px-2 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white  text-left"
+                                >
+                                  <div className="flex flex-row items-center gap-2 font-semibold text-md">
+                                    <div className="text-[20px]">{item.icon}</div>
+                                    <div>{item?.header}</div>
+                                  </div>
+                                </Link>
+                              </li>
+                            )
+                          } else if(hasToken) {
+                            return (
+                              <li href={index} onClick={item?.onClickFunction}>
+                                <Link
+                                  href={item?.link}
+                                  className="block px-2 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white  text-left"
+                                >
+                                  <div className="flex flex-row items-center gap-2 font-semibold text-md">
+                                    <div className="text-[20px]">{item.icon}</div>
+                                    <div>{item?.header}</div>
+                                  </div>
+                                </Link>
+                              </li>
+                            )
+                          }
+
+                        })}
                       </ul>
                     </div>
                   </div>
@@ -524,19 +544,40 @@ const ResponsiveHeader = () => {
                       //  -----------------dropdown----------------------
                       className={`absolute z-50 top-10 right-0 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 ${showDropDown ? "block" : "hidden"}`}>
                       <ul className="py-2 text-sm text-gray-700 dark:text-gray-200 text-left">
-                        {profileArray?.map((item, index) => (
-                          <li key={index} onClick={item?.onClickFunction}>
-                            <Link
-                              href={item?.link}
-                              className="block px-2 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white  text-left"
-                            >
-                              <div className="flex flex-row items-center gap-2 font-semibold text-md">
-                                <div className="text-[20px]">{item.icon}</div>
-                                <div>{item?.header}</div>
-                              </div>
-                            </Link>
-                          </li>
-                        ))}
+                        {profileArray?.map((item, index) => {
+
+                          if (item?.header === "Log In") {
+                            return (
+                              <li key={index} onClick={item?.onClickFunction}>
+                                <Link
+                                  href={item?.link}
+                                  className="block px-2 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white  text-left"
+                                >
+                                  <div className="flex flex-row items-center gap-2 font-semibold text-md">
+                                    <div className="text-[20px]">{item.icon}</div>
+                                    <div>{item?.header}</div>
+                                  </div>
+                                </Link>
+                              </li>
+                            )
+
+                          } else if(hasToken) {
+                            return (
+                              <li key={index} onClick={item?.onClickFunction}>
+                                <Link
+                                  href={item?.link}
+                                  className="block px-2 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white  text-left"
+                                >
+                                  <div className="flex flex-row items-center gap-2 font-semibold text-md">
+                                    <div className="text-[20px]">{item.icon}</div>
+                                    <div>{item?.header}</div>
+                                  </div>
+                                </Link>
+                              </li>
+                            )
+                          }
+
+                        })}
                       </ul>
                     </div>
                   </div>
