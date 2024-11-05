@@ -127,7 +127,7 @@ const CheckoutProductCart = ({
         <Text fontSize="10px" fontWeight="500" color="gray.600">
           <FlexRow>
             <CiNoWaitingSign />
-            Not Returnable
+            Non Returnable
           </FlexRow>
         </Text>
       </DescriptionContainer>

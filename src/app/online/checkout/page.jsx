@@ -84,8 +84,8 @@ const Checkout = () => {
     <>
       {loading && <LoadingSpinner />}
       {(orderPlacedStatus === false && cartCount > 0) && (
-        <div className={`flex flex-col ${isLargerThan576 ? "p-8" : "p-4"} bg-white shadow-lg m-8 `}>
-          <div className={`${isLargerThan576 && "px-14"}`}>
+        <div className={`flex flex-col ${isLargerThan576 ? "p-2" : "p-4"} bg-white shadow-lg m-8 `}>
+          <div className={`${isLargerThan576 && "px-4"}`}>
 
             <div className={`flex ${isLargerThan576 ? "flex-row" : "flex-col"} gap-4`}>
               <div className={`flex flex-col gap-4 ${isLargerThan576 ? "w-8/12" : "w-full"}`}>

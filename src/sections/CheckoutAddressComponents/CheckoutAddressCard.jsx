@@ -10,6 +10,10 @@ import { useUserContext } from "@/contexts/UserContext";
 import { useCartContext } from "@/contexts/CartContext";
 import { HiOutlineLocationMarker } from "react-icons/hi";
 import { RiArrowRightWideLine } from "react-icons/ri";
+import { IoIosPerson } from "react-icons/io";
+import { BiSolidLandmark } from "react-icons/bi";
+import { IoIosCall } from "react-icons/io";
+
 import DeliveryAddressModal from "./DeliveryAddressModal";
 import { FaShop } from "react-icons/fa6";
 import styles from "@/styles/styles";
@@ -20,7 +24,10 @@ const CardWrapper = styled.div`
   flex-direction: column;
   box-shadow: rgba(149, 157, 165, 0.2) 0px 4px 12px;
   padding: 8px;
-  border-radius: 10px;
+  background-clip: padding-box;
+  border-radius: 10px; 
+  border: 1px solid transparent; 
+  border-image: linear-gradient(90deg, rgba(56, 161, 219, 1) 27%, rgba(86, 61, 145, 0.964) 100%) 1;
   background: #ffffff;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 
@@ -162,25 +169,28 @@ const addressUId = defaultAddress?.ACCONDET_UID
     <CardWrapper >
       {the_addr_UID? (<>
         <FlexRow>
-        <Text fontSize="sm" color="gray.600" fontWeight="600">
+        {/* <Text fontSize="sm" color="gray.600" fontWeight="600">
           {defaultAddress?.ACCONDET_DOCTYPE?.includes('@')? "PickUp Point": "Address"}
-        </Text>
+        </Text> */}
     
       </FlexRow>
       <Divider orientation="horizontal" />
       <DescriptionContainer>
-        <IconWrapper>
+        {/* <IconWrapper>
           {defaultAddress?.ACCONDET_DOCTYPE?.includes('@')? <FaShop/>: <HiOutlineLocationMarker fontSize="1.5em" />}
-        </IconWrapper>
+        </IconWrapper> */}
         <AddressSection>
-          <Text fontSize="sm" fontWeight="400" color="gray.600">
-            Deliver to
-          </Text>
-          <Divider orientation="horizontal" />
-          <Text fontSize="sm" fontWeight="600" color="black.600">
+        
+          {/* <Divider orientation="horizontal" /> */}
+          <div style={{display:"flex",gap:"10px",alignItems:"center"}}>
+          <IoIosPerson/>
+          <Text fontSize="sm" fontWeight="500" color="black.600">
             {defaultAddress?.ACCONDET_NAME}
           </Text>
-          <Text fontSize="sm" color="gray.600">
+          </div>
+          <div style={{display:"flex",gap:"10px",alignItems:"center"}}>
+            <BiSolidLandmark/>
+          <Text fontSize="sm" fontWeight="500"color="gray.600">
             {[
               defaultAddress?.ACCONDET_ADDRESS?.includes("/")
                 ? defaultAddress.ACCONDET_ADDRESS.split("/")[0]
@@ -192,13 +202,18 @@ const addressUId = defaultAddress?.ACCONDET_UID
               .filter(Boolean)
               .join(", ")}
           </Text>
+          </div>
+          <div style={{display:"flex",gap:"10px",alignItems:"center"}}>
+          <IoIosCall />
+
           <Text
-            fontWeight="600"
+            fontWeight="500"
             fontSize={isLargerThan576 ? "14px" : "16px"}
             mb="2"
           >
-            {defaultAddress?.ACCONDET_MOBILE ?? ""}
+           {defaultAddress?.ACCONDET_MOBILE ?? ""}
           </Text>
+          </div>
         </AddressSection>
         <IconWrapper>
           <RiArrowRightWideLine
