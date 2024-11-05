@@ -2,9 +2,9 @@
 
 import { useEffect } from 'react';
 
-export default function PaymentSuccessPopup({ isVisible, onClose, orderId }) {
+export default function PaymentSuccessPopup({ isVisible, onClose, orderId, paymentStatus }) {
     if (!isVisible) return null;
-   
+
 
     return (
         <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-[2147483647]">
@@ -15,7 +15,7 @@ export default function PaymentSuccessPopup({ isVisible, onClose, orderId }) {
                 {/* Popup Content */}
                 <div className="relative z-10">
                     <div className="flex justify-between items-center">
-                        <h2 className="text-3xl font-bold text-gray-800 drop-shadow-lg">🎉 Payment Successful!</h2>
+                        <h2 className="text-3xl font-bold text-gray-800 drop-shadow-lg">Payment {paymentStatus}!</h2>
                         <button
                             className="text-gray-500 hover:text-gray-700 text-2xl"
                             onClick={onClose}
@@ -23,13 +23,27 @@ export default function PaymentSuccessPopup({ isVisible, onClose, orderId }) {
                             &times;
                         </button>
                     </div>
-                    <div className="mt-4 text-center text-gray-700">
-                        <p className="text-lg">Your payment was processed successfully.</p>
-                        <p className="mt-2 text-xl font-semibold">
-                            Order ID: <span className="text-purple-600 font-bold">{orderId}</span>
-                        </p>
-                        <p className="mt-2 text-sm">Thank you for your purchase!</p>
-                    </div>
+
+                    {
+                        (paymentStatus === "success") ? (
+                            <div className="mt-4 text-center text-gray-700">
+                                <p className="text-lg">Your payment was processed successfully.</p>
+                                <p className="mt-2 text-xl font-semibold">
+                                    Order ID: <span className="text-purple-600 font-bold">{orderId}</span>
+                                </p>
+                                <p className="mt-2 text-sm">Thank you for your purchase!</p>
+                            </div>
+                        ) : (
+                            <div className="mt-4 text-center text-gray-700">
+                                <p className="text-lg">Your payment attempt failed!</p>
+                                <p className="mt-2 text-xl font-semibold">
+                                    Order ID: <span className="text-purple-600 font-bold">{orderId}</span>
+                                </p>
+                                <p className="mt-2 text-sm">Please try again!</p>
+                            </div>
+                        )
+                    }
+
                     <div className="mt-6 flex justify-center">
                         <button
                             onClick={onClose}

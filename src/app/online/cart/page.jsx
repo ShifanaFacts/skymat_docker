@@ -9,8 +9,7 @@ import LoadingSpinner from "@/components/animated/Spinner";
 import { useUserContext } from "@/contexts/UserContext";
 import GradientCard from "@/components/common/NewProductsCard";
 import { useSnackbar } from "notistack";
-import { redirect } from 'next/navigation';
-import PaymentSuccessPopup from '@/components/common/PaymentSuccess/PaymentSuccess';
+import { redirect } from "next/navigation";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
@@ -20,14 +19,18 @@ const Cart = () => {
   const [loading, setLoading] = useState(true);
   const [triggerRefresh, setTriggerRefresh] = useState(0);
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
-  const [paymentStatus, setPaymentStatus] = useState(false);
-  const [orderid, setOrderid] = useState(null);
 
-// 
+  //
   const { updateCartCount, setGrandTotal, cartCount } = useCartContext();
-  const { userId, setIsLoggedIn, isLoggedIn, setTriedLogin,hasToken } = useUserContext();
-  
-// 
+  const {
+    userId,
+    setIsLoggedIn,
+    isLoggedIn,
+    setTriedLogin,
+    hasToken,
+  } = useUserContext();
+
+
   useEffect(() => {
     if (hasToken) {
       setIsLoggedIn(true);
@@ -35,17 +38,13 @@ const Cart = () => {
       redirect("/online");
     }
   }, [hasToken]);
-// 
-  useEffect(() => {
-    if (paymentStatus === 'success') {
-      setShowSuccessPopup(true);
-    }
-  }, [paymentStatus]);
-// 
+  //
+
+  //
   useEffect(() => {
     getCartDetails();
   }, [triggerRefresh, userId, isLoggedIn]);
-// 
+  //
   const refreshPage = () => {
     setTriggerRefresh((prev) => prev + 1);
   };
@@ -63,7 +62,7 @@ const Cart = () => {
           {
             headers: {
               "Content-Type": "application/json",
-            }
+            },
           }
         );
 
@@ -86,14 +85,7 @@ const Cart = () => {
 
   return (
     <Suspense fallback={<LoadingSpinner />}>
-      <PaymentSuccessPopup
-        isVisible={showSuccessPopup}
-        onClose={() => {
-          setShowSuccessPopup(false);
-          redirect('/online/cart');
-        }}
-        orderId={orderid}
-      />
+     
       {loading ? (
         <LoadingSpinner />
       ) : (
@@ -106,7 +98,9 @@ const Cart = () => {
               <CartOverview refreshPage={refreshPage} />
             </div>
           </div>
-          <p className="font-bold text-2xl tracking-wide pt-3">Recommended for you</p>
+          <p className="font-bold text-2xl tracking-wide pt-3">
+            Recommended for you
+          </p>
           <GradientCard />
         </div>
       )}

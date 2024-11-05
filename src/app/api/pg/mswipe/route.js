@@ -7,7 +7,6 @@ const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 export async function POST(request) {
     try {
         const contentType = request.headers.get("Content-Type") || "";
-
         let data;
 
         if (contentType.includes("application/json")) {
@@ -19,97 +18,60 @@ export async function POST(request) {
                 data[key] = value;
             });
         } else {
-            return new Response(
-                JSON.stringify({ error: "Unsupported content type" }),
-                {
-                    status: 400,
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
+            return new Response(JSON.stringify({ error: "Unsupported content type" }), {
+                status: 400,
+                headers: { "Content-Type": "application/json" },
+            });
         }
 
         const { OrderID, PaymentID, Status, InvoiceID, TransID } = data;
         if (!OrderID || !PaymentID || !Status || !InvoiceID || !TransID) {
-            return new Response(
-                JSON.stringify({ error: "Missing required fields" }),
-                {
-                    status: 400,
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
+            return new Response(JSON.stringify({ error: "Missing required fields" }), {
+                status: 400,
+                headers: { "Content-Type": "application/json" },
+            });
         }
 
         const checkoutCart = async () => {
             try {
                 const response = await axios.post(
                     feAPI_opensection,
-                    {
-                        containerId: ["PGcheckout"],
-                        txnId: TransID ?? "",
-                    },
-                    {
-                        headers: {
-                            "Content-Type": "application/json",
-                        },
-                    }
+                    { containerId: ["PGcheckout"], txnId: TransID ?? "" },
+                    { headers: { "Content-Type": "application/json" } }
                 );
-
-                if (response) {
-                    // Redirecting the user to a success page after payment
-                    return NextResponse.redirect(`/online/cart?payment=${Status}&order_id=${OrderID}`);
+                if (response?.statusText === "OK") {
+                    return NextResponse.redirect(`http://localhost:3000/online/payment/${Status}/${OrderID}`);
+                } else {
+                    console.log("error")
+                    return NextResponse.redirect(`http://localhost:3000/online/payment/failed/${OrderID}`);
+                    return new Response(JSON.stringify({ error: "Failed to checkout cart" }), {
+                        status: 500,
+                        headers: { "Content-Type": "application/json" },
+                    });
                 }
             } catch (err) {
-                console.error("Error checkoutCart:", err.message);
-                return new Response(
-                    JSON.stringify({ error: "Failed to checkout cart" }),
-                    {
-                        status: 500,
-                        headers: {
-                            "Content-Type": "application/json",
-                        },
-                    }
-                );
+                console.error("Error in checkoutCart:", err.message);
+                return new Response(JSON.stringify({ error: "Failed to checkout cart" }), {
+                    status: 500,
+                    headers: { "Content-Type": "application/json" },
+                });
             }
         };
 
         if (TransID) {
-            await checkoutCart();
+            return await checkoutCart(); // Ensure `checkoutCart` result is returned
         } else {
-            return new Response(
-                JSON.stringify({ error: "Missing transaction ID" }),
-                {
-                    status: 400,
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
+            return new Response(JSON.stringify({ error: "Missing transaction ID" }), {
+                status: 400,
+                headers: { "Content-Type": "application/json" },
+            });
         }
 
-        return new Response(
-            JSON.stringify({
-                message: "Callback processed successfully",
-                data: data,
-            }),
-            {
-                status: 200,
-                headers: {
-                    "Content-Type": "application/json",
-                },
-            }
-        );
     } catch (error) {
         console.error("Error processing callback:", error.message);
-
         return new Response(JSON.stringify({ error: "Internal Server Error" }), {
             status: 500,
-            headers: {
-                "Content-Type": "application/json",
-            },
+            headers: { "Content-Type": "application/json" },
         });
     }
 }
