@@ -150,17 +150,31 @@ const Filter = ({ priceDetails, appliedFilter, fromHeader = false }) => {
     appliedFilter();
   };
 
+  // const handleResetClick = () => {
+  //   updateFilter([{ search: "" }, { price: [] }, { color: [] }]);
+  //   setSelectedFilters([{ search: "" }, { price: [] }, { color: [] }]);
+  //   setFilterText("");
+  //   setPrice({
+  //     min: priceDetails?.min,
+  //     max: priceDetails?.max,
+  //   });
+  //   appliedFilter();
+  //   setTriggerRefresh((prev) => prev + 1);
+  // };
+
   const handleResetClick = () => {
-    updateFilter([{ search: "" }, { price: [] }, { color: [] }]);
-    setSelectedFilters([{ search: "" }, { price: [] }, { color: [] }]);
-    setFilterText("");
+    updateFilter([{ search: "" }, { price: [] }, { color: [] }]); // Reset filters in context
+    setSelectedFilters([{ search: "" }, { price: [] }, { color: [] }]); // Reset selectedFilters state
+    setFilterText(""); // Clear the search input
     setPrice({
       min: priceDetails?.min,
       max: priceDetails?.max,
-    });
-    appliedFilter();
-    setTriggerRefresh((prev) => prev + 1);
+    }); // Reset price range
+    appliedFilter(); // Call the appliedFilter function
+    setTriggerRefresh((prev) => prev + 1); // Trigger refresh if needed
   };
+
+
   const clickEnterButton = (e) => {
     if (e?.code === "Enter") {
       setFilterLoading(true);
@@ -270,10 +284,11 @@ const Filter = ({ priceDetails, appliedFilter, fromHeader = false }) => {
                       width: "20px",
                       height: "20px",
                       backgroundColor: item?.STK_GRP8_UD_LABEL1,
-                      borderRadius: "30%",
+                      borderRadius: "50%",
                       margin: "5px",
                       cursor: "pointer",
-                      boxShadow: "5px 5px 15px #d9d9d9, -5px -5px 15px #ffffff",
+                      border:"1px solid lightgray",
+                      // boxShadow: "5px 5px 15px #d9d9d9, -5px -5px 15px #ffffff",
                     }}
                   />
                   <div
@@ -284,12 +299,21 @@ const Filter = ({ priceDetails, appliedFilter, fromHeader = false }) => {
                     }}
                   >
                     <p style={{ fontSize: "12px" }}>{item?.STK_GRP8_DESC}</p>
-                    <Checkbox
+                    {/* <Checkbox
                       style={{ marginRight: "10px" }}
                       name="color"
                       id={item?.STK_GRP8_DOCNO}
                       onChange={handleCheckboxChange}
-                    ></Checkbox>
+                    ></Checkbox> */}
+
+                    <Checkbox
+                      style={{ marginRight: "10px" }}
+                      name="color"
+                      id={item?.STK_GRP8_DOCNO}
+                      isChecked={selectedFilters[2]?.color.includes(item?.STK_GRP8_DOCNO)} // Check if this color is selected
+                      onChange={handleCheckboxChange}
+                    />
+
                   </div>
                 </styles.styledElements.FlexContainer>
               );

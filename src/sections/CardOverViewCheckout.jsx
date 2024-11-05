@@ -3,7 +3,7 @@ import React from "react";
 import styled from "styled-components";
 import { MdShoppingCartCheckout } from "react-icons/md";
 import { VscDebugContinueSmall } from "react-icons/vsc";
-import { useMediaQuery, Text, Box, Button } from "@chakra-ui/react";
+import { useMediaQuery, Text, Box, Button, Tooltip } from "@chakra-ui/react";
 import styles from "@/styles/styles";
 import { useCartContext } from "@/contexts/CartContext";
 import { useUserContext } from "@/contexts/UserContext";
@@ -13,7 +13,6 @@ import { useRouter } from "next/navigation";
 import { VscDebugReverseContinue } from "react-icons/vsc";
 import Link from "next/link";
 // Styled components
-
 
 const CheckoutOverViewContainer = styled(Box)`
   display: flex;
@@ -159,10 +158,11 @@ const CardOverViewCheckout = ({
             },
           }
         );
-  
-        const { ResponseCode, SMSLink, Txn_ID } = paymentLinkResponse?.data || {};
-  
-        if (Txn_ID && Txn_ID !=="") {
+
+        const { ResponseCode, SMSLink, Txn_ID } =
+          paymentLinkResponse?.data || {};
+
+        if (Txn_ID && Txn_ID !== "") {
           try {
             const saveTransactionIdResponse = await axios.post(
               feAPI_opensection,
@@ -178,8 +178,8 @@ const CardOverViewCheckout = ({
                 },
               }
             );
-            
-            // Log the update response for debugging purposes  
+
+            // Log the update response for debugging purposes
             if (SMSLink) {
               // Redirect to payment link if available
               router.replace(SMSLink);
@@ -191,7 +191,7 @@ const CardOverViewCheckout = ({
             enqueueSnackbar("Failed to save transaction ID. Please try again", {
               autoHideDuration: 3000,
               variant: "error",
-              anchorOrigin: { vertical: "bottom", horizontal: "right" },
+              anchorOrigin: { vertical: "bottom", horizontal: "center" },
             });
           }
         } else {
@@ -210,7 +210,7 @@ const CardOverViewCheckout = ({
         });
       }
     }
-  
+
     if (paymentMethod === "Cash On Delivery") {
       if (userId) {
         try {
@@ -229,18 +229,21 @@ const CardOverViewCheckout = ({
               },
             }
           );
-  
-          const checkoutStatus = response?.data?.[0]?.data?.checkoutcart?.Table?.[0]?.Checkoutstatus;
-  
+
+          const checkoutStatus =
+            response?.data?.[0]?.data?.checkoutcart?.Table?.[0]?.Checkoutstatus;
+
           if (checkoutStatus === 1) {
             setOrderPlacedStatus(true);
             setOrderPlacedDetails(response.data);
             enqueueSnackbar("Checkout successful", {
               autoHideDuration: 3000,
               variant: "success",
-              anchorOrigin: { vertical: "bottom", horizontal: "right" },
+              anchorOrigin: { vertical: "bottom", horizontal: "center" },
             });
-  
+
+            router.push("/online/cart");
+
             // Refresh the page after a successful checkout
             setTimeout(() => {
               refreshPage();
@@ -249,7 +252,7 @@ const CardOverViewCheckout = ({
             enqueueSnackbar("Checkout failed, please try again", {
               autoHideDuration: 3000,
               variant: "error",
-              anchorOrigin: { vertical: "bottom", horizontal: "right" },
+              anchorOrigin: { vertical: "bottom", horizontal: "center" },
             });
           }
         } catch (err) {
@@ -265,7 +268,7 @@ const CardOverViewCheckout = ({
       }
     }
   };
-  
+
   return (
     <div className="flex flex-col w-full max-w-[400] sm:w-full">
       <div className="relative  bg-white transition-transform duration-200 ease-in-out shadow-lg hover:shadow-md p-4 rounded-sm">
@@ -304,12 +307,14 @@ const CardOverViewCheckout = ({
         {paymentMethod ? (
           <StyledButton
             onClick={checkoutCart}
-          // onClick={()=>router.push("/online/checkout")}
+            // onClick={()=>router.push("/online/checkout")}
           >
             Place Order
           </StyledButton>
         ) : (
-          <DisabledButton>Place Order</DisabledButton>
+          <DisabledButton>
+            Choose a payment method to place order
+          </DisabledButton>
         )}
         <Link href="/online/cart">
           <StyledButton1>

@@ -24,12 +24,12 @@ const Checkout = () => {
   const [theOrderedProductList, setTheOrderedProductList] = useState([]);
   const [theOrderedAddressList, setTheOrderedAddressList] = useState([]);
   const [theOrderNumber, setTheOrderNumber] = useState(null);
-  const [paymentMethod, setPaymentMethod] = useState(null); 
+  const [paymentMethod, setPaymentMethod] = useState(null);
   const [isLargerThan576] = useMediaQuery("(min-width: 1024px)");
 
   // context
   const { cartCount, updateCartCount, cartSubTotal, tax, grandTotal } = useCartContext();
-  const {  userId } = useUserContext();
+  const { userId } = useUserContext();
   const [cartIsEmptyPopUp, setCartIsEmptyPopUp] = useState(false);
 
   useEffect(() => {
@@ -60,7 +60,7 @@ const Checkout = () => {
         if (productsList?.data?.[0]?.data?.cartItems) {
           const productsData = productsList?.data?.[0]?.data?.cartItems?.Table;
           setProductsList(productsData);
-          updateCartCount(productsData?.length??0);
+          updateCartCount(productsData?.length ?? 0);
           setLoading(false);
         }
       } catch (err) {
@@ -83,43 +83,45 @@ const Checkout = () => {
   return (
     <>
       {loading && <LoadingSpinner />}
-      {(orderPlacedStatus === false && cartCount > 0 )? (
+      {(orderPlacedStatus === false && cartCount > 0) && (
         <div className={`flex flex-col ${isLargerThan576 ? "p-8" : "p-4"} bg-white shadow-lg m-8 `}>
-          <div className={`${isLargerThan576 && "px-14" }`}>
+          <div className={`${isLargerThan576 && "px-14"}`}>
 
-          <div className={`flex ${isLargerThan576 ? "flex-row" : "flex-col"} gap-4`}>
-            <div className={`flex flex-col gap-4 ${isLargerThan576 ? "w-8/12" : "w-full"}`}>
-              <CheckoutAddress refreshPage={refreshPage} />
-              <CartItemsCheckout
-                refreshPage={refreshPage}
-                productsList={productsList}
-              />
-           
+            <div className={`flex ${isLargerThan576 ? "flex-row" : "flex-col"} gap-4`}>
+              <div className={`flex flex-col gap-4 ${isLargerThan576 ? "w-8/12" : "w-full"}`}>
+                <CheckoutAddress refreshPage={refreshPage} />
+                <CartItemsCheckout
+                  refreshPage={refreshPage}
+                  productsList={productsList}
+                />
+
+              </div>
+              <div className={`flex flex-col  ${isLargerThan576 ? "w-4/12" : "w-full"}`}>
+                <CheckoutPaymentTypes
+                  refreshPage={refreshPage}
+                  setPaymentMethod={setPaymentMethod}
+                  paymentMethod={paymentMethod}
+                />
+                <CardOverViewCheckout
+                  refreshPage={refreshPage}
+                  paymentMethod={paymentMethod}
+                  setOrderPlacedStatus={setOrderPlacedStatus}
+                  setOrderPlacedDetails={setOrderPlacedDetails}
+                />
+              </div>
             </div>
-            <div className={`flex flex-col  ${isLargerThan576 ? "w-4/12" : "w-full"}`}>
-            <CheckoutPaymentTypes
-                refreshPage={refreshPage}
-                setPaymentMethod={setPaymentMethod}
-                paymentMethod={paymentMethod}
-              />
-              <CardOverViewCheckout
-                refreshPage={refreshPage}
-                paymentMethod={paymentMethod}
-                setOrderPlacedStatus={setOrderPlacedStatus}
-                setOrderPlacedDetails={setOrderPlacedDetails}
-              />
-            </div>
-          </div>
           </div>
         </div>
-      ) : (
-        <OrderPlaced
-          theOrderedProductList={theOrderedProductList}
-          theOrderedAddressList={theOrderedAddressList}
-          theOrderNumber={theOrderNumber}
-        />
-      )}
-     
+      )
+        // : (
+        //   <OrderPlaced
+        //     theOrderedProductList={theOrderedProductList}
+        //     theOrderedAddressList={theOrderedAddressList}
+        //     theOrderNumber={theOrderNumber}
+        //   />
+        // )
+      }
+
     </>
   );
 };

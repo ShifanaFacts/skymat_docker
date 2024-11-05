@@ -25,7 +25,7 @@ export default function PaymentSuccessPopup({ isVisible, onClose, orderId, payme
                     </div>
 
                     {
-                        (paymentStatus === "success") ? (
+                        (paymentStatus === "Success") ? (
                             <div className="mt-4 text-center text-gray-700">
                                 <p className="text-lg">Your payment was processed successfully.</p>
                                 <p className="mt-2 text-xl font-semibold">
