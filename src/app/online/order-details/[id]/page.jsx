@@ -39,7 +39,7 @@ const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 const OrderDetails = () => {
   const [isLargerThan768] = useMediaQuery("(min-width: 768px)");
   // Assuming you fetch the order status from an API
-  const [orderStatus, setOrderStatus] = useState(0);
+  const [orderStatus, setOrderStatus] = useState(3);
   const [orderList, setOrderList] = useState([]);
   const [formattedDate, setFormattedDate] = useState("");
 
@@ -52,8 +52,6 @@ const OrderDetails = () => {
       getOrderDetails(id);
     }
   }, [id, userId]);
-
-
 
   const getOrderDetails = async (id) => {
     try {

@@ -7,6 +7,7 @@ import { useParams } from "next/navigation";
 import { useFilterContext } from "@/contexts/FilterContext";
 import LoadingSpinner from "@/components/animated/Spinner";
 import { useUserContext } from "@/contexts/UserContext";
+import Head from "next/head";  
 
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
@@ -69,8 +70,29 @@ const Products = () => {
     setTriggerFilter((prev) => prev + 1)
   }
 
+
+   // SEO: Define meta tags based on category or dynamic product information
+   const pageTitle = categoryId ? `Products in Category ${categoryId}` : "Products List";
+   const pageDescription = categoryId ? `Browse products in the ${categoryId} category.` : "Discover a wide range of products.";
+
   return (
     <>
+    {/* SEO Tags */}
+    <Head>
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDescription} />
+        <meta name="robots" content="index, follow" />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={pageDescription} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={window?.location.href} />
+        <meta property="og:image" content="path/to/your/og-image.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={pageDescription} />
+        <meta name="twitter:image" content="path/to/your/twitter-image.jpg" />
+    
+      </Head>
       {loading && <LoadingSpinner />}
       <ProductsListView productsList={productsList} loading={loading} appliedFilter={appliedFilter} />;
     </>

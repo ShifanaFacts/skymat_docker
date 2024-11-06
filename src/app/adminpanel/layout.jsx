@@ -8,7 +8,8 @@ import { PrimeReactProvider } from "primereact/api";
 import { UserProvider, useUserContext } from "@/contexts/UserContext";
 import { SnackbarProvider } from "notistack";
 import AdminPanelAuthPopup from "@/components/auth/AdminPanelAuthPopup";
-
+import { CartProvider } from '@/contexts/CartContext';
+ 
 const inter = Inter({ subsets: ["latin"] });
 
 
@@ -38,6 +39,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body className={inter.className}>
         <UserProvider>
+          <CartProvider>
           <Provider>
             <PrimeReactProvider>
               <AuthManager />
@@ -46,6 +48,7 @@ export default function RootLayout({ children }) {
               </SnackbarProvider>
             </PrimeReactProvider>
           </Provider>
+          </CartProvider>
         </UserProvider>
       </body>
     </html>

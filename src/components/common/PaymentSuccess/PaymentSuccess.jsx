@@ -14,16 +14,18 @@ export default function PaymentSuccessPopup({ isVisible, onClose, orderId, payme
 
                 {/* Popup Content */}
                 <div className="relative z-10">
-                    <div className="flex justify-between items-center">
-                        <h2 className="text-3xl font-bold text-gray-800 drop-shadow-lg">Payment {paymentStatus}!</h2>
+                    {/* <div className="flex justify-end items-center">
+                       
                         <button
                             className="text-gray-500 hover:text-gray-700 text-2xl"
                             onClick={onClose}
                         >
                             &times;
                         </button>
+                    </div> */}
+                    <div className="flex justify-center items-center">
+                    <h2 className="text-3xl font-bold text-gray-800 drop-shadow-lg">Payment {paymentStatus}!</h2>
                     </div>
-
                     {
                         (paymentStatus === "Success") ? (
                             <div className="mt-4 text-center text-gray-700">

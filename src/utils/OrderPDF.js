@@ -8,86 +8,96 @@ const styles = StyleSheet.create({
         paddingHorizontal: 50,
         fontSize: 12,
         fontFamily: 'Helvetica',
-        border: '1px solid #000',
+        border: '1px solid #D1D1D1', // Lighter border color
     },
     header: {
-        marginBottom: 20,
-        paddingBottom: 10,
-        borderBottom: '1px solid #000',
+        marginBottom: 10,
+        paddingBottom: 5,
+        borderBottom: '1px solid #D1D1D1', // Lighter border for header
         textAlign: 'center',
     },
     footer: {
         position: 'absolute',
-        bottom: 30,
+        bottom: 20,
         left: 50,
         right: 50,
-        fontSize: 10,
+        fontSize: 8, // Reduced font size
         textAlign: 'center',
-        borderTop: '1px solid #000',
-        paddingTop: 10,
+        borderTop: '1px solid #D1D1D1', // Lighter border for footer
+        paddingTop: 5,
     },
     section: {
         marginBottom: 20,
     },
     orderDetailsTable: {
         marginBottom: 10,
-        // border: '1px solid #000',
         borderRadius: 5,
         overflow: 'hidden',
     },
     tableHeader: {
         flexDirection: 'row',
-        backgroundColor: '#f2f2f2',
+        backgroundColor: '#F8F8F8', // Subtle background color
         padding: 8,
-        // borderBottom: '1px solid #000',
+        borderBottom: '1px solid #D1D1D1',
     },
     tableRow: {
         flexDirection: 'row',
         padding: 8,
-        // borderBottom: '1px solid #000',
+        borderBottom: '1px solid #F1F1F1', // Lighter row separator
     },
     tableCell: {
         flex: 1,
-        textAlign: 'start',
+        textAlign: 'left',
         paddingHorizontal: 4,
-        fontSize: 8
+        fontSize: 8,
+        lineHeight: 1.4,
     },
     tableCellRight: {
         flex: 1,
         textAlign: 'right',
         paddingHorizontal: 4,
-        fontSize: 8
+        fontSize: 8,
+        lineHeight: 1.4,
     },
     tableRowAlternate: {
         flexDirection: 'row',
         padding: 8,
-        backgroundColor: '#f9f9f9',
-        // borderBottom: '1px solid #000',
+        backgroundColor: '#F9F9F9',
     },
     totalsRow: {
         flexDirection: 'row',
         padding: 8,
-        backgroundColor: '#f2f2f2',
+        backgroundColor: '#F8F8F8', // Subtle background color
         justifyContent: 'flex-end',
     },
     textBold: {
         fontWeight: 'bold',
-        fontSize: 22
+        fontSize: 18, // Reduced font size
     },
-
     textHeading: {
-        fontSize: 14,
+        fontSize: 12, // Reduced font size
+        fontWeight: 'bold',
+        marginBottom: 5,
+    },
+    textSmall: {
+        fontSize:8, // Reduced font size
+        fontWeight: 'bold',
+        marginBottom: 5,
+    },
+    orderDetails: {
+        fontSize: 8,
+        marginBottom: 5,
+    },
+    boldText: {
         fontWeight: 'bold',
     },
-    orderDetails:{
-        fontSize: 8,
-    }
-
+    smallText: {
+        fontSize: 8, // Reduced font size
+    },
 });
 
 const OrderPDF = ({ orderDetails, orderId }) => {
     // Calculate totals
-  
     const totalAmount = orderDetails.reduce((sum, item) => sum + item.SALDET_AMOUNT, 0);
     const totalVat = orderDetails.reduce((sum, item) => sum + item.SALDET_VAT_AMOUNT, 0);
     const grandTotal = totalAmount + totalVat;
@@ -98,16 +108,21 @@ const OrderPDF = ({ orderDetails, orderId }) => {
                 {/* Header */}
                 <View style={styles.header}>
                     <Text style={styles.textBold}>SKYMAT</Text>
-                    <Text style={styles.textHeading}>UMM AL QUWAIN</Text>
-                    <Text style={styles.textHeading}>06 76 72327</Text>
-                    <Text style={styles.textHeading}>info@skymat.co</Text>
+                    {/* <Text style={styles.textSmall}>UMM AL QUWAIN</Text>
+                    <Text style={styles.textSmall}>06 76 72327</Text>
+                    <Text style={styles.textSmall}>info@skymat.co</Text> */}
                 </View>
 
                 {/* Order Details Table */}
                 <View style={styles.section}>
-                    <Text style={{ fontSize: 12,marginBottom:5 }}>Order Details</Text>
-                    <Text style={styles.orderDetails}>Order Id: {orderId}</Text>
-                    <Text style={{...styles.orderDetails,marginBottom:5}}>Date: {orderDetails?.[0]?.SALDET_DOCDATE?.split('T')?.[0]}</Text>
+                    <Text style={styles.textHeading}>Order Details</Text>
+                    <Text style={styles.orderDetails}>
+                        <Text style={styles.boldText}>Order Id:</Text> {orderId}
+                    </Text>
+                    <Text style={styles.orderDetails}>
+                        <Text style={styles.boldText}>Date:</Text> {orderDetails?.[0]?.SALDET_DOCDATE?.split('T')?.[0]}
+                    </Text>
+
                     <View style={styles.orderDetailsTable}>
                         <View style={styles.tableHeader}>
                             <Text style={styles.tableCell}>Item</Text>
@@ -136,17 +151,17 @@ const OrderPDF = ({ orderDetails, orderId }) => {
                         {/* Totals Row */}
                         <View style={styles.totalsRow}>
                             <Text style={styles.tableCellRight}>
-                                Subtotal: {totalAmount.toFixed(2)}
+                                <Text style={styles.boldText}>Subtotal:</Text> {totalAmount.toFixed(2)}
                             </Text>
                         </View>
                         <View style={styles.totalsRow}>
                             <Text style={styles.tableCellRight}>
-                                Total VAT: {totalVat.toFixed(2)}
+                                <Text style={styles.boldText}>Total VAT:</Text> {totalVat.toFixed(2)}
                             </Text>
                         </View>
                         <View style={styles.totalsRow}>
                             <Text style={styles.tableCellRight}>
-                                Grand Total: {grandTotal.toFixed(2)}
+                                <Text style={styles.boldText}>Grand Total:</Text> {grandTotal.toFixed(2)}
                             </Text>
                         </View>
                     </View>
@@ -155,7 +170,7 @@ const OrderPDF = ({ orderDetails, orderId }) => {
                 {/* Footer */}
                 <View style={styles.footer}>
                     <Text>Thank you for your business!</Text>
-                    <Text>info@skymat.co</Text>
+                    <Text style={styles.smallText}>info@skymat.co</Text>
                 </View>
             </Page>
         </Document>

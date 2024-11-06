@@ -30,7 +30,7 @@ const OrderItems = ({ productsList, refreshPage, title = "Order Items", w = "80%
                         <CartProductCard
                             key={index}
                             productId={item.SALDET_STOCK_DOCNO}
-                            imageUrl="/assets/images/product/product2.jpg"
+                            imageUrl={item.DED_FILE_NAME}
                             title={item.SALDET_STOCK_DESC}
                             description={item.SALDET_STOCK_DESC}
                             orderQty={item.SALDET_QTY}

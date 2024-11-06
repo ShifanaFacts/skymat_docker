@@ -9,6 +9,7 @@ const ItemCard = ({ category }) => {
   const [isLargerThan1024px] = useMediaQuery("(min-width: 1024px)");
   const [isLargerThan768px] = useMediaQuery("(min-width: 768px)");
   const [isLargerThan576px] = useMediaQuery("(min-width: 576px)");
+  const [isLargerThan480px] = useMediaQuery("(min-width: 480px)");
 
   const router = useRouter();
 
@@ -18,7 +19,7 @@ const ItemCard = ({ category }) => {
     : isLargerThan768px
     ? "260px"
     : "100%"; // Full width for small devices
-  const cardHeight = isLargerThan1024px ? "350px" : isLargerThan768px ? "300px" : "250px";
+  const cardHeight = isLargerThan1024px ? "350px" : isLargerThan768px ? "300px" : isLargerThan480px?"250px":"200px";
 
   return (
     <Link href={`/online/shop/${category?.STK_GRP1_DOCNO}/${category?.STK_GRP1_DESC}`}>
@@ -56,11 +57,13 @@ const ItemCard = ({ category }) => {
           fontWeight="bold"
           fontSize={isLargerThan576px ? "xl" : "12px"} // Adaptive text size
           background="rgba(0, 0, 0, 0.6)"
-          p="10px"
+          p={"10px"}
           borderRadius="10px"
           backdropFilter="blur(10px)"
         >
-          <Text>{category?.STK_GRP1_DESC}</Text>
+          <Text sx={{
+            fontSize:!isLargerThan480px?"8px":"16px"
+          }}>{category?.STK_GRP1_DESC}</Text>
         </Box>
         <Box
           position="absolute"

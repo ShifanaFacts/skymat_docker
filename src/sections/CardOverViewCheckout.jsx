@@ -162,7 +162,12 @@ const CardOverViewCheckout = ({
         const { ResponseCode, SMSLink, Txn_ID } =
           paymentLinkResponse?.data || {};
 
+
+        const urlObj = new URL(SMSLink);
+        const ipgId = urlObj?.hash?.replace("#/", "?")?.split('TransID=')?.[1];
+
         if (Txn_ID && Txn_ID !== "") {
+
           try {
             const saveTransactionIdResponse = await axios.post(
               feAPI_opensection,
@@ -171,6 +176,7 @@ const CardOverViewCheckout = ({
                 strUserId: userId,
                 paymentMethod: paymentMethod,
                 txnId: Txn_ID,
+                ipgId: ipgId
               },
               {
                 headers: {
@@ -178,6 +184,8 @@ const CardOverViewCheckout = ({
                 },
               }
             );
+
+
 
             // Log the update response for debugging purposes
             if (SMSLink) {
@@ -307,7 +315,7 @@ const CardOverViewCheckout = ({
         {paymentMethod ? (
           <StyledButton
             onClick={checkoutCart}
-            // onClick={()=>router.push("/online/checkout")}
+          // onClick={()=>router.push("/online/checkout")}
           >
             Place Order
           </StyledButton>

@@ -15,6 +15,7 @@ const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 const MyOrders = () => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   const [ordersList, setOrdersList] = useState([]);
+  const [loading, setLoading] = useState(false);
   // context
   const { isLoggedIn, userId } = useUserContext();
 
@@ -25,6 +26,7 @@ const MyOrders = () => {
   // functions
   const getOrders = async () => {
     if (userId) {
+      setLoading(true);
       try {
         const orders = await axios.post(
           feAPI_opensection,
@@ -42,6 +44,10 @@ const MyOrders = () => {
         if (orders?.data?.[0]?.data?.weborders) {
           const theData = orders?.data?.[0]?.data?.weborders;
           setOrdersList(theData);
+          setLoading(false);
+        } else {
+          setLoading(false);
+          setOrdersList([]);
         }
       } catch (err) {
         console.error(err);
@@ -60,7 +66,7 @@ const MyOrders = () => {
       <div className="flex flex-row gap-3">
         <h2 style={styles.textStyles.headingStyles}>Order History</h2>
 
-        <Select
+        {/* <Select
           cursor="pointer"
           width="10rem"
           mb="5px"
@@ -68,11 +74,16 @@ const MyOrders = () => {
           borderRadius="0px"
         >
           {showOrderOnDay?.map((item, index) => (
-            <option key={index} value="option1" cursor="pointer" borderRadius="0px">
+            <option
+              key={index}
+              value="option1"
+              cursor="pointer"
+              borderRadius="0px"
+            >
               {item?.duration}
             </option>
           ))}
-        </Select>
+        </Select> */}
       </div>
       <styles.styledElements.FlexContainer
         fldir="column"
@@ -81,13 +92,27 @@ const MyOrders = () => {
         p={styles.paddings.small}
         br={styles.radius.medium}
       >
+        
         <styles.styledElements.FlexContainer
           fldir="column"
           gap="10px"
           height={isLargerThan576 ? "400px" : "600px"}
           style={{ overflowY: "scroll" }}
         >
-          {ordersList?.length === 0 && (
+          {loading && (
+          <div
+            style={{
+              height: "100%",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <p style={styles.textStyles.paragraphStyles}>Loading ...</p>
+          </div>
+        )}
+          {!loading && ordersList?.length === 0 && (
             <div
               style={{
                 height: "100%",

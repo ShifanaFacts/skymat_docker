@@ -95,16 +95,27 @@ const ResponsiveHeader = () => {
   const [showDropDown, setShowDropDown] = useState(false);
 
   const dropdownRef = useRef(null);
-  // 
+  //
   const router = useRouter();
   const pathname = usePathname();
   const params = useParams();
   // context
   const { cartCount, updateCartCount } = useCartContext();
-  const { setIsLoggedIn, userId, setTriedLogin, hasToken, triedLogin } = useUserContext();
-  const { updateFilter, setFilterLoading, filterloading, setTheInlineLoading,
-    theInlineLoading, setTriggerFilter } = useFilterContext();
-
+  const {
+    setIsLoggedIn,
+    userId,
+    setTriedLogin,
+    hasToken,
+    triedLogin,
+  } = useUserContext();
+  const {
+    updateFilter,
+    setFilterLoading,
+    filterloading,
+    setTheInlineLoading,
+    theInlineLoading,
+    setTriggerFilter,
+  } = useFilterContext();
 
   // show logout option only if it is logged in
   useEffect(() => {
@@ -114,7 +125,6 @@ const ResponsiveHeader = () => {
       updateCartCount(0);
     }
   }, [hasToken]);
-
 
   const getCartDetails = async () => {
     try {
@@ -142,7 +152,7 @@ const ResponsiveHeader = () => {
 
   //
   const logoutIndicateFunction = () => {
-    setTriedLogin(false)
+    setTriedLogin(false);
     localStorage.removeItem("token");
     localStorage.removeItem("lgd_un");
     setIsLoggedIn(false);
@@ -199,7 +209,6 @@ const ResponsiveHeader = () => {
         router.push(`/online/shop`);
       } else {
         router.push(`/online/search/${encodeURIComponent(searchText)}`);
-
       }
       if (searchText === decodeURIComponent(params?.text)) {
         setTheInlineLoading(false);
@@ -217,7 +226,7 @@ const ResponsiveHeader = () => {
   const appliedFilter = () => {
     setFilterIconClicked(false);
     setTriggerFilter((prev) => prev + 1);
-  }
+  };
   //
   // Close dropdown if clicked outside
   useEffect(() => {
@@ -273,9 +282,15 @@ const ResponsiveHeader = () => {
                     ?.map((item, i) => (
                       <Link key={i} style={iconStyle} href={item.link}>
                         <div
-                          className={`hover:text-teal-400 
-              ${pathname === item.link ? "text-teal-400" : ""}
-              `}
+                          style={{
+                            background:
+                              pathname === item.link &&
+                              "linear-gradient(90deg, rgba(56,161,219,1) 27%, rgba(86,61,145,0.9641106442577031) 100%)",
+                            backgroundClip: pathname === item.link && "text",
+                            color:
+                              pathname === item.link ? "transparent" : "#000",
+                            fontWeight: 500,
+                          }}
                         >
                           {item.header}
                         </div>
@@ -338,7 +353,6 @@ const ResponsiveHeader = () => {
                     </Box>
                   )}
                 </Grid>
-
               </Grid>
               <Flex align="center" gap={2}>
                 <Link href="/online/cart">
@@ -392,7 +406,7 @@ const ResponsiveHeader = () => {
                       backgroundColor: "gray.200",
                     },
                   }}
-                  onClick={() => setShowDropDown(show => !show)}
+                  onClick={() => setShowDropDown((show) => !show)}
                 >
                   <MdManageAccounts style={styles.iconStyle.headerIconsStyle} />
                   <div className="flex flex-col relative">
@@ -401,10 +415,12 @@ const ResponsiveHeader = () => {
                     />
                     <div
                       //  -----------------dropdown----------------------
-                      className={`absolute z-50 top-10 right-0 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 ${showDropDown ? "block" : "hidden"}`}>
+                      className={`absolute z-50 top-10 right-0 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 ${
+                        showDropDown ? "block" : "hidden"
+                      }`}
+                    >
                       <ul className="py-2 text-sm text-gray-700 dark:text-gray-200 text-left">
                         {profileArray?.map((item, index) => {
-
                           if (item?.header === "Log In") {
                             return (
                               <li key={index} onClick={item?.onClickFunction}>
@@ -413,13 +429,15 @@ const ResponsiveHeader = () => {
                                   className="block px-2 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white  text-left"
                                 >
                                   <div className="flex flex-row items-center gap-2 font-semibold text-md">
-                                    <div className="text-[20px]">{item.icon}</div>
+                                    <div className="text-[20px]">
+                                      {item.icon}
+                                    </div>
                                     <div>{item?.header}</div>
                                   </div>
                                 </Link>
                               </li>
-                            )
-                          } else if(hasToken) {
+                            );
+                          } else if (hasToken) {
                             return (
                               <li href={index} onClick={item?.onClickFunction}>
                                 <Link
@@ -427,31 +445,31 @@ const ResponsiveHeader = () => {
                                   className="block px-2 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white  text-left"
                                 >
                                   <div className="flex flex-row items-center gap-2 font-semibold text-md">
-                                    <div className="text-[20px]">{item.icon}</div>
+                                    <div className="text-[20px]">
+                                      {item.icon}
+                                    </div>
                                     <div>{item?.header}</div>
                                   </div>
                                 </Link>
                               </li>
-                            )
+                            );
                           }
-
                         })}
                       </ul>
                     </div>
                   </div>
                 </Box>
-
               </Flex>
             </>
           ) : (
-            <div style={{
-              padding: '0px',
-              display: 'flex',
-              justifyContent: 'space-between',
-              width: '100%',
-
-
-            }}>
+            <div
+              style={{
+                padding: "0px",
+                display: "flex",
+                justifyContent: "space-between",
+                width: "100%",
+              }}
+            >
               <IconButton
                 aria-label="Open menu"
                 icon={<FaBars />}
@@ -462,7 +480,6 @@ const ResponsiveHeader = () => {
 
               <Flex align="center" gap={1}>
                 {pathname?.includes("shop") && (
-
                   <Box
                     as="button"
                     onClick={onRightOpen}
@@ -478,8 +495,14 @@ const ResponsiveHeader = () => {
                       },
                     }}
                   >
-                    <MdFilterListAlt style={{ ...styles.iconStyle.headerIconsStyle, fontSize: "22px" }} />
-                  </Box>)}
+                    <MdFilterListAlt
+                      style={{
+                        ...styles.iconStyle.headerIconsStyle,
+                        fontSize: "22px",
+                      }}
+                    />
+                  </Box>
+                )}
 
                 <Link href="/online/cart">
                   <Box
@@ -497,7 +520,12 @@ const ResponsiveHeader = () => {
                       },
                     }}
                   >
-                    <IoMdCart style={{ ...styles.iconStyle.headerIconsStyle, fontSize: "22px" }} />
+                    <IoMdCart
+                      style={{
+                        ...styles.iconStyle.headerIconsStyle,
+                        fontSize: "22px",
+                      }}
+                    />
                     <span
                       style={{
                         marginLeft: "13px",
@@ -533,19 +561,26 @@ const ResponsiveHeader = () => {
                       backgroundColor: "gray.200",
                     },
                   }}
-                  onClick={() => setShowDropDown(show => !show)}
+                  onClick={() => setShowDropDown((show) => !show)}
                 >
-                  <MdManageAccounts style={{ ...styles.iconStyle.headerIconsStyle, fontSize: "22px" }} />
+                  <MdManageAccounts
+                    style={{
+                      ...styles.iconStyle.headerIconsStyle,
+                      fontSize: "22px",
+                    }}
+                  />
                   <div className="flex flex-col relative">
                     <RiArrowDropDownLine
                       style={styles.iconStyle.headerIconsStyle}
                     />
                     <div
                       //  -----------------dropdown----------------------
-                      className={`absolute z-50 top-10 right-0 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 ${showDropDown ? "block" : "hidden"}`}>
+                      className={`absolute z-50 top-10 right-0 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 ${
+                        showDropDown ? "block" : "hidden"
+                      }`}
+                    >
                       <ul className="py-2 text-sm text-gray-700 dark:text-gray-200 text-left">
                         {profileArray?.map((item, index) => {
-
                           if (item?.header === "Log In") {
                             return (
                               <li key={index} onClick={item?.onClickFunction}>
@@ -554,14 +589,15 @@ const ResponsiveHeader = () => {
                                   className="block px-2 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white  text-left"
                                 >
                                   <div className="flex flex-row items-center gap-2 font-semibold text-md">
-                                    <div className="text-[20px]">{item.icon}</div>
+                                    <div className="text-[20px]">
+                                      {item.icon}
+                                    </div>
                                     <div>{item?.header}</div>
                                   </div>
                                 </Link>
                               </li>
-                            )
-
-                          } else if(hasToken) {
+                            );
+                          } else if (hasToken) {
                             return (
                               <li key={index} onClick={item?.onClickFunction}>
                                 <Link
@@ -569,20 +605,20 @@ const ResponsiveHeader = () => {
                                   className="block px-2 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white  text-left"
                                 >
                                   <div className="flex flex-row items-center gap-2 font-semibold text-md">
-                                    <div className="text-[20px]">{item.icon}</div>
+                                    <div className="text-[20px]">
+                                      {item.icon}
+                                    </div>
                                     <div>{item?.header}</div>
                                   </div>
                                 </Link>
                               </li>
-                            )
+                            );
                           }
-
                         })}
                       </ul>
                     </div>
                   </div>
                 </Box>
-
               </Flex>
               {/* ----------------------------- */}
               <Drawer
@@ -605,9 +641,15 @@ const ResponsiveHeader = () => {
                           href={item.link}
                         >
                           <div
-                            className={`hover:text-teal-400 
-                     ${pathname === item.link && "text-teal-400"}
-                     `}
+                            style={{
+                              background:
+                                pathname === item.link &&
+                                "linear-gradient(90deg, rgba(56,161,219,1) 27%, rgba(86,61,145,0.9641106442577031) 100%)",
+                              backgroundClip: pathname === item.link && "text",
+                              color:
+                                pathname === item.link ? "transparent" : "#000",
+                              fontWeight: 500,
+                            }}
                           >
                             {item.header}
                           </div>
@@ -627,7 +669,11 @@ const ResponsiveHeader = () => {
                   <DrawerCloseButton />
                   <DrawerHeader>Filter</DrawerHeader>
                   {/* <DrawerBody> */}
-                  <Filter priceDetails={{ min: 12, max: 22 }} fromHeader={true} appliedFilter={appliedFilter} />
+                  <Filter
+                    priceDetails={{ min: 12, max: 22 }}
+                    fromHeader={true}
+                    appliedFilter={appliedFilter}
+                  />
                   {/* </DrawerBody> */}
                 </DrawerContent>
               </Drawer>

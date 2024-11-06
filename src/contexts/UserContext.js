@@ -11,7 +11,7 @@ export const UserProvider = ({ children }) => {
     const [kioskLocation,setKioskLocation] = useState(false);
     const [triedLogin, setTriedLogin] = useState(false);
    
-    const [hasToken, setHasToken] = useState(null);
+    const [hasToken, setHasToken] = useState(false);
     useEffect(() => {
         const token = localStorage?.getItem("token");
         setHasToken(token)

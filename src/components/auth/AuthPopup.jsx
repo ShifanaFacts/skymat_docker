@@ -43,7 +43,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
 
 
   // context
-  const { isLoggededIn, setUserId, setIsLoggedIn, setExpiry,setTriedLogin } =useUserContext();
+  const { isLoggededIn, setUserId, setIsLoggedIn, setExpiry, setTriedLogin } = useUserContext();
 
   useEffect(() => {
     passwordMatched();
@@ -150,13 +150,13 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
         <ModalOverlay
           bg="none"
           backdropFilter="auto"
-          backdropInvert="80%"
+          backdropInvert="20%"
           backdropBlur="2px"
-        />  
+        />
         <ModalContent>
           <img src="/assets/images/logo/logo.png" style={logoStyle} alt="" />
           {/* <ModalHeader>Login</ModalHeader> */}
-          <ModalCloseButton onClick={()=>setTriedLogin(false)}/>
+          <ModalCloseButton onClick={() => setTriedLogin(false)} />
           {showSignup ? (
             <ModalBody>
               <Stack spacing={4} marginTop={5}>
@@ -314,7 +314,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
                       p={0}
                       type="email"
                       id="UserName"
-                      placeholder="username@gmail.com"
+                      placeholder="username"
                       onChange={handleSignInChange}
                     />
                   </styles.styledElements.FlexContainer>
@@ -342,16 +342,25 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
                       onChange={handleSignInChange}
                     />
                     {showPassword ? (
-                      <BiHide  onClick={() => setShowPassword(false)} cursor="pointer"/>
-                    ) : (<BiShow onClick={() => setShowPassword(true)}  cursor="pointer"/>
+                      <BiHide onClick={() => setShowPassword(false)} cursor="pointer" />
+                    ) : (<BiShow onClick={() => setShowPassword(true)} cursor="pointer" />
                     )}
                   </styles.styledElements.FlexContainer>
                 </FormControl>
+                <p style={{ ...styles.textStyles.paragraphStyles }}>
+                  Forgot password?{" "}<span style={{
+                    ...styles.textStyles.paragraphStyles,
+                    cursor: "pointer",
+                    color: styles.colors.green[600],
+                  }}>Click here to reset</span>
+                </p>
+
+
                 <Button
                   style={styles.textStyles.gradientButtonStyle}
                   onClick={handleLoginClick}
-                  marginTop={5}
-                  mb={5}
+                  marginTop={3}
+                  mb={3}
                 >
                   Login
                 </Button>

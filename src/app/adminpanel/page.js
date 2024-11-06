@@ -1,10 +1,14 @@
-'use client'
-import React from 'react'
+"use client";
+import React, { useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 const page = () => {
-  return (
-    <div>page</div>
-  )
-}
+  const router = useRouter();
 
-export default page
+  useEffect(() => {
+    router.push("/online");
+  });
+  return <div></div>;
+};
+
+export default page;

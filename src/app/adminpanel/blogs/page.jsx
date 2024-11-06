@@ -104,7 +104,6 @@ const AddBlogForm = () => {
       });
 
       if (response) {
-        console.log(response, 'blog');
         toast({
           title: "Blog added.",
           description: "Your blog has been added successfully.",

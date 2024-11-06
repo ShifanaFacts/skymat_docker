@@ -10,7 +10,6 @@ import {
   List,
   ListItem,
   Link,
-  textDecoration,
 } from "@chakra-ui/react";
 
 import styles from "@/styles/styles";
@@ -39,7 +38,7 @@ const footerParaStyles = {
   fontWeight: "500",
   display: "flex",
   flexDirection: "column",
-  gap: "20px",
+  gap: "12px", // Reduced gap for better spacing
 };
 
 const footerHeadingStyle = {
@@ -52,30 +51,20 @@ const footerHeadingStyle = {
   letterSpacing: "1px",
 };
 
-const footerCardStyle = {
-  // boxShadow: "rgba(0, 0, 0, 0.16) 0px 1px 4px",
-  padding: styles.paddings.small,
-  borderRadius: styles.radius.small,
-};
-
 const Footer = () => {
   const [isLargerThan1024] = useMediaQuery("(min-width: 1024px)");
   const [isLargerThan768] = useMediaQuery("(min-width: 768px)");
+  const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
 
   return (
     <div style={footerContainerStyle}>
       <div className="md:flex md:flex-row px-10">
         {isLargerThan768 && (
-          <Flex
-            direction="column"
-            alignItems="start"
-            gap="20px"
-            className="w-4/12"
-          >
+          <Flex direction="column" alignItems="start" gap="20px" className="w-4/12">
             <Image src="/assets/images/logo/logo.png" style={footerLogoStyle} />
             <List
               style={footerParaStyles}
-              fontSize={isLargerThan1024 ? "14px" : "11px"}
+              fontSize={isLargerThan1024 ? "14px" : "12px"}
             >
               <ListItem>
                 <Link
@@ -88,8 +77,7 @@ const Footer = () => {
                   href="/online/terms"
                   isExternal
                 >
-                  {/* <IoIosLink style={{ color: "#5F6F65" }} /> */}
-                  Terms and conditions
+                  Terms and Conditions
                 </Link>
               </ListItem>
               <ListItem>
@@ -103,26 +91,37 @@ const Footer = () => {
                   href="/online/privacy"
                   isExternal
                 >
-                  {/* <IoIosLink style={{ color: "#5F6F65" }} /> */}
                   Privacy Policy
                 </Link>
               </ListItem>
-
             </List>
+            <div style={{display:"flex",justifyContent:"start"}}>
+          {/* copyright */}
+
+          <p style={{ color: "#5F6F65", fontSize:"14px" }}>
+            © 2024 Triton Middle East LLC. All rights reserved.
+          </p>
+
+          {/* social media icons */}
+        </div>
           </Flex>
         )}
         <div className="md:w-8/12">
-          <FooterColumns isLargerThan1024={isLargerThan1024} />
-
+          <FooterColumns
+            isLargerThan1024={isLargerThan1024}
+            isLargerThan480={isLargerThan480}
+          />
         </div>
+
+        
       </div>
     </div>
   );
 };
 
-const FooterColumns = ({ isLargerThan1024 }) => {
+const FooterColumns = ({ isLargerThan1024, isLargerThan480 }) => {
   return (
-    <div className="flex flex-col  sm:flex-row justify-between  gap-6 ">
+    <div className="flex flex-col sm:flex-row justify-between gap-6">
       <Box>
         <Heading
           style={footerHeadingStyle}
@@ -130,10 +129,7 @@ const FooterColumns = ({ isLargerThan1024 }) => {
         >
           USEFUL LINKS
         </Heading>
-        <List
-          style={footerParaStyles}
-          fontSize={isLargerThan1024 ? "14px" : "11px"}
-        >
+        <List style={footerParaStyles} fontSize={isLargerThan1024 ? "14px" : "12px"}>
           <ListItem>
             <Link
               style={{
@@ -174,10 +170,7 @@ const FooterColumns = ({ isLargerThan1024 }) => {
         >
           CONTACT INFO
         </Heading>
-        <List
-          style={footerParaStyles}
-          fontSize={isLargerThan1024 ? "14px" : "11px"}
-        >
+        <List style={footerParaStyles} fontSize={isLargerThan1024 ? "14px" : "12px"}>
           <ListItem>
             <Link
               style={{ display: "flex", gap: "10px", alignItems: "center" }}
@@ -204,16 +197,13 @@ const FooterColumns = ({ isLargerThan1024 }) => {
               href="mailto:"
               isExternal
             >
-              <TfiEmail
-                style={{
-                  color: "#522258",
-                }}
-              />
+              <TfiEmail style={{ color: "#522258" }} />
               info@skymat.co
             </Link>
           </ListItem>
         </List>
       </Box>
+
       <Box>
         <Heading
           style={footerHeadingStyle}
@@ -221,10 +211,7 @@ const FooterColumns = ({ isLargerThan1024 }) => {
         >
           CONNECT WITH US
         </Heading>
-        <List
-          style={footerParaStyles}
-          fontSize={isLargerThan1024 ? "14px" : "11px"}
-        >
+        <List style={footerParaStyles} fontSize={isLargerThan1024 ? "14px" : "12px"}>
           <ListItem>
             <Link
               style={{ display: "flex", gap: "10px", alignItems: "center" }}
@@ -256,8 +243,8 @@ const FooterColumns = ({ isLargerThan1024 }) => {
                   color: "#fff",
                   borderRadius: "2px",
                   background: "rgb(249,206,52)",
-                  background:
-                    "linear-gradient(84deg, rgba(249,206,52,1) 0%, rgba(239,52,119,1) 55%, rgba(98,40,215,1) 100%)",
+                  background: "linear-gradient(84deg, rgba(249,206,52,1) 0%, rgba(239,52,119,1) 70%, rgba(55,20,151,1) 100%)",
+                  padding: "5px",
                 }}
               />
               Instagram
@@ -265,6 +252,53 @@ const FooterColumns = ({ isLargerThan1024 }) => {
           </ListItem>
         </List>
       </Box>
+
+      {/* Add Terms and Conditions in mobile view */}
+      {!isLargerThan480 && (
+        <>
+        <Box>
+          <List style={footerParaStyles} fontSize={isLargerThan1024 ? "14px" : "12px"}>
+            <ListItem>
+              <Link
+                style={{
+                  display: "flex",
+                  gap: "10px",
+                  alignItems: "center",
+                  color: "#6482AD",
+                }}
+                href="/online/terms"
+                isExternal
+              >
+                Terms and Conditions
+              </Link>
+            </ListItem>
+            <ListItem>
+              <Link
+                style={{
+                  display: "flex",
+                  gap: "10px",
+                  alignItems: "center",
+                  color: "#6482AD",
+                }}
+                href="/online/privacy"
+                isExternal
+              >
+                Privacy Policy
+              </Link>
+            </ListItem>
+          </List>
+        </Box>
+        <div style={{display:"flex",justifyContent:"center"}}>
+          {/* copyright */}
+
+          <p style={{ color: "#5F6F65", fontSize:"10px" }}>
+            © 2024 Triton Middle East LLC. All rights reserved.
+          </p>
+
+          {/* social media icons */}
+        </div>
+        </>
+      )}
     </div>
   );
 };

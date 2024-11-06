@@ -137,8 +137,6 @@ const page = () => {
       });
 
       if (response) {
-
-        console.log(response,'response')
         const theData = response?.data?.[0]?.data?.productdetails;
         setProductDetails(theData?.Table);
         setRelatedProducts(theData?.Table1);
@@ -255,7 +253,7 @@ const page = () => {
               ADD TO CART
               <MdAddShoppingCart style={{ fontSize: "18px" }} />
             </StyledButton>
-            <StyledButton
+            {/* <StyledButton
               background="#525ea9"
               hoverColor="#4554ad"
               width={isLargerThan768 ? "auto" : "100%"}
@@ -263,7 +261,7 @@ const page = () => {
             >
               DOWNLOAD TDA
               <IoDocumentTextOutline style={{ fontSize: "18px" }} />
-            </StyledButton>
+            </StyledButton> */}
           </div>
           {isLargerThan768 && <VarientImageComponent />}
         </div>

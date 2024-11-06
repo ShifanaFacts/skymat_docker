@@ -14,6 +14,8 @@ import { useMediaQuery } from "@chakra-ui/react";
 import { useUserContext } from "@/contexts/UserContext";
 import { useSnackbar } from "notistack";
 import { useRouter } from "next/navigation";
+import Head from "next/head";  
+
 
 const StyledButton = styled.button`
   width: ${(props) => props.width};
@@ -39,8 +41,6 @@ const StyledContainer = styled.div`
   padding: ${styles.paddings.large};
 `;
 
-
-
 const PriceButton = styled.button`
   appearance: none;
   background-color: #fafbfc;
@@ -53,7 +53,7 @@ const PriceButton = styled.button`
   display: inline-block;
   font-family: -apple-system, system-ui, "Segoe UI", Helvetica, Arial,
     sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
-  font-size: 22px;
+  font-size: 18px;
   font-weight: 500;
   line-height: 20px;
   list-style: none;
@@ -90,6 +90,7 @@ const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 const page = () => {
   const [isLargerThan768] = useMediaQuery("(min-width: 768px)");
+  const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
 
   const [productDetails, setProductDetails] = useState([]);
   const [relatedProducts, setRelatedProducts] = useState([]);
@@ -177,8 +178,30 @@ const page = () => {
     ));
   };
   //
+
+   // SEO: Define meta tags based on category or dynamic product information
+   const pageTitle = productDetails?.[0]?.STKMST_DESC ? `Product ${productDetails?.[0]?.STKMST_DESC}` : "Products details";
+   const pageDescription = productDetails?.[0]?.STKMST_DESC ? `Details about ${productDetails?.[0]?.STKMST_DESC}.` : "Details about product.";
+
   return (
     <>
+
+     {/* SEO Tags */}
+     <Head>
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDescription} />
+        <meta name="robots" content="index, follow" />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={pageDescription} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={window?.location.href} />
+        <meta property="og:image" content="path/to/your/og-image.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={pageDescription} />
+        <meta name="twitter:image" content="path/to/your/twitter-image.jpg" />
+    
+      </Head>
       {isLargerThan768 && (
         <GoBackBtn onClick={() => router.back()}>
           <IoArrowBackSharp style={{ fontSize: "22px" }} />
@@ -205,7 +228,7 @@ const page = () => {
               style={{
                 ...styles.textStyles.productDetailsTitle,
                 margin: 0,
-                fontSize: "32px",
+                fontSize:!isLargerThan480?"16px":"32px"
               }}
             >
               {productDetails?.[0]?.STKMST_DESC ?? ""}
@@ -216,6 +239,7 @@ const page = () => {
               style={{
                 ...styles.textStyles.paragraphStyles,
                 textAlign: "justify",
+                fontSize:!isLargerThan480&&"14px"
               }}
             >
               {productDetails?.[0]?.STKMST_DESC ?? ""}
@@ -228,8 +252,10 @@ const page = () => {
                 fontWeight: "600",
               }}
             >
-              <PriceButton>
-                PRICE : AED {productDetails?.[0]?.STKPRICE_PRICE ?? ""}
+              <PriceButton style={{
+                fontSize:!isLargerThan480&&"14px"
+              }}>
+                PRICE : AED {productDetails?.[0]?.STKPRICE_PRICE?.toFixed(2) ?? ""}
               </PriceButton>
             </span>
           </styles.styledElements.FlexContainer>
@@ -248,7 +274,7 @@ const page = () => {
               ADD TO CART
               <MdAddShoppingCart style={{ fontSize: "18px" }} />
             </StyledButton>
-            <StyledButton
+            {/* <StyledButton
               background="#525ea9"
               hoverColor="#4554ad"
               width={isLargerThan768 ? "auto" : "100%"}
@@ -256,13 +282,13 @@ const page = () => {
             >
               DOWNLOAD TDA
               <IoDocumentTextOutline style={{ fontSize: "18px" }} />
-            </StyledButton>
+            </StyledButton> */}
           </styles.styledElements.FlexContainer>
           {isLargerThan768 && <VarientImageComponent />}
         </styles.styledElements.FlexContainer>
       </styles.styledElements.FlexContainer>
       {/* Similar Products Section */}
-      <styles.styledElements.FlexContainer
+      {/* <styles.styledElements.FlexContainer
         fldir="column"
         p={isLargerThan768 ? styles.paddings.xlarge : styles.paddings.medium}
       >
@@ -281,7 +307,7 @@ const page = () => {
               );
             })}
         </StyledContainer>
-      </styles.styledElements.FlexContainer>
+      </styles.styledElements.FlexContainer> */}
     </>
   );
 };

@@ -29,6 +29,8 @@ const Cart = () => {
     setTriedLogin,
     hasToken,
   } = useUserContext();
+  const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
+
 
 
   useEffect(() => {
@@ -98,8 +100,12 @@ const Cart = () => {
               <CartOverview refreshPage={refreshPage} />
             </div>
           </div>
-          <p className="font-bold text-2xl tracking-wide pt-3">
-            Recommended for you
+          <p style={{
+            fontSize:isLargerThan480?"22px":"18px",
+            fontWeight:isLargerThan480?"600":"500",
+            margin:isLargerThan480?"20px 0px":"15px 0px"
+            }}>
+            Most purchased products
           </p>
           <GradientCard />
         </div>

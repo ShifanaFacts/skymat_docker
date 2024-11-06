@@ -36,21 +36,21 @@ const CartOverview = ({ refreshPage }) => {
         <Text fontSize="lg" fontWeight="bold" mb={2}>
           CART TOTALS
         </Text>
-        <Box display="flex" justifyContent="space-between" py={1}>
+        <Box display="flex" justifyContent="space-between">
           <Text fontSize="sm">Items:</Text>
           <Text fontSize="sm">{cartCount} Nos.</Text>
         </Box>
-        <Box display="flex" justifyContent="space-between" py={1}>
+        <Box display="flex" justifyContent="space-between">
           <Text fontSize="sm">Sub Total (Excl.tax):</Text>
           <Text fontSize="sm">
             AED {(grandTotal - (5 * grandTotal) / 100)?.toFixed(2)}
           </Text>
         </Box>
-        <Box display="flex" justifyContent="space-between" py={1}>
+        <Box display="flex" justifyContent="space-between">
           <Text fontSize="sm">Tax (5% VAT):</Text>
           <Text fontSize="sm">AED {((5 * grandTotal) / 100)?.toFixed(2)}</Text>
         </Box>
-        <Box display="flex" justifyContent="space-between" py={1}>
+        <Box display="flex" justifyContent="space-between">
           <Text fontSize="sm" fontWeight="bold">
             Total (Incl.tax):
           </Text>

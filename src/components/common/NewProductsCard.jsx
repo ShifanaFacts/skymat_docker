@@ -28,6 +28,7 @@ const Gradient = styled.div`
 `;
 const GradientCard = ({ listFor = "Newly launched" }) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+  const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
   const [productsData, setProductsData] = useState([]);
   const containerRef = useRef(null);
 
@@ -242,12 +243,12 @@ const GradientCard = ({ listFor = "Newly launched" }) => {
     <styles.styledElements.FlexContainer
       fldir="column"
       gap="20px"
-      p={styles.paddings.medium}
+      p={isLargerThan480?styles.paddings.medium:"0px"}
     >
       <Gradient ref={containerRef}>
         {products?.map((item, index) => {
           return (
-            <ProductCard key={index} product={item} cardminWidth="250px" />
+            <ProductCard key={index} product={item} cardminWidth={isLargerThan480?"250px":"200px"} />
             // <ProductCard
             //   key={index}
             //   imageUrl="https://skymat.cloud/FactsERP_ProductImages/TRITOSIL_GP.png"
@@ -260,6 +261,6 @@ const GradientCard = ({ listFor = "Newly launched" }) => {
       </Gradient>
     </styles.styledElements.FlexContainer>
   );
-};
+}
 
 export default GradientCard;

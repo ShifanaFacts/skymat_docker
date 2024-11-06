@@ -90,12 +90,12 @@ const CartProductCard = ({
       gap={3}
       bg="white"
       rounded="md"
-      p={4}
+      p={isLargerThan480?4:2}
       boxShadow="sm"
       align="flex-start"
     >
       {/* Image and Link to Product Details */}
-      <Flex justifyContent="center" align="center" mb={4}>
+      <Flex justifyContent="center" align="center" mb={4} width={!isLargerThan480&&"100%"}>
         <Link href={`/online/product-details/${productId}/${description}`}>
           <Image
             src={imageUrl}
@@ -150,17 +150,21 @@ const CartProductCard = ({
         </Box>
 
         {/* Quantity and Subtotal Information */}
-        <Flex justifyContent="space-between" alignItems="center">
-          <Text fontWeight="bold" fontSize="sm">
-            Quantity: {quantity}
-          </Text>
-          <Text fontWeight="bold" fontSize="sm">
-            Subtotal: AED {rate * quantity}
-          </Text>
+        <Flex direction={isLargerThan480?"row":"column"} justifyContent={isLargerThan480?"space-between":"start"} alignItems={isLargerThan480?"center":"start"}>
+
+          <div style={{boxShadow: !isLargerThan480 && "rgba(0, 0, 0, 0.05) 0px 0px 0px 1px",padding:"5px",borderRadius:"3px", marginBottom:!isLargerThan480&&"10px",width:!isLargerThan480&&"100%"}}>
+            <Text fontWeight="semibold" fontSize="sm">
+              Quantity: {quantity}
+            </Text>
+            <Text fontWeight="semibold" fontSize="sm">
+              Subtotal: AED {(rate * quantity)?.toFixed(2)}
+            </Text>
+          </div>
           {showRemoveButton && (
             <Button
               colorScheme="red"
-              size="sm"
+              size={"sm"}
+              width={!isLargerThan480 && "100%"}
               leftIcon={<MdDelete />}
               onClick={() => handleRemoveItem(productId)}
             >

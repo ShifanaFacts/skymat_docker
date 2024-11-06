@@ -18,6 +18,7 @@ const ProductDetailsImage = ({ productVarientImage }) => {
   const [showZoomedImage, setShowZoomedImage] = useState(false);
 
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+  const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
 
   const handleMouseMove = (e) => {
     const container = e.currentTarget;
@@ -63,8 +64,8 @@ const ProductDetailsImage = ({ productVarientImage }) => {
           <Image
             src={productVarientImage}
             alt="Product Details"
-            width={500}
-            height={500}
+            width={isLargerThan480?500:200}
+            height={isLargerThan480?500:200}
           />
           // <img
           //   src={productVarientImage}

@@ -1,11 +1,19 @@
 import { NextResponse } from "next/server";
 import axios from "axios";
-import { encryptData } from '../../../../utils/encrypt';
-
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 export async function POST(request) {
+    const body = await request.json();
+    const txnId = body?.txnid;
+
+    if (!txnId) {
+        return NextResponse.json(
+            { error: "Transaction ID is required" },
+            { status: 400 }
+        );
+    }
+
     const generateSessionToken = async () => {
         try {
             const response = await fetch(
@@ -16,8 +24,8 @@ export async function POST(request) {
                         "Content-Type": "application/json",
                     },
                     body: JSON.stringify({
-                        user_name: "9000036987",
-                        user_pwd: "SAURABH~DsD@111023",
+                        user_name: process.env.PG_USER_NAME,
+                        user_pwd: process.env.PG_USER_PWD,
                     }),
                     redirect: "follow",
                 }
@@ -43,27 +51,30 @@ export async function POST(request) {
                 {
                     refid: refid,
                     sessiontoken: token,
-                    ipgid: ipgid,
+                    ipgid: ipgid?.toString(),
                 }
             );
 
             if (response && response.data) {
-                console.log("Payment status: ", response.data);
-                console.log({ refid, sessiontoken: token, ipgid });
                 return NextResponse.json(response.data);
             } else {
-                return NextResponse.json({ error: "No data returned" }, { status: 404 });
+                return NextResponse.json(
+                    { error: "No data returned" },
+                    { status: 204 }
+                );
             }
         } catch (error) {
             console.error("Error getting payment status: ", error);
-            return NextResponse.json({ error: "Failed to get payment status" }, { status: 500 });
+            return NextResponse.json(
+                { error: "Failed to get payment status" },
+                { status: 500 }
+            );
         }
     };
 
     try {
         const sessionTokenResponse = await generateSessionToken();
 
-        // Check if the session token was generated successfully
         if (!sessionTokenResponse || sessionTokenResponse.response_code !== "200") {
             return NextResponse.json(
                 { error: "Unable to generate session token" },
@@ -71,14 +82,14 @@ export async function POST(request) {
             );
         }
 
-        // Encrypt the transaction ID
-        const encryptedTID = encryptData('IPG000000021243');
 
-        // Call getPaymentStatus with the correct parameters
-        const paymentDetails = await getPaymentStatus("9000036987", sessionTokenResponse.token, encryptedTID);
+        const paymentDetails = await getPaymentStatus(
+            "9000036987",
+            sessionTokenResponse.token,
+            txnId
+        );
 
-        // Return the payment details response
-        return paymentDetails; 
+        return paymentDetails;
     } catch (error) {
         console.error("Error in POST request: ", error.message);
         return NextResponse.json({ error: error.message }, { status: 500 });

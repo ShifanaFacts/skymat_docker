@@ -36,14 +36,17 @@ export async function POST(request) {
             try {
                 const response = await axios.post(
                     feAPI_opensection,
-                    { containerId: ["PGcheckout"], txnId: TransID ?? "" },
+                    {
+                        containerId: ["PGcheckout"],
+                        txnId: TransID ?? "",
+                        orderID: OrderID
+                    },
                     { headers: { "Content-Type": "application/json" } }
                 );
                 if (response?.statusText === "OK") {
-                    return NextResponse.redirect(`https://facts.skymat.me/online/payment/${Status}/${OrderID}`);
+                    return NextResponse.redirect(`${process.env.PG_CALLBACK}/online/payment/${Status}/${OrderID}`);
                 } else {
-                    console.log("error")
-                    return NextResponse.redirect(`https://facts.skymat.me/online/payment/failed/${OrderID}`);
+                    return NextResponse.redirect(`${process.env.PG_CALLBACK}/online/payment/failed/${OrderID}`);
                     return new Response(JSON.stringify({ error: "Failed to checkout cart" }), {
                         status: 500,
                         headers: { "Content-Type": "application/json" },

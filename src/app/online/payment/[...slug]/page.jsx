@@ -13,17 +13,17 @@ const page = () => {
     const [orderId, setOrderId] = useState(null);
     const [paymentStatus, setPaymentStatus] = useState("")
 
-
-    const params = useParams()
-    const router = useRouter()
+    const params = useParams();
+    const router = useRouter();
 
     useEffect(() => {
-        if (params?.slug.length > 0) {
-            setShowSuccessPopup(true)
-            setOrderId(params?.slug?.[1])
-            setPaymentStatus(params?.slug?.[0])
+        if (params?.slug) {
+            const urlparams = params.slug;
+            setShowSuccessPopup(true);
+            setPaymentStatus(urlparams?.[0]);
+            setOrderId(urlparams?.[1]);
         }
-    }, [params])
+    }, [params]);
 
     return (
         <>
@@ -37,7 +37,7 @@ const page = () => {
                 paymentStatus={paymentStatus}
             />
         </>
-    )
+    );
 }
 
-export default page
+export default page;
