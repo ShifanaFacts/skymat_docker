@@ -73,10 +73,47 @@ const Footer = () => {
             className="w-4/12"
           >
             <Image src="/assets/images/logo/logo.png" style={footerLogoStyle} />
+            <List
+              style={footerParaStyles}
+              fontSize={isLargerThan1024 ? "14px" : "11px"}
+            >
+              <ListItem>
+                <Link
+                  style={{
+                    display: "flex",
+                    gap: "10px",
+                    alignItems: "center",
+                    color: "#6482AD",
+                  }}
+                  href="/online/terms"
+                  isExternal
+                >
+                  {/* <IoIosLink style={{ color: "#5F6F65" }} /> */}
+                  Terms and conditions
+                </Link>
+              </ListItem>
+              <ListItem>
+                <Link
+                  style={{
+                    display: "flex",
+                    gap: "10px",
+                    alignItems: "center",
+                    color: "#6482AD",
+                  }}
+                  href="/online/privacy"
+                  isExternal
+                >
+                  {/* <IoIosLink style={{ color: "#5F6F65" }} /> */}
+                  Privacy Policy
+                </Link>
+              </ListItem>
+
+            </List>
           </Flex>
         )}
         <div className="md:w-8/12">
           <FooterColumns isLargerThan1024={isLargerThan1024} />
+
         </div>
       </div>
     </div>

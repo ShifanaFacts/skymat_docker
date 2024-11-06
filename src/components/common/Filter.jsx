@@ -90,6 +90,11 @@ const Filter = ({ priceDetails, appliedFilter, fromHeader = false }) => {
     getFilterColors();
   }, [priceDetails, triggerRefresh]);
 
+
+  useEffect(() => {
+    handleResetClick()
+  }, [params])
+
   // function
   const handleCheckboxChange = (e) => {
     const filterTitle = e.target.getAttribute("name");
@@ -287,7 +292,7 @@ const Filter = ({ priceDetails, appliedFilter, fromHeader = false }) => {
                       borderRadius: "50%",
                       margin: "5px",
                       cursor: "pointer",
-                      border:"1px solid lightgray",
+                      border: "1px solid lightgray",
                       // boxShadow: "5px 5px 15px #d9d9d9, -5px -5px 15px #ffffff",
                     }}
                   />
