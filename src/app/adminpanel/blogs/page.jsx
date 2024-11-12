@@ -15,14 +15,17 @@ import {
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import axios from "axios";
-import ReactQuill from "react-quill"; // Import React Quill
-import "react-quill/dist/quill.snow.css"; // Import the Quill CSS
+import dynamic from "next/dynamic";  // Import dynamic from next/dynamic
 
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
-const AdminPanel = () => {
+// Dynamically import ReactQuill to prevent server-side rendering issues
+const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
+import "react-quill/dist/quill.snow.css"; // Import the Quill CSS
+
+const Blogs = () => {
   const [activeSection, setActiveSection] = useState("addBlogs");
 
   const renderContent = () => {
@@ -159,14 +162,14 @@ const AddBlogForm = () => {
             selected={blogDate}
             onChange={(date) => setBlogDate(date)}
             dateFormat="yyyy/MM/dd"
-            customInput={
+            customInput={(
               <Input
                 placeholder="Select date"
                 bg="#f7f7f7"
                 borderRadius="md"
                 boxShadow="md"
               />
-            }
+            )}
           />
         </FormControl>
 
@@ -211,7 +214,7 @@ const AddBlogForm = () => {
             onChange={setBlogContent} // Handle change
             modules={{
               toolbar: [
-                [{ 'header': [1, 2, false] }],
+                [{ 'header': [1, 2, false] }], 
                 ['bold', 'italic', 'underline'],
                 ['link', 'image'],
                 ['clean'], // remove formatting button
@@ -249,4 +252,4 @@ const ViewBlogsList = () => {
   );
 };
 
-export default AdminPanel;
+export default Blogs;

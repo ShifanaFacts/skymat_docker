@@ -56,7 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                       <Appbar />
                       <Header />
                       {children}
-                      <Footer />
+                      <Footer/>
                 </SnackbarProvider>
               </CartProvider>
             </FilterProvider>
