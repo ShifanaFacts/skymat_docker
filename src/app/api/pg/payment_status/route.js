@@ -24,8 +24,8 @@ export async function POST(request) {
                         "Content-Type": "application/json",
                     },
                     body: JSON.stringify({
-                        user_name: process.env.PG_USER_NAME,
-                        user_pwd: process.env.PG_USER_PWD,
+                        user_name: process.env.NEXT_PUBLIC_PG_USER_NAME,
+                        user_pwd: process.env.NEXT_PUBLIC_PG_USER_PWD,
                     }),
                     redirect: "follow",
                 }

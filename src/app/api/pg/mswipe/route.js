@@ -44,9 +44,9 @@ export async function POST(request) {
                     { headers: { "Content-Type": "application/json" } }
                 );
                 if (response?.statusText === "OK") {
-                    return NextResponse.redirect(`${process.env.PG_CALLBACK}/online/payment/${Status}/${OrderID}`);
+                    return NextResponse.redirect(`${process.env.NEXT_PUBLIC_PG_CALLBACK}/online/payment/${Status}/${OrderID}`);
                 } else {
-                    return NextResponse.redirect(`${process.env.PG_CALLBACK}/online/payment/failed/${OrderID}`);
+                    return NextResponse.redirect(`${process.env.NEXT_PUBLIC_PG_CALLBACK}/online/payment/failed/${OrderID}`);
                     return new Response(JSON.stringify({ error: "Failed to checkout cart" }), {
                         status: 500,
                         headers: { "Content-Type": "application/json" },

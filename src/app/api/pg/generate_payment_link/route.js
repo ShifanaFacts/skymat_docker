@@ -25,8 +25,8 @@ export async function POST(request) {
               "Content-Type": "application/json",
             },
             body: JSON.stringify({
-              user_name: process.env.PG_USER_NAME,
-              user_pwd: process.env.PG_USER_PWD,
+              user_name: process.env.NEXT_PUBLIC_PG_USER_NAME,
+              user_pwd: process.env.NEXT_PUBLIC_PG_USER_PWD,
             }),
             redirect: "follow",
           }
@@ -96,7 +96,7 @@ export async function POST(request) {
     const postData = {
       versionNo: "VER4.0.0",
       invoice_id: "00001",
-      refid: process.env.PG_REF_ID,
+      refid: process.env.NEXT_PUBLIC_PG_REF_ID,
       SessionToken: sessionTokenResponse?.token,
       mobileNo: "0558993906",
       amount: cartTotal?.[0]?.CART_TOTAL?.toString(),
@@ -106,7 +106,7 @@ export async function POST(request) {
       addlNote2: "",
       addlNote3: "",
       addlNote4: "",
-      callBackUrl: `${process.env.PG_CALLBACK}/api/pg/mswipe`,
+      callBackUrl: `${process.env.NEXT_PUBLIC_PG_CALLBACK}/api/pg/mswipe`,
       requestId: Math.floor(Math.random() * 1000000000).toString(),
       linkValidity: "20",
     };
