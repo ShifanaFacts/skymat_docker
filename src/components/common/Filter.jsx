@@ -290,9 +290,9 @@ const Filter = ({ priceDetails, appliedFilter, fromHeader = false }) => {
                       height: "20px",
                       backgroundColor: item?.STK_GRP8_UD_LABEL1,
                       borderRadius: "50%",
-                      margin: "5px",
+                      margin: "8px",
                       cursor: "pointer",
-                      border: "1px solid lightgray",
+                     boxShadow: "rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px"
                       // boxShadow: "5px 5px 15px #d9d9d9, -5px -5px 15px #ffffff",
                     }}
                   />

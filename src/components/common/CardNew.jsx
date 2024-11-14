@@ -25,7 +25,7 @@ import Link from "next/link";
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
-const ProductCard = ({ product,cardminWidth=null }) => {
+const ProductCard = ({ product, cardminWidth = null }) => {
   const [isLargerThan1024] = useMediaQuery("(min-width: 1024px)");
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
 
@@ -64,7 +64,7 @@ const ProductCard = ({ product,cardminWidth=null }) => {
           {
             containerId: ["handleOrders"],
             ...submitData,
-            productRate:Number(itemPrice),
+            productRate: Number(itemPrice),
             customerID: userId,
           },
           {
@@ -129,6 +129,7 @@ const ProductCard = ({ product,cardminWidth=null }) => {
       {/* Product Image */}
       <Link
         href={`/online/product-details/${product.STKMST_DOCNO}/${product.STKMST_DESC}`}
+        style={{ position: "relative" }}
       >
         <Image
           src={product?.DED_FILE_NAME}
@@ -141,6 +142,23 @@ const ProductCard = ({ product,cardminWidth=null }) => {
           transition="transform 0.3s ease-in-out"
           _hover={{ transform: "scale(1.05)" }}
         />
+        {
+          product?.STK_GRP8_UD_LABEL1 && (
+            <div
+              style={{
+                width: "20px",
+                height: "20px",
+                background: product?.STK_GRP8_UD_LABEL1,
+                borderRadius: "50%",
+                position: "absolute",
+                top: "5px",
+                left: "5px",
+                boxShadow: "rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px"
+              }}
+            ></div>
+          )
+        }
+
       </Link>
 
       {/* Product Info */}
@@ -257,15 +275,9 @@ const ProductCard = ({ product,cardminWidth=null }) => {
             />
           </Flex>
 
-          {
-            isLoggedIn && (
-              <GlassButton
-                text="ADD TO CART"
-                onClick={handleAddClick}
-              />
-            )
-          }
-
+          {isLoggedIn && (
+            <GlassButton text="ADD TO CART" onClick={handleAddClick} />
+          )}
         </Flex>
       </Flex>
     </Box>
