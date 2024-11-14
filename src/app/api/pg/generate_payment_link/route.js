@@ -106,7 +106,7 @@ export async function POST(request) {
       addlNote2: "",
       addlNote3: "",
       addlNote4: "",
-      callBackUrl: `${process.env.NEXT_PUBLIC_PG_CALLBACK}/api/pg/mswipe`,
+      callBackUrl: `https://facts.skymat.me/api/pg/mswipe`,
       requestId: Math.floor(Math.random() * 1000000000).toString(),
       linkValidity: "20",
     };
