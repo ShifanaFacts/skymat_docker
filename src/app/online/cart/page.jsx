@@ -91,7 +91,7 @@ const Cart = () => {
       {loading ? (
         <LoadingSpinner />
       ) : (
-        <div className="flex flex-col bg-white p-5 lg:p-8">
+        <div className="flex flex-col bg-white p-3 lg:p-8">
           <div className="flex flex-col md:flex-row gap-3">
             <div className="md:w-9/12">
               <CartItems refreshPage={refreshPage} productsList={products} />

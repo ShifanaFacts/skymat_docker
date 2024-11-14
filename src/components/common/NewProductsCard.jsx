@@ -109,7 +109,8 @@ const GradientCard = ({ listFor = "Newly launched" }) => {
     <styles.styledElements.FlexContainer
       fldir="column"
       gap="20px"
-      p={isLargerThan480 ? styles.paddings.medium : "0px"}
+      p={isLargerThan576 ? styles.paddings.medium : "0px"}
+      m={!isLargerThan576 && "0px"}
     >
       <Gradient ref={containerRef}>
         {productsData?.map((item, index) => {

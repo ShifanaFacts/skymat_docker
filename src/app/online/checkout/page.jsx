@@ -25,7 +25,7 @@ const Checkout = () => {
   const [theOrderedAddressList, setTheOrderedAddressList] = useState([]);
   const [theOrderNumber, setTheOrderNumber] = useState(null);
   const [paymentMethod, setPaymentMethod] = useState(null);
-  const [isLargerThan576] = useMediaQuery("(min-width: 1024px)");
+  const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
   // context
   const { cartCount, updateCartCount, cartSubTotal, tax, grandTotal } = useCartContext();
@@ -84,7 +84,7 @@ const Checkout = () => {
     <>
       {loading && <LoadingSpinner />}
       {(orderPlacedStatus === false && cartCount > 0) && (
-        <div className={`flex flex-col ${isLargerThan576 ? "p-2" : "p-4"} bg-white shadow-lg m-8 `}>
+        <div className={`flex flex-col ${isLargerThan576 ? "p-2" : "p-4"} bg-white shadow-lg ${isLargerThan576&& "m-8"}m-2 `}>
           <div className={`${isLargerThan576 && "px-4"}`}>
 
             <div className={`flex ${isLargerThan576 ? "flex-row" : "flex-col"} gap-4`}>
