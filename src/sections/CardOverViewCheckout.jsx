@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import styled from "styled-components";
 import { MdShoppingCartCheckout } from "react-icons/md";
 import { VscDebugContinueSmall } from "react-icons/vsc";
@@ -128,6 +128,7 @@ const CardOverViewCheckout = ({
   setOrderPlacedDetails,
 }) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+  const [loading,setLoading] = useState(false);
 
   const router = useRouter();
 
@@ -145,6 +146,7 @@ const CardOverViewCheckout = ({
   const { enqueueSnackbar } = useSnackbar();
   // functions
   const checkoutCart = async () => {
+    setLoading(true)
     if (paymentMethod === "Debit/Credit Card") {
       try {
         const paymentLinkResponse = await axios.post(
@@ -191,10 +193,13 @@ const CardOverViewCheckout = ({
             if (SMSLink) {
               // Redirect to payment link if available
               router.replace(SMSLink);
+              setLoading(false)
             } else {
+              setLoading(false)
               throw new Error("Payment link is missing");
             }
           } catch (err) {
+            setLoading(false)
             console.error("Failed to save transaction ID:", err.message);
             enqueueSnackbar("Failed to save transaction ID. Please try again", {
               autoHideDuration: 3000,
@@ -203,6 +208,7 @@ const CardOverViewCheckout = ({
             });
           }
         } else {
+          setLoading(false)
           enqueueSnackbar("Failed to generate payment link. Please try again", {
             autoHideDuration: 3000,
             variant: "error",
@@ -210,6 +216,7 @@ const CardOverViewCheckout = ({
           });
         }
       } catch (err) {
+        setLoading(false);
         console.error("Error generating payment link:", err.message);
         enqueueSnackbar("Failed to generate payment link. Please try again", {
           autoHideDuration: 3000,
@@ -275,6 +282,7 @@ const CardOverViewCheckout = ({
         alert("Something went wrong, please try again");
       }
     }
+    setLoading(false)
   };
 
   return (
