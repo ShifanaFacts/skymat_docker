@@ -235,7 +235,7 @@ const Filter = ({ priceDetails, appliedFilter, fromHeader = false }) => {
         }}
       />
       {/* price */}
-      <styles.styledElements.FlexContainer fldir="column" gap="5px">
+      {/* <styles.styledElements.FlexContainer fldir="column" gap="5px">
         <h4 style={styles.textStyles.paragraphStyles}>PRICE</h4>
         <styles.styledElements.FlexContainer ai="center">
           <RangeSlider
@@ -260,7 +260,7 @@ const Filter = ({ priceDetails, appliedFilter, fromHeader = false }) => {
             </RangeSliderThumb>
           </RangeSlider>
         </styles.styledElements.FlexContainer>
-      </styles.styledElements.FlexContainer>
+      </styles.styledElements.FlexContainer> */}
       {/* color */}
       <styles.styledElements.FlexContainer
         fldir="column"

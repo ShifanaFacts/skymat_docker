@@ -10,11 +10,13 @@ import { MdAddShoppingCart } from "react-icons/md";
 import { IoDocumentTextOutline } from "react-icons/io5";
 import { IoArrowBackSharp } from "react-icons/io5";
 import ProductCard from "@/components/common/ProductCard";
-import { useMediaQuery } from "@chakra-ui/react";
+import { useMediaQuery,Select } from "@chakra-ui/react";
 import { useUserContext } from "@/contexts/UserContext";
+import { useCartContext } from "@/contexts/CartContext";
 import { useSnackbar } from "notistack";
 import { useRouter } from "next/navigation";
-import Head from "next/head";  
+import Head from "next/head";
+
 
 
 const StyledButton = styled.button`
@@ -95,19 +97,33 @@ const page = () => {
   const [productDetails, setProductDetails] = useState([]);
   const [relatedProducts, setRelatedProducts] = useState([]);
   const [productVarientImage, setProductVarientImage] = useState(null);
+  const [submitData, setSubmitData] = useState({
+    productCode: null,
+    orderQuantity: 1,
+    orderType: "PUT",
+  });
+  const [itemPrice, setItemPrice] = useState("");
+  const [priceNqty, setPriceNqty] = useState([]);
+
   //
   const { isLoggedIn, userId } = useUserContext();
   const { slug } = useParams();
   const router = useRouter();
   const { enqueueSnackbar } = useSnackbar();
+  const { updateCartCount } = useCartContext();
 
   const productId = slug?.[0];
 
   useEffect(() => {
+    setSubmitData((prev) => {
+      return { ...prev, productCode: productId };
+    })
     if (isLoggedIn) {
       getProductDetails(productId, userId);
     }
   }, [isLoggedIn, productId]);
+
+
   // dummy varient image url
   const varientImageArray = [
     {
@@ -132,20 +148,46 @@ const page = () => {
         setProductDetails(theData?.Table);
         setRelatedProducts(theData?.Table1);
         setProductVarientImage(theData?.Table?.[0]?.DED_FILE_NAME);
+        const parsedPrice = JSON.parse(theData?.Table?.[0]?.prc);
+        setItemPrice(parsedPrice?.[0]?.STKPRICE_PRICE);
+        setPriceNqty(parsedPrice ?? []);
       }
     } catch (err) {
       console.log(err);
     }
   };
-  const handleAddToCartClick = () => {
-    if (isLoggedIn) {
-      enqueueSnackbar("logged in ", {
-        autoHideDuration: 3000,
-        variant: "success",
-        anchorOrigin: { vertical: "bottom", horizontal: "right" },
-      });
+  const handleAddToCartClick = async () => {
+    if (isLoggedIn && userId) {
+      try {
+        const response = await axios.post(
+          feAPI_opensection,
+          {
+            containerId: ["handleOrders"],
+            ...submitData,
+            productRate: Number(itemPrice),
+            customerID: userId,
+          },
+          {
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
+        );
+        if (response?.data?.[0]?.data?.orders) {
+          const theData = response?.data?.[0]?.data?.orders;
+          updateCartCount(theData?.length);
+          enqueueSnackbar("Item added to cart", {
+            autoHideDuration: 3000,
+            variant: "success",
+            anchorOrigin: { vertical: "bottom", horizontal: "right" },
+          });
+        }
+      } catch (err) {
+        console.error("Error occurred while placing order: ", err);
+      }
     } else {
-      enqueueSnackbar("please login", {
+      setTriedLogin(true);
+      enqueueSnackbar("Please login to place order", {
         autoHideDuration: 3000,
         variant: "error",
       });
@@ -160,11 +202,10 @@ const page = () => {
             key={imgIndex}
             className={`h-[70px] w-[70px] md:h-[100px]  md:w-[100px] box-border border-[1px] border-black object-cover 
                    hover:scale-105 shadow-md transition-transform duration-200 ease-in-out 
-                   ${
-                     productVarientImage === variantImage
-                       ? "border-4 "
-                       : "border-[1px]"
-                   }`}
+                   ${productVarientImage === variantImage
+                ? "border-4 "
+                : "border-[1px]"
+              }`}
             onClick={() => setProductVarientImage(variantImage)}
           >
             <img
@@ -179,15 +220,15 @@ const page = () => {
   };
   //
 
-   // SEO: Define meta tags based on category or dynamic product information
-   const pageTitle = productDetails?.[0]?.STKMST_DESC ? `Product ${productDetails?.[0]?.STKMST_DESC}` : "Products details";
-   const pageDescription = productDetails?.[0]?.STKMST_DESC ? `Details about ${productDetails?.[0]?.STKMST_DESC}.` : "Details about product.";
+  // SEO: Define meta tags based on category or dynamic product information
+  const pageTitle = productDetails?.[0]?.STKMST_DESC ? `Product ${productDetails?.[0]?.STKMST_DESC}` : "Products details";
+  const pageDescription = productDetails?.[0]?.STKMST_DESC ? `Details about ${productDetails?.[0]?.STKMST_DESC}.` : "Details about product.";
 
   return (
     <>
 
-     {/* SEO Tags */}
-     <Head>
+      {/* SEO Tags */}
+      <Head>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
         <meta name="robots" content="index, follow" />
@@ -200,7 +241,7 @@ const page = () => {
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={pageDescription} />
         <meta name="twitter:image" content="path/to/your/twitter-image.jpg" />
-    
+
       </Head>
       {isLargerThan768 && (
         <GoBackBtn onClick={() => router.back()}>
@@ -228,7 +269,7 @@ const page = () => {
               style={{
                 ...styles.textStyles.productDetailsTitle,
                 margin: 0,
-                fontSize:!isLargerThan480?"16px":"32px"
+                fontSize: !isLargerThan480 ? "16px" : "32px"
               }}
             >
               {productDetails?.[0]?.STKMST_DESC ?? ""}
@@ -239,7 +280,7 @@ const page = () => {
               style={{
                 ...styles.textStyles.paragraphStyles,
                 textAlign: "justify",
-                fontSize:!isLargerThan480&&"14px"
+                fontSize: !isLargerThan480 && "14px"
               }}
             >
               {productDetails?.[0]?.STKMST_DESC ?? ""}
@@ -253,11 +294,42 @@ const page = () => {
               }}
             >
               <PriceButton style={{
-                fontSize:!isLargerThan480&&"14px"
+                fontSize: !isLargerThan480 && "14px"
               }}>
-                PRICE : AED {productDetails?.[0]?.STKPRICE_PRICE?.toFixed(2) ?? ""}
+                PRICE : AED {Number(itemPrice)?.toFixed(2) ?? ""}
               </PriceButton>
             </span>
+
+            <Select
+          backgroundColor="#fff"
+          border="2px solid #F1F5F9"
+          borderRadius="lg"
+          textAlign="start"
+          maxWidth={200}
+          fontWeight="500"
+          fontSize={["sm", "md"]}
+          color="gray.800"
+          variant="filled" //
+          _hover={{ backgroundColor: "#fff" }}
+          _focus={{ borderColor: "blue.500", boxShadow: "0 0 0 1px blue.500" }}
+          onChange={(e) => {
+            const selectedQty = e.target.value;
+            const filteredPrice = priceNqty?.find(
+              (item) => item.STKPRICE_UNIT_DOCNO === selectedQty
+            );
+            if (filteredPrice) {
+              setItemPrice(filteredPrice.STKPRICE_PRICE);
+            }
+          }}
+        >
+          {priceNqty?.map((item, i) => {
+            return (
+              <option key={i} value={item.STKPRICE_UNIT_DOCNO}>
+                {item.STKPRICE_UNIT_DOCNO}
+              </option>
+            );
+          })}
+        </Select>
           </styles.styledElements.FlexContainer>
           <styles.styledElements.FlexContainer
             ai="center"

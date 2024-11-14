@@ -10,9 +10,11 @@ import { MdAddShoppingCart } from "react-icons/md";
 import { IoDocumentTextOutline } from "react-icons/io5";
 import { IoArrowBackSharp } from "react-icons/io5";
 import ProductCard from "@/components/common/ProductCard";
-import { useMediaQuery } from "@chakra-ui/react";
+import { useMediaQuery, Select } from "@chakra-ui/react";
 import { useUserContext } from "@/contexts/UserContext";
 import { useSnackbar } from "notistack";
+import { useCartContext } from "@/contexts/CartContext";
+
 import { useRouter } from "next/navigation";
 import { color } from "framer-motion";
 
@@ -104,15 +106,27 @@ const page = () => {
   const [productDetails, setProductDetails] = useState([]);
   const [relatedProducts, setRelatedProducts] = useState([]);
   const [productVarientImage, setProductVarientImage] = useState(null);
+
+  const [submitData, setSubmitData] = useState({
+    productCode: null,
+    orderQuantity: 1,
+    orderType: "PUT",
+  });
+  const [itemPrice, setItemPrice] = useState("");
+  const [priceNqty, setPriceNqty] = useState([]);
   //
   const { isLoggedIn, userId } = useUserContext();
   const { slug } = useParams();
   const router = useRouter();
   const { enqueueSnackbar } = useSnackbar();
+  const { updateCartCount } = useCartContext();
 
   const productId = slug?.[0];
 
   useEffect(() => {
+    setSubmitData((prev) => {
+      return { ...prev, productCode: productId };
+    })
     if (isLoggedIn) {
       getProductDetails(productId, userId);
     }
@@ -141,21 +155,46 @@ const page = () => {
         setProductDetails(theData?.Table);
         setRelatedProducts(theData?.Table1);
         setProductVarientImage(theData?.Table?.[0]?.DED_FILE_NAME);
+        const parsedPrice = JSON.parse(theData?.Table?.[0]?.prc);
+        setItemPrice(parsedPrice?.[0]?.STKPRICE_PRICE);
+        setPriceNqty(parsedPrice ?? []);
       }
     } catch (err) {
       console.log(err);
     }
   };
-  const handleAddToCartClick = () => {
-    const tokenPresent = localStorage?.getItem("token")
-    if (tokenPresent) {
-      enqueueSnackbar("logged in ", {
-        autoHideDuration: 3000,
-        variant: "success",
-        anchorOrigin: { vertical: "bottom", horizontal: "right" },
-      });
+  const handleAddToCartClick = async () => {
+    if (isLoggedIn && userId) {
+      try {
+        const response = await axios.post(
+          feAPI_opensection,
+          {
+            containerId: ["handleOrders"],
+            ...submitData,
+            productRate: Number(itemPrice),
+            customerID: userId,
+          },
+          {
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
+        );
+        if (response?.data?.[0]?.data?.orders) {
+          const theData = response?.data?.[0]?.data?.orders;
+          updateCartCount(theData?.length);
+          enqueueSnackbar("Item added to cart", {
+            autoHideDuration: 3000,
+            variant: "success",
+            anchorOrigin: { vertical: "bottom", horizontal: "right" },
+          });
+        }
+      } catch (err) {
+        console.error("Error occurred while placing order: ", err);
+      }
     } else {
-      enqueueSnackbar("please login", {
+      setTriedLogin(true);
+      enqueueSnackbar("Please login to place order", {
         autoHideDuration: 3000,
         variant: "error",
       });
@@ -227,7 +266,7 @@ const page = () => {
               {productDetails?.[0]?.STKMST_DESC ?? ""}
             </p>
           </div>
-          <div className=" items-center gap-2">
+          <div className=" items-center gap-2 flex">
             <span
               style={{
                 fontSize: isLargerThan768 ? "22px" : "18px",
@@ -235,9 +274,40 @@ const page = () => {
               }}
             >
               <PriceButton>
-                PRICE : AED {productDetails?.[0]?.STKPRICE_PRICE ?? ""}
+                PRICE : AED {Number(itemPrice)?.toFixed(2) ?? ""}
               </PriceButton>
             </span>
+
+            <Select
+          backgroundColor="#fff"
+          border="2px solid #F1F5F9"
+          borderRadius="lg"
+          textAlign="start"
+          maxWidth={200}
+          fontWeight="500"
+          fontSize={["sm", "md"]}
+          color="gray.800"
+          variant="filled" //
+          _hover={{ backgroundColor: "#fff" }}
+          _focus={{ borderColor: "blue.500", boxShadow: "0 0 0 1px blue.500" }}
+          onChange={(e) => {
+            const selectedQty = e.target.value;
+            const filteredPrice = priceNqty?.find(
+              (item) => item.STKPRICE_UNIT_DOCNO === selectedQty
+            );
+            if (filteredPrice) {
+              setItemPrice(filteredPrice.STKPRICE_PRICE);
+            }
+          }}
+        >
+          {priceNqty?.map((item, i) => {
+            return (
+              <option key={i} value={item.STKPRICE_UNIT_DOCNO}>
+                {item.STKPRICE_UNIT_DOCNO}
+              </option>
+            );
+          })}
+        </Select>
           </div>
           <div
           className="items-start gap-2 flex md:flex-col"
@@ -245,8 +315,9 @@ const page = () => {
           >
             <StyledButton
               onClick={handleAddToCartClick}
-              background="#38a1db"
-              hoverColor="#2b91ca"
+              background="#fff"
+              style={{color:"#000"}}
+              hoverColor="#fff"
               fs={isLargerThan768 ? "18px" : "14px"}
               width={isLargerThan768 ? "auto" : "100%"}
             >
