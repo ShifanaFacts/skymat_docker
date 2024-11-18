@@ -56,7 +56,7 @@ function OrderPlacedPopup({
             ) : (
               <div className="flex flex-col items-center justify-center">
                 <img
-                loading="lazy"
+               
                   src="/assets/icons/done.png"
                   alt=""
                   height="90px"

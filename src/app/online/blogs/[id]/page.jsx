@@ -79,7 +79,7 @@ const BlogDetailPage = () => {
         alt="Blog image"
         width={900}
         height={400}
-        loading="lazy"
+       
       />
       <BlogTitle>{blogdata?.BlogTitle} </BlogTitle>
       <BlogMeta>

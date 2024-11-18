@@ -36,7 +36,7 @@ const BlogCard = ({ page = "home",blog }) => {
                 alt="Blog image"
                 width={220}
                 height={220}
-                loading="lazy"
+               
             />
             <styles.styledElements.FlexContainer
                 fldir="column"
