@@ -12,6 +12,9 @@ import {
   Link,
 } from "@chakra-ui/react";
 
+import { FaLinkedin } from "react-icons/fa";
+
+
 import styles from "@/styles/styles";
 import { FaFacebookF } from "react-icons/fa";
 import { FaInstagram } from "react-icons/fa";
@@ -234,7 +237,7 @@ const FooterColumns = ({ isLargerThan1024, isLargerThan480 }) => {
           <ListItem>
             <Link
               style={{ display: "flex", gap: "10px", alignItems: "center" }}
-              href="https://www.facebook.com"
+              href="https://www.facebook.com/skymatbmtllc/"
               isExternal
             >
               <FaFacebookF style={{ color: "#1877F2" }} />
@@ -254,19 +257,31 @@ const FooterColumns = ({ isLargerThan1024, isLargerThan480 }) => {
           <ListItem>
             <Link
               style={{ display: "flex", gap: "10px", alignItems: "center" }}
-              href="https://www.instagram.com"
+              href="https://www.instagram.com/skymat_bmtllc/"
               isExternal
             >
               <FaInstagram
                 style={{
                   color: "#fff",
-                  borderRadius: "2px",
+                  borderRadius: "3px",
                   background: "rgb(249,206,52)",
                   background: "linear-gradient(84deg, rgba(249,206,52,1) 0%, rgba(239,52,119,1) 70%, rgba(55,20,151,1) 100%)",
-                  padding: "5px",
+                  padding: "0px",
                 }}
               />
               Instagram
+            </Link>
+          </ListItem>
+          <ListItem>
+            <Link
+              style={{ display: "flex", gap: "10px", alignItems: "center" }}
+              href="https://www.linkedin.com/company/skymat-building-materials-trading-l-l-c/"
+              isExternal
+            >
+              <FaLinkedin
+                style={{ color: "#1877F2" }} 
+              />
+              LinkedIn
             </Link>
           </ListItem>
         </List>

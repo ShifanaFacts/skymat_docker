@@ -18,7 +18,7 @@ import {
 import { FaBars } from "react-icons/fa";
 import { IoMdCart } from "react-icons/io";
 import Filter from "@/components/common/Filter";
-
+import Image from "next/image";
 import { MdFilterListAlt } from "react-icons/md";
 import { HiOutlineUserCircle } from "react-icons/hi2";
 import styles from "@/styles/styles";
@@ -92,6 +92,7 @@ const ResponsiveHeader = () => {
   const [productCategories, setProductCategories] = useState([]);
   const [filterIconClicked, setFilterIconClicked] = useState(false);
   const [showDropDown, setShowDropDown] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
 
   const dropdownRef = useRef(null);
   //
@@ -286,7 +287,7 @@ const ResponsiveHeader = () => {
               <styles.styledElements.FlexContainer width="fit-content">
                 <Link href="/online">
                   <img
-                    src="/assets/images/logo/logo.png"
+                    src="/assets/images/logo/logo.jpg"
                     style={styles.logostyle}
                   />
                 </Link>
@@ -302,8 +303,9 @@ const ResponsiveHeader = () => {
                   display="flex"
                   flexDirection="row"
                   align="center"
-                  gap={14}
-                  width="77.84%"
+                  gap="30px"
+                  // width="77.84%"
+                  width="100%"
                   justifyContent="right"
                 >
                   {headerArray
@@ -312,23 +314,43 @@ const ResponsiveHeader = () => {
                       <>
                         <Link key={i} style={{ ...iconStyle }} href={item.link}>
                           <div
-                            style={{
+                            onMouseEnter={() => setIsHovered(item.header)}
+                            onMouseLeave={() => setIsHovered("")}
+                            // style={{
 
+                            //   background:
+                            //     pathname === item.link &&
+                            //     "linear-gradient(90deg, rgba(56,161,219,1) 27%, rgba(86,61,145,0.9641106442577031) 100%)",
+                            //   // backgroundClip: pathname === item.link && "text",
+                            //   // color:
+                            //   //   pathname === item.link ? "transparent" : "#000",
+                            //   color:  pathname === item.link ? "#fff" : "#000",
+                            //   fontWeight: 500,
+                            //   padding:"6px 8px",
+                            //   borderRadius:"50px"
+                            // }}
+                            style={{
                               background:
-                                pathname === item.link &&
-                                "linear-gradient(90deg, rgba(56,161,219,1) 27%, rgba(86,61,145,0.9641106442577031) 100%)",
-                              backgroundClip: pathname === item.link && "text",
+                                pathname === item.link
+                                  ? "linear-gradient(90deg, rgba(56,161,219,1) 27%, rgba(86,61,145,0.9641106442577031) 100%)"
+                                  : isHovered == item.header
+                                  ? "linear-gradient(90deg, rgba(56,161,219,1) 27%, rgba(86,61,145,0.9641106442577031) 100%)" // Example hover background color
+                                  : "transparent",
                               color:
-                                pathname === item.link ? "transparent" : "#000",
+                                pathname === item.link ||
+                                isHovered == item.header
+                                  ? "#fff"
+                                  : "#000",
                               fontWeight: 500,
+                              padding: "6px 10px",
+                              borderRadius: "50px",
+                              transition: "background 0.8s", // Adds smooth transitions
                             }}
                           >
                             {item.header}
                           </div>
                         </Link>
-                        
                       </>
-
                     ))}
                 </Grid>
 
@@ -449,8 +471,9 @@ const ResponsiveHeader = () => {
                     />
                     <div
                       //  -----------------dropdown----------------------
-                      className={`absolute z-50 top-10 right-0 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 ${showDropDown ? "block" : "hidden"
-                        }`}
+                      className={`absolute z-50 top-10 right-0 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 ${
+                        showDropDown ? "block" : "hidden"
+                      }`}
                     >
                       <ul className="py-2 text-sm text-gray-700 dark:text-gray-200 text-left">
                         {profileArray?.map((item, index) => {
@@ -608,8 +631,9 @@ const ResponsiveHeader = () => {
                     />
                     <div
                       //  -----------------dropdown----------------------
-                      className={`absolute z-50 top-10 right-0 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 ${showDropDown ? "block" : "hidden"
-                        }`}
+                      className={`absolute z-50 top-10 right-0 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 ${
+                        showDropDown ? "block" : "hidden"
+                      }`}
                     >
                       <ul className="py-2 text-sm text-gray-700 dark:text-gray-200 text-left">
                         {profileArray?.map((item, index) => {
