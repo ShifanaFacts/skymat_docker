@@ -85,12 +85,11 @@ const ResponsiveHeader = () => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
   const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
   //
-
-  //
   const isDesktop = useBreakpointValue({ base: false, xl: true });
   const [isLargerThan1536] = useMediaQuery("(min-width: 1536px)");
   const { enqueueSnackbar } = useSnackbar();
   const [searchText, setSearchText] = useState("");
+  const [productCategories, setProductCategories] = useState([]);
   const [filterIconClicked, setFilterIconClicked] = useState(false);
   const [showDropDown, setShowDropDown] = useState(false);
 
@@ -119,6 +118,7 @@ const ResponsiveHeader = () => {
 
   // show logout option only if it is logged in
   useEffect(() => {
+    getProductCategories();
     if (hasToken) {
       getCartDetails();
     } else {
@@ -150,6 +150,34 @@ const ResponsiveHeader = () => {
     }
   };
 
+  // getting product categories from FEAPI
+  const getProductCategories = async () => {
+    try {
+      const { data } = await axios.post(
+        feAPI_opensection,
+        {
+          containerId: ["GetProductsCategory"],
+          loginId: userId || "", // Use empty string if userId is not available
+        },
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      if (data?.[0]?.data?.categories) {
+        const categoryData = data[0].data.categories;
+        setProductCategories(categoryData);
+      } else {
+        setProductCategories([]); // Handle case where categories are not found
+      }
+    } catch (err) {
+      setError("Error fetching product categories.");
+      console.error("Error fetching product categories: ", err);
+    }
+  };
+
   //
   const logoutIndicateFunction = () => {
     setTriedLogin(false);
@@ -169,6 +197,7 @@ const ResponsiveHeader = () => {
       header: "PRODUCTS (ONLINE)",
       link: "/online/shop",
       media: "sm-md",
+      dropItem: productCategories,
     },
     { id: 3, header: "PRODUCTS (ON REQUEST)", link: "", media: "sm-md" },
     { id: 4, header: "OUR BRANDS", link: "/online/our-brands", media: "sm-md" },
@@ -280,21 +309,26 @@ const ResponsiveHeader = () => {
                   {headerArray
                     ?.filter((item) => item.media === "sm-md")
                     ?.map((item, i) => (
-                      <Link key={i} style={iconStyle} href={item.link}>
-                        <div
-                          style={{
-                            background:
-                              pathname === item.link &&
-                              "linear-gradient(90deg, rgba(56,161,219,1) 27%, rgba(86,61,145,0.9641106442577031) 100%)",
-                            backgroundClip: pathname === item.link && "text",
-                            color:
-                              pathname === item.link ? "transparent" : "#000",
-                            fontWeight: 500,
-                          }}
-                        >
-                          {item.header}
-                        </div>
-                      </Link>
+                      <>
+                        <Link key={i} style={{ ...iconStyle }} href={item.link}>
+                          <div
+                            style={{
+
+                              background:
+                                pathname === item.link &&
+                                "linear-gradient(90deg, rgba(56,161,219,1) 27%, rgba(86,61,145,0.9641106442577031) 100%)",
+                              backgroundClip: pathname === item.link && "text",
+                              color:
+                                pathname === item.link ? "transparent" : "#000",
+                              fontWeight: 500,
+                            }}
+                          >
+                            {item.header}
+                          </div>
+                        </Link>
+                        
+                      </>
+
                     ))}
                 </Grid>
 
@@ -415,9 +449,8 @@ const ResponsiveHeader = () => {
                     />
                     <div
                       //  -----------------dropdown----------------------
-                      className={`absolute z-50 top-10 right-0 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 ${
-                        showDropDown ? "block" : "hidden"
-                      }`}
+                      className={`absolute z-50 top-10 right-0 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 ${showDropDown ? "block" : "hidden"
+                        }`}
                     >
                       <ul className="py-2 text-sm text-gray-700 dark:text-gray-200 text-left">
                         {profileArray?.map((item, index) => {
@@ -575,9 +608,8 @@ const ResponsiveHeader = () => {
                     />
                     <div
                       //  -----------------dropdown----------------------
-                      className={`absolute z-50 top-10 right-0 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 ${
-                        showDropDown ? "block" : "hidden"
-                      }`}
+                      className={`absolute z-50 top-10 right-0 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 ${showDropDown ? "block" : "hidden"
+                        }`}
                     >
                       <ul className="py-2 text-sm text-gray-700 dark:text-gray-200 text-left">
                         {profileArray?.map((item, index) => {

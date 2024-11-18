@@ -122,48 +122,8 @@ const Footer = () => {
 const FooterColumns = ({ isLargerThan1024, isLargerThan480 }) => {
   return (
     <div className="flex flex-col sm:flex-row justify-between gap-6">
-      <Box>
-        <Heading
-          style={footerHeadingStyle}
-          fontSize={isLargerThan1024 ? "20px" : "16px"}
-        >
-          USEFUL LINKS
-        </Heading>
-        <List style={footerParaStyles} fontSize={isLargerThan1024 ? "14px" : "12px"}>
-          <ListItem>
-            <Link
-              style={{
-                display: "flex",
-                gap: "10px",
-                alignItems: "center",
-                color: "#6482AD",
-              }}
-              href="https://www.youtube.com/watch?v=5v2uiYLLQLw"
-              isExternal
-            >
-              <IoIosLink style={{ color: "#5F6F65" }} />
-              Triton Middle East LLC. Cover
-            </Link>
-          </ListItem>
-          <ListItem>
-            <Link
-              style={{
-                display: "flex",
-                gap: "10px",
-                alignItems: "center",
-                color: "#6482AD",
-              }}
-              href="https://www.youtube.com/watch?v=A7iQUlAOEXU"
-              isExternal
-            >
-              <IoIosLink style={{ color: "#5F6F65" }} />
-              Triton Middle East LLC.
-            </Link>
-          </ListItem>
-        </List>
-      </Box>
 
-      <Box>
+      {/* <Box>
         <Heading
           style={footerHeadingStyle}
           fontSize={isLargerThan1024 ? "20px" : "16px"}
@@ -202,7 +162,66 @@ const FooterColumns = ({ isLargerThan1024, isLargerThan480 }) => {
             </Link>
           </ListItem>
         </List>
-      </Box>
+      </Box> */}
+      <Box>
+  <Heading
+    style={footerHeadingStyle}
+    fontSize={isLargerThan1024 ? "20px" : "16px"}
+  >
+    CONTACT INFO
+  </Heading>
+  <List style={footerParaStyles} fontSize={isLargerThan1024 ? "14px" : "12px"}>
+    
+    {/* Head office Address */}
+    <ListItem>
+      <Link
+        style={{ display: "flex", gap: "10px", alignItems: "center" }}
+        href="https://maps.app.goo.gl/nvphCSwccnJZfH6i9"
+        isExternal
+      >
+        <IoLocationOutline style={{ color: "#387F39" }} />
+        Head office: P.O Box 3350, New Industrial Area, Umm Al Thoub, <br/>Umm Al Quwain, United Arab Emirates.
+      </Link>
+    </ListItem>
+
+    {/* Sharjah Branch Address */}
+    <ListItem>
+      <Link
+        style={{ display: "flex", gap: "10px", alignItems: "center" }}
+        href="https://maps.app.goo.gl/nvphCSwccnJZfH6i9" // Change to relevant link for Sharjah if needed
+        isExternal
+      >
+        <IoLocationOutline style={{ color: "#387F39" }} />
+        Sharjah Branch: P.O Box 3350, B14 WH1/2, MAG Logistics Park, Industrial Area 18, Maleha Road,<br/>Sharjah, United Arab Emirates.
+      </Link>
+    </ListItem>
+
+    {/* Phone number (same for both locations) */}
+    <ListItem>
+      <Link
+        style={{ display: "flex", gap: "10px", alignItems: "center" }}
+        href="tel:+06067672327" // Use the full phone number format for calling
+        isExternal
+      >
+        <MdLocalPhone style={{ color: "#5F6F65" }} />
+        06 76 72327
+      </Link>
+    </ListItem>
+
+    {/* Email address */}
+    <ListItem>
+      <Link
+        style={{ display: "flex", gap: "10px", alignItems: "center" }}
+        href="mailto:info@skymat.co"
+        isExternal
+      >
+        <TfiEmail style={{ color: "#522258" }} />
+        info@skymat.co
+      </Link>
+    </ListItem>
+  </List>
+</Box>
+
 
       <Box>
         <Heading

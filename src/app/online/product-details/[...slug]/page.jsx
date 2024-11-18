@@ -209,6 +209,7 @@ const page = () => {
             onClick={() => setProductVarientImage(variantImage)}
           >
             <img
+            loading="lazy"
               src={variantImage}
               alt={`variant-image-${imgIndex}`}
               className="w-full h-full object-cover"

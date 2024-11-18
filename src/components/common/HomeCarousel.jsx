@@ -32,6 +32,7 @@ const HomeCarousel = (
           {bannerImages?.map((img, index) => (
             <div key={index}>
               <img src={img}
+              loading="lazy"
                 alt="banner image" />
             </div>
           ))}

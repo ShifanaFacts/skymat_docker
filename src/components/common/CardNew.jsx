@@ -11,7 +11,7 @@ import {
   useMediaQuery,
   Select,
 } from "@chakra-ui/react";
-import { AiOutlineMinusCircle, AiOutlinePlusCircle } from "react-icons/ai"; // Import minus and plus icons
+import { AiOutlineMinusCircle, AiOutlinePlusCircle } from "react-icons/ai";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import axios from "axios";

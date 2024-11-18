@@ -40,6 +40,7 @@ const CartItems = ({
             }}
           >
             <img
+            loading="lazy"
               src="/assets/icons/emptyCart.png"
               style={{ height: "200px", width: "250px" }}
               alt=""

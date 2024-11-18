@@ -1,21 +1,46 @@
 "use client";
 import React from "react";
-import { Box, List, Link, VStack, HStack } from "@chakra-ui/react";
+import { Box, List, Link, VStack, HStack,Heading,ListItem } from "@chakra-ui/react";
 import styles from "@/styles/styles";
 import { FaArrowRight } from "react-icons/fa6";
 import styled from "styled-components";
 import { useMediaQuery } from "@chakra-ui/react";
+import { IoIosLink } from "react-icons/io";
 
 const credentialsStyle = {
   background: "rgb(56,161,219)",
   background:
     "linear-gradient(90deg, rgba(56,161,219,1) 27%, rgba(86,61,145,0.9641106442577031) 100%)",
 };
+const footerContainerStyle = {
+  borderTop: `1px solid ${styles.colors.black[100]}`,
+  padding: "40px 0",
+  backgroundColor: styles.colors.gray[50],
+};
+
+const footerParaStyles = {
+  color: styles.colors.black[400],
+  fontWeight: "500",
+  display: "flex",
+  flexDirection: "column",
+  gap: "12px", // Reduced gap for better spacing
+};
+
+const footerHeadingStyle = {
+  color: styles.colors.black[400],
+  fontWeight: "500",
+  marginBottom: "10px",
+  textDecoration: "none",
+  textUnderlineOffset: "4px",
+  textDecorationColor: styles.colors.blue[200],
+  letterSpacing: "1px",
+};
 
 const StyledBox = styled.div``;
 
 const AboutUs = () => {
   const [isLargerThan768] = useMediaQuery("(min-width: 768px)");
+  const [isLargerThan1024] = useMediaQuery("(min-width: 1024px)");
   return (
     <Box p={isLargerThan768 ? 12 : 6}>
       <styles.styledElements.FlexContainer jc="center">
@@ -192,6 +217,46 @@ const AboutUs = () => {
           </List>
         </styles.styledElements.FlexContainer>
       </VStack>
+      <Box style={{marginTop:"20px",display:"flex",gap:"15px", flexDirection:isLargerThan768?"row":"column"}}>
+        <Heading
+          style={footerHeadingStyle}
+          fontSize={isLargerThan1024 ? "20px" : "16px"}
+        >
+          USEFUL LINKS
+        </Heading>
+        <List style={{...footerParaStyles,display:"flex",gap:"15px", flexDirection:isLargerThan768?"row":"column"}} fontSize={isLargerThan1024 ? "14px" : "12px"}>
+          <ListItem>
+            <Link
+              style={{
+                display: "flex",
+                gap: "10px",
+                alignItems: "center",
+                color: "#6482AD",
+              }}
+              href="https://www.youtube.com/watch?v=5v2uiYLLQLw"
+              isExternal
+            >
+              <IoIosLink style={{ color: "#5F6F65" }} />
+              Triton Middle East LLC. Cover
+            </Link>
+          </ListItem>
+          <ListItem>
+            <Link
+              style={{
+                display: "flex",
+                gap: "10px",
+                alignItems: "center",
+                color: "#6482AD",
+              }}
+              href="https://www.youtube.com/watch?v=A7iQUlAOEXU"
+              isExternal
+            >
+              <IoIosLink style={{ color: "#5F6F65" }} />
+              Triton Middle East LLC.
+            </Link>
+          </ListItem>
+        </List>
+      </Box>
     </Box>
   );
 };
