@@ -150,6 +150,7 @@ const CardOverViewCheckout = ({
     setLoading(true)
     if (paymentMethod === "Debit/Credit Card") {
       try {
+        alert('success')
         const paymentLinkResponse = await axios.post(`${PGAPI_URL}/api/payment`,
           {
             userId: userId,
@@ -167,6 +168,8 @@ const CardOverViewCheckout = ({
 
         const urlObj = new URL(SMSLink);
         const ipgId = urlObj?.hash?.replace("#/", "?")?.split('TransID=')?.[1];
+
+        console.log(urlObj,'urlobj')
 
         if (Txn_ID && Txn_ID !== "") {
 
