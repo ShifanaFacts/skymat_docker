@@ -85,7 +85,8 @@ export default function Home() {
         <meta property="og:title" content="skymat" />
         <meta property="og:description" content="skymat e-commerce" />
       </Head>
-      {componentsArray.map((comp, i) => renderComponent(comp, i))}
+        {componentsArray.map((comp, i) => renderComponent(comp, i))}
+
     </>
   );
 }

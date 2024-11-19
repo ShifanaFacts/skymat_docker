@@ -1,10 +1,12 @@
-'use client';
+"use client";
 import React, { useEffect, useState } from "react";
 import CategoriesPage from "@/sections/Categories";
 import axios from "axios";
 import { useUserContext } from "@/contexts/UserContext";
-import LoadingSpinner from '@/components/animated/Spinner';
+import LoadingSpinner from "@/components/animated/Spinner";
 import { useFilterContext } from "@/contexts/FilterContext";
+import { motion } from "framer-motion";
+
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
@@ -16,16 +18,12 @@ const Shop = () => {
 
   // context
   const { userId, isLoggedIn } = useUserContext();
-  const {
-    updateFilter,
-    setFilterLoading,
-    filterloading,
-  } = useFilterContext();
+  const { updateFilter, setFilterLoading, filterloading } = useFilterContext();
 
   useEffect(() => {
     getProductCategories();
     // to make search loading false when rendered to shop page
-    setFilterLoading(false)
+    setFilterLoading(false);
   }, [isLoggedIn, userId]);
 
   // getting product categories from FEAPI
@@ -63,7 +61,8 @@ const Shop = () => {
     <>
       {loading && <LoadingSpinner />}
       {error && <p>{error}</p>}
-      <CategoriesPage productCategories={productCategories} />
+     
+        <CategoriesPage productCategories={productCategories} />
     </>
   );
 };

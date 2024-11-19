@@ -119,6 +119,7 @@ const StyledButton1 = styled.button`
 
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
+const PGAPI_URL = process.env.NEXT_PUBLIC_PGAPI_URL;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 const CardOverViewCheckout = ({
@@ -149,8 +150,7 @@ const CardOverViewCheckout = ({
     setLoading(true)
     if (paymentMethod === "Debit/Credit Card") {
       try {
-        const paymentLinkResponse = await axios.post(
-          "/api/pg/generate_payment_link",
+        const paymentLinkResponse = await axios.post(`${PGAPI_URL}/api/payment`,
           {
             userId: userId,
           },
