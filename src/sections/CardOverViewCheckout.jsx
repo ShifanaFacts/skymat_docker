@@ -150,7 +150,6 @@ const CardOverViewCheckout = ({
     setLoading(true)
     if (paymentMethod === "Debit/Credit Card") {
       try {
-        alert('success')
         const paymentLinkResponse = await axios.post(`${PGAPI_URL}/api/payment`,
           {
             userId: userId,

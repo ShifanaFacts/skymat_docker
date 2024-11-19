@@ -306,7 +306,7 @@ const ResponsiveHeader = () => {
                   gap="30px"
                   // width="77.84%"
                   width="100%"
-                  justifyContent="right"
+                  justifyContent="center"
                 >
                   {headerArray
                     ?.filter((item) => item.media === "sm-md")
