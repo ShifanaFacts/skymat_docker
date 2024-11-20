@@ -5,7 +5,6 @@ import axios from "axios";
 import { useUserContext } from "@/contexts/UserContext";
 import LoadingSpinner from "@/components/animated/Spinner";
 import { useFilterContext } from "@/contexts/FilterContext";
-import { motion } from "framer-motion";
 
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;

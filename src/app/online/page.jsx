@@ -1,17 +1,28 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
+import dynamic from 'next/dynamic';
+
+
 import GradientCard from "@/components/common/NewProductsCard";
 import AboutSection from "@/sections/HomeAbout";
 import Head from "next/head";
 import HomeCarousel from "@/components/common/HomeCarousel";
 import FlexContainer from "@/components/common/FlexContainer";
 import VideoBanner from "@/components/common/Video";
-import TestimonialSection from "@/sections/TestimonialSection";
-import BlogsSection from "@/sections/BlogsSection";
 import SectionHeadings from "@/components/common/SectionHeadings";
 import { useMediaQuery } from "@chakra-ui/react";
 import axios from "axios";
 import LoadingSpinner from "@/components/animated/Spinner";
+
+// import TestimonialSection from "@/sections/TestimonialSection";
+// import BlogsSection from "@/sections/BlogsSection";
+
+const TestimonialSection = dynamic(() => import('@/sections/TestimonialSection'), {
+  suspense: true
+});
+const BlogsSection = dynamic(() => import('@/sections/BlogsSection'), {
+  suspense: true
+});
 
 
 // constants
@@ -85,8 +96,9 @@ export default function Home() {
         <meta property="og:title" content="skymat" />
         <meta property="og:description" content="skymat e-commerce" />
       </Head>
+      <Suspense fallback={<div>Loading...</div>}>
         {componentsArray.map((comp, i) => renderComponent(comp, i))}
-
+      </Suspense>
     </>
   );
 }

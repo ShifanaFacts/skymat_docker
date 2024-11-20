@@ -16,7 +16,6 @@ import { useSnackbar } from "notistack";
 import { useCartContext } from "@/contexts/CartContext";
 
 import { useRouter } from "next/navigation";
-import { color } from "framer-motion";
 
 const StyledButton = styled.button`
   width: ${(props) => props.width};

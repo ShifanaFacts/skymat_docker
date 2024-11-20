@@ -1,4 +1,3 @@
-import { color } from "framer-motion";
 import styled from "styled-components";
 import isPropValid from '@emotion/is-prop-valid';
 

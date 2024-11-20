@@ -15,7 +15,6 @@ import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
 import AuthPopup from "@/components/auth/AuthPopup";
 import "./style.css";
-import PageTransition from "@/components/common/Transition"
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -58,9 +57,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <AuthManager />
                       <Appbar />
                       <Header />
-                      <PageTransition>
+                  
                       {children}
-                      </PageTransition>
+                    
                       <Footer/>
                 </SnackbarProvider>
               </CartProvider>
