@@ -34,6 +34,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
     productCode: product?.STKMST_DOCNO,
     orderQuantity: 1,
     orderType: "PUT",
+    productUnit:""
   });
   const [quantity, setQuantity] = useState(1);
   const [itemPrice, setItemPrice] = useState("");
@@ -44,6 +45,12 @@ const ProductCard = ({ product, cardminWidth = null }) => {
   useEffect(() => {
     const parsedPrice = JSON.parse(product?.prc);
     setItemPrice(parsedPrice?.[0]?.STKPRICE_PRICE);
+    setSubmitData((prev)=>{
+      return {
+       ...prev,
+        productUnit: parsedPrice?.[0]?.STKPRICE_UNIT,
+      };
+    })
     setPriceNqty(parsedPrice ?? []);
   }, [product]);
 
@@ -210,6 +217,12 @@ const ProductCard = ({ product, cardminWidth = null }) => {
           _focus={{ borderColor: "blue.500", boxShadow: "0 0 0 1px blue.500" }}
           onChange={(e) => {
             const selectedQty = e.target.value;
+            setSubmitData((prev) => {
+              return {
+                ...prev,
+                productUnit: selectedQty
+              }
+            })
             const filteredPrice = priceNqty?.find(
               (item) => item.STKPRICE_UNIT_DOCNO === selectedQty
             );

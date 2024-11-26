@@ -10,7 +10,7 @@ import { MdAddShoppingCart } from "react-icons/md";
 import { IoDocumentTextOutline } from "react-icons/io5";
 import { IoArrowBackSharp } from "react-icons/io5";
 import ProductCard from "@/components/common/ProductCard";
-import { useMediaQuery,Select } from "@chakra-ui/react";
+import { useMediaQuery, Select } from "@chakra-ui/react";
 import { useUserContext } from "@/contexts/UserContext";
 import { useCartContext } from "@/contexts/CartContext";
 import { useSnackbar } from "notistack";
@@ -101,6 +101,7 @@ const page = () => {
     productCode: null,
     orderQuantity: 1,
     orderType: "PUT",
+    productUnit: ""
   });
   const [itemPrice, setItemPrice] = useState("");
   const [priceNqty, setPriceNqty] = useState([]);
@@ -118,9 +119,9 @@ const page = () => {
     setSubmitData((prev) => {
       return { ...prev, productCode: productId };
     })
-   
-      getProductDetails(productId, userId);
-    
+
+    getProductDetails(productId, userId);
+
   }, [isLoggedIn, productId]);
 
 
@@ -150,6 +151,12 @@ const page = () => {
         setProductVarientImage(theData?.Table?.[0]?.DED_FILE_NAME);
         const parsedPrice = JSON.parse(theData?.Table?.[0]?.prc);
         setItemPrice(parsedPrice?.[0]?.STKPRICE_PRICE);
+        setSubmitData((prev)=>{
+          return {
+           ...prev,
+            productUnit: parsedPrice?.[0]?.STKPRICE_UNIT,
+          };
+        })
         setPriceNqty(parsedPrice ?? []);
       }
     } catch (err) {
@@ -209,7 +216,7 @@ const page = () => {
             onClick={() => setProductVarientImage(variantImage)}
           >
             <img
-           
+
               src={variantImage}
               alt={`variant-image-${imgIndex}`}
               className="w-full h-full object-cover"
@@ -302,35 +309,41 @@ const page = () => {
             </span>
 
             <Select
-          backgroundColor="#fff"
-          border="2px solid #F1F5F9"
-          borderRadius="lg"
-          textAlign="start"
-          maxWidth={200}
-          fontWeight="500"
-          fontSize={["sm", "md"]}
-          color="gray.800"
-          variant="filled" //
-          _hover={{ backgroundColor: "#fff" }}
-          _focus={{ borderColor: "blue.500", boxShadow: "0 0 0 1px blue.500" }}
-          onChange={(e) => {
-            const selectedQty = e.target.value;
-            const filteredPrice = priceNqty?.find(
-              (item) => item.STKPRICE_UNIT_DOCNO === selectedQty
-            );
-            if (filteredPrice) {
-              setItemPrice(filteredPrice.STKPRICE_PRICE);
-            }
-          }}
-        >
-          {priceNqty?.map((item, i) => {
-            return (
-              <option key={i} value={item.STKPRICE_UNIT_DOCNO}>
-                {item.STKPRICE_UNIT_DOCNO}
-              </option>
-            );
-          })}
-        </Select>
+              backgroundColor="#fff"
+              border="2px solid #F1F5F9"
+              borderRadius="lg"
+              textAlign="start"
+              maxWidth={200}
+              fontWeight="500"
+              fontSize={["sm", "md"]}
+              color="gray.800"
+              variant="filled" //
+              _hover={{ backgroundColor: "#fff" }}
+              _focus={{ borderColor: "blue.500", boxShadow: "0 0 0 1px blue.500" }}
+              onChange={(e) => {
+                const selectedQty = e.target.value;
+                setSubmitData((prev) => {
+                  return {
+                    ...prev,
+                    productUnit: selectedQty
+                  }
+                })
+                const filteredPrice = priceNqty?.find(
+                  (item) => item.STKPRICE_UNIT_DOCNO === selectedQty
+                );
+                if (filteredPrice) {
+                  setItemPrice(filteredPrice.STKPRICE_PRICE);
+                }
+              }}
+            >
+              {priceNqty?.map((item, i) => {
+                return (
+                  <option key={i} value={item.STKPRICE_UNIT_DOCNO}>
+                    {item.STKPRICE_UNIT_DOCNO}
+                  </option>
+                );
+              })}
+            </Select>
           </styles.styledElements.FlexContainer>
           <styles.styledElements.FlexContainer
             ai="center"

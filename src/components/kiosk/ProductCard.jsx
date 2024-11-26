@@ -111,6 +111,7 @@ const ProductCard = forwardRef(({
     productCode: productCode,
     orderQuantity: 1,
     orderType: "PUT",
+    productUnit:""
   });
   const [itemPrice, setItemPrice] = useState("");
   const [priceNqty, setPriceNqty] = useState([]);
@@ -126,6 +127,12 @@ const ProductCard = forwardRef(({
   useEffect(() => {
     const parsedPrice = JSON.parse(product?.prc);
     setItemPrice(parsedPrice?.[0]?.STKPRICE_PRICE);
+    setSubmitData((prev)=>{
+      return {
+       ...prev,
+        productUnit: parsedPrice?.[0]?.STKPRICE_UNIT,
+      };
+    })
     setPriceNqty(parsedPrice ?? []);
   }, [product]);
 

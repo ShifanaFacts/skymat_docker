@@ -110,6 +110,7 @@ const page = () => {
     productCode: null,
     orderQuantity: 1,
     orderType: "PUT",
+    productUnit:""
   });
   const [itemPrice, setItemPrice] = useState("");
   const [priceNqty, setPriceNqty] = useState([]);
@@ -156,6 +157,12 @@ const page = () => {
         setProductVarientImage(theData?.Table?.[0]?.DED_FILE_NAME);
         const parsedPrice = JSON.parse(theData?.Table?.[0]?.prc);
         setItemPrice(parsedPrice?.[0]?.STKPRICE_PRICE);
+        setSubmitData((prev)=>{
+          return {
+           ...prev,
+            productUnit: parsedPrice?.[0]?.STKPRICE_UNIT,
+          };
+        })
         setPriceNqty(parsedPrice ?? []);
       }
     } catch (err) {
@@ -292,9 +299,17 @@ const page = () => {
           _focus={{ borderColor: "blue.500", boxShadow: "0 0 0 1px blue.500" }}
           onChange={(e) => {
             const selectedQty = e.target.value;
+            setSubmitData((prev) => {
+              return {
+                ...prev,
+                productUnit: selectedQty
+              }
+            })
+       
             const filteredPrice = priceNqty?.find(
               (item) => item.STKPRICE_UNIT_DOCNO === selectedQty
             );
+         
             if (filteredPrice) {
               setItemPrice(filteredPrice.STKPRICE_PRICE);
             }
