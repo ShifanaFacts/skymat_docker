@@ -10,6 +10,7 @@ import {
   IconButton,
   useMediaQuery,
   Select,
+  Skeleton
 } from "@chakra-ui/react";
 import { AiOutlineMinusCircle, AiOutlinePlusCircle } from "react-icons/ai";
 import { useRouter } from "next/navigation";
@@ -138,19 +139,20 @@ const ProductCard = ({ product, cardminWidth = null }) => {
         href={`/online/product-details/${product.STKMST_DOCNO}/${product.STKMST_DESC}`}
         style={{ position: "relative" }}
       >
-        <Image
-          // src={product?.DED_FILE_NAME.replace(/\.(jpg|png|jpeg)$/, ".webp")}
-          src={product?.DED_FILE_NAME}
-          loading="lazy"
-          alt={product?.STKMST_DESC}
-          borderRadius="lg"
-          objectFit="contain"
-          boxSize={isLargerThan480 ? "180px" : "140px"}
-          mx="auto"
-          mb="4"
-          transition="transform 0.3s ease-in-out"
-          _hover={{ transform: "scale(1.05)" }}
-        />
+        <Skeleton isLoaded={!!product?.DED_FILE_NAME}>
+          <Image
+            src={product?.DED_FILE_NAME}
+            loading="lazy"
+            alt={product?.STKMST_DESC}
+            borderRadius="lg"
+            objectFit="contain"
+            boxSize={isLargerThan480 ? "180px" : "140px"}
+            mx="auto"
+            mb="4"
+            transition="transform 0.3s ease-in-out"
+            _hover={{ transform: "scale(1.05)" }}
+          />
+        </Skeleton>
         {
           product?.STK_GRP8_UD_LABEL1 && (
             <div

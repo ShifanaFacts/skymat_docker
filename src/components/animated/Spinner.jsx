@@ -52,6 +52,7 @@ const Spinner = styled.div`
 
 const LoadingSpinner = () => {
   return (
+  
     <SpinnerContainer>
       <Spinner />
     </SpinnerContainer>

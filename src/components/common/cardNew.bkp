@@ -1,0 +1,302 @@
+"use client";
+import {
+  Box,
+  Image,
+  Text,
+  Input,
+  Flex,
+  Tooltip,
+  Button,
+  IconButton,
+  useMediaQuery,
+  Select,
+} from "@chakra-ui/react";
+import { AiOutlineMinusCircle, AiOutlinePlusCircle } from "react-icons/ai";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import axios from "axios";
+import { useSnackbar } from "notistack";
+import { useCartContext } from "@/contexts/CartContext";
+import { useUserContext } from "@/contexts/UserContext";
+import GlassButton from "@/components/common/GlassButton";
+import Link from "next/link";
+
+// constants
+const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
+const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
+
+const ProductCard = ({ product, cardminWidth = null }) => {
+  const [isLargerThan1024] = useMediaQuery("(min-width: 1024px)");
+  const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
+
+  const { userId, isLoggedIn, setTriedLogin } = useUserContext();
+  const [submitData, setSubmitData] = useState({
+    productCode: product?.STKMST_DOCNO,
+    orderQuantity: 1,
+    orderType: "PUT",
+    productUnit: null
+  });
+  const [quantity, setQuantity] = useState(1);
+  const [itemPrice, setItemPrice] = useState("");
+  const [priceNqty, setPriceNqty] = useState([]);
+  const { enqueueSnackbar } = useSnackbar();
+  const { updateCartCount } = useCartContext();
+
+  useEffect(() => {
+    const parsedPrice = JSON.parse(product?.prc);
+    setItemPrice(parsedPrice?.[0]?.STKPRICE_PRICE);
+    setSubmitData((prev) => {
+      return {
+        ...prev,
+        productUnit: parsedPrice?.[0]?.STKPRICE_UNIT,
+      };
+    })
+    setPriceNqty(parsedPrice ?? []);
+  }, [product]);
+
+  const handleQuantityChange = (e) => {
+    const value = Number(e.target.value);
+    setQuantity(value > 0 ? value : 1);
+    setSubmitData((prev) => ({
+      ...prev,
+      orderQuantity: value,
+    }));
+  };
+
+  const handleAddClick = async () => {
+    if (isLoggedIn && userId) {
+      try {
+        const response = await axios.post(
+          feAPI_opensection,
+          {
+            containerId: ["handleOrders"],
+            ...submitData,
+            productRate: Number(itemPrice),
+            customerID: userId,
+          },
+          {
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
+        );
+        if (response?.data?.[0]?.data?.orders) {
+          const theData = response?.data?.[0]?.data?.orders;
+          updateCartCount(theData?.length);
+          enqueueSnackbar("Item added to cart", {
+            autoHideDuration: 3000,
+            variant: "success",
+            anchorOrigin: { vertical: "bottom", horizontal: "right" },
+          });
+        }
+      } catch (err) {
+        console.error("Error occurred while placing order: ", err);
+      }
+    } else {
+      setTriedLogin(true);
+      enqueueSnackbar("Please login to place order", {
+        autoHideDuration: 3000,
+        variant: "error",
+      });
+    }
+  };
+
+  // Increment and Decrement Handlers
+  const handleIncrement = () => {
+    setQuantity((prev) => prev + 1);
+    setSubmitData((prev) => ({
+      ...prev,
+      orderQuantity: quantity + 1,
+    }));
+  };
+
+  const handleDecrement = () => {
+    if (quantity > 1) {
+      setQuantity((prev) => prev - 1);
+      setSubmitData((prev) => ({
+        ...prev,
+        orderQuantity: quantity - 1,
+      }));
+    }
+  };
+
+  return (
+    <Box
+      className="flex flex-col p-4 rounded-lg shadow-md transition-transform duration-200 ease-in-out"
+      backgroundColor="white"
+      boxShadow="rgba(0, 0, 0, 0.08) 0px 4px 12px"
+      borderRadius="12px"
+      minW={cardminWidth && cardminWidth}
+      maxW={isLargerThan1024 ? "280px" : "100%"}
+      w="100%"
+      h="100%"
+      overflow="hidden"
+    // _hover={{ transform: "translateY(-2px)", boxShadow: "rgba(0, 0, 0, 0.12) 0px 8px 16px" }}
+    >
+      {/* Product Image */}
+      <Link
+        href={`/online/product-details/${product.STKMST_DOCNO}/${product.STKMST_DESC}`}
+        style={{ position: "relative" }}
+      >
+        <Image
+          // src={product?.DED_FILE_NAME.replace(/\.(jpg|png|jpeg)$/, ".webp")}
+          src={product?.DED_FILE_NAME}
+          loading="lazy"
+          alt={product?.STKMST_DESC}
+          borderRadius="lg"
+          objectFit="contain"
+          boxSize={isLargerThan480 ? "180px" : "140px"}
+          mx="auto"
+          mb="4"
+          transition="transform 0.3s ease-in-out"
+          _hover={{ transform: "scale(1.05)" }}
+        />
+        {
+          product?.STK_GRP8_UD_LABEL1 && (
+            <div
+              style={{
+                width: "20px",
+                height: "20px",
+                background: product?.STK_GRP8_UD_LABEL1,
+                borderRadius: "50%",
+                position: "absolute",
+                top: "5px",
+                left: "5px",
+                boxShadow: "rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px"
+              }}
+            ></div>
+          )
+        }
+
+      </Link>
+
+      {/* Product Info */}
+      <Flex flexDirection="column" justifyContent="space-between" gap="2">
+        {/* Product Name */}
+        <Tooltip label={product?.STKMST_DESC} hasArrow>
+          <Text
+            fontSize={["xs", "sm"]}
+            fontWeight="500"
+            textAlign="start"
+            color="gray.700"
+            overflow="hidden"
+            display="-webkit-box"
+            WebkitBoxOrient="vertical"
+            minHeight={75}
+            maxHeight={75}
+            sx={{
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "normal",
+            }}
+          >
+            {product?.STKMST_DESC}
+          </Text>
+        </Tooltip>
+
+        {/* Price */}
+        <Box
+          backgroundColor="#F1F5F9"
+          p="2"
+          borderRadius="lg"
+          textAlign="center"
+          fontWeight="bold"
+          fontSize={["sm", "md"]}
+          color="gray.800"
+        >
+          AED {Number(itemPrice)?.toFixed(2)}
+        </Box>
+        <Select
+          backgroundColor="#fff"
+          border="2px solid #F1F5F9"
+          borderRadius="lg"
+          textAlign="start"
+          fontWeight="500"
+          fontSize={["sm", "md"]}
+          color="gray.800"
+          variant="filled" //
+          _hover={{ backgroundColor: "#fff" }}
+          _focus={{ borderColor: "blue.500", boxShadow: "0 0 0 1px blue.500" }}
+          onChange={(e) => {
+            const selectedQty = e.target.value;
+            setSubmitData((prev) => {
+              return {
+                ...prev,
+                productUnit: selectedQty
+              }
+            })
+            const filteredPrice = priceNqty?.find(
+              (item) => item.STKPRICE_UNIT_DOCNO === selectedQty
+            );
+            if (filteredPrice) {
+              setItemPrice(filteredPrice.STKPRICE_PRICE);
+            }
+          }}
+        >
+          {priceNqty?.map((item, i) => {
+            return (
+              <option key={i} value={item.STKPRICE_UNIT_DOCNO}>
+                {item.STKPRICE_UNIT_DOCNO}
+              </option>
+            );
+          })}
+        </Select>
+
+        {/* Quantity and Add to Cart */}
+        <Flex flexDirection="column" gap="3" alignItems="center" mt="2">
+          {/* Plus, Minus, and Input Quantity */}
+          <Flex
+            alignItems="center"
+            gap="2"
+            width="100%"
+            justifyContent="space-between"
+          >
+            <IconButton
+              icon={<AiOutlineMinusCircle />}
+              onClick={handleDecrement}
+              aria-label="Decrease quantity"
+              size="sm"
+              variant="solid"
+              backgroundColor="gray.200"
+              color="gray.600"
+              borderRadius="md"
+              _hover={{ backgroundColor: "gray.300", color: "gray.700" }}
+              _active={{ backgroundColor: "gray.400", color: "gray.800" }}
+              boxShadow="sm"
+            />
+
+            <Input
+              type="number"
+              size="sm"
+              value={quantity}
+              textAlign="center"
+              onChange={handleQuantityChange}
+              width="100%"
+              min="1"
+              borderRadius="md"
+            />
+            <IconButton
+              icon={<AiOutlinePlusCircle />}
+              onClick={handleIncrement}
+              aria-label="Increase quantity"
+              size="sm"
+              variant="solid"
+              backgroundColor="gray.200"
+              color="gray.600"
+              borderRadius="md"
+              _hover={{ backgroundColor: "gray.300", color: "gray.700" }}
+              _active={{ backgroundColor: "gray.400", color: "gray.800" }}
+              boxShadow="sm"
+            />
+          </Flex>
+
+          {isLoggedIn && (
+            <GlassButton text="ADD TO CART" onClick={handleAddClick} />
+          )}
+        </Flex>
+      </Flex>
+    </Box>
+  );
+};
+
+export default ProductCard;

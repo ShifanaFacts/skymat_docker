@@ -22,6 +22,11 @@ const BlogDetailContainer = styled.div`
   max-width: 80%;
   margin: 0 auto;
   padding: ${styles.paddings.large};
+
+  @media (max-width: 576px) {
+  max-width: 100%;
+    padding: ${styles.paddings.medium};
+  }
 `;
 
 const BlogTitle = styled.h1`
