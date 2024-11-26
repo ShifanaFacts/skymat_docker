@@ -118,9 +118,9 @@ const page = () => {
     setSubmitData((prev) => {
       return { ...prev, productCode: productId };
     })
-    if (isLoggedIn) {
+   
       getProductDetails(productId, userId);
-    }
+    
   }, [isLoggedIn, productId]);
 
 
