@@ -64,7 +64,7 @@ const Footer = () => {
       <div className="md:flex md:flex-row px-10">
         {isLargerThan768 && (
           <Flex direction="column" alignItems="start" gap="20px" className="w-4/12">
-            <Image src="/assets/images/logo/logo.png" style={footerLogoStyle} />
+            <Image src="/assets/images/logo/logo.jpg" style={footerLogoStyle} />
             <List
               style={footerParaStyles}
               fontSize={isLargerThan1024 ? "14px" : "12px"}
