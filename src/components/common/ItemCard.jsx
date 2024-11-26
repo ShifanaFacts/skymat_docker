@@ -22,7 +22,7 @@ const ItemCard = ({ category }) => {
   const cardHeight = isLargerThan1024px ? "350px" : isLargerThan768px ? "300px" : isLargerThan480px?"250px":"200px";
 
   return (
-    <Link href={`/online/shop/${category?.STK_GRP1_DOCNO}/${category?.STK_GRP1_DESC}`}>
+    <Link prefetch={true} href={`/online/shop/${category?.STK_GRP1_DOCNO}/${category?.STK_GRP1_DESC}`}>
       <Box
         position="relative"
         overflow="hidden"

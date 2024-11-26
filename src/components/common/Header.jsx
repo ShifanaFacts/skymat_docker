@@ -92,9 +92,11 @@ const ResponsiveHeader = () => {
   const [productCategories, setProductCategories] = useState([]);
   const [filterIconClicked, setFilterIconClicked] = useState(false);
   const [showDropDown, setShowDropDown] = useState(false);
+  const [showCatDrop, setShowCatDrop] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
 
   const dropdownRef = useRef(null);
+  const categoriesDropRef = useRef(null);
   //
   const router = useRouter();
   const pathname = usePathname();
@@ -117,6 +119,18 @@ const ResponsiveHeader = () => {
     setTriggerFilter,
   } = useFilterContext();
 
+  useEffect(() => {
+    const activeNav = localStorage.getItem("NavActive");
+    if (activeNav) {
+      setIsHovered(activeNav);
+    }
+    window.addEventListener("click", handleWindowClick);
+
+    return () => {
+      window.removeEventListener("click", handleWindowClick);
+    };
+  }, []);
+
   // show logout option only if it is logged in
   useEffect(() => {
     getProductCategories();
@@ -126,6 +140,19 @@ const ResponsiveHeader = () => {
       updateCartCount(0);
     }
   }, [hasToken]);
+
+  const handleCatDropShow = (headerItem) => {
+    setShowCatDrop(headerItem);
+  };
+
+  const handleWindowClick = (e) => {
+    if (
+      categoriesDropRef.current &&
+      !categoriesDropRef.current.contains(e.target)
+    ) {
+      setShowCatDrop(false);
+    }
+  };
 
   const getCartDetails = async () => {
     try {
@@ -232,6 +259,7 @@ const ResponsiveHeader = () => {
     },
   ];
 
+  console.log(headerArray, "headerArray");
   // search called
   const enterClicked = (e) => {
     if (e?.key === "Enter") {
@@ -312,23 +340,22 @@ const ResponsiveHeader = () => {
                     ?.filter((item) => item.media === "sm-md")
                     ?.map((item, i) => (
                       <>
-                        <Link key={i} style={{ ...iconStyle }} href={item.link}>
+                        <Link
+                          key={i}
+                          style={{ ...iconStyle, position: "relative" }}
+                          href={item.link}
+                        >
                           <div
-                            onMouseEnter={() => setIsHovered(item.header)}
-                            onMouseLeave={() => setIsHovered("")}
-                            // style={{
-
-                            //   background:
-                            //     pathname === item.link &&
-                            //     "linear-gradient(90deg, rgba(56,161,219,1) 27%, rgba(86,61,145,0.9641106442577031) 100%)",
-                            //   // backgroundClip: pathname === item.link && "text",
-                            //   // color:
-                            //   //   pathname === item.link ? "transparent" : "#000",
-                            //   color:  pathname === item.link ? "#fff" : "#000",
-                            //   fontWeight: 500,
-                            //   padding:"6px 8px",
-                            //   borderRadius:"50px"
-                            // }}
+                            onClick={() => {
+                              localStorage.setItem("NavActive", item.header);
+                            }}
+                            onMouseEnter={() => {
+                              setIsHovered(item.header);
+                              handleCatDropShow(item.header);
+                            }}
+                            onMouseLeave={() => {
+                              setIsHovered("");
+                            }}
                             style={{
                               background:
                                 pathname === item.link
@@ -349,6 +376,59 @@ const ResponsiveHeader = () => {
                           >
                             {item.header}
                           </div>
+                          {item?.dropItem && showCatDrop == item.header && (
+                            <div
+                              ref={categoriesDropRef}
+                              style={{
+                                position: "absolute",
+                                top: "50px",
+                                left: "0",
+                                width: "200px",
+                                borderRadius: "4px",
+                                backgroundColor: "#fff",
+                                boxShadow: "rgb(166 179 207) 0px 4px 6px",
+                                zIndex: 1000,
+                                display: "flex",
+                                flexDirection: "column",
+                                alignItems: "flex-start",
+                              }}
+                            >
+                              {item?.dropItem?.map((cat, i) => {
+                                return (
+                                  <p
+                                    onClick={(e) => {
+                                      e.preventDefault();
+                                      e.stopPropagation();
+                                      router.push(
+                                        `/online/shop/${cat?.STK_GRP1_DOCNO}/${cat?.STK_GRP1_DESC}`
+                                      );
+                                    }}
+                                    key={cat?.STK_GRP1_DOCNO}
+                                    style={{
+                                      padding: "5px",
+                                      margin: "5px",
+                                      borderRadius: "5px",
+                                      cursor: "pointer",
+                                      color: "#000",
+                                      fontWeight: 500,
+                                    }}
+                                    onMouseEnter={(e) => {
+                                      e.target.style.backgroundColor =
+                                        "rgba(56, 161, 219, 0.2)";
+                                      e.target.style.color = "#0066CC";
+                                    }}
+                                    onMouseLeave={(e) => {
+                                      e.target.style.backgroundColor =
+                                        "transparent";
+                                      e.target.style.color = "#000";
+                                    }}
+                                  >
+                                    {cat?.STK_GRP1_DESC}
+                                  </p>
+                                );
+                              })}
+                            </div>
+                          )}
                         </Link>
                       </>
                     ))}

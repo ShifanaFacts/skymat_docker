@@ -98,7 +98,7 @@ const ProductCard = ({ imageUrl, title, description, price }) => {
 
   return (
     <CardWrapper>
-      <Link href="/online/product-details">
+      <Link prefetch={true} href="/online/product-details">
         <StyledImage src={imageUrl} alt={title} />
 
         <DescriptionContainer>

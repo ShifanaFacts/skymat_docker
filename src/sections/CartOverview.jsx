@@ -72,7 +72,7 @@ const CartOverview = ({ refreshPage }) => {
           )}
         </Link>
         <div className="StyledButton1">
-          <Link href="/online/shop">Continue Shopping</Link>
+          <Link prefetch={true} href="/online/shop">Continue Shopping</Link>
           <VscDebugContinueSmall style={{ fontSize: "20px" }} />
         </div>
       </div>

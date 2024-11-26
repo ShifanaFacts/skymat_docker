@@ -109,7 +109,7 @@ const OrdersCard = ({ order }) => {
                     </p>
                 </styles.styledElements.FlexContainer>
             </styles.styledElements.FlexContainer>
-            <Link href={`/online/order-details/${order?.SAL_DOCNO}`}>
+            <Link prefetch={true} href={`/online/order-details/${order?.SAL_DOCNO}`}>
             <Button
                 style={{
                     width: !isLargerThan576 && "100%",

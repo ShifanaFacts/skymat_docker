@@ -90,7 +90,7 @@ const CheckoutProductCart = ({
       <styles.styledElements.FlexContainer
         width={isLargerThan576 ? "fit-content" : "fit-content"}
       >
-        <Link href={`/online/product-details/${productId}/${description}`}>
+        <Link prefetch={true} href={`/online/product-details/${productId}/${description}`}>
         <Image
           src={imageUrl}
           alt={title}

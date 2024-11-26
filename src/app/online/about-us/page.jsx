@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { Box, List, Link, VStack, HStack,Heading,ListItem } from "@chakra-ui/react";
+import { Box, List, Link, VStack, HStack, Heading, ListItem } from "@chakra-ui/react";
 import styles from "@/styles/styles";
 import { FaArrowRight } from "react-icons/fa6";
 import styled from "styled-components";
@@ -217,16 +217,17 @@ const AboutUs = () => {
           </List>
         </styles.styledElements.FlexContainer>
       </VStack>
-      <Box style={{marginTop:"20px",display:"flex",gap:"15px", flexDirection:isLargerThan768?"row":"column"}}>
+      <Box style={{ marginTop: "20px", display: "flex", gap: "15px", flexDirection: isLargerThan768 ? "row" : "column" }}>
         <Heading
           style={footerHeadingStyle}
           fontSize={isLargerThan1024 ? "20px" : "16px"}
         >
           USEFUL LINKS
         </Heading>
-        <List style={{...footerParaStyles,display:"flex",gap:"15px", flexDirection:isLargerThan768?"row":"column"}} fontSize={isLargerThan1024 ? "14px" : "12px"}>
+        <List style={{ ...footerParaStyles, display: "flex", gap: "15px", flexDirection: isLargerThan768 ? "row" : "column" }} fontSize={isLargerThan1024 ? "14px" : "12px"}>
           <ListItem>
             <Link
+              prefetch={true}
               style={{
                 display: "flex",
                 gap: "10px",
