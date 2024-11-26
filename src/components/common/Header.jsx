@@ -307,6 +307,7 @@ const ResponsiveHeader = () => {
                   <img
                     src="/assets/images/logo/logo.jpg"
                     style={styles.logostyle}
+                    alt="logo"
                   />
                 </Link>
               </styles.styledElements.FlexContainer>

@@ -58,7 +58,7 @@ function OrderPlacedPopup({
                 <img
                
                   src="/assets/icons/done.png"
-                  alt=""
+                  alt="icon"
                   height="90px"
                   width="90px"
                 />

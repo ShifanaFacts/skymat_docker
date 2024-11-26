@@ -124,6 +124,7 @@ const MyOrders = () => {
             >
               <img
                 src="/assets/icons/empty.svg"
+                alt="empty"
                 style={{
                   height: "200px",
                   marginBottom: "10px",

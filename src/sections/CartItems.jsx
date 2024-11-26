@@ -43,7 +43,7 @@ const CartItems = ({
            
               src="/assets/icons/emptyCart.png"
               style={{ height: "200px", width: "250px" }}
-              alt=""
+              alt="empty"
             />
             <p className="font-normal text-sm">
               Your shopping cart looks empty!

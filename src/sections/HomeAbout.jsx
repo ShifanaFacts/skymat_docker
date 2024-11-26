@@ -21,6 +21,7 @@ const AboutSection = ({}) => {
       >
       
         <img
+        alt="logo"
           src="/assets/images/logo/seal1.png"
           width={isLargerThan576 ? "400px" : "200px"}
           height="400px"

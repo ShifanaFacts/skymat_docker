@@ -40,7 +40,7 @@ const KioskCart = ({ productsList, refreshPage, title = "Cart Items" }) => {
             <img
               src="/assets/icons/emptyCart.png"
               style={{ height: "200px", width: "250px" }}
-              alt=""
+              alt="empty"
             />
             <p style={styles.textStyles.paragraphStyles}>Its empty here!</p>
           </div>

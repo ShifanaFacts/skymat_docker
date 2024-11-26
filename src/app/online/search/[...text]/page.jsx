@@ -82,7 +82,7 @@ const  theCategoryId = params?.text[1] ? params?.text[0] : null
           flexDirection: "column",
         }}
       >
-        <img src="/assets/icons/empty.svg" style={{ width: "300px" }} alt="" />
+        <img src="/assets/icons/empty.svg" style={{ width: "300px" }} alt="empty" />
         <p style={styles.textStyles.paragraphStyles}>
           Nothing found!
           <span

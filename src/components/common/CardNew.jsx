@@ -139,8 +139,8 @@ const ProductCard = ({ product, cardminWidth = null }) => {
         style={{ position: "relative" }}
       >
         <Image
-          src={product?.DED_FILE_NAME.replace(/\.(jpg|png|jpeg)$/, ".webp")}
-          // src={product?.DED_FILE_NAME}
+          // src={product?.DED_FILE_NAME.replace(/\.(jpg|png|jpeg)$/, ".webp")}
+          src={product?.DED_FILE_NAME}
           loading="lazy"
           alt={product?.STKMST_DESC}
           borderRadius="lg"
