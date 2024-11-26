@@ -36,7 +36,6 @@ export default function RootLayout({ children }) {
           showSpinner={false}
         />
         {children}
-        <SpeedInsights/>
       </body>
     </html>
   );
