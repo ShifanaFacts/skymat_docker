@@ -26,7 +26,7 @@ import { IoIosLink } from "react-icons/io";
 
 const footerLogoStyle = {
   width: "200px",
-  border: "1px solid lightgrey",
+  // border: "1px solid lightgrey",
   borderRadius: "5px",
 };
 

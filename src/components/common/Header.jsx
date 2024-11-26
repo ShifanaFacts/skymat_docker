@@ -120,16 +120,19 @@ const ResponsiveHeader = () => {
   } = useFilterContext();
 
   useEffect(() => {
-    const activeNav = localStorage.getItem("NavActive");
-    if (activeNav) {
-      setIsHovered(activeNav);
-    }
     window.addEventListener("click", handleWindowClick);
 
     return () => {
       window.removeEventListener("click", handleWindowClick);
     };
   }, []);
+
+  useEffect(()=>{
+    const activeNav = sessionStorage.getItem("NavActive");
+    if (activeNav) {
+      setIsHovered(activeNav);
+    }
+  },[isHovered])
 
   // show logout option only if it is logged in
   useEffect(() => {
@@ -399,6 +402,7 @@ const ResponsiveHeader = () => {
                                     onClick={(e) => {
                                       e.preventDefault();
                                       e.stopPropagation();
+                                      setIsHovered(item.header);
                                       router.push(
                                         `/online/shop/${cat?.STK_GRP1_DOCNO}/${cat?.STK_GRP1_DESC}`
                                       );
