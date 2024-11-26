@@ -229,7 +229,7 @@ const page = () => {
     <>
 
       {/* SEO Tags */}
-      <Head>
+      {/* <Head>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
         <meta name="robots" content="index, follow" />
@@ -243,7 +243,7 @@ const page = () => {
         <meta name="twitter:description" content={pageDescription} />
         <meta name="twitter:image" content="path/to/your/twitter-image.jpg" />
 
-      </Head>
+      </Head> */}
       {isLargerThan768 && (
         <GoBackBtn onClick={() => router.back()}>
           <IoArrowBackSharp style={{ fontSize: "22px" }} />

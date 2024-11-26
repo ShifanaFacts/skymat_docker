@@ -90,12 +90,12 @@ export default function Home() {
   };
   return (
     <>
-      <Head>
+      {/* <Head>
         <title>SKYMAT</title>
         <meta name="description" content="e-commerce website" />
         <meta property="og:title" content="skymat" />
         <meta property="og:description" content="skymat e-commerce" />
-      </Head>
+      </Head> */}
       <Suspense fallback={<div>Loading...</div>}>
         {componentsArray.map((comp, i) => renderComponent(comp, i))}
       </Suspense>
