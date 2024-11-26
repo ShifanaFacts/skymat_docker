@@ -22,10 +22,12 @@ const BlogDetailContainer = styled.div`
   max-width: 80%;
   margin: 0 auto;
   padding: ${styles.paddings.large};
+  margin-bottom:80px;
 
   @media (max-width: 576px) {
-  max-width: 100%;
+    max-width: 100%;
     padding: ${styles.paddings.medium};
+    margin-bottom: 40px;
   }
 `;
 
@@ -84,11 +86,13 @@ const BlogDetailPage = () => {
         alt="Blog image"
         width={900}
         height={400}
-       
       />
       <BlogTitle>{blogdata?.BlogTitle} </BlogTitle>
       <BlogMeta>
-        <p>Date: {blogdata?.BlogDate && new Date(blogdata?.BlogDate).toDateString()}</p>
+        <p>
+          Date:{" "}
+          {blogdata?.BlogDate && new Date(blogdata?.BlogDate).toDateString()}
+        </p>
         <p>Author: {blogdata?.Author}</p>
       </BlogMeta>
       <BlogContent>

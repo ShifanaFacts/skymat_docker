@@ -123,7 +123,7 @@ const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
           {
             containerId: ["EnquirySave"],
             data: contactData,
-            strUserId:userId
+            strUserId:userId??""
           },
           {
             headers: {
@@ -141,7 +141,7 @@ const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
         }else{
           enqueueSnackbar(`Try again, Something went wrong`, {
             autoHideDuration: 3000,
-            variant: "success",
+            variant: "error",
             anchorOrigin: { vertical: "bottom", horizontal: "right" },
           });
         }
@@ -149,7 +149,7 @@ const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
         console.error("Error fetching products list: ", err);
         enqueueSnackbar(`${err}`, {
           autoHideDuration: 3000,
-          variant: "success",
+          variant: "error",
           anchorOrigin: { vertical: "bottom", horizontal: "right" },
         });
       }
@@ -181,7 +181,7 @@ const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
             type="text"
             id="name"
             name="name"
-            placeholder="Your Name"
+            // placeholder="Name"
             value={contactData?.name}
             maxLength={200}
             required
@@ -194,7 +194,7 @@ const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
             id="email"
             name="email"
             value={contactData?.email}
-            placeholder="Your Email"
+            // placeholder="Email"
             maxLength={200}
             required
           />
@@ -205,7 +205,7 @@ const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
             type="text"
             id="subject"
             name="subject"
-            placeholder="Subject"
+            // placeholder="Subject"
             value={contactData?.subject}
             maxLength={200}
             required
@@ -217,7 +217,7 @@ const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
             id="message"
             value={contactData?.message}
             name="message"
-            placeholder="Your Message"
+            // placeholder="Message"
             rows="5"
             required
           ></Textarea>
