@@ -3,7 +3,6 @@ import React, { useEffect,useState } from "react";
 
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { SpeedInsights } from "@vercel/speed-insights/next"
 import { useRouter } from "next/navigation";
 
 import NextTopLoader from "nextjs-toploader";
