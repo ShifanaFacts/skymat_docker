@@ -101,7 +101,7 @@ const page = () => {
     productCode: null,
     orderQuantity: 1,
     orderType: "PUT",
-    productUnit: ""
+    productUnit: null
   });
   const [itemPrice, setItemPrice] = useState("");
   const [priceNqty, setPriceNqty] = useState([]);

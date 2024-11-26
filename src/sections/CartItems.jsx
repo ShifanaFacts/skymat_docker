@@ -61,6 +61,7 @@ const CartItems = ({
                 description={item.SCLS_STOCK_DESC}
                 orderQty={item.SCLS_QTY}
                 rate={item.SCLS_RATE}
+                productUnit={item.scls_unit_docno}
                 refreshPage={refreshPage}
                 showRemoveButton={showRemoveButton}
               />

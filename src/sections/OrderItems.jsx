@@ -35,6 +35,8 @@ const OrderItems = ({ productsList, refreshPage, title = "Order Items", w = "80%
                             description={item.SALDET_STOCK_DESC}
                             orderQty={item.SALDET_QTY}
                             rate={item.SALDET_RATE}
+                            productUnit={item.scls_unit_docno}
+
                             refreshPage={refreshPage}
                             showRemoveButton={false}
                             orderStatus={orderStatus}

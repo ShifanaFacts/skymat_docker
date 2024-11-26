@@ -21,6 +21,7 @@ const CartProductCard = ({
   rate,
   orderQty,
   refreshPage,
+  productUnit,
   showRemoveButton = true,
   orderStatus,
 }) => {
@@ -49,6 +50,7 @@ const CartProductCard = ({
             orderQuantity: orderQty,
             productRate: rate,
             orderType: "cancel",
+            productUnit: productUnit
           },
           {
             headers: {
@@ -90,14 +92,16 @@ const CartProductCard = ({
       gap={3}
       bg="white"
       rounded="md"
-      p={isLargerThan480?4:2}
+      p={isLargerThan480 ? 4 : 2}
       boxShadow="sm"
       align="flex-start"
     >
       {/* Image and Link to Product Details */}
-      <Flex justifyContent="center" align="center" mb={4} width={!isLargerThan480&&"100%"}>
+      <Flex justifyContent="center" align="center" mb={4} width={!isLargerThan480 && "100%"}>
         <Link href={`/online/product-details/${productId}/${description}`}>
           <Image
+            loading="lazy"
+
             src={imageUrl}
             alt={title}
             boxSize={isLargerThan480 ? "150px" : "150px"}
@@ -150,9 +154,9 @@ const CartProductCard = ({
         </Box>
 
         {/* Quantity and Subtotal Information */}
-        <Flex direction={isLargerThan480?"row":"column"} justifyContent={isLargerThan480?"space-between":"start"} alignItems={isLargerThan480?"center":"start"}>
+        <Flex direction={isLargerThan480 ? "row" : "column"} justifyContent={isLargerThan480 ? "space-between" : "start"} alignItems={isLargerThan480 ? "center" : "start"}>
 
-          <div style={{boxShadow: !isLargerThan480 && "rgba(0, 0, 0, 0.05) 0px 0px 0px 1px",padding:"5px",borderRadius:"3px", marginBottom:!isLargerThan480&&"10px",width:!isLargerThan480&&"100%"}}>
+          <div style={{ boxShadow: !isLargerThan480 && "rgba(0, 0, 0, 0.05) 0px 0px 0px 1px", padding: "5px", borderRadius: "3px", marginBottom: !isLargerThan480 && "10px", width: !isLargerThan480 && "100%" }}>
             <Text fontWeight="semibold" fontSize="sm">
               Quantity: {quantity}
             </Text>

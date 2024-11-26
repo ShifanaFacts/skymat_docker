@@ -34,7 +34,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
     productCode: product?.STKMST_DOCNO,
     orderQuantity: 1,
     orderType: "PUT",
-    productUnit:""
+    productUnit: null
   });
   const [quantity, setQuantity] = useState(1);
   const [itemPrice, setItemPrice] = useState("");
@@ -45,9 +45,9 @@ const ProductCard = ({ product, cardminWidth = null }) => {
   useEffect(() => {
     const parsedPrice = JSON.parse(product?.prc);
     setItemPrice(parsedPrice?.[0]?.STKPRICE_PRICE);
-    setSubmitData((prev)=>{
+    setSubmitData((prev) => {
       return {
-       ...prev,
+        ...prev,
         productUnit: parsedPrice?.[0]?.STKPRICE_UNIT,
       };
     })
@@ -139,7 +139,9 @@ const ProductCard = ({ product, cardminWidth = null }) => {
         style={{ position: "relative" }}
       >
         <Image
-          src={product?.DED_FILE_NAME}
+          src={product?.DED_FILE_NAME.replace(/\.(jpg|png|jpeg)$/, ".webp")}
+          // src={product?.DED_FILE_NAME}
+          loading="lazy"
           alt={product?.STKMST_DESC}
           borderRadius="lg"
           objectFit="contain"
