@@ -96,7 +96,7 @@ const Cart = () => {
             <div className="md:w-9/12">
               <CartItems refreshPage={refreshPage} productsList={products} />
             </div>
-            <div className="md:w-3/12">
+            <div className="md:w-5/12">
               <CartOverview refreshPage={refreshPage} />
             </div>
           </div>

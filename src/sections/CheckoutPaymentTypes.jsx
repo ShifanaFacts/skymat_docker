@@ -21,6 +21,7 @@ const CheckoutPaymentTypes = ({
   paymentMethod,
 }) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+  const [isLargerThan768] = useMediaQuery("(min-width: 768px)");
 
   const router = useRouter();
 
@@ -53,17 +54,17 @@ const CheckoutPaymentTypes = ({
 
 
   return (
-    <styles.styledElements.FlexContainer fldir="column" style={{marginBottom:"20px"}}>
+    <styles.styledElements.FlexContainer fldir="column" style={{ marginBottom: "20px" }}>
       <h2 style={styles.textStyles.subHeadingStyles}>Choose Payment Method</h2>
 
-      <styles.styledElements.FlexContainer gap="10px">
+      <styles.styledElements.FlexContainer gap="10px" fldir={isLargerThan768 ? "row" : "column"} >
         {paymentTypes?.length > 0 &&
           paymentTypes?.map((item, index) => (
             <>
               <styles.styledElements.FlexContainer
                 style={{ cursor: "pointer" }}
                 bgc={paymentMethod === item.PaymentType ? "#514295" : "#fff"}
-                color={paymentMethod === item.PaymentType && "#fff" }
+                color={paymentMethod === item.PaymentType && "#fff"}
                 br={styles.radius.small}
                 p={styles.paddings.medium}
                 shadow={styles.shadows.primary}
@@ -85,7 +86,7 @@ const CheckoutPaymentTypes = ({
                   </Text>
                 </Box>
               </styles.styledElements.FlexContainer>
-             
+
             </>
           ))}
       </styles.styledElements.FlexContainer>
