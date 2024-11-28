@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, Suspense } from "react";
+import { useEffect, useState } from "react";
 import dynamic from 'next/dynamic';
 
 
@@ -18,12 +18,13 @@ import LoadingSpinner from "@/components/animated/Spinner";
 // import BlogsSection from "@/sections/BlogsSection";
 
 const TestimonialSection = dynamic(() => import('@/sections/TestimonialSection'), {
-  suspense: true
+  suspense: true,
+  loading: () => <LoadingSpinner />
 });
 const BlogsSection = dynamic(() => import('@/sections/BlogsSection'), {
-  suspense: true
+  suspense: true,
+  loading: () => <LoadingSpinner />
 });
-
 
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
@@ -87,18 +88,11 @@ export default function Home() {
     }
 
     return Component ? <Component key={i} {...props} /> : null;
-  };
+  }
+
   return (
     <>
-      {/* <Head>
-        <title>SKYMAT</title>
-        <meta name="description" content="e-commerce website" />
-        <meta property="og:title" content="skymat" />
-        <meta property="og:description" content="skymat e-commerce" />
-      </Head> */}
-      <Suspense fallback={<div>Loading...</div>}>
-        {componentsArray.map((comp, i) => renderComponent(comp, i))}
-      </Suspense>
+      {componentsArray.map((comp, i) => renderComponent(comp, i))}
     </>
   );
 }

@@ -139,7 +139,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
         href={`/online/product-details/${product.STKMST_DOCNO}/${product.STKMST_DESC}`}
         style={{ position: "relative" }}
       >
-        <Skeleton isLoaded={!!product?.DED_FILE_NAME}>
+        {/* <Skeleton isLoaded={!!product?.DED_FILE_NAME}> */}
           <Image
             src={product?.DED_FILE_NAME}
             loading="lazy"
@@ -152,7 +152,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
             transition="transform 0.3s ease-in-out"
             _hover={{ transform: "scale(1.05)" }}
           />
-        </Skeleton>
+        {/* </Skeleton> */}
         {
           product?.STK_GRP8_UD_LABEL1 && (
             <div

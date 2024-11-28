@@ -231,7 +231,7 @@ const ResponsiveHeader = () => {
     {
       id: 2,
       header: "ADDRESS",
-      link: "/online/our-brands",
+      link: "/online/address",
       icon: <FaRegAddressCard />,
     },
     {
@@ -456,9 +456,9 @@ const ResponsiveHeader = () => {
                             setIsHovered("");
                           }}
                           style={{
-                            padding: "12px 18px",
+                            padding: "10px 14px",
                             textAlign: "center",
-                            fontSize: "14px",
+                            fontSize: "13px",
                             fontWeight: 500,
                             textTransform: "uppercase",
                             letterSpacing: "1px",
@@ -474,7 +474,7 @@ const ResponsiveHeader = () => {
                             transform:
                               pathname === item.link ||
                               isHovered === item.header
-                                ? "scale(1.05)"
+                                ? "scale(1)"
                                 : "scale(1)", // Subtle scaling
                           }}
                         >

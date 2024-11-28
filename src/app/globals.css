@@ -25,8 +25,20 @@
   background: #555;
 }
 
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
 body {
-  scroll-behavior: smooth;
+  animation: fadeIn .5s ease-out;
+  will-change: transform, opacity;
+
+  scroll-behavior: smooth !important;
   ::-webkit-scrollbar {
     height: 0px;
     width: 8px;
@@ -34,6 +46,8 @@ body {
   ::-webkit-scrollbar-track {
     background: #f1f1f1;
   }
+
+
 }
 
 .pac-container{
