@@ -119,14 +119,12 @@ const ResponsiveHeader = () => {
     setTriggerFilter,
   } = useFilterContext();
 
-
-
   useEffect(() => {
     const activeNav = sessionStorage.getItem("NavActive");
     if (activeNav) {
       setIsHovered(activeNav);
     }
-  }, [isHovered])
+  }, [isHovered]);
 
   // show logout option only if it is logged in
   useEffect(() => {
@@ -141,8 +139,6 @@ const ResponsiveHeader = () => {
   const handleCatDropShow = (headerItem) => {
     setShowCatDrop(headerItem);
   };
-
-
 
   const getCartDetails = async () => {
     try {
@@ -249,7 +245,6 @@ const ResponsiveHeader = () => {
     },
   ];
 
-  console.log(headerArray, "headerArray");
   // search called
   const enterClicked = (e) => {
     if (e?.key === "Enter") {
@@ -318,7 +313,7 @@ const ResponsiveHeader = () => {
                 display="flex"
                 justifyContent="space-between"
               >
-                <Grid
+                {/* <Grid
                   display="flex"
                   flexDirection="row"
                   align="center"
@@ -427,6 +422,141 @@ const ResponsiveHeader = () => {
                           )}
                         </Link>
                       </>
+                    ))}
+                </Grid> */}
+                <Grid
+                  display="flex"
+                  flexDirection="row"
+                  align="center"
+                  gap="20px"
+                  width="100%"
+                  justifyContent="center"
+                >
+                  {headerArray
+                    ?.filter((item) => item.media === "sm-md")
+                    ?.map((item, i) => (
+                      <Link
+                        key={i}
+                        style={{
+                          ...iconStyle,
+                          position: "relative",
+                          textDecoration: "none",
+                        }}
+                        href={item.link}
+                      >
+                        <div
+                          onClick={() => {
+                            localStorage.setItem("NavActive", item.header);
+                          }}
+                          onMouseEnter={() => {
+                            setIsHovered(item.header);
+                            handleCatDropShow(item.header);
+                          }}
+                          onMouseLeave={() => {
+                            setIsHovered("");
+                          }}
+                          style={{
+                            padding: "12px 18px",
+                            textAlign: "center",
+                            fontSize: "14px",
+                            fontWeight: 500,
+                            textTransform: "uppercase",
+                            letterSpacing: "1px",
+                            position: "relative",
+                            overflow: "hidden",
+                            transition: "transform 0.3s ease, color 0.3s ease",
+                            backgroundColor: "transparent",
+                            color:
+                              pathname === item.link ||
+                              isHovered === item.header
+                                ? "#38a1db"
+                                : "#333", // Change color on hover/selection
+                            transform:
+                              pathname === item.link ||
+                              isHovered === item.header
+                                ? "scale(1.05)"
+                                : "scale(1)", // Subtle scaling
+                          }}
+                        >
+                          {item.header}
+
+                          {/* Underline Animation */}
+                          <div
+                            style={{
+                              position: "absolute",
+                              bottom: "0",
+                              left: "0",
+                              right: "0",
+                              height: "3px",
+                              background:
+                                "linear-gradient(90deg, #38a1db, #563d91)", // Visible gradient for underline
+                              transform:
+                                isHovered === item.header ||
+                                pathname === item.link
+                                  ? "scaleX(1)"
+                                  : "scaleX(0)", // Animate underline visibility
+                              transformOrigin: "left center", // Animate from left to right
+                              transition: "transform 0.3s ease-in-out",
+                            }}
+                          ></div>
+                        </div>
+
+                        {/* Drop-down menu logic */}
+                        {item?.dropItem && showCatDrop === item.header && (
+                          <div
+                            ref={categoriesDropRef}
+                            onMouseLeave={() => setShowCatDrop(false)}
+                            style={{
+                              position: "absolute",
+                              top: "50px",
+                              padding: "10px 5px",
+                              left: "0",
+                              minWidth: "200px",
+                              borderRadius: "4px",
+                              backgroundColor: "#fff",
+                              boxShadow: "rgb(166 179 207) 0px 4px 6px",
+                              zIndex: 1000,
+                              display: "flex",
+                              flexDirection: "column",
+                              alignItems: "flex-start",
+                            }}
+                          >
+                            {item?.dropItem?.map((cat, i) => (
+                              <p
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  e.stopPropagation();
+                                  setIsHovered(item.header);
+                                  router.push(
+                                    `/online/shop/${cat?.STK_GRP1_DOCNO}/${cat?.STK_GRP1_DESC}`
+                                  );
+                                }}
+                                key={cat?.STK_GRP1_DOCNO}
+                                style={{
+                                  padding: "8px 12px",
+                                  borderRadius: "5px",
+                                  cursor: "pointer",
+                                  color: "#333",
+                                  fontWeight: 500,
+                                  transition: "background 0.2s, color 0.2s",
+                                }}
+                                onMouseEnter={(e) => {
+                                  e.target.style.backgroundColor =
+                                    "rgba(56, 161, 219, 0.1)";
+                                  e.target.style.color = "#0066CC";
+                                }}
+                                onMouseLeave={(e) => {
+                                  e.target.style.backgroundColor =
+                                    "transparent";
+                                  e.target.style.color = "#333";
+                                }}
+                              >
+                                {cat?.STK_GRP1_DESC}
+                              </p>
+                            ))}
+                          </div>
+                        )}
+                      </Link>
                     ))}
                 </Grid>
 
@@ -547,8 +677,9 @@ const ResponsiveHeader = () => {
                     />
                     <div
                       //  -----------------dropdown----------------------
-                      className={`absolute z-50 top-10 right-0 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 ${showDropDown ? "block" : "hidden"
-                        }`}
+                      className={`absolute z-50 top-10 right-0 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 ${
+                        showDropDown ? "block" : "hidden"
+                      }`}
                     >
                       <ul className="py-2 text-sm text-gray-700 dark:text-gray-200 text-left">
                         {profileArray?.map((item, index) => {
@@ -706,8 +837,9 @@ const ResponsiveHeader = () => {
                     />
                     <div
                       //  -----------------dropdown----------------------
-                      className={`absolute z-50 top-10 right-0 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 ${showDropDown ? "block" : "hidden"
-                        }`}
+                      className={`absolute z-50 top-10 right-0 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 ${
+                        showDropDown ? "block" : "hidden"
+                      }`}
                     >
                       <ul className="py-2 text-sm text-gray-700 dark:text-gray-200 text-left">
                         {profileArray?.map((item, index) => {

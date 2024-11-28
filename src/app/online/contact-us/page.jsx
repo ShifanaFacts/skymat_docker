@@ -15,7 +15,7 @@ export default function ContactPage() {
     height: 400px;
     border: none;
     border-radius: 5px;
-    padding: ${isLargerThan1024&&"20px"};
+    padding: ${isLargerThan1024 && "20px"};
     @media (max-width: 768px) {
       width: 100%;
     }
@@ -24,7 +24,7 @@ export default function ContactPage() {
   return (
     <styles.styledElements.FlexContainer
       fldir={isLargerThan1024 ? "row" : "column"}
-      ai={isLargerThan1024? "start":"center"}
+      ai={isLargerThan1024 ? "start" : "center"}
       gap="20px"
     >
       <styles.styledElements.FlexContainer jc="center" ai="center" width="100%">
@@ -43,8 +43,8 @@ export default function ContactPage() {
           jc="center"
         />
         <MapIframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d425894.35179636255!2d55.30286891097841!3d25.425475630786146!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f5f812e4df861%3A0xdf74490688361b0f!2sSKYMAT%20BUILDING%20MAT.%20TRDG.!5e0!3m2!1sen!2sae!4v1724226789115!5m2!1sen!2sae"
-          allowFullScreen
+          src="https://www.google.com/maps/d/u/0/embed?mid=1TVu0rZtaTEt4QsaD9sjS0r-_1Coqpek&ehbc=2E312F&noprof=1"
+          allowFullScreen = {false}
         ></MapIframe>
       </styles.styledElements.FlexContainer>
     </styles.styledElements.FlexContainer>

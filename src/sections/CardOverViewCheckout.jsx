@@ -1,8 +1,6 @@
 "use client";
 import React, { useState } from "react";
 import styled from "styled-components";
-import { MdShoppingCartCheckout } from "react-icons/md";
-import { VscDebugContinueSmall } from "react-icons/vsc";
 import { useMediaQuery, Text, Box, Button, Tooltip } from "@chakra-ui/react";
 import styles from "@/styles/styles";
 import { useCartContext } from "@/contexts/CartContext";
@@ -167,8 +165,6 @@ const CardOverViewCheckout = ({
 
         const urlObj = new URL(SMSLink);
         const ipgId = urlObj?.hash?.replace("#/", "?")?.split('TransID=')?.[1];
-
-        console.log(urlObj,'urlobj')
 
         if (Txn_ID && Txn_ID !== "") {
 

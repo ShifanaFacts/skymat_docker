@@ -29,7 +29,6 @@ const page = () => {
           },
         }
       );
-      console.log(response.data?.[0]?.data?.brands,'brands');
     } catch (error) {
       console.error(error);
     }
