@@ -348,11 +348,12 @@ const ResponsiveHeader = () => {
                               setIsHovered("");
                             }}
                             style={{
+                              borderRadius:"20px",
                               background:
                                 pathname === item.link
                                   ? "linear-gradient(90deg, rgba(56,161,219,1) 27%, rgba(86,61,145,0.9641106442577031) 100%)"
                                   : isHovered == item.header
-                                    ? "linear-gradient(90deg, rgba(56,161,219,1) 27%, rgba(86,61,145,0.9641106442577031) 100%)" // Example hover background color
+                                    ? "linear-gradient(90deg, rgba(56,161,219,1) 27%, rgba(86,61,145,0.9641106442577031) 100%)"
                                     : "transparent",
                               color:
                                 pathname === item.link ||
@@ -361,9 +362,10 @@ const ResponsiveHeader = () => {
                                   : "#000",
                               fontWeight: 500,
                               padding: "6px 10px",
-                              borderRadius: "50px",
-                              transition: "background 0.8s", // Adds smooth transitions
+                              // borderRadius: "50px",
+                              transition: "background 0.8s",
                             }}
+
                           >
                             {item.header}
                           </div>
@@ -374,7 +376,7 @@ const ResponsiveHeader = () => {
                               style={{
                                 position: "absolute",
                                 top: "50px",
-                                padding:"10px 5px",
+                                padding: "10px 5px",
                                 left: "0",
                                 minWidth: "200px",
                                 borderRadius: "4px",
