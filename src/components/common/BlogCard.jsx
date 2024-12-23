@@ -12,7 +12,7 @@ const BlogCard = ({ page = "home",blog }) => {
 
     const router = useRouter();
 
-    const StyledBlogTileImage = styled(Image)`
+    const StyledBlogTileImage = styled.img`
     width: ${isLargerThan576 ? "220px" : "100%"};
     height: 220px;
     border-radius: ${styles.radius.small};

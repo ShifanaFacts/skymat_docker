@@ -138,7 +138,7 @@ const paddings = {
 // logostyle
 const logostyle = {
     height: "45px",
-    width:"350px"
+    width:"340px"
 };
 
 // text styles

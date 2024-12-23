@@ -64,17 +64,20 @@ const UserCard = () => {
 
     const getUserDetails = async () => {
         try {
+            const token = localStorage.getItem('token'); 
+
             const response = await axios.post(
-                feAPI_opensection,
+                '/api/secure_gate',
                 {
                     containerId: ["GetUserDetails"],
                     customerID: userId,
                 },
                 {
                     headers: {
-                        "Content-Type": "application/json",
+                      Authorization: token ? `Bearer ${token}` : '',
+                      "Content-Type": "application/json",
                     },
-                }
+                  }
             );
 
             if (response?.data?.[0]?.data?.userdetails) {

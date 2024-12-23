@@ -3,11 +3,25 @@
 import React from "react";
 import styled, { keyframes } from "styled-components";
 
+// Define the spin animation
 const spin = keyframes`
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 `;
 
+// Define the glow animation
+const glow = keyframes`
+  0%, 100% { box-shadow: 0 0 10px rgba(164, 73, 224, 0.8), 0 0 20px rgba(45, 129, 229, 0.8); }
+  50% { box-shadow: 0 0 20px rgba(164, 73, 224, 1), 0 0 40px rgba(45, 129, 229, 1); }
+`;
+
+// Pulsating effect for the spinner layers
+const pulse = keyframes`
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+`;
+
+// Spinner container
 const SpinnerContainer = styled.div`
   display: flex;
   align-items: center;
@@ -17,44 +31,41 @@ const SpinnerContainer = styled.div`
   position: fixed;
   top: 0;
   left: 0;
-  background-color: rgba(255, 255, 255, 0.8);
+  background-color: rgba(0, 0, 0, 0.9); /* Darker background for better contrast */
   z-index: 9999;
 `;
 
+// Spinner design
 const Spinner = styled.div`
+  position: relative;
   width: 50px;
   height: 50px;
-  border-radius: 50%;
-  position: relative;
 
-  &:before {
-    content: '';
-    box-sizing: border-box;
+  & div {
     position: absolute;
-    top: 0;
-    left: 0;
+    border: 4px solid transparent;
+    border-radius: 50%;
+    animation: ${spin} 1.5s linear infinite, ${glow} 1.5s alternate infinite;
+  }
+
+  /* Outer layer */
+  & div:nth-child(1) {
     width: 100%;
     height: 100%;
-    border-radius: 50%;
-    border: 6px solid transparent; 
-    border-top: 6px solid; 
-    border-top-color: transparent; 
-    background: linear-gradient(
-      90deg,
-      rgba(164, 73, 224, 1) 0%,
-      rgba(45, 129, 229, 1) 100%
-    ); /* Gradient background */
-    background-clip: border-box; 
-    animation: ${spin} 1s linear infinite;
+    border-top: 4px solid rgba(164, 73, 224, 1);
+    border-right: 4px solid rgba(45, 129, 229, 1);
+    animation-delay: -0.5s;
   }
-`;
 
+ 
+`;
 
 const LoadingSpinner = () => {
   return (
-  
     <SpinnerContainer>
-      <Spinner />
+      <Spinner>
+        <div></div>
+      </Spinner>
     </SpinnerContainer>
   );
 };

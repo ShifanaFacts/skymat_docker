@@ -1,5 +1,6 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   Box,
   Flex,
@@ -11,11 +12,14 @@ import {
   Input,
   Textarea,
   useToast,
+  Image,
+  Stack
 } from "@chakra-ui/react";
+
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import axios from "axios";
-import dynamic from "next/dynamic";  // Import dynamic from next/dynamic
+import dynamic from "next/dynamic"; // Import dynamic from next/dynamic
 
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
@@ -26,7 +30,9 @@ const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
 import "react-quill/dist/quill.snow.css"; // Import the Quill CSS
 
 const Blogs = () => {
-  const [activeSection, setActiveSection] = useState("addBlogs");
+  const [activeSection, setActiveSection] = useState("viewBlogs");
+
+
 
   const renderContent = () => {
     switch (activeSection) {
@@ -40,18 +46,18 @@ const Blogs = () => {
   };
 
   return (
-    <Flex height="100vh">
-      <Box width="250px" bg="#f4f4f4" padding={4} boxShadow="lg">
+    <Flex height={"100vh"} overflow={"scroll"}>
+      <Box width="250px" bg="#f4f4f4" padding={4} boxShadow="lg" position={"sticky"} top={"0px"}>
         <Text fontSize="xl" fontWeight="bold" mb={4}>
-          Admin Panel
+          Manage Blogs
         </Text>
-        <VStack align="start">
+        <VStack align="start" >
           <Button
             width="100%"
             variant={activeSection === "addBlogs" ? "solid" : "ghost"}
             onClick={() => setActiveSection("addBlogs")}
           >
-            Add Blog
+            Add New Blog
           </Button>
           <Button
             width="100%"
@@ -66,7 +72,6 @@ const Blogs = () => {
         flex="1"
         padding={5}
         bg="#fff"
-        boxShadow="md"
         justifyContent="flex-start"
       >
         {renderContent()}
@@ -97,7 +102,7 @@ const AddBlogForm = () => {
     if (!validateForm()) return; // Validate before submitting
 
     try {
-      const response = await axios.post(`${feAPI_opensection}`, {
+      const response = await axios.post("/api/open_gate", {
         containerId: ["SaveBlogs"],
         ImageURL: imageUrl,
         BlogDate: blogDate,
@@ -162,14 +167,14 @@ const AddBlogForm = () => {
             selected={blogDate}
             onChange={(date) => setBlogDate(date)}
             dateFormat="yyyy/MM/dd"
-            customInput={(
+            customInput={
               <Input
                 placeholder="Select date"
                 bg="#f7f7f7"
                 borderRadius="md"
                 boxShadow="md"
               />
-            )}
+            }
           />
         </FormControl>
 
@@ -214,13 +219,17 @@ const AddBlogForm = () => {
             onChange={setBlogContent} // Handle change
             modules={{
               toolbar: [
-                [{ 'header': [1, 2, false] }], 
-                ['bold', 'italic', 'underline'],
-                ['link', 'image'],
-                ['clean'], // remove formatting button
+                [{ header: [1, 2, false] }],
+                ["bold", "italic", "underline"],
+                ["link", "image"],
+                ["clean"], // remove formatting button
               ],
             }}
-            style={{ minHeight: '200px', background: '#f7f7f7', borderRadius: 'md' }} // Custom styles
+            style={{
+              // minHeight: "200px",
+              background: "#f7f7f7",
+              borderRadius: "md",
+            }} // Custom styles
           />
           {errors.blogContent && (
             <Text color="red.500">{errors.blogContent}</Text>
@@ -234,7 +243,7 @@ const AddBlogForm = () => {
           mt={4}
           boxShadow="md"
         >
-          Add Blog
+          Add New Blog
         </Button>
       </VStack>
     </Box>
@@ -242,14 +251,81 @@ const AddBlogForm = () => {
 };
 
 const ViewBlogsList = () => {
+  const [blogsList, setBlogsList] = useState([]);
+
+  const router = useRouter()
+
+
+  const getBlogs = async () => {
+    try {
+      const response = await axios.post("/api/open_gate", {
+        containerId: ["GetBlogs"],
+      });
+      if (response?.data?.[0]?.data?.blogs) {
+        const data = response?.data?.[0]?.data?.blogs;
+        setBlogsList(data);
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    getBlogs();
+  }, []);
+
   return (
-    <Box>
+    <Box p={5} height={"100%"}>
       <Text fontSize="2xl" mb={5} fontWeight="bold">
         Blog List
       </Text>
-      <Text>No blogs available at the moment.</Text>
+      {blogsList.length === 0 ? (
+        <Text>No blogs available at the moment.</Text>
+      ) : (
+        <VStack spacing={5}>
+          {blogsList.map((blog) => (
+            <Box
+              key={blog.BlogID}
+              p={4}
+              borderWidth={1}
+              borderRadius="md"
+              backgroundColor={blog?.IsActive ? "#00ff000d":"#ff00000d"}
+              boxShadow="md"
+              cursor={"pointer"}
+              w="100%"
+              onClick={() => router.push('/adminpanel/blogs/' + blog.BlogID)}
+            >
+              <Flex direction="row" align="space-between" gap={"10px"}>
+                <Image
+                  src={blog.ImageURL}
+                  alt={blog.BlogTitle}
+                  boxSize="200px"
+                  objectFit="cover"
+                  borderRadius="md"
+                />
+                <Box flexDirection={"column"}>
+                  <Text fontSize="xl" fontWeight="bold" color={"darkBlue"}>
+                    {blog.BlogTitle}
+                  </Text>
+                  <Text color="gray.600" fontSize="sm">
+                    {new Date(blog.BlogDate).toLocaleDateString()} by{" "}
+                    {blog.Author || "Unknown"}
+                  </Text>
+                  <Text mt={3} noOfLines={3}>
+                    {blog.Content}
+                  </Text>
+                  {/* <Button mt={3} colorScheme="blue" size="sm">
+                    Edit
+                  </Button> */}
+                </Box>
+              </Flex>
+            </Box>
+          ))}
+        </VStack>
+      )}
     </Box>
   );
 };
+
 
 export default Blogs;

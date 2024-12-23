@@ -66,9 +66,9 @@ const Button = styled.button`
 
 export default function ContactForm() {
   // constants
-const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
-const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
-// 
+  const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
+  const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
+  // 
   const [isLargerThan1024] = useMediaQuery("(min-width: 1024px)");
   const [contactData, setContactData] = useState({
     name: "",
@@ -117,43 +117,43 @@ const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
   //
   const sentEnquiry = async (e) => {
     submitForm(e);
-      try {
-        const response = await axios.post(
-          feAPI_opensection,
-          {
-            containerId: ["EnquirySave"],
-            data: contactData,
-            strUserId:userId??""
+    try {
+      const response = await axios.post(
+        '/api/open_gate',
+        {
+          containerId: ["EnquirySave"],
+          data: contactData,
+          strUserId: userId ?? ""
+        },
+        {
+          headers: {
+            "Content-Type": "application/json",
           },
-          {
-            headers: {
-              "Content-Type": "application/json",
-            },
-          }
-        );
-
-        if (response?.data[0]?.data?.enquiry) {
-          enqueueSnackbar(`Message Sent Successfully`, {
-            autoHideDuration: 3000,
-            variant: "success",
-            anchorOrigin: { vertical: "bottom", horizontal: "right" },
-          });
-        }else{
-          enqueueSnackbar(`Try again, Something went wrong`, {
-            autoHideDuration: 3000,
-            variant: "error",
-            anchorOrigin: { vertical: "bottom", horizontal: "right" },
-          });
         }
-      } catch (err) {
-        console.error("Error fetching products list: ", err);
-        enqueueSnackbar(`${err}`, {
+      );
+
+      if (response?.data[0]?.data?.enquiry) {
+        enqueueSnackbar(`Message Sent Successfully`, {
+          autoHideDuration: 3000,
+          variant: "success",
+          anchorOrigin: { vertical: "bottom", horizontal: "right" },
+        });
+      } else {
+        enqueueSnackbar(`Try again, Something went wrong`, {
           autoHideDuration: 3000,
           variant: "error",
           anchorOrigin: { vertical: "bottom", horizontal: "right" },
         });
       }
-    
+    } catch (err) {
+      console.error("Error fetching products list: ", err);
+      enqueueSnackbar(`${err}`, {
+        autoHideDuration: 3000,
+        variant: "error",
+        anchorOrigin: { vertical: "bottom", horizontal: "right" },
+      });
+    }
+
   };
 
   return (
@@ -222,7 +222,7 @@ const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
             required
           ></Textarea>
 
-          <Button onClick={(e)=>sentEnquiry(e)}>Send Message</Button>
+          <Button onClick={(e) => sentEnquiry(e)}>Send Message</Button>
         </Form>
       </styles.styledElements.FlexContainer>
     </styles.styledElements.FlexContainer>

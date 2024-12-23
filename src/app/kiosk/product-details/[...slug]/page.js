@@ -132,6 +132,17 @@ const page = () => {
     }
   }, [isLoggedIn, productId]);
   // dummy varient image url
+
+  
+
+  const resetQuantity = () => {
+    setSubmitData((prev) => {
+      return {
+        ...prev,
+        orderQuantity: 1,
+      };
+    })
+  }
   const varientImageArray = [
     {
       productId: "123",
@@ -144,7 +155,7 @@ const page = () => {
   // functions
   const getProductDetails = async (productId, userId) => {
     try {
-      const response = await axios.post(feAPI_opensection, {
+      const response = await axios.post('/api/open_gate', {
         containerId: ["getProductDetails"],
         loginId: userId,
         productId: productId,
@@ -172,8 +183,10 @@ const page = () => {
   const handleAddToCartClick = async () => {
     if (isLoggedIn && userId) {
       try {
+        const token = localStorage.getItem('token'); 
+
         const response = await axios.post(
-          feAPI_opensection,
+          '/api/secure_gate',
           {
             containerId: ["handleOrders"],
             ...submitData,
@@ -182,6 +195,7 @@ const page = () => {
           },
           {
             headers: {
+              Authorization: token ? `Bearer ${token}` : '',
               "Content-Type": "application/json",
             },
           }
@@ -298,6 +312,7 @@ const page = () => {
           _hover={{ backgroundColor: "#fff" }}
           _focus={{ borderColor: "blue.500", boxShadow: "0 0 0 1px blue.500" }}
           onChange={(e) => {
+            resetQuantity()
             const selectedQty = e.target.value;
             setSubmitData((prev) => {
               return {

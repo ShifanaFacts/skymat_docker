@@ -47,9 +47,9 @@ const ProductsListView = ({ productsList, loading, appliedFilter }) => {
               gap={isLargerThan576 ? 4 : 2} // Adjust the gap between grid items
               w="100%"
             >
-              {[1, 2, 3, 4, 5, 6, 7, 8]?.map((item, index) => (
+              {/* {[1, 2, 3, 4, 5, 6, 7, 8]?.map((item, index) => (
                 <SkeletonCard key={index} />
-              ))}
+              ))} */}
             </Grid>
           )
         }

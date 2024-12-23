@@ -45,7 +45,7 @@ function AddressCart({ showPickPoint = false, getCloseClick, showPopup }) {
   const GetPickUpPoints = async () => {
     try {
       const response = await axios.post(
-        feAPI_opensection,
+        '/api/open_gate',
         {
           containerId: ["GetPickupPoints"],
         },

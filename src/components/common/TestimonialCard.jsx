@@ -69,6 +69,7 @@ const StyledButton = styled.button`
 `;
 
 const TestimonialCard = ({ nextOrPrevClick, name, }) => {
+
     const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
     const Wrapper = styled.div`
@@ -93,20 +94,16 @@ const TestimonialCard = ({ nextOrPrevClick, name, }) => {
     };
     return (
         <Wrapper>
-            <StyledText fs="14px" fw="500">
-                TESTIMONIAL{name}
-            </StyledText>
+            {/* <StyledText fs="14px" fw="500">
+                TESTIMONIAL{}
+            </StyledText> */}
 
             <StyledText fs="28px" fw="600" style={{ textTransform: "uppercase" }}>
-                Home Improvement Enthusias
+                {name?.Title}
             </StyledText>
 
             <StyledText fs="14px" fw="400" lh="26px" ta="justify">
-                "I was looking for a reliable sealant for my basement project, and I’m
-                so glad I chose this one. The online purchasing process was incredibly
-                smooth, with detailed product descriptions and helpful customer reviews
-                guiding my choice. The sealant arrived quickly and was easy to apply,
-                providing a flawless finish. I highly recommend it for any DIY project!"
+               {name?.Description}
             </StyledText>
 
             <FlexContainer jc="space-between" ai="center">
@@ -114,10 +111,9 @@ const TestimonialCard = ({ nextOrPrevClick, name, }) => {
                     <StyledImage src="/assets/icons/man.png" w="50px" h="50px" />
                     <FlexContainer fldir="column">
                         <StyledText fs="14px" fw="400">
-                            John Doe
-                        </StyledText>
+{name?.AuthorName}                        </StyledText>
                         <StyledText fs="14px" fw="400">
-                            CEO, Company
+                            {name?.AuthorDesignation}
                         </StyledText>
                     </FlexContainer>
                 </FlexContainer>

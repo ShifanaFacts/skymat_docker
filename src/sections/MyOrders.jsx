@@ -28,14 +28,17 @@ const MyOrders = () => {
     if (userId) {
       setLoading(true);
       try {
+        const token = localStorage.getItem('token'); 
+
         const orders = await axios.post(
-          feAPI_opensection,
+          '/api/secure_gate',
           {
             containerId: ["GetOrders"],
             customerID: userId,
           },
           {
             headers: {
+              Authorization: token ? `Bearer ${token}` : '',
               "Content-Type": "application/json",
             },
           }

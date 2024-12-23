@@ -1,6 +1,13 @@
 "use client";
 import React, { useState } from "react";
-import { Flex, Image, Text, Button, Box, useMediaQuery } from "@chakra-ui/react";
+import {
+  Flex,
+  Image,
+  Text,
+  Button,
+  Box,
+  useMediaQuery,
+} from "@chakra-ui/react";
 import { MdDelete } from "react-icons/md";
 import axios from "axios";
 import { useSnackbar } from "notistack";
@@ -24,6 +31,7 @@ const CartProductCard = ({
   productUnit,
   showRemoveButton = true,
   orderStatus,
+  orderId,
 }) => {
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
   const [quantity, setQuantity] = useState(orderQty);
@@ -41,8 +49,10 @@ const CartProductCard = ({
   const handleRemoveItem = async (id) => {
     if (userId) {
       try {
+        const token = localStorage.getItem("token");
+
         const response = await axios.post(
-          feAPI_opensection,
+          "/api/secure_gate",
           {
             containerId: ["handleOrders"],
             customerID: userId,
@@ -50,10 +60,11 @@ const CartProductCard = ({
             orderQuantity: orderQty,
             productRate: rate,
             orderType: "cancel",
-            productUnit: productUnit
+            productUnit: productUnit,
           },
           {
             headers: {
+              Authorization: token ? `Bearer ${token}` : "",
               "Content-Type": "application/json",
             },
           }
@@ -85,6 +96,43 @@ const CartProductCard = ({
     }
   };
 
+  const handleReturnItem = async () => {
+    try {
+      const token = localStorage.getItem("token");
+
+      const response = await axios.post(
+        "/api/secure_gate",
+        {
+          containerId: ["handleProductReturn"],
+          customerID: userId,
+          OrderId: orderId,
+        },
+        {
+          headers: {
+            Authorization: token ? `Bearer ${token}` : "",
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      if (response?.data?.[0]?.data) {
+        setProductCancelOpen(false);
+        setProductReturned(true);
+        setThePopUpText("Product Retrun Requested Successfully");
+        enqueueSnackbar(thePopUpText, {
+          autoHideDuration: 3000,
+          variant: "success",
+          anchorOrigin: { vertical: "bottom", horizontal: "right" },
+        });
+      }
+    } catch (err) {
+      enqueueSnackbar("Something went wrong", {
+        autoHideDuration: 3000,
+        variant: "error",
+        anchorOrigin: { vertical: "bottom", horizontal: "right" },
+      });
+    }
+  };
   return (
     <Flex
       direction={isLargerThan480 ? "row" : "column"}
@@ -97,11 +145,15 @@ const CartProductCard = ({
       align="flex-start"
     >
       {/* Image and Link to Product Details */}
-      <Flex justifyContent="center" align="center" mb={4} width={!isLargerThan480 && "100%"}>
+      <Flex
+        justifyContent="center"
+        align="center"
+        mb={4}
+        width={!isLargerThan480 && "100%"}
+      >
         <Link href={`/online/product-details/${productId}/${description}`}>
           <Image
             loading="lazy"
-
             src={imageUrl}
             alt={title}
             boxSize={isLargerThan480 ? "150px" : "150px"}
@@ -154,9 +206,21 @@ const CartProductCard = ({
         </Box>
 
         {/* Quantity and Subtotal Information */}
-        <Flex direction={isLargerThan480 ? "row" : "column"} justifyContent={isLargerThan480 ? "space-between" : "start"} alignItems={isLargerThan480 ? "center" : "start"}>
-
-          <div style={{ boxShadow: !isLargerThan480 && "rgba(0, 0, 0, 0.05) 0px 0px 0px 1px", padding: "5px", borderRadius: "3px", marginBottom: !isLargerThan480 && "10px", width: !isLargerThan480 && "100%" }}>
+        <Flex
+          direction={isLargerThan480 ? "row" : "column"}
+          justifyContent={isLargerThan480 ? "space-between" : "start"}
+          alignItems={isLargerThan480 ? "center" : "start"}
+        >
+          <div
+            style={{
+              boxShadow:
+                !isLargerThan480 && "rgba(0, 0, 0, 0.05) 0px 0px 0px 1px",
+              padding: "5px",
+              borderRadius: "3px",
+              marginBottom: !isLargerThan480 && "10px",
+              width: !isLargerThan480 && "100%",
+            }}
+          >
             <Text fontWeight="semibold" fontSize="sm">
               Quantity: {quantity}
             </Text>
@@ -181,15 +245,17 @@ const CartProductCard = ({
       {/* Confirm Dialogue */}
       <ConfirmDialogue
         cardItem={thePopUpText}
-        extraText="This cannot be undone"
+        extraText="This cannot be undone!"
         isOpen={productCancelOpen}
         onClose={() => setProductCancelOpen(false)}
-        onConfirm={() => setProductCancelOpen(false)}
+        // onConfirm={() => {
+        //   setProductCancelOpen(false)
+        // }}
         title="Cancel Item"
-        body="Are you sure you want to cancel these items?"
-        confirmText="Cancel Items"
+        body="Are you sure you want to cancel this item?"
+        confirmText="Request cancellation"
         cancelText="No"
-        setTheItemsCanceled={setTheItemsCanceled}
+        handleReturnItem={handleReturnItem}
         theItemCanceled={theItemCanceled}
         setProductRetruned={setProductReturned}
       />

@@ -121,14 +121,17 @@ function CustomerAddressSelection({
   const customerDetailsEditView = async () => {
     if (userId) {
       try {
+        const token = localStorage.getItem('token'); 
+
         const response = await axios.post(
-          feAPI_opensection,
+          '/api/secure_gate',
           {
             containerId: ["ViewContactDetails"],
             acc_uid: theSelectedAddress,
           },
           {
             headers: {
+              Authorization: token ? `Bearer ${token}` : '',
               "Content-Type": "application/json",
             },
           }
@@ -207,11 +210,13 @@ function CustomerAddressSelection({
     if (userId) {
       if (miisingFieldCheck()) return;
       try {
+        const token = localStorage.getItem('token'); 
+
         const isDefault =
           customerAddressList?.length === 0 ||
           (customerAddressList?.length <= 1 && theSelectedAddress);
         const response = await axios.post(
-          feAPI_opensection,
+          '/api/secure_gate',
           {
             containerId: ["SaveContactDetails"],
             userloginid: userId,
@@ -235,6 +240,7 @@ function CustomerAddressSelection({
           },
           {
             headers: {
+              Authorization: token ? `Bearer ${token}` : '',
               "Content-Type": "application/json",
             },
           }

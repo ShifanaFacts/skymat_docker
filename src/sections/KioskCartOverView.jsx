@@ -49,8 +49,10 @@ const KioskCartOverView = ({ refreshPage }) => {
     if (userId) {
       if (cartCount > 0) {
         try {
+          const token = localStorage.getItem('token'); 
+
           const response = await axios.post(
-            feAPI_opensection,
+            '/api/secure_gate',
             {
               containerId: ["CheckoutCart"],
               strUserId: userId,
@@ -60,6 +62,7 @@ const KioskCartOverView = ({ refreshPage }) => {
             },
             {
               headers: {
+                Authorization: token ? `Bearer ${token}` : '',
                 "Content-Type": "application/json",
               },
             }
@@ -102,7 +105,11 @@ const KioskCartOverView = ({ refreshPage }) => {
         });
       }
     } else {
-      alert("Something went wrong, please try again");
+      enqueueSnackbar("Something went wrong. Please try again", {
+        autoHideDuration: 3000,
+        variant: "error",
+        anchorOrigin: { vertical: "bottom", horizontal: "right" },
+      });
     }
   };
 

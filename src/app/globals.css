@@ -17,12 +17,13 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #269a9a;
+  background: #5c4596;
+  /* background: #269a9a; */
   border-radius: 6px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: #38a1db;
 }
 
 @keyframes fadeIn {

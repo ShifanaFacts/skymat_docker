@@ -8,7 +8,7 @@ import { useParams } from "next/navigation";
 import { useFilterContext } from "@/contexts/FilterContext";
 import LoadingSpinner from "@/components/animated/Spinner";
 import { useUserContext } from "@/contexts/UserContext";
-import Head from "next/head";  
+import Head from "next/head";
 
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
@@ -23,7 +23,7 @@ const Products = () => {
   const params = useParams();
 
   // context
-  const { productFilter, updateFilter,setTriggerFilter,triggerFilter } = useFilterContext();
+  const { productFilter, updateFilter, setTriggerFilter, triggerFilter } = useFilterContext();
   const { userId, isLoggedIn } = useUserContext();
 
   //   category id from URL
@@ -39,7 +39,7 @@ const Products = () => {
     setLoading(true);
     try {
       const productsList = await axios.post(
-        feAPI_opensection,
+        '/api/open_gate',
         {
           containerId: ["GetProductsFromCategory"],
           loginId: userId,
@@ -72,14 +72,14 @@ const Products = () => {
   }
 
 
-   // SEO: Define meta tags based on category or dynamic product information
-   const pageTitle = categoryId ? `Products in Category ${categoryId}` : "Products List";
-   const pageDescription = categoryId ? `Browse products in the ${categoryId} category.` : "Discover a wide range of products.";
+  // SEO: Define meta tags based on category or dynamic product information
+  const pageTitle = categoryId ? `Products in Category ${categoryId}` : "Products List";
+  const pageDescription = categoryId ? `Browse products in the ${categoryId} category.` : "Discover a wide range of products.";
 
   return (
     <>
-    {/* SEO Tags */}
-    <Head>
+      {/* SEO Tags */}
+      <Head>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
         <meta name="robots" content="index, follow" />
@@ -92,7 +92,7 @@ const Products = () => {
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={pageDescription} />
         <meta name="twitter:image" content="path/to/your/twitter-image.jpg" />
-    
+
       </Head>
       {loading && <LoadingSpinner />}
       <ProductsListView productsList={productsList} loading={loading} appliedFilter={appliedFilter} />;

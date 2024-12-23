@@ -2,10 +2,8 @@
 import { useEffect, useState } from "react";
 import dynamic from 'next/dynamic';
 
-
 import GradientCard from "@/components/common/NewProductsCard";
 import AboutSection from "@/sections/HomeAbout";
-import Head from "next/head";
 import HomeCarousel from "@/components/common/HomeCarousel";
 import FlexContainer from "@/components/common/FlexContainer";
 import VideoBanner from "@/components/common/Video";
@@ -50,7 +48,7 @@ export default function Home() {
     const getLayout = async () => {
       try {
         const homeLayout = await axios.post(
-          feAPI_opensection,
+          '/api/open_gate',
           {
             containerId: ["GetLayout"],
             layoutName: "homepage",

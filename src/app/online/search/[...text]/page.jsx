@@ -33,7 +33,7 @@ const  theCategoryId = params?.text[1] ? params?.text[0] : null
   const getProducts = async () => {
     try {
       const productsList = await axios.post(
-        feAPI_opensection,
+        '/api/open_gate',
         {
           containerId: ["GetProductsFromCategory"],
           loginId: "",

@@ -36,7 +36,7 @@ const GradientCard = ({ listFor = "Newly launched" }) => {
   const getProducts = async () => {
     try {
       const productsList = await axios.post(
-        feAPI_opensection,
+        '/api/open_gate',
         {
           containerId: ["GetNewProducts"],
           loginId: "",

@@ -1,5 +1,5 @@
 "use client";
-import { useRef,useState } from "react";
+import { useRef, useState } from "react";
 import {
   Button,
   AlertDialog,
@@ -24,9 +24,9 @@ const ConfirmDialogue = ({
   cancelText,
   cardItem,
   extraText,
-  setTheItemsCanceled,
+  handleReturnItem,
   theItemCanceled,
-  setProductRetruned
+  setProductRetruned,
 }) => {
   const cancelRef = useRef();
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
@@ -67,7 +67,7 @@ const ConfirmDialogue = ({
           width="100%"
           ml={3}
           onClick={() => {
-            setTheItemsCanceled(true);
+            handleReturnItem();
           }}
         >
           {confirmText}
@@ -96,7 +96,7 @@ const ConfirmDialogue = ({
           <IoMdClose />
         </Box>
         <Text fontSize="1.2em" fontWeight="600">
-          Cancel Successfull 
+          Cancel Successfull
         </Text>
         <Text fontSize="1.1em" color="#aeaeae">
           Find out your refund dates,amount in Refund details page
@@ -144,7 +144,7 @@ const ConfirmDialogue = ({
           Are you sure you need to retrun the product
         </Text>
         <Text fontSize="1.1em" color="#aeaeae">
-        it Can't be undo
+          it Can't be undo
         </Text>
       </AlertDialogBody>
       <AlertDialogFooter
@@ -175,38 +175,44 @@ const ConfirmDialogue = ({
       isCentered
       size={isLargerThan576 ? "lg" : "xs"}
     >
-      <AlertDialogOverlay />
+      <AlertDialogOverlay
+        sx={{
+          position: "fixed",
+          bottom: 0,
+          left: 0,
+          width: "100vw",
+          height: "100vh",
+        }}
+      />
       <AlertDialogContent textAlign="center">
-      {(cardItem === "productToBeCancel" && !theItemCanceled)? (
-    renderProductDialog()
-  ) : (cardItem === "productToBeCancel" && theItemCanceled) ? (
-    renderProductCanceled()
-  ) : (cardItem === "productReturn") ? (
-    renderProductRetruned()
-  ) : (
-    <>
-      <AlertDialogHeader display="flex" justifyContent="center">
-        {title}
-      </AlertDialogHeader>
-      <AlertDialogBody display="flex" justifyContent="center">
-        {body}
-      </AlertDialogBody>
-      <AlertDialogFooter
-        display="flex"
-        flexDirection="row"
-        justifyContent="space-between"
-      >
-        <Button ref={cancelRef} onClick={onClose}>
-          {cancelText}
-        </Button>
-        <Button colorScheme="red" ml={3} onClick={onConfirm}>
-          {confirmText}
-        </Button>
-      </AlertDialogFooter>
-    </>
-  )
-}
-
+        {cardItem === "productToBeCancel" && !theItemCanceled ? (
+          renderProductDialog()
+        ) : cardItem === "productToBeCancel" && theItemCanceled ? (
+          renderProductCanceled()
+        ) : cardItem === "productReturn" ? (
+          renderProductRetruned()
+        ) : (
+          <>
+            <AlertDialogHeader display="flex" justifyContent="center">
+              {title}
+            </AlertDialogHeader>
+            <AlertDialogBody display="flex" justifyContent="center">
+              {body}
+            </AlertDialogBody>
+            <AlertDialogFooter
+              display="flex"
+              flexDirection="row"
+              justifyContent="space-between"
+            >
+              <Button ref={cancelRef} onClick={onClose}>
+                {cancelText}
+              </Button>
+              <Button colorScheme="red" ml={3} onClick={onConfirm}>
+                {confirmText}
+              </Button>
+            </AlertDialogFooter>
+          </>
+        )}
       </AlertDialogContent>
     </AlertDialog>
   );

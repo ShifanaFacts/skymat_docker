@@ -169,8 +169,10 @@ const CardOverViewCheckout = ({
         if (Txn_ID && Txn_ID !== "") {
 
           try {
+            const token = localStorage.getItem('token'); 
+
             const saveTransactionIdResponse = await axios.post(
-              feAPI_opensection,
+              '/api/secure_gate',
               {
                 containerId: ["UpdateShoppingCart"],
                 strUserId: userId,
@@ -180,6 +182,7 @@ const CardOverViewCheckout = ({
               },
               {
                 headers: {
+                  Authorization: token ? `Bearer ${token}` : '',
                   "Content-Type": "application/json",
                 },
               }
@@ -227,8 +230,10 @@ const CardOverViewCheckout = ({
     if (paymentMethod === "Cash On Delivery") {
       if (userId) {
         try {
+          const token = localStorage.getItem('token'); 
+
           const response = await axios.post(
-            feAPI_opensection,
+            '/api/secure_gate',
             {
               containerId: ["CheckoutCart"],
               strUserId: userId,
@@ -238,6 +243,7 @@ const CardOverViewCheckout = ({
             },
             {
               headers: {
+                Authorization: token ? `Bearer ${token}` : '',
                 "Content-Type": "application/json",
               },
             }
@@ -277,7 +283,11 @@ const CardOverViewCheckout = ({
           });
         }
       } else {
-        alert("Something went wrong, please try again");
+        enqueueSnackbar("Something went wrong. Please try again", {
+          autoHideDuration: 3000,
+          variant: "error",
+          anchorOrigin: { vertical: "bottom", horizontal: "right" },
+        });
       }
     }
     setLoading(false)

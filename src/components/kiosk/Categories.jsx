@@ -31,7 +31,7 @@ const Categories = () => {
     setLoading(true);
     try {
       const { data } = await axios.post(
-        feAPI_opensection,
+        '/api/open_gate',
         {
           containerId: ["GetProductsCategory"],
           loginId: userId || "",

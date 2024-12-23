@@ -1,11 +1,9 @@
 "use client";
 import React from "react";
-import { Box, Text, VStack, Heading, List, Divider } from "@chakra-ui/react";
+import { Box, Text, VStack, Heading, Divider } from "@chakra-ui/react";
 import { useMediaQuery } from "@chakra-ui/react";
 
-
 const TermsAndConditions = () => {
-
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
 
   return (

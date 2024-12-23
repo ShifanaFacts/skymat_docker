@@ -39,7 +39,7 @@ const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 const OrderDetails = () => {
   const [isLargerThan768] = useMediaQuery("(min-width: 768px)");
   // Assuming you fetch the order status from an API
-  const [orderStatus, setOrderStatus] = useState(3);
+  const [orderStatus, setOrderStatus] = useState(1);
   const [orderList, setOrderList] = useState([]);
   const [formattedDate, setFormattedDate] = useState("");
 
@@ -55,8 +55,10 @@ const OrderDetails = () => {
 
   const getOrderDetails = async (id) => {
     try {
+      const token = localStorage.getItem('token');
+
       const response = await axios.post(
-        feAPI_opensection,
+        '/api/secure_gate',
         {
           containerId: ["GetOrdersDetails"],
           customerID: userId,
@@ -64,6 +66,7 @@ const OrderDetails = () => {
         },
         {
           headers: {
+            Authorization: token ? `Bearer ${token}` : '',
             "Content-Type": "application/json",
           },
         }
@@ -137,10 +140,10 @@ const OrderDetails = () => {
                 style={
                   detail?.isDownload
                     ? {
-                        ...spanStyle,
-                        textDecoration: "underline",
-                        cursor: "pointer",
-                      }
+                      ...spanStyle,
+                      textDecoration: "underline",
+                      cursor: "pointer",
+                    }
                     : spanStyle
                 }
               >

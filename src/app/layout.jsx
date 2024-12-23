@@ -4,7 +4,6 @@ import React, { useEffect,useState } from "react";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { useRouter } from "next/navigation";
-
 import NextTopLoader from "nextjs-toploader";
 
 const inter = Inter({ subsets: ["latin"] });

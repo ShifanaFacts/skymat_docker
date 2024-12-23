@@ -11,6 +11,7 @@ const ImageContainer = styled.div`
   overflow: hidden;
   border-radius: 10px;
   cursor: crosshair;
+  max-height: 100%;
 `;
 
 const ProductDetailsImage = ({ productVarientImage }) => {
@@ -50,32 +51,33 @@ const ProductDetailsImage = ({ productVarientImage }) => {
   return (
     <styles.styledElements.FlexContainer
       width={isLargerThan576 ? "40%" : "100%"}
-      height="100%"
+      height={isLargerThan576 ? "600px" : "300px"}
       jc="center"
       ai="center"
       br={styles.radius.medium}
-      // shadow={styles.shadows.primary}
+    // shadow={styles.shadows.primary}
     >
       <ImageContainer
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
       >
         {productVarientImage && (
-          <Image
-            src={productVarientImage}
-            alt="Product Details"
-            width={isLargerThan480?500:200}
-            height={isLargerThan480?500:200}
-          />
-          // <img
+          // <Image
           //   src={productVarientImage}
           //   alt="Product Details"
-          //   width="100%"
-          //   height="200px"
+          //   width={isLargerThan480 ? 400 : 200}
+          //   height={isLargerThan480 ? 400 : 200}
           // />
+          <img
+            src={productVarientImage}
+            alt="Product Details"
+            width="100%"
+            maxHeight="500px"
+            style={{ maxHeight: "100%", objectFit: "contain" }}
+          />
         )}
 
-      
+
       </ImageContainer>
     </styles.styledElements.FlexContainer>
   );

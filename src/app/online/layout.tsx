@@ -22,8 +22,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const [loginOpen, setLoginOpen] = useState(false);
   const [authChecked, setAuthChecked] = useState(false); 
 
-
-
   const AuthManager = () => {
     const { isLoggedIn,triedLogin } = useUserContext();
     
@@ -46,6 +44,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       />
     );
   };
+
+  
   return (
     <div className={inter.className}>
       <UserProvider>

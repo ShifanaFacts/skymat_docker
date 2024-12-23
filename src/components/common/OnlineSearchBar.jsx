@@ -49,7 +49,7 @@ const OnlineSearchBar = ({ setSearchText, enterClicked, searchText }) => {
     if(theTextToSearch){
       try {
         const productsListResponse = await axios.post(
-          feAPI_opensection,
+          '/api/open_gate',
           {
             containerId: ["GetProductsFromCategory"],
             loginId: "",

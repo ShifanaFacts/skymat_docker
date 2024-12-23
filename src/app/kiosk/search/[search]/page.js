@@ -30,7 +30,7 @@ const SearchProductListPage = () => {
   const handleSearch = async () => {
     try {
       const response = await axios.post(
-        feAPI_opensection,
+        '/api/open_gate',
         {
           containerId: ["GetProductsFromCategory"],
           loginId: userId,

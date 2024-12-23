@@ -87,7 +87,7 @@ const AdminPanel = () => {
     const getLayout = async () => {
       try {
         const homeLayout = await axios.post(
-          feAPI_opensection,
+          '/api/open_gate',
           {
             containerId: ["GetLayout"],
             layoutName: "homepage",
@@ -116,7 +116,7 @@ const AdminPanel = () => {
   const saveLayoutData = async () => {
     try {
       await axios.post(
-        feAPI_opensection,
+        '/api/open_gate',
         {
           containerId: ["CustomLayout"],
           layoutName: "homepage",

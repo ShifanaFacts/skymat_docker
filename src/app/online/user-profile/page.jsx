@@ -1,6 +1,5 @@
 "use client";
 import React from "react";
-import styles from "@/styles/styles";
 import { useMediaQuery } from "@chakra-ui/react";
 import UserCard from "../../../components/common/UserCard";
 import MyOrders from '@/sections/MyOrders';
@@ -9,14 +8,13 @@ import { redirect } from 'next/navigation';
 import { useUserContext } from "@/contexts/UserContext";
 import { useSnackbar } from "notistack";
 import { usePathname } from "next/navigation";
-// 
 
 const UserProfile = () => {
-// 
+
   const { enqueueSnackbar } = useSnackbar();  
   const {hasToken,triedLogin,setTriedLogin} = useUserContext();
   const pathname = usePathname()
-  // 
+  
   useLayoutEffect(() => {
     if(!hasToken){
       setTriedLogin(true)

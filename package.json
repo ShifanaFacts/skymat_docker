@@ -1,5 +1,5 @@
 {
-  "name": "my-app",
+  "name": "skymat",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,7 +9,6 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@barba/core": "^2.10.3",
     "@chakra-ui/react": "^2.10.4",
     "@emotion/react": "^11.13.3",
     "@emotion/styled": "^11.13.0",
@@ -22,7 +21,7 @@
     "crypto-js": "^4.2.0",
     "date-fns": "^3.6.0",
     "form-data": "^4.0.0",
-    "framer-motion": "^11.3.31",
+    "framer-motion": "^11.13.1",
     "jsonwebtoken": "^9.0.2",
     "next": "14.2.5",
     "nextjs-toploader": "^1.6.12",
@@ -43,7 +42,6 @@
     "react-responsive-carousel": "^3.2.23",
     "react-scrollbars-custom": "^4.1.1",
     "styled-components": "^6.1.12",
-    "swr": "^2.2.5",
     "three": "^0.167.1",
     "uuid": "^10.0.0"
   },

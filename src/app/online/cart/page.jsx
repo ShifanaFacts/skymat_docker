@@ -45,7 +45,7 @@ const Cart = () => {
   //
   useEffect(() => {
     getCartDetails();
-  }, [triggerRefresh, userId, isLoggedIn]);
+  }, [triggerRefresh, userId, isLoggedIn,cartCount]);
   //
   const refreshPage = () => {
     setTriggerRefresh((prev) => prev + 1);
@@ -55,14 +55,17 @@ const Cart = () => {
     if (hasToken) {
       setLoading(true);
       try {
+        const token = localStorage.getItem('token'); 
+
         const { data } = await axios.post(
-          feAPI_opensection,
+          '/api/secure_gate',
           {
             containerId: ["GetCartDetails"],
             customerID: userId,
           },
           {
             headers: {
+              Authorization: token ? `Bearer ${token}` : '',
               "Content-Type": "application/json",
             },
           }

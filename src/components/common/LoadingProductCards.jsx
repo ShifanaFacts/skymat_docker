@@ -25,7 +25,12 @@ const ProdctLoading = () => {
         boxShadow="md"
         marginLeft="2rem"
       >
-        <Box display="flex" justifyContent="center" className="animate-pulse" position="relative">
+        <Box
+          display="flex"
+          justifyContent="center"
+          className="animate-pulse"
+          position="relative"
+        >
           <Skeleton height="250px" width="250px" border="1px solid" />
           <Box
             position="absolute"

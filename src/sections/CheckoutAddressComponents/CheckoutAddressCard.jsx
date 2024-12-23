@@ -108,14 +108,17 @@ const CheckoutAddressCard = () => {
   const GetCustomerAddress = async () => {
     if (userId) {
       try {
+        const token = localStorage.getItem('token'); 
+
         const response = await axios.post(
-          feAPI_opensection,
+          '/api/secure_gate',
           {
             containerId: ["GetContactDetailsList"],
             userloginid: userId,
           },
           {
             headers: {
+              Authorization: token ? `Bearer ${token}` : '',
               "Content-Type": "application/json",
             },
           }

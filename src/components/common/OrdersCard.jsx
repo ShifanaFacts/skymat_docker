@@ -88,7 +88,7 @@ const OrdersCard = ({ order }) => {
                         Order Id : <span style={spanStyle}>#{order?.SAL_DOCNO}</span>
                     </p>
                 </styles.styledElements.FlexContainer>
-                <styles.styledElements.FlexContainer
+                {/* <styles.styledElements.FlexContainer
                     p={styles.paddings.small}
                     br={styles.radius.small}
                     ai="center"
@@ -107,7 +107,7 @@ const OrdersCard = ({ order }) => {
                     >
                         Track order
                     </p>
-                </styles.styledElements.FlexContainer>
+                </styles.styledElements.FlexContainer> */}
             </styles.styledElements.FlexContainer>
             <Link prefetch={true} href={`/online/order-details/${order?.SAL_DOCNO}`}>
             <Button
@@ -125,7 +125,7 @@ const OrdersCard = ({ order }) => {
             >
                
                 <TbListDetails style={{ fontSize: "28px" }} />
-                <span style={{ fontSize: "12px", fontWeight: "400" }}>Details</span>
+                <span style={{ fontSize: "12px", fontWeight: "400" }}>Order Details</span>
             </Button>
             </Link>
         </styles.styledElements.FlexContainer>

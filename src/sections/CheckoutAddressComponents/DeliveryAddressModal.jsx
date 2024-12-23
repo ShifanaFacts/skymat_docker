@@ -92,14 +92,17 @@ const DeliveryAddressModal = ({
   const customerAddressDelete = async () => {
     if (userId) {
       try {
+        const token = localStorage.getItem('token'); 
+
         const response = await axios.post(
-          feAPI_opensection,
+          '/api/secure_gate',
           {
             containerId: ["DeleteContactDetails"],
             acc_uid: theSelectedAddress,
           },
           {
             headers: {
+              Authorization: token ? `Bearer ${token}` : '',
               "Content-Type": "application/json",
             },
           }

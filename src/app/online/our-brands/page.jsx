@@ -19,7 +19,7 @@ const page = () => {
   const getBrands = async () => {
     try {
       const response = await axios.post(
-        feAPI_opensection,
+        '/api/open_gate',
         {
           containerId: ["GetBrands"]
         },

@@ -18,10 +18,12 @@ import { useState } from "react";
 import { useUserContext } from "@/contexts/UserContext";
 import { FieldAlreadyExistsError } from "pdf-lib";
 
-// Hardcoded credentials
-const USERNAME = "admin@gmail.com";
-const PASSWORD = "123";
+import axios from "axios";
 
+const logoStyle = {
+  marginTop:"10px",
+  width: "150px",
+};
 
 
 const AdminPanelAuthPopup = ({ isLoginOpen, onCloseLogin }) => {
@@ -33,34 +35,59 @@ const AdminPanelAuthPopup = ({ isLoginOpen, onCloseLogin }) => {
   // context
   const { setUserId, setIsLoggedIn, setExpiry } = useUserContext();
 
-  const handleLoginClick = (e) => {
-
-    if (username === USERNAME && password === PASSWORD) {
-      const theToken = "testtoken"; 
-      const expiry = "2024-12-31"; 
-      const adminId = "adminId"; 
-      setUserId(adminId);
-      setIsLoggedIn(true);
-      setExpiry(expiry);
-      localStorage.setItem("ad_token", theToken);
-      localStorage.setItem("lgd_ad", adminId);
-      toast({
-        title: "Login Successful.",
-        description: "You've successfully logged in.",
-        status: "success",
-        duration: 5000,
-        isClosable: true,
-      });
-      onCloseLogin();
-    } else {
-      setError("Invalid username or password.");
-      toast({
-        title: "Login Failed.",
-        description: "Invalid username or password.",
-        status: "error",
-        duration: 5000,
-        isClosable: true,
-      });
+  const handleLoginClick = async (e) => {
+    try {
+      const response = await axios.post(
+        '/api/open_gate',
+        {
+          containerId: ["admin"],
+          username: username,
+          password: password,
+        },
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+      if (response?.data?.[0]?.data?.admin) {
+        const data = response?.data?.[0]?.data?.admin?.[0]
+        const adminId = data.admin_id
+        if(data?.role !== "Admin"){
+          setError("You are not authorized to access this page.");
+          toast({
+            title: "Access Denied.",
+            description: "You are not authorized to access this page.",
+            status: "error",
+            duration: 5000,
+            isClosable: true,
+          });
+          return;
+        }
+        setUserId(adminId);
+        setIsLoggedIn(true);
+        localStorage.setItem("token", data?.role);
+        localStorage.setItem("lgd_ad", adminId);
+        toast({
+          title: "Login Successful.",
+          description: "You've successfully logged in.",
+          status: "success",
+          duration: 5000,
+          isClosable: true,
+        });
+        onCloseLogin();
+      } else {
+        setError("Invalid username or password.");
+        toast({
+          title: "Login Failed.",
+          description: "Invalid username or password.",
+          status: "error",
+          duration: 5000,
+          isClosable: true,
+        });
+      }
+    } catch (err) {
+      console.log(err)
     }
   };
 
@@ -79,11 +106,12 @@ const AdminPanelAuthPopup = ({ isLoginOpen, onCloseLogin }) => {
         />
         <ModalContent>
           <ModalCloseButton />
+          <img src="/assets/images/logo/logo.jpg" style={logoStyle} alt="logo" />
           <ModalBody spacing={4}>
             <Stack spacing={4} marginTop={5}>
               <FormControl id="email">
                 <FormLabel style={styles.textStyles.paragraphStyles}>
-                  Email
+                  Username
                 </FormLabel>
                 <styles.styledElements.FlexContainer
                   ai="center"
@@ -99,7 +127,7 @@ const AdminPanelAuthPopup = ({ isLoginOpen, onCloseLogin }) => {
                     outline="none"
                     p={0}
                     type="email"
-                    placeholder="username@gmail.com"
+                    placeholder="username"
                     onChange={(e) => setUsername(e.target.value)}
                   />
                 </styles.styledElements.FlexContainer>

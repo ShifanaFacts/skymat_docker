@@ -4,7 +4,7 @@ import styles from "@/styles/styles";
 import CartProductCard from "@/components/common/CartProductCard";
 import { useMediaQuery } from "@chakra-ui/react";
 
-const OrderItems = ({ productsList, refreshPage, title = "Order Items", w = "80%",orderStatus }) => {
+const OrderItems = ({ productsList, refreshPage, title = "Order Items", w = "80%", orderStatus }) => {
     const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
     // context 
 
@@ -22,7 +22,7 @@ const OrderItems = ({ productsList, refreshPage, title = "Order Items", w = "80%
             {/* Cart item list */}
             <styles.styledElements.FlexContainer fldir="column" gap="20px">
                 {productsList?.length === 0 && (<div style={{ display: "flex", justifyContent: "center", flexDirection: "column", alignItems: "center" }}>
-                    <img src="/assets/icons/emptyCart.png" style={{ height: "200px", width: "250px" }} alt="empty"/>
+                    <img src="/assets/icons/emptyCart.png" style={{ height: "200px", width: "250px" }} alt="empty" />
                     <p style={styles.textStyles.paragraphStyles}>Its empty here!</p>
                 </div>)}
                 {productsList?.length > 0 && productsList?.map((item, index) => {
@@ -40,6 +40,7 @@ const OrderItems = ({ productsList, refreshPage, title = "Order Items", w = "80%
                             refreshPage={refreshPage}
                             showRemoveButton={false}
                             orderStatus={orderStatus}
+                            orderId={item?.SALDET_DOCNO ?? ""}
                         />
                     );
                 })}

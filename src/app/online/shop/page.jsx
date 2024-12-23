@@ -30,10 +30,10 @@ const Shop = () => {
     setLoading(true);
     try {
       const { data } = await axios.post(
-        feAPI_opensection,
+        '/api/open_gate',
         {
           containerId: ["GetProductsCategory"],
-          loginId: userId || "", // Use empty string if userId is not available
+          loginId: userId || ""
         },
         {
           headers: {

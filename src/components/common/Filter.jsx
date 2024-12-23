@@ -189,7 +189,7 @@ const Filter = ({ priceDetails, appliedFilter, fromHeader = false }) => {
 
   const getFilterColors = async () => {
     try {
-      const colors = await axios.post(feAPI_opensection, {
+      const colors = await axios.post('/api/open_gate', {
         containerId: ["GetFilterColors"],
       });
 

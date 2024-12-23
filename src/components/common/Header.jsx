@@ -142,14 +142,17 @@ const ResponsiveHeader = () => {
 
   const getCartDetails = async () => {
     try {
+      const token = localStorage.getItem('token'); 
+
       const productsList = await axios.post(
-        feAPI_opensection,
+        '/api/secure_gate',
         {
           containerId: ["GetCartDetails"],
           customerID: userId,
         },
         {
           headers: {
+            Authorization: token ? `Bearer ${token}` : '',
             "Content-Type": "application/json",
           },
         }
@@ -168,7 +171,7 @@ const ResponsiveHeader = () => {
   const getProductCategories = async () => {
     try {
       const { data } = await axios.post(
-        feAPI_opensection,
+        '/api/open_gate',
         {
           containerId: ["GetProductsCategory"],
           loginId: userId || "", // Use empty string if userId is not available
@@ -213,7 +216,7 @@ const ResponsiveHeader = () => {
       media: "sm-md",
       dropItem: productCategories,
     },
-    // { id: 3, header: "PRODUCTS (ON REQUEST)", link: "", media: "sm-md" },
+    { id: 3, header: "PRODUCTS (ON REQUEST)", link: "/online/products-on-request", media: "sm-md" },
     { id: 4, header: "OUR BRANDS", link: "/online/our-brands", media: "sm-md" },
     { id: 5, header: "ABOUT US", link: "/online/about-us", media: "sm-md" },
     { id: 6, header: "CONTACT US", link: "/online/contact-us", media: "sm-md" },
@@ -456,9 +459,10 @@ const ResponsiveHeader = () => {
                             setIsHovered("");
                           }}
                           style={{
-                            padding: "10px 14px",
+                            // padding: "10px 14px",
+                            padding: "10px",
                             textAlign: "center",
-                            fontSize: "13px",
+                            fontSize: "12px",
                             fontWeight: 500,
                             textTransform: "uppercase",
                             letterSpacing: "1px",
@@ -523,6 +527,7 @@ const ResponsiveHeader = () => {
                           >
                             {item?.dropItem?.map((cat, i) => (
                               <p
+                              key={i}
                                 onClick={(e) => {
                                   e.preventDefault();
                                   e.stopPropagation();
@@ -531,7 +536,6 @@ const ResponsiveHeader = () => {
                                     `/online/shop/${cat?.STK_GRP1_DOCNO}/${cat?.STK_GRP1_DESC}`
                                   );
                                 }}
-                                key={cat?.STK_GRP1_DOCNO}
                                 style={{
                                   padding: "8px 12px",
                                   borderRadius: "5px",
@@ -893,7 +897,7 @@ const ResponsiveHeader = () => {
                   <DrawerCloseButton />
                   <DrawerHeader>Menu</DrawerHeader>
                   <DrawerBody>
-                    <Stack spacing={4}>
+                    <Stack spacing={2}>
                       {headerArray.map((item, i) => (
                         <Link
                           key={i}

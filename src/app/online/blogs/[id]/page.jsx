@@ -3,26 +3,26 @@
 import React, { useEffect, useState } from "react";
 import styles from "@/styles/styles";
 import styled from "styled-components";
-import Image from "next/image";
 import { useParams } from "next/navigation";
 import axios from "axios";
+import { motion } from "framer-motion";
 
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
-const StyledBlogImage = styled(Image)`
+const StyledBlogImage = styled(motion.img)`
   width: 100%;
   height: 400px;
   border-radius: ${styles.radius.small};
   object-fit: cover;
 `;
 
-const BlogDetailContainer = styled.div`
+const BlogDetailContainer = styled(motion.div)`
   max-width: 80%;
   margin: 0 auto;
   padding: ${styles.paddings.large};
-  margin-bottom:80px;
+  margin-bottom: 80px;
 
   @media (max-width: 576px) {
     max-width: 100%;
@@ -31,7 +31,7 @@ const BlogDetailContainer = styled.div`
   }
 `;
 
-const BlogTitle = styled.h1`
+const BlogTitle = styled(motion.h1)`
   font-size: 32px;
   color: #000;
   margin: 20px 0px 40px 0px;
@@ -66,28 +66,52 @@ const BlogDetailPage = () => {
 
   const getBlog = async () => {
     try {
-      const response = await axios.post(feAPI_opensection, {
-        containerId: ["GetBlogs"],
-        blogId: blogId,
-      });
+      const token = localStorage.getItem("token");
+
+      const response = await axios.post(
+        "/api/secure_gate",
+        {
+          containerId: ["GetBlogs"],
+          blogId: blogId,
+        },
+        {
+          headers: {
+            Authorization: token ? `Bearer ${token}` : "",
+            "Content-Type": "application/json",
+          },
+        }
+      );
       if (response?.data?.[0]?.data?.blogs) {
         const blog = response?.data?.[0]?.data?.blogs[0];
         setBlog(blog);
       }
     } catch (error) {
-      console.error(error);
+      console.error("Error fetching blog:", error);
     }
   };
 
   return (
-    <BlogDetailContainer>
+    <BlogDetailContainer
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 1 }}
+    >
       <StyledBlogImage
         src={blogdata?.ImageURL}
         alt="Blog image"
         width={900}
         height={400}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1, delay: 0.5 }}
       />
-      <BlogTitle>{blogdata?.BlogTitle} </BlogTitle>
+      <BlogTitle
+        initial={{ y: -20 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 1, delay: 1 }}
+      >
+        {blogdata?.BlogTitle}
+      </BlogTitle>
       <BlogMeta>
         <p>
           Date:{" "}
@@ -95,28 +119,19 @@ const BlogDetailPage = () => {
         </p>
         <p>Author: {blogdata?.Author}</p>
       </BlogMeta>
-      <BlogContent>
-        {/* <p style={{ ...styles.textStyles.paragraphStyles, fontSize: "16px", textAlign: "justify" }}>
-          Polyurethane waterproofing is widely regarded as one of the most effective waterproofing solutions available in the construction industry. Its application creates a seamless and durable membrane that provides exceptional resistance to water ingress.
-        </p>
-        <p style={{ ...styles.textStyles.paragraphStyles, fontSize: "16px", textAlign: "justify" }}>
-          This type of waterproofing is commonly used for a variety of surfaces, including roofs, terraces, balconies, and even below-ground structures. Its versatility, combined with its ability to adhere to a wide range of surfaces, makes it a preferred choice for both new constructions and renovation projects.
-        </p>
-        <p style={{ ...styles.textStyles.paragraphStyles, fontSize: "16px", textAlign: "justify" }}>
-          In addition to its waterproofing capabilities, polyurethane also offers excellent chemical resistance, making it ideal for environments exposed to harsh conditions. Its flexibility ensures that it can accommodate structural movements without compromising the integrity of the waterproofing layer.
-        </p>
-        <p style={{ ...styles.textStyles.paragraphStyles, fontSize: "16px", textAlign: "justify" }}>
-          The application process typically involves the use of specialized equipment to spray or apply the polyurethane in liquid form, which then cures to form a tough, rubber-like membrane. This membrane can be further reinforced with additional layers or coatings to enhance its durability and lifespan.
-        </p> */}
-        <p
+      <BlogContent
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1, delay: 1.5 }}
+      >
+        <div
           style={{
             ...styles.textStyles.paragraphStyles,
             fontSize: "16px",
             textAlign: "justify",
           }}
-        >
-          {blogdata?.Content}
-        </p>
+          dangerouslySetInnerHTML={{ __html: blogdata?.Content }}
+        ></div>
       </BlogContent>
       {/* <BlogTags>Tags: #Waterproofing #Construction #Polyurethane</BlogTags> */}
     </BlogDetailContainer>

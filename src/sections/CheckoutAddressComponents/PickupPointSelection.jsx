@@ -111,8 +111,10 @@ const assignSavedValues=(item)=>{
         
 
       try {
+        const token = localStorage.getItem('token'); 
+
         const response = await axios.post(
-          feAPI_opensection,
+          '/api/secure_gate',
           {
             containerId: ["SaveContactDetails"],
             userloginid: userId,
@@ -120,6 +122,7 @@ const assignSavedValues=(item)=>{
           },
           {
             headers: {
+              Authorization: token ? `Bearer ${token}` : '',
               "Content-Type": "application/json",
             },
           }

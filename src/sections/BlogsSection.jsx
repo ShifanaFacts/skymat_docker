@@ -23,11 +23,13 @@ const BlogsSection = () => {
   const getBlogs = async () => {
     setLoading(true);
     try {
-      const response = await axios.post(feAPI_opensection, {
+      const response = await axios.post('/api/open_gate', {
         containerId: ["GetBlogs"],
       });
       if (response?.data?.[0]?.data?.blogs) {
-        setBlogs(response?.data?.[0]?.data?.blogs);
+        const data = response?.data?.[0]?.data?.blogs;
+        const activeBlogs = data?.filter((item)=>item.IsActive == 1);
+        setBlogs(activeBlogs);
       } else {
         setError("No blogs found.");
       }

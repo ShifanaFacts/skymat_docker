@@ -23,6 +23,7 @@ import crypto from "crypto";
 import { useCartContext } from "@/contexts/CartContext";
 // 
 const logoStyle = {
+  marginTop:"10px",
   width: "150px",
 };
 
@@ -49,6 +50,20 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     passwordMatched();
   }, [signupData]);
 
+  useEffect(()=>{
+    window.addEventListener("keypress",handleKeyPress);
+
+    return () => {
+      window.removeEventListener("keypress", handleKeyPress);
+    }
+  },[])
+
+
+  const handleKeyPress = (e) => {
+    if(e.key === "Enter"){
+      // handleLoginClick();
+    }
+  }
   // functions
 
   const handleSignInChange = (e) => {

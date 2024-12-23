@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState, forwardRef,useEffect } from "react";
+import React, { useState, forwardRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import styled from "styled-components";
-import { Box, Text, useMediaQuery, Skeleton, Select,IconButton,Input } from "@chakra-ui/react";
+import { Box, Text, useMediaQuery, Skeleton, Select, IconButton, Input } from "@chakra-ui/react";
 import { MdAddShoppingCart } from "react-icons/md";
 import { IoDocumentTextOutline } from "react-icons/io5";
 import { FaRegMoneyBillAlt } from "react-icons/fa";
@@ -111,7 +111,7 @@ const ProductCard = forwardRef(({
     productCode: productCode,
     orderQuantity: 1,
     orderType: "PUT",
-    productUnit:null
+    productUnit: null
   });
   const [itemPrice, setItemPrice] = useState("");
   const [priceNqty, setPriceNqty] = useState([]);
@@ -127,9 +127,9 @@ const ProductCard = forwardRef(({
   useEffect(() => {
     const parsedPrice = JSON.parse(product?.prc);
     setItemPrice(parsedPrice?.[0]?.STKPRICE_PRICE);
-    setSubmitData((prev)=>{
+    setSubmitData((prev) => {
       return {
-       ...prev,
+        ...prev,
         productUnit: parsedPrice?.[0]?.STKPRICE_UNIT,
       };
     })
@@ -160,21 +160,37 @@ const ProductCard = forwardRef(({
     }));
   };
 
+  
+
+  const resetQuantity = () => {
+    setSubmitData((prev) => {
+      return {
+        ...prev,
+        orderQuantity: 1,
+      };
+    })
+
+    setQuantity(1)
+  }
+
   const handleAddClick = async (e) => {
     const tokenPresent = localStorage?.getItem("token")
 
     if (tokenPresent) {
       try {
+        const token = localStorage.getItem('token');
+
         const response = await axios.post(
-          feAPI_opensection,
+          '/api/secure_gate',
           {
             containerId: ["handleOrders"],
             ...submitData,
-            productRate:Number(itemPrice),
+            productRate: Number(itemPrice),
             customerID: userId,
           },
           {
             headers: {
+              Authorization: token ? `Bearer ${token}` : '',
               "Content-Type": "application/json",
             },
           }
@@ -196,7 +212,7 @@ const ProductCard = forwardRef(({
     }
   };
 
-  
+
   // Increment and Decrement Handlers
   const handleIncrement = () => {
     setQuantity((prev) => prev + 1);
@@ -218,105 +234,106 @@ const ProductCard = forwardRef(({
   return (
     <CardWrapper ref={ref}>
       <DescriptionContainer>
-      
-          <Box
-            display="flex"
-            justifyContent="center "
-            background="#fff"
-            borderRadius="3px"
-          >
-            {isLoading && (
-              <Box
-                position="relative"
-                className="animate-pulse"
-              >
-                <Skeleton height="250px" width="250px" border="1px solid">
-                  <Box
-                    position="absolute"
-                    top="50%"
-                    left="50%"
-                    transform="translate(-50%, -50%)"
-                    color="gray.500"
-                    fontSize="lg"
-                  >
-                    <p>Loading...</p>
-                  </Box>
-                </Skeleton>
-              </Box>
-            )}
-            <Link href={`/kiosk/product-details/${productCode}/${description}`}>
-              <StyledImage
-                src={imageUrl}
-                alt={title}
-                style={{ display: isLoading ? "none" : "block" }}
-                onLoad={handleImageLoad}
-              />
-            </Link>
-          </Box>
-          <Box height="60px" overflow="visible" position="relative" display="flex" justifyContent="center" alignItems="center">
-            <Text
-              fontSize={isLargerThan576 ? "md" : "sm"}
-              fontWeight="bold"
-              color="#fff"
-              margin="20px 0px"
-              height="100%"
-              display="flex"
-              alignItems="center"
-              justifyContent="center"
-              whiteSpace="normal"
-              lineHeight="1.2"
+
+        <Box
+          display="flex"
+          justifyContent="center "
+          background="#fff"
+          borderRadius="3px"
+        >
+          {isLoading && (
+            <Box
+              position="relative"
+              className="animate-pulse"
             >
-              {title}
+              <Skeleton height="250px" width="250px" border="1px solid">
+                <Box
+                  position="absolute"
+                  top="50%"
+                  left="50%"
+                  transform="translate(-50%, -50%)"
+                  color="gray.500"
+                  fontSize="lg"
+                >
+                  <p>Loading...</p>
+                </Box>
+              </Skeleton>
+            </Box>
+          )}
+          <Link href={`/kiosk/product-details/${productCode}/${description}`}>
+            <StyledImage
+              src={imageUrl}
+              alt={title}
+              style={{ display: isLoading ? "none" : "block" }}
+              onLoad={handleImageLoad}
+            />
+          </Link>
+        </Box>
+        <Box height="60px" overflow="visible" position="relative" display="flex" justifyContent="center" alignItems="center">
+          <Text
+            fontSize={isLargerThan576 ? "md" : "sm"}
+            fontWeight="bold"
+            color="#fff"
+            margin="20px 0px"
+            height="100%"
+            display="flex"
+            alignItems="center"
+            justifyContent="center"
+            whiteSpace="normal"
+            lineHeight="1.2"
+          >
+            {title}
+          </Text>
+        </Box>
+        <Box display="flex" flexDirection="column" gap="10px">
+          <DetailBox>
+            <Text
+              style={{ display: "flex", gap: "5px", alignItems: "center" }}
+            >
+              <FaRegMoneyBillAlt /> Price:
             </Text>
-          </Box>
-          <Box display="flex" flexDirection="column" gap="10px">
-            <DetailBox>
-              <Text
-                style={{ display: "flex", gap: "5px", alignItems: "center" }}
-              >
-                <FaRegMoneyBillAlt /> Price:
-              </Text>
-              <Text>AED {Number(itemPrice)?.toFixed(2)}</Text>
-            </DetailBox>
-           
-            <DetailBox style={{padding:"0px"}}>
-              {/* <Text
+            <Text>AED {Number(itemPrice)?.toFixed(2)}</Text>
+          </DetailBox>
+
+          <DetailBox style={{ padding: "0px" }}>
+            {/* <Text
                 style={{ display: "flex", gap: "5px", alignItems: "center" }}
               >
                 <BsInboxes /> Stock:
               </Text>
               <Text>899</Text> */}
-              <Select
-                backgroundColor="#fff"
-                border="2px solid #F1F5F9"
-                borderRadius="lg"
-                textAlign="start"
-                fontWeight="500"
-                fontSize={["sm", "md"]}
-                color="gray.800"
-                variant="filled" //
-                _hover={{ backgroundColor: "#fff" }}
-                _focus={{ borderColor: "blue.500", boxShadow: "0 0 0 1px blue.500" }}
-                onChange={(e) => {
-                  const selectedQty = e.target.value;
-                  const filteredPrice = priceNqty?.find(
-                    (item) => item.STKPRICE_UNIT_DOCNO === selectedQty
-                  );
-                  if (filteredPrice) {
-                    setItemPrice(filteredPrice.STKPRICE_PRICE);
-                  }
-                }}
-              >
-                {priceNqty?.map((item, i) => {
-                  return (
-                    <option key={i} value={item.STKPRICE_UNIT_DOCNO}>
-                      {item.STKPRICE_UNIT_DOCNO}
-                    </option>
-                  );
-                })}
-              </Select>
-            </DetailBox>
-            <DetailBox style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:"10px",padding:"5px"}}>
+            <Select
+              backgroundColor="#fff"
+              border="2px solid #F1F5F9"
+              borderRadius="lg"
+              textAlign="start"
+              fontWeight="500"
+              fontSize={["sm", "md"]}
+              color="gray.800"
+              variant="filled" //
+              _hover={{ backgroundColor: "#fff" }}
+              _focus={{ borderColor: "blue.500", boxShadow: "0 0 0 1px blue.500" }}
+              onChange={(e) => {
+                const selectedQty = e.target.value;
+                resetQuantity()
+                const filteredPrice = priceNqty?.find(
+                  (item) => item.STKPRICE_UNIT_DOCNO === selectedQty
+                );
+                if (filteredPrice) {
+                  setItemPrice(filteredPrice.STKPRICE_PRICE);
+                }
+              }}
+            >
+              {priceNqty?.map((item, i) => {
+                return (
+                  <option key={i} value={item.STKPRICE_UNIT_DOCNO}>
+                    {item.STKPRICE_UNIT_DOCNO}
+                  </option>
+                );
+              })}
+            </Select>
+          </DetailBox>
+          <DetailBox style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", padding: "5px" }}>
             <IconButton
               icon={<AiOutlineMinusCircle />}
               onClick={handleDecrement}
@@ -354,9 +371,9 @@ const ProductCard = forwardRef(({
               _active={{ backgroundColor: "gray.400", color: "gray.800" }}
               boxShadow="sm"
             />
-            </DetailBox>
-          </Box>
-        
+          </DetailBox>
+        </Box>
+
         <Box display="flex" flexDirection={"column"} gap="10px" mt="5px">
           <DynamicButton bgc="#38a1db" hvc="#218bc5" onClick={handleAddClick}>
             Add to cart

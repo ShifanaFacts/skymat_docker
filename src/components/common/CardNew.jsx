@@ -55,6 +55,20 @@ const ProductCard = ({ product, cardminWidth = null }) => {
     setPriceNqty(parsedPrice ?? []);
   }, [product]);
 
+
+
+
+  const resetQuantity = () => {
+    setSubmitData((prev) => {
+      return {
+        ...prev,
+        orderQuantity: 1,
+      };
+    })
+
+    setQuantity(1)
+  }
+
   const handleQuantityChange = (e) => {
     const value = Number(e.target.value);
     setQuantity(value > 0 ? value : 1);
@@ -67,8 +81,10 @@ const ProductCard = ({ product, cardminWidth = null }) => {
   const handleAddClick = async () => {
     if (isLoggedIn && userId) {
       try {
+        const token = localStorage.getItem('token');
+
         const response = await axios.post(
-          feAPI_opensection,
+          '/api/secure_gate',
           {
             containerId: ["handleOrders"],
             ...submitData,
@@ -77,6 +93,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
           },
           {
             headers: {
+              Authorization: token ? `Bearer ${token}` : '',
               "Content-Type": "application/json",
             },
           }
@@ -140,18 +157,18 @@ const ProductCard = ({ product, cardminWidth = null }) => {
         style={{ position: "relative" }}
       >
         {/* <Skeleton isLoaded={!!product?.DED_FILE_NAME}> */}
-          <Image
-            src={product?.DED_FILE_NAME}
-            loading="lazy"
-            alt={product?.STKMST_DESC}
-            borderRadius="lg"
-            objectFit="contain"
-            boxSize={isLargerThan480 ? "180px" : "140px"}
-            mx="auto"
-            mb="4"
-            transition="transform 0.3s ease-in-out"
-            _hover={{ transform: "scale(1.05)" }}
-          />
+        <Image
+          src={product?.DED_FILE_NAME}
+          loading="lazy"
+          alt={product?.STKMST_DESC}
+          borderRadius="lg"
+          objectFit="contain"
+          boxSize={isLargerThan480 ? "180px" : "140px"}
+          mx="auto"
+          mb="4"
+          transition="transform 0.3s ease-in-out"
+          _hover={{ transform: "scale(1.05)" }}
+        />
         {/* </Skeleton> */}
         {
           product?.STK_GRP8_UD_LABEL1 && (
@@ -221,6 +238,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
           _focus={{ borderColor: "blue.500", boxShadow: "0 0 0 1px blue.500" }}
           onChange={(e) => {
             const selectedQty = e.target.value;
+            resetQuantity()
             setSubmitData((prev) => {
               return {
                 ...prev,
