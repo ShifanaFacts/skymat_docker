@@ -31,7 +31,7 @@ export async function POST(request) {
 
     const verifyToken = (token) => {
       try {
-        const decoded = jwt.verify(token, process.env.JWT_SCT);
+        const decoded = jwt.verify(token, process.env.NEXT_PUBLIC_JWT_SCT);
         return decoded;
       } catch (err) {
         console.error("Token verification failed:", err.message);
@@ -41,7 +41,7 @@ export async function POST(request) {
 
     if (!verifyToken(token)) {
       return NextResponse.json(
-        { error: "Unauthorized: token invalid" ,sct:process.env.JWT_SCT},
+        { error: "Unauthorized: token invalid" ,sct:process.env.NEXT_PUBLIC_JWT_SCT},
         { status: 401 }
       );
     }
