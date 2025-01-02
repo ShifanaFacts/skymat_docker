@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { Card, CardBody, Text, Box } from "@chakra-ui/react";
 import Image from "next/image";
 
+
 const cardStyle = {
   cursor: "pointer",
   boxShadow: "0 4px 6px rgba(0, 0, 0, 0.1)",

@@ -12,6 +12,8 @@ import {
   Select,
   Skeleton,
   background,
+  useToast,
+
 } from "@chakra-ui/react";
 import { AiOutlineMinusCircle, AiOutlinePlusCircle } from "react-icons/ai";
 import { useRouter } from "next/navigation";
@@ -22,7 +24,6 @@ import { useCartContext } from "@/contexts/CartContext";
 import { useUserContext } from "@/contexts/UserContext";
 import GlassButton from "@/components/common/GlassButton";
 import Link from "next/link";
-import { useToast } from "@chakra-ui/react";
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
@@ -45,6 +46,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
   const toast = useToast();
 
   const { updateCartCount } = useCartContext();
+
 
   useEffect(() => {
     const parsedPrice = JSON.parse(product?.prc);
@@ -106,8 +108,15 @@ const ProductCard = ({ product, cardminWidth = null }) => {
           setTimeout(()=>{
             setButtonText("ADD TO CART");
           },3000)
+          // toast({
+          //   title: "Item added to cart.",
+          //   description: "Item added to cart.",
+          //   status: "success",
+          //   duration: 5000,
+          //   isClosable: true,
+          // });
           enqueueSnackbar("Item added to cart", {
-            autoHideDuration: 4000,
+            autoHideDuration: 40000,
             variant: "success",
             anchorOrigin: { vertical: "bottom", horizontal: "right" },
           });

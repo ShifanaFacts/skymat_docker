@@ -64,17 +64,10 @@ export default function RootLayout({
       <UserProvider>
         <Provider>
           <SnackbarProvider
-          anchorOrigin={{
-            vertical: "bottom",
-            horizontal: "right",
-          }}
-          style={{
-            position: "fixed",  
-            bottom: 0,          
-            right: 0,           
-            zIndex: 100000,     
-            width: "auto",      
-          }}
+            anchorOrigin={{
+              vertical: "bottom",
+              horizontal: "right",
+            }}
           >
             <PrimeReactProvider>
               <FilterProvider>

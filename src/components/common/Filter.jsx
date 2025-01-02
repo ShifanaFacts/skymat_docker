@@ -270,7 +270,7 @@ const Filter = ({ priceDetails, appliedFilter, fromHeader = false }) => {
         }}
         gap="5px"
       >
-        <h4 style={{ ...styles.textStyles.paragraphStyles, marginTop: "5px" }}>
+        <h4 style={{ ...styles.textStyles.paragraphStyles, marginTop: "5px",fontWeight:500 }}>
           COLOR
         </h4>
         <styles.styledElements.FlexContainer
@@ -286,13 +286,14 @@ const Filter = ({ priceDetails, appliedFilter, fromHeader = false }) => {
                 <styles.styledElements.FlexContainer ai="center" key={index}>
                   <div
                     style={{
-                      width: "20px",
-                      height: "20px",
+                      width: "15px",
+                      height: "15px",
+                      border:"1px solid lightgrey",
                       backgroundColor: item?.STK_GRP8_UD_LABEL1,
-                      borderRadius: "50%",
+                      borderRadius: "2px",
                       margin: "8px",
                       cursor: "pointer",
-                     boxShadow: "rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px"
+                    //  boxShadow: "rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px"
                       // boxShadow: "5px 5px 15px #d9d9d9, -5px -5px 15px #ffffff",
                     }}
                   />
