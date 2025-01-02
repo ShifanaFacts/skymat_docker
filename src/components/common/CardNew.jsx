@@ -10,7 +10,8 @@ import {
   IconButton,
   useMediaQuery,
   Select,
-  Skeleton
+  Skeleton,
+  background,
 } from "@chakra-ui/react";
 import { AiOutlineMinusCircle, AiOutlinePlusCircle } from "react-icons/ai";
 import { useRouter } from "next/navigation";
@@ -21,26 +22,28 @@ import { useCartContext } from "@/contexts/CartContext";
 import { useUserContext } from "@/contexts/UserContext";
 import GlassButton from "@/components/common/GlassButton";
 import Link from "next/link";
-
+import { useToast } from "@chakra-ui/react";
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 const ProductCard = ({ product, cardminWidth = null }) => {
+  const [buttonText,setButtonText] = useState("ADD TO CART")
   const [isLargerThan1024] = useMediaQuery("(min-width: 1024px)");
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
-
   const { userId, isLoggedIn, setTriedLogin } = useUserContext();
   const [submitData, setSubmitData] = useState({
     productCode: product?.STKMST_DOCNO,
     orderQuantity: 1,
     orderType: "PUT",
-    productUnit: null
+    productUnit: null,
   });
   const [quantity, setQuantity] = useState(1);
   const [itemPrice, setItemPrice] = useState("");
   const [priceNqty, setPriceNqty] = useState([]);
   const { enqueueSnackbar } = useSnackbar();
+  const toast = useToast();
+
   const { updateCartCount } = useCartContext();
 
   useEffect(() => {
@@ -51,12 +54,9 @@ const ProductCard = ({ product, cardminWidth = null }) => {
         ...prev,
         productUnit: parsedPrice?.[0]?.STKPRICE_UNIT,
       };
-    })
+    });
     setPriceNqty(parsedPrice ?? []);
   }, [product]);
-
-
-
 
   const resetQuantity = () => {
     setSubmitData((prev) => {
@@ -64,10 +64,10 @@ const ProductCard = ({ product, cardminWidth = null }) => {
         ...prev,
         orderQuantity: 1,
       };
-    })
+    });
 
-    setQuantity(1)
-  }
+    setQuantity(1);
+  };
 
   const handleQuantityChange = (e) => {
     const value = Number(e.target.value);
@@ -79,12 +79,12 @@ const ProductCard = ({ product, cardminWidth = null }) => {
   };
 
   const handleAddClick = async () => {
-    if (isLoggedIn && userId) {
-      try {
-        const token = localStorage.getItem('token');
+    const token = localStorage.getItem("token");
 
+    if (token && token !== "Admin") {
+      try {
         const response = await axios.post(
-          '/api/secure_gate',
+          "/api/secure_gate",
           {
             containerId: ["handleOrders"],
             ...submitData,
@@ -93,16 +93,21 @@ const ProductCard = ({ product, cardminWidth = null }) => {
           },
           {
             headers: {
-              Authorization: token ? `Bearer ${token}` : '',
+              Authorization: token ? `Bearer ${token}` : "",
               "Content-Type": "application/json",
             },
           }
         );
+        // console.log(response,'order response')
         if (response?.data?.[0]?.data?.orders) {
           const theData = response?.data?.[0]?.data?.orders;
           updateCartCount(theData?.length);
+          setButtonText("ADDED TO CART")
+          setTimeout(()=>{
+            setButtonText("ADD TO CART");
+          },3000)
           enqueueSnackbar("Item added to cart", {
-            autoHideDuration: 3000,
+            autoHideDuration: 4000,
             variant: "success",
             anchorOrigin: { vertical: "bottom", horizontal: "right" },
           });
@@ -115,6 +120,8 @@ const ProductCard = ({ product, cardminWidth = null }) => {
       enqueueSnackbar("Please login to place order", {
         autoHideDuration: 3000,
         variant: "error",
+
+        // anchorOrigin: { vertical: "top", horizontal: "center" },
       });
     }
   };
@@ -149,7 +156,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
       w="100%"
       h="100%"
       overflow="hidden"
-    // _hover={{ transform: "translateY(-2px)", boxShadow: "rgba(0, 0, 0, 0.12) 0px 8px 16px" }}
+      // _hover={{ transform: "translateY(-2px)", boxShadow: "rgba(0, 0, 0, 0.12) 0px 8px 16px" }}
     >
       {/* Product Image */}
       <Link
@@ -170,23 +177,45 @@ const ProductCard = ({ product, cardminWidth = null }) => {
           _hover={{ transform: "scale(1.05)" }}
         />
         {/* </Skeleton> */}
-        {
-          product?.STK_GRP8_UD_LABEL1 && (
+        {product?.STK_GRP8_UD_LABEL1 && (
+          <div
+            style={{
+              position: "absolute",
+              top: "5px",
+              left: "5px",
+              display:"flex",
+              flexDirection: "column",
+              gap:"5px"
+            }}
+          >
             <div
               style={{
                 width: "20px",
                 height: "20px",
                 background: product?.STK_GRP8_UD_LABEL1,
                 borderRadius: "50%",
-                position: "absolute",
-                top: "5px",
-                left: "5px",
-                boxShadow: "rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px"
+                boxShadow:
+                  "rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px",
               }}
             ></div>
-          )
-        }
-
+            {quantity < 1 && (
+              <span
+                style={{
+                  fontSize: "12px",
+                  fontWeight: "600",
+                  color: "#fff",
+                  background: "red",
+                  padding: "3px 6px",
+                  width: "100%",
+                  // width: "fit-content",
+                  borderRadius: "3px",
+                }}
+              >
+                OUT OF STOCK
+              </span>
+            )}
+          </div>
+        )}
       </Link>
 
       {/* Product Info */}
@@ -223,7 +252,9 @@ const ProductCard = ({ product, cardminWidth = null }) => {
           fontSize={["sm", "md"]}
           color="gray.800"
         >
-          AED {Number(itemPrice)?.toFixed(2)}
+          {itemPrice
+            ? "AED" + Number(itemPrice)?.toFixed(2)
+            : "Price not updated"}
         </Box>
         <Select
           backgroundColor="#fff"
@@ -238,13 +269,13 @@ const ProductCard = ({ product, cardminWidth = null }) => {
           _focus={{ borderColor: "blue.500", boxShadow: "0 0 0 1px blue.500" }}
           onChange={(e) => {
             const selectedQty = e.target.value;
-            resetQuantity()
+            resetQuantity();
             setSubmitData((prev) => {
               return {
                 ...prev,
-                productUnit: selectedQty
-              }
-            })
+                productUnit: selectedQty,
+              };
+            });
             const filteredPrice = priceNqty?.find(
               (item) => item.STKPRICE_UNIT_DOCNO === selectedQty
             );
@@ -311,7 +342,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
           </Flex>
 
           {isLoggedIn && (
-            <GlassButton text="ADD TO CART" onClick={handleAddClick} />
+            <GlassButton text={buttonText} onClick={handleAddClick} />
           )}
         </Flex>
       </Flex>

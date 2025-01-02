@@ -47,7 +47,7 @@ const CheckoutPaymentTypes = ({
       enqueueSnackbar("Cart is Empty", {
         autoHideDuration: 3000,
         variant: "success",
-        anchorOrigin: { vertical: "bottom", horizontal: "right" },
+        // anchorOrigin: { vertical: "bottom", horizontal: "center" },
       });
     }
   };

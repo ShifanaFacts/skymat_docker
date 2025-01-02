@@ -102,8 +102,9 @@ const TestimonialCard = ({ nextOrPrevClick, name, }) => {
                 {name?.Title}
             </StyledText>
 
-            <StyledText fs="14px" fw="400" lh="26px" ta="justify">
-               {name?.Description}
+            {/* <StyledText fs="14px" fw="400" lh="26px" ta="justify"> */}
+            <StyledText fs="14px" fw="400" lh="26px">
+                {name?.Description}
             </StyledText>
 
             <FlexContainer jc="space-between" ai="center">
@@ -111,7 +112,7 @@ const TestimonialCard = ({ nextOrPrevClick, name, }) => {
                     <StyledImage src="/assets/icons/man.png" w="50px" h="50px" />
                     <FlexContainer fldir="column">
                         <StyledText fs="14px" fw="400">
-{name?.AuthorName}                        </StyledText>
+                            {name?.AuthorName}                        </StyledText>
                         <StyledText fs="14px" fw="400">
                             {name?.AuthorDesignation}
                         </StyledText>

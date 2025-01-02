@@ -140,14 +140,14 @@ const CheckoutAddressCard = () => {
         enqueueSnackbar(`Something went wrong ${err}`, {
           autoHideDuration: 3000,
           variant: "error",
-          anchorOrigin: { vertical: "bottom", horizontal: "right" },
+          // anchorOrigin: { vertical: "bottom", horizontal: "center" },
         });
       }
     } else {
       enqueueSnackbar("Please login again", {
         autoHideDuration: 3000,
         variant: "warning",
-        anchorOrigin: { vertical: "bottom", horizontal: "right" },
+        // anchorOrigin: { vertical: "bottom", horizontal: "center" },
       });
     }
   };

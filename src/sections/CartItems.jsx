@@ -22,6 +22,7 @@ const CartItems = ({
       width="100%"
       p={isLargerThan576 ? styles.paddings.medium : styles.paddings.small}
       overflow="hidden"
+      height="100%"
       br={styles.radius.small}
     >
       <h2 style={styles.textStyles.subHeadingStyles}>

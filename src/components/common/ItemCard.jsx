@@ -33,18 +33,18 @@ const ItemCard = ({ category }) => {
           transform: "scale(1.05)",
           boxShadow: "xl",
         }}
-        background="linear-gradient(135deg, #1e2a78 0%, #2874f0 100%)"
+        // background="linear-gradient(135deg, #1e2a78 0%, #2874f0 100%)"
         cursor="pointer"
         w={cardWidth} // Adaptive width
         h={cardHeight} // Adaptive height
       >
         <Image
-          src={`https://skymat.cloud/FactsERP_ProductImages/TRITOSIL_GP.png`}
+          src={category?.DED_FILE_NAME}
           alt={category?.STK_GRP1_DESC}
           objectFit="cover"
           w="100%"
           h="100%"
-          filter="brightness(0.7) contrast(1.2)"
+          // filter="brightness(0.7) contrast(1.2)"
         />
         <Box
           position="absolute"
@@ -59,7 +59,7 @@ const ItemCard = ({ category }) => {
           background="rgba(0, 0, 0, 0.6)"
           p={"10px"}
           borderRadius="10px"
-          backdropFilter="blur(10px)"
+          // backdropFilter="blur(10px)"
         >
           <Text sx={{
             fontSize:!isLargerThan480px?"8px":"16px"

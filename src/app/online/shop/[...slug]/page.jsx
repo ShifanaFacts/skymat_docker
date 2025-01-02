@@ -79,7 +79,7 @@ const Products = () => {
   return (
     <>
       {/* SEO Tags */}
-      <Head>
+      {/* <Head>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
         <meta name="robots" content="index, follow" />
@@ -93,9 +93,9 @@ const Products = () => {
         <meta name="twitter:description" content={pageDescription} />
         <meta name="twitter:image" content="path/to/your/twitter-image.jpg" />
 
-      </Head>
+      </Head> */}
       {loading && <LoadingSpinner />}
-      <ProductsListView productsList={productsList} loading={loading} appliedFilter={appliedFilter} />;
+      <ProductsListView productsList={productsList} loading={loading} appliedFilter={appliedFilter} />
     </>
   );
 };

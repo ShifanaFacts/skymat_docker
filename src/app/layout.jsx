@@ -2,11 +2,19 @@
 import React, { useEffect,useState } from "react";
 
 import { Inter } from "next/font/google";
+import { Poppins } from "next/font/google";
+
 import "./globals.css";
 import { useRouter } from "next/navigation";
 import NextTopLoader from "nextjs-toploader";
 
 const inter = Inter({ subsets: ["latin"] });
+
+const poppins = Poppins({
+  subsets: ["latin"], // Add subsets as required (e.g., latin, latin-ext)
+  weight: ["400", "500", "700"], // Specify font weights you need
+  display: "swap", // Ensures text is visible while font loads
+});
   // context
 
 export default function RootLayout({ children }) {
@@ -25,7 +33,7 @@ export default function RootLayout({ children }) {
   },[])
   return (
     <html lang="en">
-      <body className={inter.className}>
+      <body className={poppins.className}>
         <NextTopLoader
           color={loaderColor}
           easing="ease"

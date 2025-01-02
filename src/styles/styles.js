@@ -146,14 +146,14 @@ const logostyle = {
 const textStyles = {
     productDetailsTitle: {
         fontSize: "24px",
-        fontWeight: "bold",
+        fontWeight: "500",
         lineHeight: "1.5",
         marginBottom: "10px",
         color: colors.black[500],
     },
     headingStyles: {
         fontSize: "20px",
-        fontWeight: "bold",
+        fontWeight: "500",
         lineHeight: "1.5",
         marginBottom: "10px",
         color: colors.black[500],
@@ -164,7 +164,7 @@ const textStyles = {
     },
     subHeadingStyles: {
         fontSize: "18px",
-        fontWeight: "bold",
+        fontWeight: "500",
         color: colors.black[500],
         lineHeight: "1.5",
         marginBottom: "10px",

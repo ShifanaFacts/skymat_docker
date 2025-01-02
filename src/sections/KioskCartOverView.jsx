@@ -78,7 +78,7 @@ const KioskCartOverView = ({ refreshPage }) => {
             enqueueSnackbar("Checkout successful", {
               autoHideDuration: 3000,
               variant: "success",
-              anchorOrigin: { vertical: "bottom", horizontal: "right" },
+              // anchorOrigin: { vertical: "bottom", horizontal: "center" },
             });
             setTimeout(() => {
               refreshPage();
@@ -87,28 +87,28 @@ const KioskCartOverView = ({ refreshPage }) => {
             enqueueSnackbar("Checkout failed, please try again", {
               autoHideDuration: 3000,
               variant: "error",
-              anchorOrigin: { vertical: "bottom", horizontal: "right" },
+              // anchorOrigin: { vertical: "bottom", horizontal: "center" },
             });
           }
         } catch (err) {
           enqueueSnackbar("Something went wrong", {
             autoHideDuration: 3000,
             variant: "error",
-            anchorOrigin: { vertical: "bottom", horizontal: "right" },
+            // anchorOrigin: { vertical: "bottom", horizontal: "center" },
           });
         }
       } else {
         enqueueSnackbar("Cart Empty", {
           autoHideDuration: 3000,
           variant: "error",
-          anchorOrigin: { vertical: "bottom", horizontal: "right" },
+          // anchorOrigin: { vertical: "bottom", horizontal: "center" },
         });
       }
     } else {
       enqueueSnackbar("Something went wrong. Please try again", {
         autoHideDuration: 3000,
         variant: "error",
-        anchorOrigin: { vertical: "bottom", horizontal: "right" },
+        // anchorOrigin: { vertical: "bottom", horizontal: "center" },
       });
     }
   };

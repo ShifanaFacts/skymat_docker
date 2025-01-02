@@ -1,17 +1,16 @@
 "use client";
 import styled from "styled-components";
-import SectionHeadings from "@/components/common/SectionHeadings";
-import styles from "@/styles/styles";
 import { useMediaQuery } from "@chakra-ui/react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useSnackbar } from "notistack";
 import { useUserContext } from "@/contexts/UserContext";
 import axios from "axios";
-//
+
 const Form = styled.form`
   width: 100%;
   display: flex;
   flex-direction: column;
+  justify-content: center;
 `;
 
 const Label = styled.label`
@@ -24,11 +23,12 @@ const Input = styled.input`
   width: 100%;
   padding: 10px;
   background-color: rgba(255, 255, 255, 0.2);
-  border: 2px solid #f1f1f1;
+  border: 2px solid ${({ error }) => (error ? "red" : "lightgrey")};
   color: grey;
   border-radius: 5px;
   font-size: 16px;
   outline: none;
+
   &::placeholder {
     color: #ccc;
   }
@@ -38,7 +38,7 @@ const Textarea = styled.textarea`
   padding: 10px;
   margin-bottom: 15px;
   background-color: rgba(255, 255, 255, 0.2);
-  border: 2px solid #f1f1f1;
+  border: 2px solid ${({ error }) => (error ? "red" : "lightgrey")};
   color: grey;
   border-radius: 5px;
   font-size: 16px;
@@ -65,166 +65,99 @@ const Button = styled.button`
 `;
 
 export default function ContactForm() {
-  // constants
   const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
-  const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
-  // 
   const [isLargerThan1024] = useMediaQuery("(min-width: 1024px)");
+  const [errors, setErrors] = useState({});
+  const { enqueueSnackbar } = useSnackbar();
+  const { userId } = useUserContext();
+
   const [contactData, setContactData] = useState({
     name: "",
     email: "",
-    subject: "",
     message: "",
   });
-  const { userId } = useUserContext();
-
-
-  const { enqueueSnackbar } = useSnackbar();
-
-  // functions
 
   const handleInputChange = (e) => {
-    setContactData((prevData) => ({
-      ...prevData,
-      [e.target.getAttribute("id")]: e.target.value,
-    }));
+    const { id, value } = e.target;
+    setContactData((prevData) => ({ ...prevData, [id]: value }));
   };
 
-  function validateEmail(email) {
-    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return regex.test(email);
-  }
+  const validateFields = () => {
+    const newErrors = {};
+    if (!contactData.name) newErrors.name = "Name is required";
+    if (!contactData.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactData.email))
+      newErrors.email = "Invalid email address";
+    if (!contactData.message) newErrors.message = "Message is required";
 
-  const submitForm = () => {
-    const { name, email, subject, message } = contactData;
-    if (!name || !email || !subject || !message) {
-      enqueueSnackbar("Please fill all the fields! ", {
-        autoHideDuration: 3000,
-        variant: "error",
-        anchorOrigin: { vertical: "bottom", horizontal: "right" },
-      });
-      return;
-    }
-    if (!validateEmail(email)) {
-      enqueueSnackbar("Invalid email address! ", {
-        autoHideDuration: 3000,
-        variant: "error",
-        anchorOrigin: { vertical: "bottom", horizontal: "right" },
-      });
-      return;
-    }
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
   };
-  //
-  const sentEnquiry = async (e) => {
-    submitForm(e);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!validateFields()) return;
+
     try {
       const response = await axios.post(
-        '/api/open_gate',
+        "/api/open_gate",
         {
           containerId: ["EnquirySave"],
           data: contactData,
-          strUserId: userId ?? ""
+          strUserId: userId ?? "",
         },
         {
-          headers: {
-            "Content-Type": "application/json",
-          },
+          headers: { "Content-Type": "application/json" },
         }
       );
 
       if (response?.data[0]?.data?.enquiry) {
-        enqueueSnackbar(`Message Sent Successfully`, {
-          autoHideDuration: 3000,
-          variant: "success",
-          anchorOrigin: { vertical: "bottom", horizontal: "right" },
-        });
+        enqueueSnackbar("Message sent successfully!", { variant: "success" });
+        setContactData({ name: "", email: "", message: "" });
       } else {
-        enqueueSnackbar(`Try again, Something went wrong`, {
-          autoHideDuration: 3000,
-          variant: "error",
-          anchorOrigin: { vertical: "bottom", horizontal: "right" },
-        });
+        enqueueSnackbar("Something went wrong. Please try again.", { variant: "error" });
       }
     } catch (err) {
-      console.error("Error fetching products list: ", err);
-      enqueueSnackbar(`${err}`, {
-        autoHideDuration: 3000,
+      enqueueSnackbar("Failed to send message. Please check your connection.", {
         variant: "error",
-        anchorOrigin: { vertical: "bottom", horizontal: "right" },
       });
     }
-
   };
 
   return (
-    <styles.styledElements.FlexContainer
-      fldir="column"
-      gap="20px"
-      p={styles.paddings.medium}
-    >
-      <SectionHeadings
-        title="GET IN TOUCH"
-        showBBs={false}
-        showBT={false}
-        jc="center"
+    <Form onSubmit={handleSubmit}>
+      <Label htmlFor="name">Name</Label>
+      <Input
+        type="text"
+        id="name"
+        value={contactData.name}
+        onChange={handleInputChange}
+        error={errors.name}
+        placeholder="Enter your name"
       />
-      <styles.styledElements.FlexContainer
-        width={isLargerThan1024 ? "600px" : "100%"}
-        shadow={styles.shadows.primary}
-        p={isLargerThan1024 ? styles.paddings.medium : styles.paddings.small}
-        br={styles.radius.medium}
-      >
-        <Form>
-          <Label htmlFor="name">Name</Label>
-          <Input
-            onChange={handleInputChange}
-            type="text"
-            id="name"
-            name="name"
-            // placeholder="Name"
-            value={contactData?.name}
-            maxLength={200}
-            required
-          />
+      {errors.name && <small style={{ color: "red" }}>{errors.name}</small>}
 
-          <Label htmlFor="email">Email</Label>
-          <Input
-            onChange={handleInputChange}
-            type="email"
-            id="email"
-            name="email"
-            value={contactData?.email}
-            // placeholder="Email"
-            maxLength={200}
-            required
-          />
+      <Label htmlFor="email">Email</Label>
+      <Input
+        type="email"
+        id="email"
+        value={contactData.email}
+        onChange={handleInputChange}
+        error={errors.email}
+        placeholder="Enter your email"
+      />
+      {errors.email && <small style={{ color: "red" }}>{errors.email}</small>}
 
-          <Label htmlFor="subject">Subject</Label>
-          <Input
-            onChange={handleInputChange}
-            type="text"
-            id="subject"
-            name="subject"
-            // placeholder="Subject"
-            value={contactData?.subject}
-            maxLength={200}
-            required
-          />
+      <Label htmlFor="message">Message</Label>
+      <Textarea
+        id="message"
+        value={contactData.message}
+        onChange={handleInputChange}
+        error={errors.message}
+        placeholder="Enter your message"
+      />
+      {errors.message && <small style={{ color: "red" }}>{errors.message}</small>}
 
-          <Label htmlFor="message">Message</Label>
-          <Textarea
-            onChange={handleInputChange}
-            id="message"
-            value={contactData?.message}
-            name="message"
-            // placeholder="Message"
-            rows="5"
-            required
-          ></Textarea>
-
-          <Button onClick={(e) => sentEnquiry(e)}>Send Message</Button>
-        </Form>
-      </styles.styledElements.FlexContainer>
-    </styles.styledElements.FlexContainer>
+      <Button type="submit">Send Message</Button>
+    </Form>
   );
 }

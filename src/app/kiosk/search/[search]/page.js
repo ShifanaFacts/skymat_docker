@@ -58,7 +58,7 @@ const SearchProductListPage = () => {
       enqueueSnackbar(`Error fetching products list: ${err}`, {
         autoHideDuration: 3000,
         variant: "warning",
-        anchorOrigin: { vertical: "bottom", horizontal: "right" },
+        // anchorOrigin: { vertical: "bottom", horizontal: "center" },
       });
     }
   };

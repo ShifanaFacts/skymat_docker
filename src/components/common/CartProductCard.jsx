@@ -77,21 +77,21 @@ const CartProductCard = ({
           enqueueSnackbar("Item removed from cart", {
             autoHideDuration: 3000,
             variant: "success",
-            anchorOrigin: { vertical: "bottom", horizontal: "right" },
+            // anchorOrigin: { vertical: "bottom", horizontal: "center" },
           });
         }
       } catch (err) {
         enqueueSnackbar("Something went wrong", {
           autoHideDuration: 3000,
           variant: "error",
-          anchorOrigin: { vertical: "bottom", horizontal: "right" },
+          // anchorOrigin: { vertical: "bottom", horizontal: "center" },
         });
       }
     } else {
       enqueueSnackbar("Please log in again to remove items from cart", {
         autoHideDuration: 3000,
         variant: "warning",
-        anchorOrigin: { vertical: "bottom", horizontal: "right" },
+        // anchorOrigin: { vertical: "bottom", horizontal: "center" },
       });
     }
   };
@@ -122,14 +122,14 @@ const CartProductCard = ({
         enqueueSnackbar(thePopUpText, {
           autoHideDuration: 3000,
           variant: "success",
-          anchorOrigin: { vertical: "bottom", horizontal: "right" },
+          // anchorOrigin: { vertical: "bottom", horizontal: "center" },
         });
       }
     } catch (err) {
       enqueueSnackbar("Something went wrong", {
         autoHideDuration: 3000,
         variant: "error",
-        anchorOrigin: { vertical: "bottom", horizontal: "right" },
+        // anchorOrigin: { vertical: "bottom", horizontal: "center" },
       });
     }
   };

@@ -69,7 +69,7 @@ const BlogDetailPage = () => {
       const token = localStorage.getItem("token");
 
       const response = await axios.post(
-        "/api/secure_gate",
+        "/api/open_gate",
         {
           containerId: ["GetBlogs"],
           blogId: blogId,

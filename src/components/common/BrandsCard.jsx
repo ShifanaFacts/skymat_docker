@@ -1,7 +1,8 @@
-'use client'
+"use client";
 
 import React from "react";
 import styled from "styled-components";
+import Link from "next/link";
 
 const CardContainer = styled.div`
   display: flex;
@@ -40,7 +41,7 @@ const BrandLogo = styled.img`
   height: 300px;
   object-fit: contain;
   z-index: 1;
-  filter: blur(.9px) brightness(0.9);
+  filter: blur(0.9px) brightness(0.9);
   transition: filter 0.3s ease;
 
   &:hover {
@@ -61,14 +62,19 @@ const BrandName = styled.div`
   -webkit-backdrop-filter: blur(5px);
 `;
 
-const BrandCard = ({ logos }) => {
+const BrandCard = ({ brands }) => {
   return (
     <CardContainer>
-      {logos.map((logo, index) => (
-        <Card key={index}>
-          <BrandLogo src={logo.src} alt={logo.alt} />
-          {/* <BrandName>{logo.alt}</BrandName> */}
-        </Card>
+      {brands.map((brand, index) => (
+        <Link
+          prefetch={true}
+          href={`/online/our-brands/${brand?.STK_GRP3_DOCNO}/${brand?.STK_GRP3_DESC}`}
+        >
+          <Card key={index}>
+            <BrandLogo src={brand.DED_FILE_NAME} alt={brand.DED_FILE_NAME} />
+            {/* <BrandName>{logo.alt}</BrandName> */}
+          </Card>
+        </Link>
       ))}
     </CardContainer>
   );

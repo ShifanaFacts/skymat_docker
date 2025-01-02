@@ -33,7 +33,7 @@ const SectionHeadings = ({
                         color: "#000",
                         margin: 0,
                         fontSize: isLargerThan576 ? "22px" : "18px",
-                        fontWeight: "600",
+                        fontWeight: "500",
                     }}
                 >
                     {title}
@@ -43,7 +43,7 @@ const SectionHeadings = ({
                         color: "#000",
                         margin: 0,
                         fontSize: "22px",
-                        fontWeight: "600",
+                        fontWeight: "500",
                     }}
                 >
                     {secondTitle}

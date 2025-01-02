@@ -18,7 +18,6 @@ import { useRouter } from "next/navigation";
 import Head from "next/head";
 
 
-
 const StyledButton = styled.button`
   width: ${(props) => props.width};
   color: white;
@@ -124,8 +123,6 @@ const page = () => {
 
   }, [isLoggedIn, productId]);
 
-  
-
   const resetQuantity = () => {
     setSubmitData((prev) => {
       return {
@@ -200,7 +197,7 @@ const page = () => {
           enqueueSnackbar("Item added to cart", {
             autoHideDuration: 3000,
             variant: "success",
-            anchorOrigin: { vertical: "bottom", horizontal: "right" },
+            // anchorOrigin: { vertical: "bottom", horizontal: "center" },
           });
         }
       } catch (err) {

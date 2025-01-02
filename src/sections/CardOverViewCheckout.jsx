@@ -205,7 +205,7 @@ const CardOverViewCheckout = ({
             enqueueSnackbar("Failed to save transaction ID. Please try again", {
               autoHideDuration: 3000,
               variant: "error",
-              anchorOrigin: { vertical: "bottom", horizontal: "center" },
+              // anchorOrigin: { vertical: "bottom", horizontal: "center" },
             });
           }
         } else {
@@ -213,7 +213,7 @@ const CardOverViewCheckout = ({
           enqueueSnackbar("Failed to generate payment link. Please try again", {
             autoHideDuration: 3000,
             variant: "error",
-            anchorOrigin: { vertical: "bottom", horizontal: "right" },
+            // anchorOrigin: { vertical: "bottom", horizontal: "center" },
           });
         }
       } catch (err) {
@@ -222,7 +222,7 @@ const CardOverViewCheckout = ({
         enqueueSnackbar("Failed to generate payment link. Please try again", {
           autoHideDuration: 3000,
           variant: "error",
-          anchorOrigin: { vertical: "bottom", horizontal: "right" },
+          // anchorOrigin: { vertical: "bottom", horizontal: "center" },
         });
       }
     }
@@ -258,7 +258,7 @@ const CardOverViewCheckout = ({
             enqueueSnackbar("Checkout successful", {
               autoHideDuration: 3000,
               variant: "success",
-              anchorOrigin: { vertical: "bottom", horizontal: "center" },
+              // anchorOrigin: { vertical: "bottom", horizontal: "center" },
             });
 
             router.push("/online/cart");
@@ -271,7 +271,7 @@ const CardOverViewCheckout = ({
             enqueueSnackbar("Checkout failed, please try again", {
               autoHideDuration: 3000,
               variant: "error",
-              anchorOrigin: { vertical: "bottom", horizontal: "center" },
+              // anchorOrigin: { vertical: "bottom", horizontal: "center" },
             });
           }
         } catch (err) {
@@ -279,14 +279,14 @@ const CardOverViewCheckout = ({
           enqueueSnackbar("Something went wrong. Please try again", {
             autoHideDuration: 3000,
             variant: "error",
-            anchorOrigin: { vertical: "bottom", horizontal: "right" },
+            // anchorOrigin: { vertical: "bottom", horizontal: "center" },
           });
         }
       } else {
         enqueueSnackbar("Something went wrong. Please try again", {
           autoHideDuration: 3000,
           variant: "error",
-          anchorOrigin: { vertical: "bottom", horizontal: "right" },
+          // anchorOrigin: { vertical: "bottom", horizontal: "center" },
         });
       }
     }

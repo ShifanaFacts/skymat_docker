@@ -112,7 +112,7 @@ const DeliveryAddressModal = ({
           enqueueSnackbar("Address Removed", {
             autoHideDuration: 3000,
             variant: "success",
-            anchorOrigin: { vertical: "bottom", horizontal: "right" },
+            anchorOrigin: { vertical: "bottom", horizontal: "center" },
           });
           // If the removed address was the default or selected address
 
@@ -136,14 +136,14 @@ const DeliveryAddressModal = ({
         enqueueSnackbar(`Something went wrong ${err}`, {
           autoHideDuration: 3000,
           variant: "error",
-          anchorOrigin: { vertical: "bottom", horizontal: "right" },
+          // anchorOrigin: { vertical: "bottom", horizontal: "center" },
         });
       }
     } else {
       enqueueSnackbar("Please login again", {
         autoHideDuration: 3000,
         variant: "warning",
-        anchorOrigin: { vertical: "bottom", horizontal: "right" },
+        // anchorOrigin: { vertical: "bottom", horizontal: "center" },
       });
     }
   };
