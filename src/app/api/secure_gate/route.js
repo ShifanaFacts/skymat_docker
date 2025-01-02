@@ -41,7 +41,7 @@ export async function POST(request) {
 
     if (!verifyToken(token)) {
       return NextResponse.json(
-        { error: "Unauthorized: Invalid token" ,sct:process.env.JWT_SCT},
+        { error: "Unauthorized: token invalid" ,sct:process.env.JWT_SCT},
         { status: 401 }
       );
     }
