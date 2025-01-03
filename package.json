@@ -26,6 +26,7 @@
     "jsonwebtoken": "^9.0.2",
     "next": "14.2.5",
     "nextjs-toploader": "^1.6.12",
+    "nodemailer": "^6.9.16",
     "notistack": "^3.0.1",
     "nprogress": "^0.2.0",
     "pdf-lib": "^1.17.1",

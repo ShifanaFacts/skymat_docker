@@ -116,7 +116,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
           //   isClosable: true,
           // });
           enqueueSnackbar("Item added to cart", {
-            autoHideDuration: 40000,
+            autoHideDuration: 4000,
             variant: "success",
             anchorOrigin: { vertical: "bottom", horizontal: "right" },
           });
