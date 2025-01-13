@@ -343,8 +343,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     try {
       const response = await axios.post("/api/open_gate", {
         containerId: ["passwordResetLink"],
-        userId: resetUsername,
-        email: resetEmail,
+        email: resetEmail
       });
 
       if (response?.data?.[0]?.data?.resetpassword) {
@@ -400,17 +399,6 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
         {showResetPassword ? (
           <ModalBody>
             <Stack spacing={4} marginTop={5}>
-              <FormControl id="username">
-                <FormLabel style={styles.textStyles.paragraphStyles}>
-                  Enter your username
-                </FormLabel>
-                <Input
-                  type="text"
-                  placeholder="username"
-                  value={resetUsername}
-                  onChange={(e) => setResetUsername(e.target.value)}
-                />
-              </FormControl>
               <FormControl id="email">
                 <FormLabel style={styles.textStyles.paragraphStyles}>
                   Enter your email
