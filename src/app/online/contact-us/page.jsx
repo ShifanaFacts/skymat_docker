@@ -76,8 +76,8 @@ const MapContainer = styled.div`
   gap: 20px;
   min-height: 100%; 
 `;
-
-const MapIframe = styled(iframe)`
+''
+const MapIframe = styled.iframe`
   width: 100%;
   height: 50%; /* Divide evenly for stacked maps */
   border: none;
