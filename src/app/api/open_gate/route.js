@@ -4,6 +4,7 @@ import axios from "axios";
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
+
 export async function POST(request) {
   try {
     const origin = request.headers.get("origin");
@@ -16,6 +17,7 @@ export async function POST(request) {
         { status: 403 }
       );
     }
+
 
     const body = await request.json();
     const response = await axios.post(feAPI_opensection, body);

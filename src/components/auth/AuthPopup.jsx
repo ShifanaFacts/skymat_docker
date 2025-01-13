@@ -208,10 +208,14 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     try {
       const response = await axios.post("/api/open_gate", {
         containerId: ["ExtUserRemark"],
-        email: submitData.signupEmail,
+        signupEmail: signupData.signupEmail,
         remarks: signupData.remarks,
       });
       if (response) {
+        const message = response?.data?.[0]?.data?.remark?.[0]?.MSG;
+        alert(message);
+        setShowSignup(false);
+        setShowNoExtUserMsg(false);
         // console.log(response, "response");
       }
     } catch (err) {
