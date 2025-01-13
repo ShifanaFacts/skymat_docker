@@ -4,16 +4,16 @@ import { Box, Heading, Text, Grid, GridItem } from "@chakra-ui/react";
 // import { motion } from "framer-motion";
 
 // Motion components for animation
-const MotionBox = (Box);
-const MotionHeading = (Heading);
-const MotionText = (Text);
-const MotionGridItem = div;  // Animated version of GridItem
+// const MotionBox = (Box);
+// const MotionHeading = (Heading);
+// const MotionText = (Text);
+// const MotionGridItem = div;  // Animated version of GridItem
 
 const AboutUs = () => {
   return (
     <Box p={6}>
       {/* Banner Section */}
-      <MotionBox
+      <Box
         bgGradient="linear(to-r, blue.400, purple.600)"
         color="white"
         py={{ base: 12, md: 20 }}  // Responsive padding
@@ -24,30 +24,30 @@ const AboutUs = () => {
         overflow="hidden"  // Hide any overflow
         mx="auto"  // Center the Box horizontally
       >
-        <MotionHeading
+        <Heading
           as="h2"
           fontSize={{ base: "2xl", md: "4xl" }}  // Responsive font size
           mb={4}
        
         >
           About Us
-        </MotionHeading>
-        <MotionText
+        </Heading>
+        <Text
           fontSize={{ base: "lg", md: "xl" }}  // Responsive font size
     
         >
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce sit amet magna eu libero
           fermentum aliquam.
-        </MotionText>
-      </MotionBox>
+        </Text>
+      </Box>
 
       {/* Grid Layout with Animated Items */}
-      <Grid
+      <div
         templateColumns={{ base: "1fr", sm: "repeat(2, 1fr)", md: "repeat(3, 1fr)" }}  // Responsive grid layout
         gap={8}
       >
         {/* Grid Item 1 */}
-        <MotionGridItem
+        <Grid
         style={{
           position: "static",
         }}
@@ -71,10 +71,10 @@ const AboutUs = () => {
               vestibulum. Curabitur ut mauris in velit vulputate hendrerit.
             </Text>
           </Box>
-        </MotionGridItem>
+        </Grid>
 
         {/* Grid Item 2 */}
-        <MotionGridItem
+        <div
        
         >
           <Box
@@ -95,10 +95,10 @@ const AboutUs = () => {
               laoreet. Curabitur ut felis id arcu condimentum.
             </Text>
           </Box>
-        </MotionGridItem>
+        </div>
 
         {/* Grid Item 3 */}
-        <MotionGridItem
+        <div
         
         >
           <Box
@@ -119,11 +119,11 @@ const AboutUs = () => {
               consectetur scelerisque. Nulla facilisi.
             </Text>
           </Box>
-        </MotionGridItem>
+        </div>
 
         {/* More Grid Items with Different Gradients */}
         {['Market Presence', 'Market Presence', 'Market Presence'].map((title, index) => (
-          <MotionGridItem
+          <div
             key={index}
           
           >
@@ -145,9 +145,9 @@ const AboutUs = () => {
                 consectetur scelerisque. Aenean pharetra orci non erat luctus malesuada.
               </Text>
             </Box>
-          </MotionGridItem>
+          </div>
         ))}
-      </Grid>
+      </div>
     </Box>
   );
 };
