@@ -13,7 +13,6 @@ import {
   Skeleton,
   background,
   useToast,
-
 } from "@chakra-ui/react";
 import { AiOutlineMinusCircle, AiOutlinePlusCircle } from "react-icons/ai";
 import { useRouter } from "next/navigation";
@@ -29,7 +28,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 const ProductCard = ({ product, cardminWidth = null }) => {
-  const [buttonText,setButtonText] = useState("ADD TO CART")
+  const [buttonText, setButtonText] = useState("ADD TO CART");
   const [isLargerThan1024] = useMediaQuery("(min-width: 1024px)");
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
   const { userId, isLoggedIn, setTriedLogin } = useUserContext();
@@ -46,7 +45,6 @@ const ProductCard = ({ product, cardminWidth = null }) => {
   const toast = useToast();
 
   const { updateCartCount } = useCartContext();
-
 
   useEffect(() => {
     const parsedPrice = JSON.parse(product?.prc);
@@ -104,10 +102,10 @@ const ProductCard = ({ product, cardminWidth = null }) => {
         if (response?.data?.[0]?.data?.orders) {
           const theData = response?.data?.[0]?.data?.orders;
           updateCartCount(theData?.length);
-          setButtonText("ADDED TO CART")
-          setTimeout(()=>{
+          setButtonText("ADDED TO CART");
+          setTimeout(() => {
             setButtonText("ADD TO CART");
-          },3000)
+          }, 3000);
           // toast({
           //   title: "Item added to cart.",
           //   description: "Item added to cart.",
@@ -165,9 +163,28 @@ const ProductCard = ({ product, cardminWidth = null }) => {
       w="100%"
       h="100%"
       overflow="hidden"
+      style={{ position: "relative" }}
       // _hover={{ transform: "translateY(-2px)", boxShadow: "rgba(0, 0, 0, 0.12) 0px 8px 16px" }}
     >
       {/* Product Image */}
+
+      {/* <div
+        style={{
+          position: "absolute",
+          top: "10px",
+          right: 0,
+          background: "green",
+          color: "#fff",
+          padding: "5px 10px",
+          borderTopLeftRadius: "15px",
+          borderBottomLeftRadius: "15px",
+          zIndex: "100",
+        }}
+      >
+        New
+      </div> */}
+
+      <PriceTag price="NEW" />
       <Link
         href={`/online/product-details/${product.STKMST_DOCNO}/${product.STKMST_DESC}`}
         style={{ position: "relative" }}
@@ -192,9 +209,9 @@ const ProductCard = ({ product, cardminWidth = null }) => {
               position: "absolute",
               top: "5px",
               left: "5px",
-              display:"flex",
+              display: "flex",
               flexDirection: "column",
-              gap:"5px"
+              gap: "5px",
             }}
           >
             <div
@@ -350,8 +367,28 @@ const ProductCard = ({ product, cardminWidth = null }) => {
             />
           </Flex>
 
-          {isLoggedIn && (
+          {isLoggedIn && buttonText == "ADD TO CART" && (
             <GlassButton text={buttonText} onClick={handleAddClick} />
+          )}
+          {isLoggedIn && buttonText == "ADDED TO CART" && (
+            <div
+              style={{
+                background: "green",
+                color: "#fff",
+                padding: "10px",
+                fontSize: "14px",
+                borderRadius: "8px",
+                transition: "background-color 0.3s ease-in-out",
+                width: "100%",
+                border: "1px solid #fff",
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                fontWeight: 600,
+              }}
+            >
+              {buttonText}
+            </div>
           )}
         </Flex>
       </Flex>
@@ -360,3 +397,53 @@ const ProductCard = ({ product, cardminWidth = null }) => {
 };
 
 export default ProductCard;
+
+const PriceTag = ({ price }) => {
+  const priceTagStyle = {
+    display: "inline-block",
+    width: "auto",
+    height: "37px",
+    backgroundColor: "red",
+    borderRadius: "0px 6px 6px 0px",
+    borderLeft: "1px solid red",
+    marginLeft: "19px",
+    position: "relative",
+    color: "white",
+    lineHeight: "38px",
+    padding: "0 10px",
+  };
+
+  const triangleStyle = {
+    content: '""',
+    position: "absolute",
+    display: "block",
+    left: "-19px",
+    width: 0,
+    height: 0,
+    borderTop: "19px solid transparent",
+    borderBottom: "19px solid transparent",
+    borderRight: "19px solid red",
+  };
+
+  const circleStyle = {
+    content: '""',
+    backgroundColor: "white",
+    borderRadius: "50%",
+    width: "4px",
+    height: "4px",
+    display: "block",
+    position: "absolute",
+    left: "-9px",
+    top: "17px",
+  };
+
+  return (
+    <div style={{  transform: "rotate(45deg)" ,position: "absolute", top: "5px", right: 0,zIndex:50 }}>
+      <div style={priceTagStyle}>
+        <span style={triangleStyle}></span>
+        <span style={circleStyle}></span>
+        {price}
+      </div>
+    </div>
+  );
+};

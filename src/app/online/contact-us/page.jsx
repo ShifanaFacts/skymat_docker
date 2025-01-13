@@ -1,7 +1,6 @@
 "use client";
 import React from "react";
 import styled from "styled-components";
-import { motion } from "framer-motion";
 import ContactForm from "@/components/common/ContactForm";
 import { useMediaQuery } from "@chakra-ui/react";
 
@@ -78,7 +77,7 @@ const MapContainer = styled.div`
   min-height: 100%; 
 `;
 
-const MapIframe = styled(motion.iframe)`
+const MapIframe = styled(iframe)`
   width: 100%;
   height: 50%; /* Divide evenly for stacked maps */
   border: none;
@@ -110,15 +109,11 @@ const Page = () => {
         <MapContainer>
           <MapIframe
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3637.3486345836486!2d55.693392075436236!3d25.543366477489652!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f5f812e4df861%3A0xdf74490688361b0f!2sSkymat%20Building%20Materials%20Trading%20LLC%2C%20Umm%20Al%20Quwain!5e1!3m2!1sen!2sae!4v1734959351472!5m2!1sen!2sae"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.5 }}
+        
           />
           <MapIframe
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3646.4881397516842!2d55.55495987542628!3d25.240445177683213!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ef58b9846cdaaeb%3A0x5705953bce0df947!2sSkymat%20Building%20Materials%20Trading%20LLC%2C%20Sharjah%20Branch!5e1!3m2!1sen!2sae!4v1734959391581!5m2!1sen!2sae"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.8 }}
+          
           />
         </MapContainer>
       </Layout>

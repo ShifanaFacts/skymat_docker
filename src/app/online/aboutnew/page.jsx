@@ -1,13 +1,13 @@
 'use client'
 import React from "react";
 import { Box, Heading, Text, Grid, GridItem } from "@chakra-ui/react";
-import { motion } from "framer-motion";
+// import { motion } from "framer-motion";
 
 // Motion components for animation
-const MotionBox = motion(Box);
-const MotionHeading = motion(Heading);
-const MotionText = motion(Text);
-const MotionGridItem = motion.div;  // Animated version of GridItem
+const MotionBox = (Box);
+const MotionHeading = (Heading);
+const MotionText = (Text);
+const MotionGridItem = div;  // Animated version of GridItem
 
 const AboutUs = () => {
   return (
@@ -22,26 +22,19 @@ const AboutUs = () => {
         borderRadius="md"
         // maxWidth="1200px"  // Set max width
         overflow="hidden"  // Hide any overflow
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1 }}
         mx="auto"  // Center the Box horizontally
       >
         <MotionHeading
           as="h2"
           fontSize={{ base: "2xl", md: "4xl" }}  // Responsive font size
           mb={4}
-          initial={{ y: -20 }}
-          animate={{ y: 0 }}
-          transition={{ duration: 1, delay: 0.5 }}
+       
         >
           About Us
         </MotionHeading>
         <MotionText
           fontSize={{ base: "lg", md: "xl" }}  // Responsive font size
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1 }}
+    
         >
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce sit amet magna eu libero
           fermentum aliquam.
@@ -55,9 +48,10 @@ const AboutUs = () => {
       >
         {/* Grid Item 1 */}
         <MotionGridItem
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.5 }}
+        style={{
+          position: "static",
+        }}
+        
         >
           <Box
             p={8}
@@ -65,7 +59,7 @@ const AboutUs = () => {
             borderRadius="md"
             boxShadow="xl"
             maxWidth="500px"  // Set max width for each item
-            overflow="hidden"  // Hide overflow
+            // // overflow="hidden"  // Hide overflow
             height="auto"
             mx="auto"  // Center each box
           >
@@ -81,9 +75,7 @@ const AboutUs = () => {
 
         {/* Grid Item 2 */}
         <MotionGridItem
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.7 }}
+       
         >
           <Box
             p={8}
@@ -91,7 +83,7 @@ const AboutUs = () => {
             borderRadius="md"
             boxShadow="xl"
             maxWidth="500px"  // Set max width for each item
-            overflow="hidden"  // Hide overflow
+            // // overflow="hidden"  // Hide overflow
             height="auto"
             mx="auto"  // Center each box
           >
@@ -107,9 +99,7 @@ const AboutUs = () => {
 
         {/* Grid Item 3 */}
         <MotionGridItem
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.9 }}
+        
         >
           <Box
             p={8}
@@ -117,7 +107,7 @@ const AboutUs = () => {
             borderRadius="md"
             boxShadow="xl"
             maxWidth="500px"  // Set max width for each item
-            overflow="hidden"  // Hide overflow
+            // // overflow="hidden"  // Hide overflow
             height="auto"
             mx="auto"  // Center each box
           >
@@ -135,9 +125,7 @@ const AboutUs = () => {
         {['Market Presence', 'Market Presence', 'Market Presence'].map((title, index) => (
           <MotionGridItem
             key={index}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.9 + (index * 0.2) }}
+          
           >
             <Box
               p={8}
@@ -145,7 +133,7 @@ const AboutUs = () => {
               borderRadius="md"
               boxShadow="xl"
               maxWidth="500px"  // Set max width for each item
-              overflow="hidden"  // Hide overflow
+              // // overflow="hidden"  // Hide overflow
               height="auto"
               mx="auto"  // Center each box
             >

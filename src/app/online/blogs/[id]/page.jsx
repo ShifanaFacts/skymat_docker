@@ -5,21 +5,21 @@ import styles from "@/styles/styles";
 import styled from "styled-components";
 import { useParams } from "next/navigation";
 import axios from "axios";
-import { motion } from "framer-motion";
 
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
-const StyledBlogImage = styled(motion.img)`
+const StyledBlogImage = styled.img`
   width: 100%;
   height: 400px;
   border-radius: ${styles.radius.small};
   object-fit: cover;
 `;
 
-const BlogDetailContainer = styled(motion.div)`
+const BlogDetailContainer = styled.div`
   max-width: 80%;
+  position:static;
   margin: 0 auto;
   padding: ${styles.paddings.large};
   margin-bottom: 80px;
@@ -31,7 +31,7 @@ const BlogDetailContainer = styled(motion.div)`
   }
 `;
 
-const BlogTitle = styled(motion.h1)`
+const BlogTitle = styled.h1`
   font-size: 32px;
   color: #000;
   margin: 20px 0px 40px 0px;
@@ -92,23 +92,17 @@ const BlogDetailPage = () => {
 
   return (
     <BlogDetailContainer
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 1 }}
+   
     >
       <StyledBlogImage
         src={blogdata?.ImageURL}
         alt="Blog image"
         width={900}
         height={400}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 0.5 }}
+      
       />
       <BlogTitle
-        initial={{ y: -20 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 1, delay: 1 }}
+      
       >
         {blogdata?.BlogTitle}
       </BlogTitle>
@@ -120,9 +114,7 @@ const BlogDetailPage = () => {
         <p>Author: {blogdata?.Author}</p>
       </BlogMeta>
       <BlogContent
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 1.5 }}
+     
       >
         <div
           style={{

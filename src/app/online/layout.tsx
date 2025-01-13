@@ -7,7 +7,7 @@ import { Poppins } from "next/font/google";
 
 import "../globals.css";
 import { Provider } from "../chakraProvider";
-import { PrimeReactProvider } from "primereact/api";
+// import { PrimeReactProvider } from "primereact/api";
 import { FilterProvider } from "@/contexts/FilterContext";
 import { CartProvider } from "@/contexts/CartContext";
 import { UserProvider, useUserContext } from "@/contexts/UserContext";
@@ -17,6 +17,8 @@ import Appbar from "@/components/common/Appbar";
 import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
 import AuthPopup from "@/components/auth/AuthPopup";
+import CustomSnackBar from "@/components/common/CustomSnackBar"
+
 import "./style.css";
 const inter = Inter({ subsets: ["latin"] });
 const montserrat = Montserrat({
@@ -68,18 +70,20 @@ export default function RootLayout({
               vertical: "bottom",
               horizontal: "right",
             }}
+            
           >
-            <PrimeReactProvider>
+            {/* <PrimeReactProvider> */}
               <FilterProvider>
                 <CartProvider>
                   <AuthManager />
                   <Appbar />
                   <Header />
                   {children}
+                  {/* <CustomSnackBar message={"test"}/> */}
                   <Footer />
                 </CartProvider>
               </FilterProvider>
-            </PrimeReactProvider>
+            {/* </PrimeReactProvider> */}
           </SnackbarProvider>
         </Provider>
       </UserProvider>

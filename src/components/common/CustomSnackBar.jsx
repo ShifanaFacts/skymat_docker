@@ -3,7 +3,7 @@ import styled from 'styled-components'
 
 const SnackbarWrap = styled.div`
   position: fixed;
-  top: ${(props) => (props.top ? '10px' : 'auto')};
+  // top: ${(props) => (props.top ? '10px' : 'auto')};
   bottom: ${(props) => (props.bottom ? '10px' : 'auto')};
   left: 50%;
   transform: translateX(-50%);
@@ -40,19 +40,19 @@ const CloseButton = styled.span`
   padding-left: 10px;
 `
 
-const CustomSnackBar = ({ message, variant = 'default', autoDismiss = true, duration = 3000, top = true, bottom = false }) => {
+const CustomSnackBar = ({ message, variant = 'default', autoDismiss = true, duration = 300000, top = true, bottom = false }) => {
   const [show, setShow] = useState(true)
 
   // Auto-dismiss functionality
-  useEffect(() => {
-    if (autoDismiss) {
-      const timer = setTimeout(() => {
-        setShow(false)
-      }, duration)
+  // useEffect(() => {
+  //   if (autoDismiss) {
+  //     const timer = setTimeout(() => {
+  //       setShow(false)
+  //     }, duration)
 
-      return () => clearTimeout(timer)
-    }
-  }, [autoDismiss, duration])
+  //     return () => clearTimeout(timer)
+  //   }
+  // }, [autoDismiss, duration])
 
   // Function to manually close the Snackbar
   const handleClose = () => {

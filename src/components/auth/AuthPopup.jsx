@@ -4,15 +4,15 @@ import {
   Modal,
   ModalOverlay,
   ModalContent,
-  ModalHeader,
   ModalCloseButton,
   ModalBody,
   FormControl,
   FormLabel,
   Input,
+  Textarea,
   Stack,
+  Checkbox,
   Button,
-  useDisclosure,
   useToast,
 } from "@chakra-ui/react";
 import { useEffect, useState } from "react";
@@ -34,16 +34,23 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
   const toast = useToast();
   const [showSignup, setShowSignup] = useState(false);
   const [showResetPassword, setShowResetPassword] = useState(false);
-  const [passwordIsStrong, setPasswordStrong] = useState(false);
   const [signupData, setSignpData] = useState({
-    UserName: "",
-    Password: "",
+    signupEmail: "",
+    signupPassword: "",
+    ConfirmPassword: "",
   });
   const [resetEmail, setResetEmail] = useState("");
   const [resetUsername, setResetUsername] = useState("");
   const [PWDresetLink, setPWDresetLink] = useState(null);
   const [showPassword, setShowPassword] = useState(false);
+  const [otpVerified, setOTPverified] = useState(false);
+  const [otpSent, setOTPsent] = useState(false);
+  const [otp, setOTP] = useState("");
   const [error, setError] = useState("");
+  const [existingUser, setExistingUser] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [generatedOTP, setGeneratedOTP] = useState(null);
+  const [showExtUserMsg, setShowNoExtUserMsg] = useState(false);
 
   // context
   const {
@@ -52,10 +59,6 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     setExpiry,
     setTriedLogin,
   } = useUserContext();
-
-  useEffect(() => {
-    passwordMatched();
-  }, [signupData]);
 
   useEffect(() => {
     window.addEventListener("keypress", handleKeyPress);
@@ -70,10 +73,30 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     }
   };
 
+  const passwordMatched = () => {
+    setError(
+      signupData.signupPassword == signupData.ConfirmPassword
+        ? ""
+        : "Passwords do not match."
+    );
+    return signupData.signupPassword == signupData.ConfirmPassword;
+  };
+
   const handleSignInChange = (e) => {
     setError("");
     const theField = e.target.getAttribute("id");
     setSignpData((prev) => ({ ...prev, [theField]: e.target.value }));
+  };
+
+  const handleSignupDetailsChange = (e) => {
+    const dataFor = e.target.name;
+    const value = e.target.value;
+    setSignpData((prev) => ({
+      ...prev,
+      [dataFor]: value,
+    }));
+
+    console.log(e.target.value, e.target.name, "signupchange");
   };
 
   // hashed password
@@ -85,6 +108,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
   const handleLoginClick = async () => {
     const hashedPassword = hashPassword(signupData.Password);
     try {
+      setIsLoading(true);
       const res = await axios.post(LOGIN_URL, {
         Username: signupData.UserName,
         Password: signupData.Password,
@@ -109,37 +133,153 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
         setError("An unexpected error occurred. Please try again later.");
       }
     }
+    setIsLoading(false);
   };
 
   const handleSignup = () => {
-    toast({
-      title: "Signed up.",
-      description: "You've successfully signed up.",
-      status: "success",
-      duration: 5000,
-      isClosable: true,
-    });
-    onCloseLogin();
+    const passwordIsMatched = passwordMatched();
+
+    if (!passwordIsMatched) {
+      setError("Passwords do not match.");
+      return;
+    }
+
+    try {
+      setIsLoading(true);
+      const response = axios.post("/api/open_gate", {
+        containerId: ["webUserSignup"],
+        signupEmail: signupData.signupEmail,
+        signupPassword: signupData.signupPassword,
+        existingUser: existingUser ? 1 : 0,
+      });
+      if (response) {
+        console.log(response, "response");
+      }
+    } catch (err) {
+      console.error("Error occurred while signing up: ", err);
+    }
+    setIsLoading(false);
+    // onCloseLogin();
   };
 
-  const sendEmail = async (email, subject, text) => {
+  const handleExistingUserSignup = async () => {
+    try {
+      setIsLoading(true);
+      const response = await axios.post("/api/open_gate", {
+        containerId: ["webUserSignup"],
+        signupEmail: signupData.signupEmail,
+        remarks: signupData.remarks,
+        existingUser: existingUser ? 1 : 0,
+      });
+      if (response) {
+        const message = response.data?.[0]?.data?.signup?.[0]?.Messages
+        if (message == 'No Customer Found') {
+          setShowNoExtUserMsg(true)
+        }
+        if(message == 'User Created Successfully'){
+          setShowSignup(false)
+        }
+      }
+    } catch (err) {
+      console.error("Error occurred while signing up: ", err);
+    }
+    setIsLoading(false);
+  };
+// procedure not com
+  const handleExtUserRemarkSubmission = async () => {
+    try {
+      const response = await axios.post("/api/open_gate", {
+        containerId: ["ExtUserRemark"],
+        email: submitData.signupEmail,
+        remarks: signupData.remarks
+      });
+      if (response) {
+        console.log(response, "response");
+      }
+    } catch (err) {
+      console.error("Error occurred while submitting remark: ", err);
+    }
+  }
+
+  const sendEmail = async (email, subject, text, sentence) => {
     let template = ` 
-        <html>
+       <html>
         <head>
             <meta charset="UTF-8">
-            <title>Email Subject</title>
+            <title>Password Reset</title>
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    margin: 0;
+                    padding: 0;
+                    background-color: #f4f4f9;
+                }
+                .email-container {
+                    max-width: 600px;
+                    margin: 50px auto;
+                    background-color: #ffffff;
+                    border-radius: 10px;
+                    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                    overflow: hidden;
+                    padding: 20px;
+                }
+                .header {
+                    background-color: #007bff;
+                    color: #ffffff;
+                    text-align: center;
+                    padding: 20px 0;
+                    font-size: 24px;
+                }
+                .content {
+                    text-align: center;
+                    padding: 20px;
+                    color: #333333;
+                }
+                .cta-button {
+                    display: inline-block;
+                    background-color: #007bff;
+                    color: #ffffff;
+                    text-decoration: none;
+                    padding: 15px 30px;
+                    font-size: 16px;
+                    border-radius: 5px;
+                    margin-top: 20px;
+                }
+                .cta-button:hover {
+                    background-color: #0056b3;
+                }
+                .footer {
+                    text-align: center;
+                    font-size: 14px;
+                    color: #aaaaaa;
+                    margin-top: 20px;
+                }
+            </style>
         </head>
         <body>
-            <a href="${text}" style="color: blue; text-decoration: none;">Click to reset the password</a>
+            <div class="email-container">
+                <div class="header">
+                    Password Reset Request
+                </div>
+                <div class="content">
+                    <p>We received a request to reset your password. Click the button below to reset your password:</p>
+                    <a href="${text}" class="cta-button">Reset Password</a>
+                    <p>If you did not request this, please ignore this email or contact support.</p>
+                </div>
+                <div class="footer">
+                    &copy; 2025 Your Company. All rights reserved.
+                </div>
+            </div>
         </body>
-        </html>  
+        </html>
+
         `;
     try {
       const response = await axios.post("/api/email", {
         to: email,
         subject: subject,
-        text: text,
-        amp: template,
+        text: sentence + " " + text,
+        html: template,
       });
 
       if (response) {
@@ -156,6 +296,27 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     }
   };
 
+  const generateOTP = async () => {
+    const theRandomNum = Math.floor(100000 + Math.random() * 900000);
+    setGeneratedOTP(theRandomNum);
+    sendEmail(
+      "abhijith@facts.ae",
+      "OTP verification",
+      theRandomNum,
+      "Your OTP is: "
+    );
+    setOTPsent(true);
+  };
+
+  const verifyOTP = async () => {
+    if (otp == generatedOTP) {
+      setOTPverified(true);
+      setGeneratedOTP("")
+    } else {
+      alert("Error");
+    }
+  };
+
   const handleResetPassword = async () => {
     try {
       const response = await axios.post("/api/open_gate", {
@@ -167,7 +328,12 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
       if (response?.data?.[0]?.data?.resetpassword) {
         const data = response?.data?.[0]?.data?.resetpassword?.[0]?.resetlink;
         setPWDresetLink(data);
-        await sendEmail(resetEmail, "Password Reset Link", data);
+        await sendEmail(
+          resetEmail,
+          "SKYMAT - Password Reset Link",
+          data,
+          "Click the link to reset your password: "
+        );
         setTimeout(() => {
           setShowResetPassword(false);
           setPWDresetLink(null);
@@ -194,28 +360,8 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     }
   };
 
-  const passwordMatched = () => {
-    const { password, confirmPassword } = signupData;
-    const isPasswordStrong = (password) => {
-      const hasUppercase = /[A-Z]/.test(password);
-      const hasLowercase = /[a-z]/.test(password);
-      const hasNumber = /[0-9]/.test(password);
-      const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(password);
-      const isValidLength = password.length >= 8;
-      return (
-        hasUppercase &&
-        hasLowercase &&
-        hasNumber &&
-        hasSpecialChar &&
-        isValidLength
-      );
-    };
-
-    if (password && isPasswordStrong(password)) {
-      setPasswordStrong(true);
-    } else {
-      setPasswordStrong(false);
-    }
+  const existingUserChbox = (e) => {
+    setExistingUser(e.target.checked);
   };
 
   return (
@@ -280,118 +426,229 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
         ) : showSignup ? (
           <ModalBody>
             <Stack spacing={4} marginTop={5}>
-              <FormControl id="email">
-                <FormLabel style={styles.textStyles.paragraphStyles}>
-                  Email
-                </FormLabel>
-                <styles.styledElements.FlexContainer
-                  ai="center"
-                  p={styles.paddings.small}
-                  br={styles.radius.small}
-                  style={{
-                    border: `1px solid ${styles.colors.black[200]}`,
-                  }}
-                >
-                  <Input
-                    variant="Input"
-                    border="none"
-                    outline="none"
-                    p={0}
-                    type="email"
-                    name="email"
-                    placeholder="username@gmail.com"
-                    onChange={handleSignupDetailsChange}
-                  />
-                </styles.styledElements.FlexContainer>
+              <FormControl id="existing">
+                <Checkbox onChange={existingUserChbox} isChecked={existingUser}>
+                  Existing customer?{" "}
+                </Checkbox>
               </FormControl>
-              <FormControl id="password">
-                <FormLabel style={styles.textStyles.paragraphStyles}>
-                  Password
-                </FormLabel>
-                <styles.styledElements.FlexContainer
-                  ai="center"
-                  p={styles.paddings.small}
-                  br={styles.radius.small}
-                  style={{
-                    border: `1px solid ${styles.colors.black[200]}`,
-                  }}
-                >
-                  <Input
-                    variant="Input"
-                    border="none"
-                    outline="none"
-                    p={0}
-                    type="text"
-                    placeholder="********"
-                    name="password"
-                    onChange={handleSignupDetailsChange}
-                  />
-                </styles.styledElements.FlexContainer>
-              </FormControl>
-              <FormControl id="confirm-password">
-                <FormLabel style={styles.textStyles.paragraphStyles}>
-                  Confirm password
-                </FormLabel>
-                <styles.styledElements.FlexContainer
-                  ai="center"
-                  p={styles.paddings.small}
-                  br={styles.radius.small}
-                  style={{
-                    border: `1px solid ${styles.colors.black[200]}`,
-                  }}
-                >
-                  <Input
-                    variant="Input"
-                    border="none"
-                    outline="none"
-                    p={0}
-                    type="text"
-                    placeholder="********"
-                    name="confirmPassword"
-                    onChange={handleSignupDetailsChange}
-                  />
-                </styles.styledElements.FlexContainer>
-              </FormControl>
-              <p
-                style={{
-                  ...styles.textStyles.paragraphStyles,
-                  color: passwordIsStrong
-                    ? styles.colors.green[600]
-                    : styles.colors.red[600],
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "5px",
-                }}
-              >
-                {signupData?.Password && passwordIsStrong && "Strong password"}
-                {signupData?.Password && !passwordIsStrong && "Weak password"}
-              </p>
 
-              <p
-                style={{
-                  ...styles.textStyles.paragraphStyles,
-                  color: passwordIsStrong
-                    ? styles.colors.green[600]
-                    : styles.colors.red[600],
-                }}
-              >
-                {signupData?.Password &&
-                  signupData?.confirmPassword &&
-                  signupData?.Password !== signupData?.confirmPassword &&
-                  "Password mismatch"}
-              </p>
-              <Button
-                style={{
-                  background: styles.colors.green[700],
-                  color: styles.colors.white[100],
-                }}
-                onClick={handleSignup}
-                //   marginTop={5}
-                mb={5}
-                disabled={passwordIsStrong ? false : true}
-              >
-                Sign Up
-              </Button>
+              {existingUser ? (
+                <>
+                  <FormControl id="email">
+                    <FormLabel style={styles.textStyles.paragraphStyles}>
+                      Please enter your email
+                    </FormLabel>
+                    <styles.styledElements.FlexContainer
+                      ai="center"
+                      p={styles.paddings.small}
+                      br={styles.radius.small}
+                      style={{
+                        border: `1px solid ${styles.colors.black[200]}`,
+                      }}
+                    >
+                      <Input
+                        variant="Input"
+                        border="none"
+                        outline="none"
+                        p={0}
+                        type="email"
+                        name="signupEmail"
+                        onChange={handleSignupDetailsChange}
+                      />
+                    </styles.styledElements.FlexContainer>
+                  </FormControl>
+                  {
+                    showExtUserMsg && (
+                      <>
+                        <p style={{ color: "#D84040" }}>Provided email id not found in our records, Please make sure that you've entered the correct email id.</p>
+                        <p style={{ color: "#155E95" }}>If you're unsure about the email id shared with us please enter your company name or customed ID in the below area and wait for the confirmation from our side. Thankyou</p>
+
+                        <FormControl id="remarks">
+                          <Textarea
+                            placeholder="Add your remarks"
+                            name="remarks"
+                            onChange={handleSignupDetailsChange}
+                          />
+                        </FormControl>
+                        <Button
+                          style={{
+                            background: styles.colors.green[700],
+                            color: styles.colors.white[100],
+                          }}
+                          onClick={handleExtUserRemarkSubmission}
+                          //   marginTop={5}
+                          mb={5}
+                        >
+                          {isLoading ? "Loading..." : "Submit"}
+                        </Button>
+                      </>
+
+                    )
+                  }
+
+                  {!showExtUserMsg && (<Button
+                    style={{
+                      background: styles.colors.green[700],
+                      color: styles.colors.white[100],
+                    }}
+                    onClick={handleExistingUserSignup}
+                    //   marginTop={5}
+                    mb={5}
+                  >
+                    {isLoading ? "Loading..." : "Sign Up"}
+                  </Button>)}
+                </>
+              ) : (
+                <>
+                  <FormControl id="email">
+                    <FormLabel style={styles.textStyles.paragraphStyles}>
+                      Email
+                    </FormLabel>
+                    <styles.styledElements.FlexContainer
+                      ai="center"
+                      p={styles.paddings.small}
+                      br={styles.radius.small}
+                      style={{
+                        border: `1px solid ${styles.colors.black[200]}`,
+                      }}
+                    >
+                      <Input
+                        variant="Input"
+                        border="none"
+                        outline="none"
+                        p={0}
+                        type="email"
+                        name="signupEmail"
+                        placeholder="username@gmail.com"
+                        onChange={handleSignupDetailsChange}
+                      />
+                    </styles.styledElements.FlexContainer>
+                  </FormControl>
+
+                  {otpVerified ? (
+                    <>
+                      <FormControl id="password">
+                        <FormLabel style={styles.textStyles.paragraphStyles}>
+                          Password
+                        </FormLabel>
+                        <styles.styledElements.FlexContainer
+                          ai="center"
+                          p={styles.paddings.small}
+                          br={styles.radius.small}
+                          style={{
+                            border: `1px solid ${styles.colors.black[200]}`,
+                          }}
+                        >
+                          <Input
+                            variant="Input"
+                            border="none"
+                            outline="none"
+                            p={0}
+                            type="text"
+                            placeholder="********"
+                            name="signupPassword"
+                            onChange={handleSignupDetailsChange}
+                          />
+                        </styles.styledElements.FlexContainer>
+                      </FormControl>
+                      <FormControl id="confirm-password">
+                        <FormLabel style={styles.textStyles.paragraphStyles}>
+                          Confirm password
+                        </FormLabel>
+                        <styles.styledElements.FlexContainer
+                          ai="center"
+                          p={styles.paddings.small}
+                          br={styles.radius.small}
+                          style={{
+                            border: `1px solid ${styles.colors.black[200]}`,
+                          }}
+                        >
+                          <Input
+                            variant="Input"
+                            border="none"
+                            outline="none"
+                            p={0}
+                            type="text"
+                            placeholder="********"
+                            name="ConfirmPassword"
+                            onChange={handleSignupDetailsChange}
+                          />
+                        </styles.styledElements.FlexContainer>
+                      </FormControl>
+
+                      <p className="text-red-700">{error}</p>
+
+                      <Button
+                        style={{
+                          background: styles.colors.green[700],
+                          color: styles.colors.white[100],
+                        }}
+                        onClick={handleSignup}
+                        mb={5}
+                      >
+                        {isLoading ? "Loading..." : "Sign Up"}
+                      </Button>
+                    </>
+                  ) : (
+                    <>
+                      {otpSent && !otpVerified ? (
+                        <>
+                          <FormControl id="otp">
+                            <FormLabel
+                              style={styles.textStyles.paragraphStyles}
+                            >
+                              OTP
+                            </FormLabel>
+                            <styles.styledElements.FlexContainer
+                              ai="center"
+                              p={styles.paddings.small}
+                              br={styles.radius.small}
+                              style={{
+                                border: `1px solid ${styles.colors.black[200]}`,
+                              }}
+                            >
+                              <Input
+                                variant="Input"
+                                border="none"
+                                outline="none"
+                                p={0}
+                                type="text"
+                                placeholder="123456"
+                                name="signupOTP"
+                                onChange={(e) => setOTP(e.target.value)}
+                              />
+                            </styles.styledElements.FlexContainer>
+                          </FormControl>
+                          <Button
+                            style={{
+                              background: styles.colors.green[700],
+                              color: styles.colors.white[100],
+                            }}
+                            onClick={verifyOTP}
+                            mb={5}
+                          >
+                            {isLoading ? "Loading..." : "Verify OTP"}
+                          </Button>
+                        </>
+                      ) : (
+                        <>
+                          <Button
+                            style={{
+                              background: styles.colors.green[700],
+                              color: styles.colors.white[100],
+                            }}
+                            onClick={generateOTP}
+                            mb={5}
+                          >
+                            {isLoading ? "Loading..." : "Verify Email"}
+                          </Button>
+                        </>
+                      )}
+                    </>
+                  )}
+                </>
+              )}
+
               <p style={{ ...styles.textStyles.paragraphStyles }}>
                 Already have an account?
                 <span
@@ -492,7 +749,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
                 marginTop={3}
                 mb={3}
               >
-                Login
+                {isLoading ? "Loading..." : "Login"}
               </Button>
               <p style={{ ...styles.textStyles.paragraphStyles }}>
                 Don't have an account?{" "}

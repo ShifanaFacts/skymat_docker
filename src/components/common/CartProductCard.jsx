@@ -106,6 +106,7 @@ const CartProductCard = ({
           containerId: ["handleProductReturn"],
           customerID: userId,
           OrderId: orderId,
+          productId:productId
         },
         {
           headers: {
@@ -248,9 +249,7 @@ const CartProductCard = ({
         extraText="This cannot be undone!"
         isOpen={productCancelOpen}
         onClose={() => setProductCancelOpen(false)}
-        // onConfirm={() => {
-        //   setProductCancelOpen(false)
-        // }}
+        onConfirm={handleReturnItem}
         title="Cancel Item"
         body="Are you sure you want to cancel this item?"
         confirmText="Request cancellation"
