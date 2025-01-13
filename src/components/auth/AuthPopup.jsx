@@ -136,7 +136,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     setIsLoading(false);
   };
 
-  const handleSignup = () => {
+  const handleSignup = async () => {
     const passwordIsMatched = passwordMatched();
 
     if (!passwordIsMatched) {
@@ -146,14 +146,27 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
 
     try {
       setIsLoading(true);
-      const response = axios.post("/api/open_gate", {
+      const response = await axios.post("/api/open_gate", {
         containerId: ["webUserSignup"],
         signupEmail: signupData.signupEmail,
         signupPassword: signupData.signupPassword,
         existingUser: existingUser ? 1 : 0,
       });
       if (response) {
-        console.log(response, "response");
+        const message = response.data?.[0]?.data?.signup?.[0]?.Messages;
+        if (message == "No Customer Found") {
+          setShowNoExtUserMsg(true);
+        }
+        if (message == "User Created Successfully") {
+          setShowSignup(false);
+        }
+        if (message == "Loginid already in use!!") {
+          setError(message);
+        }
+        if(message == "User Created Successfully"){
+          alert(message);
+        }
+        // console.log(response, "normal signup");
       }
     } catch (err) {
       console.error("Error occurred while signing up: ", err);
@@ -162,44 +175,49 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     // onCloseLogin();
   };
 
-  const handleExistingUserSignup = async () => {
-    try {
-      setIsLoading(true);
-      const response = await axios.post("/api/open_gate", {
-        containerId: ["webUserSignup"],
-        signupEmail: signupData.signupEmail,
-        remarks: signupData.remarks,
-        existingUser: existingUser ? 1 : 0,
-      });
-      if (response) {
-        const message = response.data?.[0]?.data?.signup?.[0]?.Messages
-        if (message == 'No Customer Found') {
-          setShowNoExtUserMsg(true)
-        }
-        if(message == 'User Created Successfully'){
-          setShowSignup(false)
-        }
-      }
-    } catch (err) {
-      console.error("Error occurred while signing up: ", err);
-    }
-    setIsLoading(false);
-  };
-// procedure not com
+  // const handleExistingUserSignup = async () => {
+  //   try {
+  //     // setIsLoading(true);
+  //     const response = await axios.post("/api/open_gate", {
+  //       containerId: ["webUserSignup"],
+  //       signupEmail: signupData.signupEmail,
+  //       remarks: signupData.remarks,
+  //       existingUser: existingUser ? 1 : 0,
+  //     });
+  //     if (response?.data) {
+  //       // const message = response.data?.[0]?.data?.signup?.[0]?.Messages
+  //       const message = response?.data;
+  //       console.log(message, "existing signup");
+  //       // if (message == 'No Customer Found') {
+  //       //   setShowNoExtUserMsg(true)
+  //       // }
+  //       // if(message == 'User Created Successfully'){
+  //       //   setShowSignup(false)
+  //       // }
+  //       // if(message == 'Loginid already in use!!'){
+  //       // alert(message)
+  //       // }
+  //     }
+  //   } catch (err) {
+  //     console.error("Error occurred while signing up: ", err);
+  //   }
+  //   setIsLoading(false);
+  // };
+  // procedure not com
   const handleExtUserRemarkSubmission = async () => {
     try {
       const response = await axios.post("/api/open_gate", {
         containerId: ["ExtUserRemark"],
         email: submitData.signupEmail,
-        remarks: signupData.remarks
+        remarks: signupData.remarks,
       });
       if (response) {
-        console.log(response, "response");
+        // console.log(response, "response");
       }
     } catch (err) {
       console.error("Error occurred while submitting remark: ", err);
     }
-  }
+  };
 
   const sendEmail = async (email, subject, text, sentence) => {
     let template = ` 
@@ -300,7 +318,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     const theRandomNum = Math.floor(100000 + Math.random() * 900000);
     setGeneratedOTP(theRandomNum);
     sendEmail(
-      "abhijith@facts.ae",
+      signupData.signupEmail,
       "OTP verification",
       theRandomNum,
       "Your OTP is: "
@@ -311,7 +329,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
   const verifyOTP = async () => {
     if (otp == generatedOTP) {
       setOTPverified(true);
-      setGeneratedOTP("")
+      setGeneratedOTP("");
     } else {
       alert("Error");
     }
@@ -457,46 +475,53 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
                       />
                     </styles.styledElements.FlexContainer>
                   </FormControl>
-                  {
-                    showExtUserMsg && (
-                      <>
-                        <p style={{ color: "#D84040" }}>Provided email id not found in our records, Please make sure that you've entered the correct email id.</p>
-                        <p style={{ color: "#155E95" }}>If you're unsure about the email id shared with us please enter your company name or customed ID in the below area and wait for the confirmation from our side. Thankyou</p>
+                  {showExtUserMsg && (
+                    <>
+                      <p style={{ color: "#D84040" }}>
+                        Provided email id not found in our records, Please make
+                        sure that you've entered the correct email id.
+                      </p>
+                      <p style={{ color: "#155E95" }}>
+                        If you're unsure about the email id shared with us
+                        please enter your company name or customed ID in the
+                        below area and wait for the confirmation from our side.
+                        Thankyou
+                      </p>
 
-                        <FormControl id="remarks">
-                          <Textarea
-                            placeholder="Add your remarks"
-                            name="remarks"
-                            onChange={handleSignupDetailsChange}
-                          />
-                        </FormControl>
-                        <Button
-                          style={{
-                            background: styles.colors.green[700],
-                            color: styles.colors.white[100],
-                          }}
-                          onClick={handleExtUserRemarkSubmission}
-                          //   marginTop={5}
-                          mb={5}
-                        >
-                          {isLoading ? "Loading..." : "Submit"}
-                        </Button>
-                      </>
+                      <FormControl id="remarks">
+                        <Textarea
+                          placeholder="Add your remarks"
+                          name="remarks"
+                          onChange={handleSignupDetailsChange}
+                        />
+                      </FormControl>
+                      <Button
+                        style={{
+                          background: styles.colors.green[700],
+                          color: styles.colors.white[100],
+                        }}
+                        onClick={handleExtUserRemarkSubmission}
+                        //   marginTop={5}
+                        mb={5}
+                      >
+                        {isLoading ? "Loading..." : "Submit"}
+                      </Button>
+                    </>
+                  )}
 
-                    )
-                  }
-
-                  {!showExtUserMsg && (<Button
-                    style={{
-                      background: styles.colors.green[700],
-                      color: styles.colors.white[100],
-                    }}
-                    onClick={handleExistingUserSignup}
-                    //   marginTop={5}
-                    mb={5}
-                  >
-                    {isLoading ? "Loading..." : "Sign Up"}
-                  </Button>)}
+                  {!showExtUserMsg && (
+                    <Button
+                      style={{
+                        background: styles.colors.green[700],
+                        color: styles.colors.white[100],
+                      }}
+                      onClick={handleSignup}
+                      //   marginTop={5}
+                      mb={5}
+                    >
+                      {isLoading ? "Loading..." : "Sign Up"}
+                    </Button>
+                  )}
                 </>
               ) : (
                 <>
