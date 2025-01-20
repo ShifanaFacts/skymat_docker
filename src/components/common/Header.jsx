@@ -107,6 +107,7 @@ const ResponsiveHeader = () => {
     setIsLoggedIn,
     userId,
     setTriedLogin,
+    isLoggedIn,
     hasToken,
     triedLogin,
   } = useUserContext();
@@ -128,6 +129,7 @@ const ResponsiveHeader = () => {
 
   // show logout option only if it is logged in
   useEffect(() => {
+    setShowDropDown(false);
     getProductCategories();
     if (hasToken) {
       getCartDetails();
@@ -245,7 +247,7 @@ const ResponsiveHeader = () => {
         hasToken ? logoutIndicateFunction() : setTriedLogin(true);
       },
       icon: <AiOutlineLogout />,
-    },
+    }
   ];
 
   // search called
@@ -281,9 +283,9 @@ const ResponsiveHeader = () => {
         setShowDropDown(false);
       }
     }
-    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("mouseenter", handleClickOutside);
     return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("mouseenter", handleClickOutside);
     };
   }, [dropdownRef]);
   return (

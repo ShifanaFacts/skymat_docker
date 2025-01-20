@@ -38,6 +38,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     signupEmail: "",
     signupPassword: "",
     ConfirmPassword: "",
+    Password:""
   });
   const [resetEmail, setResetEmail] = useState("");
   const [resetUsername, setResetUsername] = useState("");
@@ -159,11 +160,12 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
         }
         if (message == "User Created Successfully") {
           setShowSignup(false);
+
         }
         if (message == "Loginid already in use!!") {
           setError(message);
         }
-        if(message == "User Created Successfully"){
+        if (message == "User Created Successfully") {
           alert(message);
         }
         // console.log(response, "normal signup");
@@ -332,8 +334,9 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
 
   const verifyOTP = async () => {
     if (otp == generatedOTP) {
-      setOTPverified(true);
       setGeneratedOTP("");
+      setOTP("");
+      setOTPverified(true);
     } else {
       alert("Error");
     }
@@ -343,7 +346,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     try {
       const response = await axios.post("/api/open_gate", {
         containerId: ["passwordResetLink"],
-        email: resetEmail
+        email: resetEmail,
       });
 
       if (response?.data?.[0]?.data?.resetpassword) {
@@ -561,11 +564,23 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
                             border="none"
                             outline="none"
                             p={0}
-                            type="text"
+                            type={showPassword ? "text" : "password"}
                             placeholder="********"
                             name="signupPassword"
+                            value={signupData?.signupPassword}
                             onChange={handleSignupDetailsChange}
                           />
+                          {showPassword ? (
+                            <BiHide
+                              onClick={() => setShowPassword(false)}
+                              cursor="pointer"
+                            />
+                          ) : (
+                            <BiShow
+                              onClick={() => setShowPassword(true)}
+                              cursor="pointer"
+                            />
+                          )}
                         </styles.styledElements.FlexContainer>
                       </FormControl>
                       <FormControl id="confirm-password">
@@ -585,11 +600,23 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
                             border="none"
                             outline="none"
                             p={0}
-                            type="text"
+                            type={showPassword ? "text" : "password"}
                             placeholder="********"
                             name="ConfirmPassword"
+                            value={signupData?.ConfirmPassword}
                             onChange={handleSignupDetailsChange}
                           />
+                          {showPassword ? (
+                            <BiHide
+                              onClick={() => setShowPassword(false)}
+                              cursor="pointer"
+                            />
+                          ) : (
+                            <BiShow
+                              onClick={() => setShowPassword(true)}
+                              cursor="pointer"
+                            />
+                          )}
                         </styles.styledElements.FlexContainer>
                       </FormControl>
 
@@ -630,7 +657,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
                                 outline="none"
                                 p={0}
                                 type="text"
-                                placeholder="123456"
+                                value={otp}
                                 name="signupOTP"
                                 onChange={(e) => setOTP(e.target.value)}
                               />
@@ -728,6 +755,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
                     border="none"
                     outline="none"
                     id="Password"
+                    value={signupData?.Password}
                     p={0}
                     type={showPassword ? "text" : "password"}
                     placeholder="**********"

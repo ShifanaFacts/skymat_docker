@@ -41,12 +41,31 @@ const ProductCard = ({ product, cardminWidth = null }) => {
   const [quantity, setQuantity] = useState(1);
   const [itemPrice, setItemPrice] = useState("");
   const [priceNqty, setPriceNqty] = useState([]);
+
+  const [showProductQty, setShowProductQty] = useState(false);
+  const [productAvailableQty, setProductAvailableQty] = useState("");
+  const [productOnRequest, setProductOnRequest] = useState(false);
+
   const { enqueueSnackbar } = useSnackbar();
   const toast = useToast();
 
   const { updateCartCount } = useCartContext();
 
   useEffect(() => {
+    setShowProductQty(() => (product?.ShowProductQty == "1" ? false : true));
+    setProductAvailableQty(() =>
+      product?.ProductAvailableQty ? product?.ProductAvailableQty : "0"
+    );
+    setProductOnRequest(() =>
+      product?.ProductOnRequest == 1 ? true : false
+    );
+    setQuantity(()=>product?.ProductOnRequest == 1 ? 0 : 1)
+    setButtonText(() =>
+      product?.ProductOnRequest == 0
+        ? "ADD TO CART"
+        : "REQUEST FOR PRODUCT"
+    );
+
     const parsedPrice = JSON.parse(product?.prc);
     setItemPrice(parsedPrice?.[0]?.STKPRICE_PRICE);
     setSubmitData((prev) => {
@@ -80,6 +99,17 @@ const ProductCard = ({ product, cardminWidth = null }) => {
 
   const handleAddClick = async () => {
     const token = localStorage.getItem("token");
+    if(quantity <1){
+      alert("please enter the required quantity!")
+      // toast({
+      //   title: "Invalid Quantity",
+      //   description: "Quantity should be greater than zero",
+      //   status: "error",
+      //   duration: 2000,
+      //   isClosable: true,
+      // });
+      return;
+    }
 
     if (token && token !== "Admin") {
       try {
@@ -90,6 +120,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
             ...submitData,
             productRate: Number(itemPrice),
             customerID: userId,
+            productOnReq: productOnRequest ? 1 : 0,
           },
           {
             headers: {
@@ -102,9 +133,11 @@ const ProductCard = ({ product, cardminWidth = null }) => {
         if (response?.data?.[0]?.data?.orders) {
           const theData = response?.data?.[0]?.data?.orders;
           updateCartCount(theData?.length);
-          setButtonText("ADDED TO CART");
+          setButtonText(productOnRequest ? "REQUESTED" : "ADDED TO CART");
           setTimeout(() => {
-            setButtonText("ADD TO CART");
+            setButtonText(
+              productOnRequest ? "REQUEST FOR PRODUCT" : "ADD TO CART"
+            );
           }, 3000);
           // toast({
           //   title: "Item added to cart.",
@@ -183,8 +216,8 @@ const ProductCard = ({ product, cardminWidth = null }) => {
       >
         New
       </div> */}
+      {productOnRequest &&  <PriceTag price="Coming soon" />}
 
-      <PriceTag price="NEW" />
       <Link
         href={`/online/product-details/${product.STKMST_DOCNO}/${product.STKMST_DESC}`}
         style={{ position: "relative" }}
@@ -224,7 +257,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
                   "rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px",
               }}
             ></div>
-            {quantity < 1 && (
+            {/* {quantity < 1 && (
               <span
                 style={{
                   fontSize: "12px",
@@ -239,7 +272,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
               >
                 OUT OF STOCK
               </span>
-            )}
+            )} */}
           </div>
         )}
       </Link>
@@ -282,6 +315,23 @@ const ProductCard = ({ product, cardminWidth = null }) => {
             ? "AED" + Number(itemPrice)?.toFixed(2)
             : "Price not updated"}
         </Box>
+        {showProductQty && (
+          <p
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              fontWeight: "500",
+              color: "#000",
+              fontSize: "12px",
+              background: "#F1F5F9",
+              padding: "4px 6px",
+              borderRadius: "3px",
+            }}
+          >
+            Available Quantity: {Math.floor(productAvailableQty ?? 0) ?? 0}
+          </p>
+        )}
+
         <Select
           backgroundColor="#fff"
           border="2px solid #F1F5F9"
@@ -322,74 +372,80 @@ const ProductCard = ({ product, cardminWidth = null }) => {
         {/* Quantity and Add to Cart */}
         <Flex flexDirection="column" gap="3" alignItems="center" mt="2">
           {/* Plus, Minus, and Input Quantity */}
-          <Flex
-            alignItems="center"
-            gap="2"
-            width="100%"
-            justifyContent="space-between"
-          >
-            <IconButton
-              icon={<AiOutlineMinusCircle />}
-              onClick={handleDecrement}
-              aria-label="Decrease quantity"
-              size="sm"
-              variant="solid"
-              backgroundColor="gray.200"
-              color="gray.600"
-              borderRadius="md"
-              _hover={{ backgroundColor: "gray.300", color: "gray.700" }}
-              _active={{ backgroundColor: "gray.400", color: "gray.800" }}
-              boxShadow="sm"
-            />
 
-            <Input
-              type="number"
-              size="sm"
-              value={quantity}
-              textAlign="center"
-              onChange={handleQuantityChange}
+          {isLoggedIn && (
+            <Flex
+              alignItems="center"
+              gap="2"
               width="100%"
-              min="1"
-              borderRadius="md"
-            />
-            <IconButton
-              icon={<AiOutlinePlusCircle />}
-              onClick={handleIncrement}
-              aria-label="Increase quantity"
-              size="sm"
-              variant="solid"
-              backgroundColor="gray.200"
-              color="gray.600"
-              borderRadius="md"
-              _hover={{ backgroundColor: "gray.300", color: "gray.700" }}
-              _active={{ backgroundColor: "gray.400", color: "gray.800" }}
-              boxShadow="sm"
-            />
-          </Flex>
-
-          {isLoggedIn && buttonText == "ADD TO CART" && (
-            <GlassButton text={buttonText} onClick={handleAddClick} />
-          )}
-          {isLoggedIn && buttonText == "ADDED TO CART" && (
-            <div
-              style={{
-                background: "green",
-                color: "#fff",
-                padding: "10px",
-                fontSize: "14px",
-                borderRadius: "8px",
-                transition: "background-color 0.3s ease-in-out",
-                width: "100%",
-                border: "1px solid #fff",
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                fontWeight: 600,
-              }}
+              justifyContent="space-between"
             >
-              {buttonText}
-            </div>
+              <IconButton
+                icon={<AiOutlineMinusCircle />}
+                onClick={handleDecrement}
+                aria-label="Decrease quantity"
+                size="sm"
+                variant="solid"
+                backgroundColor="gray.200"
+                color="gray.600"
+                borderRadius="md"
+                _hover={{ backgroundColor: "gray.300", color: "gray.700" }}
+                _active={{ backgroundColor: "gray.400", color: "gray.800" }}
+                boxShadow="sm"
+              />
+
+              <Input
+                type="number"
+                size="sm"
+                value={quantity}
+                textAlign="center"
+                onChange={handleQuantityChange}
+                width="100%"
+                min="1"
+                borderRadius="md"
+              />
+              <IconButton
+                icon={<AiOutlinePlusCircle />}
+                onClick={handleIncrement}
+                aria-label="Increase quantity"
+                size="sm"
+                variant="solid"
+                backgroundColor="gray.200"
+                color="gray.600"
+                borderRadius="md"
+                _hover={{ backgroundColor: "gray.300", color: "gray.700" }}
+                _active={{ backgroundColor: "gray.400", color: "gray.800" }}
+                boxShadow="sm"
+              />
+            </Flex>
           )}
+
+          {isLoggedIn &&
+            (buttonText == "ADD TO CART" ||
+              buttonText == "REQUEST FOR PRODUCT") && (
+              <GlassButton text={buttonText} onClick={handleAddClick} />
+            )}
+          {isLoggedIn &&
+            (buttonText == "ADDED TO CART" || buttonText == "REQUESTED") && (
+              <div
+                style={{
+                  background: "green",
+                  color: "#fff",
+                  padding: "10px",
+                  fontSize: "14px",
+                  borderRadius: "8px",
+                  transition: "background-color 0.3s ease-in-out",
+                  width: "100%",
+                  border: "1px solid #fff",
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  fontWeight: 600,
+                }}
+              >
+                {buttonText}
+              </div>
+            )}
         </Flex>
       </Flex>
     </Box>
@@ -438,11 +494,19 @@ const PriceTag = ({ price }) => {
   };
 
   return (
-    <div style={{  transform: "rotate(45deg)" ,position: "absolute", top: "5px", right: 0,zIndex:50 }}>
+    <div
+      style={{
+        transform: "rotate(25deg)",
+        position: "absolute",
+        top: "12px",
+        right: 0,
+        zIndex: 50,
+      }}
+    >
       <div style={priceTagStyle}>
         <span style={triangleStyle}></span>
         <span style={circleStyle}></span>
-        {price}
+        <p style={{fontSize:"12px"}}>{price}</p>
       </div>
     </div>
   );

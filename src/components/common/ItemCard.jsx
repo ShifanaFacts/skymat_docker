@@ -13,13 +13,12 @@ const ItemCard = ({ category }) => {
 
   const router = useRouter();
 
-  // Width and height based on screen size
   const cardWidth = isLargerThan1024px
     ? "300px"
     : isLargerThan768px
-    ? "260px"
-    : "100%"; // Full width for small devices
-  const cardHeight = isLargerThan1024px ? "350px" : isLargerThan768px ? "300px" : isLargerThan480px?"250px":"200px";
+      ? "260px"
+      : "100%";
+  const cardHeight = isLargerThan1024px ? "350px" : isLargerThan768px ? "300px" : isLargerThan480px ? "250px" : "200px";
 
   return (
     <Link prefetch={true} href={`/online/shop/${category?.STK_GRP1_DOCNO}/${category?.STK_GRP1_DESC}`}>
@@ -29,14 +28,9 @@ const ItemCard = ({ category }) => {
         borderRadius="15px"
         boxShadow="lg"
         transition="transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out"
-        _hover={{
-          transform: "scale(1.05)",
-          boxShadow: "xl",
-        }}
-        // background="linear-gradient(135deg, #1e2a78 0%, #2874f0 100%)"
         cursor="pointer"
-        w={cardWidth} // Adaptive width
-        h={cardHeight} // Adaptive height
+        w={cardWidth}
+        h={cardHeight}
       >
         <Image
           src={category?.DED_FILE_NAME}
@@ -44,7 +38,6 @@ const ItemCard = ({ category }) => {
           objectFit="cover"
           w="100%"
           h="100%"
-          // filter="brightness(0.7) contrast(1.2)"
         />
         <Box
           position="absolute"
@@ -55,14 +48,14 @@ const ItemCard = ({ category }) => {
           zIndex="10"
           color="white"
           fontWeight="bold"
-          fontSize={isLargerThan576px ? "xl" : "12px"} // Adaptive text size
+          fontSize={isLargerThan576px ? "xl" : "12px"}
           background="rgba(0, 0, 0, 0.6)"
           p={"10px"}
           borderRadius="10px"
-          // backdropFilter="blur(10px)"
+          backdropFilter="blur(10px)"
         >
           <Text sx={{
-            fontSize:!isLargerThan480px?"8px":"16px"
+            fontSize: !isLargerThan480px ? "8px" : "16px"
           }}>{category?.STK_GRP1_DESC}</Text>
         </Box>
         <Box
@@ -71,11 +64,9 @@ const ItemCard = ({ category }) => {
           left="0"
           right="0"
           bottom="0"
-          bg="linear-gradient(135deg, rgba(46, 49, 146, 0.6), rgba(66, 165, 245, 0.6))"
           zIndex="5"
           pointerEvents="none"
           borderRadius="15px"
-          mixBlendMode="overlay"
         />
       </Box>
     </Link>

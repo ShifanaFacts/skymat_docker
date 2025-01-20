@@ -15,6 +15,8 @@ import {
 import styles from "@/styles/styles";
 import axios from "axios";
 import crypto from "crypto";
+import sha256 from "js-sha256";
+
 
 const inputStyle = {
     width: "300px",
@@ -46,6 +48,7 @@ const PasswordResetPage = () => {
     }, [token]);
 
     const handlePasswordReset = async () => {
+        console.log(sha256(confirmPassword),'confirmPassword')
         if (resetPassword === confirmPassword) {
             const response = await axios.post("/api/open_gate", {
                 containerId: ["updateUserPassword"],
