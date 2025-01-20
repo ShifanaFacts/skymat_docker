@@ -7,7 +7,7 @@ const GlassButton = ({ text, onClick }) => {
             onClick={onClick}
             width="100%"
             padding={{ base: '10px', md: '12px' }} 
-            fontSize={{ base: '14px', md: '16px' }} 
+            fontSize={{ base: '12px', md: '16px' }} 
             fontWeight="bold"
             color="#ffffff"
             background="linear-gradient(90deg, rgba(8, 113, 184, 0.9) 40%, rgba(86, 61, 145, 0.9) 61%)"

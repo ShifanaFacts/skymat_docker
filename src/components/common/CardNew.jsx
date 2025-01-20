@@ -63,7 +63,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
     setButtonText(() =>
       product?.ProductOnRequest == 0
         ? "ADD TO CART"
-        : "REQUEST FOR PRODUCT"
+        : "REQUEST EARLY"
     );
 
     const parsedPrice = JSON.parse(product?.prc);
@@ -100,7 +100,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
   const handleAddClick = async () => {
     const token = localStorage.getItem("token");
     if(quantity <1){
-      alert("please enter the required quantity!")
+      alert("Please enter the required quantity!")
       // toast({
       //   title: "Invalid Quantity",
       //   description: "Quantity should be greater than zero",
@@ -111,6 +111,21 @@ const ProductCard = ({ product, cardminWidth = null }) => {
       return;
     }
 
+    if(!token){
+      alert("Please login to place your order.");
+      // toast({
+      //   title: "Login Required",
+      //   description: "Please login to add item to cart.",
+      //   status: "warning",
+      //   duration: 5000,
+      //   isClosable: true,
+      // });
+      // return;
+    }
+
+    if(token == "Admin"){
+      alert("Please login again to add item to cart")
+    }
     if (token && token !== "Admin") {
       try {
         const response = await axios.post(
@@ -136,7 +151,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
           setButtonText(productOnRequest ? "REQUESTED" : "ADDED TO CART");
           setTimeout(() => {
             setButtonText(
-              productOnRequest ? "REQUEST FOR PRODUCT" : "ADD TO CART"
+              productOnRequest ? "REQUEST EARLY" : "ADD TO CART"
             );
           }, 3000);
           // toast({
@@ -216,7 +231,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
       >
         New
       </div> */}
-      {productOnRequest &&  <PriceTag price="Coming soon" />}
+      {productOnRequest &&  <PriceTag price="Back Soon" />}
 
       <Link
         href={`/online/product-details/${product.STKMST_DOCNO}/${product.STKMST_DESC}`}
@@ -328,7 +343,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
               borderRadius: "3px",
             }}
           >
-            Available Quantity: {Math.floor(productAvailableQty ?? 0) ?? 0}
+            Quantity: {Math.floor(productAvailableQty ?? 0) ?? 0}
           </p>
         )}
 
@@ -422,11 +437,11 @@ const ProductCard = ({ product, cardminWidth = null }) => {
 
           {isLoggedIn &&
             (buttonText == "ADD TO CART" ||
-              buttonText == "REQUEST FOR PRODUCT") && (
+              buttonText == "REQUEST EARLY") && (
               <GlassButton text={buttonText} onClick={handleAddClick} />
             )}
           {isLoggedIn &&
-            (buttonText == "ADDED TO CART" || buttonText == "REQUESTED") && (
+            (buttonText == "ADDED" || buttonText == "REQUESTED") && (
               <div
                 style={{
                   background: "green",

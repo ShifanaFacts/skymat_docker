@@ -78,7 +78,7 @@ function CustomerAddressSelection({
     ACCONDET_MOBILE: "",
     ACCONDET_EMAIL: "",
     ACCONDET_ADDRESS: "",
-    ACCONDET_COUNTRY: "",
+    ACCONDET_COUNTRY: "UAE",
     ACCONDET_STATE: "",
     ACCONDET_STREET: "",
     ACCONDET_ZIPCODE: "",
@@ -387,14 +387,13 @@ function CustomerAddressSelection({
         }}
         ref={modalBodyRef}
       >
-        <Box flex="1">
-          {/* geo map  */}
+        {/* <Box flex="1">
           <GeoMapAddress
             setAddress={setAddress}
             address={address}
             setWarning={setWarning}
           />
-        </Box>
+        </Box> */}
         <Box
           flex="1"
           style={{
@@ -465,7 +464,6 @@ function CustomerAddressSelection({
               value={formData.ACCONDET_COUNTRY}
               onChange={handleChange}
               placeholder="Country"
-              disabled
             />
           </AddressInput>
           <AddressInput>
