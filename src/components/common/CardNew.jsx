@@ -53,9 +53,9 @@ const ProductCard = ({ product, cardminWidth = null }) => {
 
   useEffect(() => {
     setShowProductQty(() => (product?.ShowProductQty == "1" ? false : true));
-    setProductAvailableQty(() =>
-      product?.ProductAvailableQty ? product?.ProductAvailableQty : "0"
-    );
+    // setProductAvailableQty(() =>
+    //   product?.ProductAvailableQty ? product?.ProductAvailableQty : "0"
+    // );
     setProductOnRequest(() =>
       product?.ProductOnRequest == 1 ? true : false
     );
@@ -68,6 +68,8 @@ const ProductCard = ({ product, cardminWidth = null }) => {
 
     const parsedPrice = JSON.parse(product?.prc);
     setItemPrice(parsedPrice?.[0]?.STKPRICE_PRICE);
+    setProductAvailableQty(parsedPrice?.[0]?.AvailableQty);
+
     setSubmitData((prev) => {
       return {
         ...prev,
@@ -372,6 +374,8 @@ const ProductCard = ({ product, cardminWidth = null }) => {
             );
             if (filteredPrice) {
               setItemPrice(filteredPrice.STKPRICE_PRICE);
+              setProductAvailableQty(filteredPrice.AvailableQty ?? 0);
+
             }
           }}
         >
