@@ -4,6 +4,7 @@ import styles from "@/styles/styles";
 import CartProductCard from "@/components/common/CartProductCard";
 import { useMediaQuery } from "@chakra-ui/react";
 import { useCartContext } from "@/contexts/CartContext";
+import { useRouter } from "next/navigation";
 
 const CartItems = ({
   productsList,
@@ -15,6 +16,7 @@ const CartItems = ({
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   // context
   const { cartCount, updateCartCount } = useCartContext();
+  const router = useRouter();
   return (
     <styles.styledElements.FlexContainer
       shadow={styles.shadows.primary}
@@ -41,14 +43,26 @@ const CartItems = ({
             }}
           >
             <img
-           
               src="/assets/icons/emptyCart.png"
               style={{ height: "200px", width: "250px" }}
               alt="empty"
             />
             <p className="font-normal text-sm">
-              Your shopping cart looks empty!
+              Your shopping cart looks empty!{" "}
             </p>
+            <span
+              onClick={() => router.push("/online/user-profile")}
+              style={{
+                cursor: "pointer",
+                background: "green",
+                padding: "5px 10px",
+                borderRadius: "3px",
+                color: "#fff",
+                fontSize: "12px",
+              }}
+            >
+              Order history
+            </span>
           </div>
         )}
         {productsList?.length > 0 &&

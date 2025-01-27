@@ -153,9 +153,9 @@ const OrderDetails = () => {
             </div>
           ))}
         </div>
-        <p className="text-[#7e829b] p-4">
+        {/* <p className="text-[#7e829b] p-4">
           Items that have not been shipped can be cancelled here
-        </p>
+        </p> */}
         <OrderItems
           title="Ordered Items"
           w="100%"

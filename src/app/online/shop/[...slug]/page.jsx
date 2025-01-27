@@ -8,7 +8,6 @@ import { useParams } from "next/navigation";
 import { useFilterContext } from "@/contexts/FilterContext";
 import LoadingSpinner from "@/components/animated/Spinner";
 import { useUserContext } from "@/contexts/UserContext";
-import Head from "next/head";
 
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
@@ -44,7 +43,7 @@ const Products = () => {
           containerId: ["GetProductsFromCategory"],
           loginId: userId,
           categoryId: Number(categoryId),
-          strSearchText: productFilter?.[0]?.search?.length > 0 && productFilter?.[0]?.search,
+          strSearchText: productFilter?.[0]?.search?.length > 0 ?productFilter?.[0]?.search : "",
           filters: productFilter
         },
         {

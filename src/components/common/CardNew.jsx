@@ -150,11 +150,11 @@ const ProductCard = ({ product, cardminWidth = null }) => {
           const theData = response?.data?.[0]?.data?.orders;
           updateCartCount(theData?.length);
           setButtonText(productOnRequest ? "REQUESTED" : "ADDED TO CART");
-          setTimeout(() => {
-            setButtonText(
-              productOnRequest ? "REQUEST EARLY" : "ADD TO CART"
-            );
-          }, 3000);
+          // setTimeout(() => {
+          //   setButtonText(
+          //     productOnRequest ? "REQUEST EARLY" : "ADD TO CART"
+          //   );
+          // }, 3000);
           // toast({
           //   title: "Item added to cart.",
           //   description: "Item added to cart.",
