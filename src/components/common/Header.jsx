@@ -218,7 +218,7 @@ const ResponsiveHeader = () => {
       media: "sm-md",
       dropItem: productCategories,
     },
-    { id: 3, header: "PRODUCTS (ON REQUEST)", link: "/online/products-on-request", media: "sm-md" },
+    // { id: 3, header: "PRODUCTS (ON REQUEST)", link: "/online/products-on-request", media: "sm-md" },
     { id: 4, header: "OUR BRANDS", link: "/online/our-brands", media: "sm-md" },
     { id: 5, header: "ABOUT US", link: "/online/about-us", media: "sm-md" },
     { id: 6, header: "CONTACT US", link: "/online/contact-us", media: "sm-md" },

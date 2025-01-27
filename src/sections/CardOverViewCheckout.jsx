@@ -127,8 +127,7 @@ const CardOverViewCheckout = ({
   setOrderPlacedDetails,
 }) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
-  const [loading,setLoading] = useState(false);
-
+  const [loading, setLoading] = useState(false);
   const router = useRouter();
 
   // context
@@ -145,6 +144,9 @@ const CardOverViewCheckout = ({
   const { enqueueSnackbar } = useSnackbar();
   // functions
   const checkoutCart = async () => {
+    if (the_addr_UID == "") {
+      alert("Please select a delivery address")
+    }
     setLoading(true)
     if (paymentMethod === "Debit/Credit Card") {
       try {
@@ -169,7 +171,7 @@ const CardOverViewCheckout = ({
         if (Txn_ID && Txn_ID !== "") {
 
           try {
-            const token = localStorage.getItem('token'); 
+            const token = localStorage.getItem('token');
 
             const saveTransactionIdResponse = await axios.post(
               '/api/secure_gate',
@@ -230,7 +232,7 @@ const CardOverViewCheckout = ({
     if (paymentMethod === "Cash On Delivery") {
       if (userId) {
         try {
-          const token = localStorage.getItem('token'); 
+          const token = localStorage.getItem('token');
 
           const response = await axios.post(
             '/api/secure_gate',

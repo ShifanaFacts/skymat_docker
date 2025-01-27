@@ -19,7 +19,6 @@ import { useEffect, useState } from "react";
 import { BiHide, BiShow } from "react-icons/bi";
 import axios from "axios";
 import { useUserContext } from "@/contexts/UserContext";
-import crypto from "crypto";
 
 const logoStyle = {
   marginTop: "10px",
@@ -36,9 +35,10 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
   const [showResetPassword, setShowResetPassword] = useState(false);
   const [signupData, setSignpData] = useState({
     signupEmail: "",
+    name: "",
     signupPassword: "",
     ConfirmPassword: "",
-    Password:""
+    Password: ""
   });
   const [resetEmail, setResetEmail] = useState("");
   const [resetUsername, setResetUsername] = useState("");
@@ -100,29 +100,103 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     console.log(e.target.value, e.target.name, "signupchange");
   };
 
-  // hashed password
-  const hashPassword = (password) => {
-    return crypto.createHash("sha256").update(password).digest("hex");
-  };
 
   // login
+  // const handleLoginClick = async () => {
+  //   try {
+  //     setIsLoading(true);
+  //     const res = await axios.post(LOGIN_URL, {
+  //       Username: signupData.UserName,
+  //       Password: signupData.Password,
+  //     });
+  //     if (res?.data) {
+  //       const theToken = res?.data?.token;
+  //       const expiry = res?.data?.expiration;
+  //       const userId = res?.data?.un;
+
+
+  //       if(userId){
+  //         const response = await axios.post(
+  //           '/api/open_gate',
+  //           {
+  //             containerId: ["getUserID"],
+  //             useremail: userId,
+  //           },
+  //           {
+  //             headers: {
+  //               "Content-Type": "application/json",
+  //             },
+  //           }
+  //         );
+
+  //         if(response?.data?.[0]?.data?.userid?.[0]?.USER_LOGINID){
+  //           const user_id = response?.data?.[0]?.data?.userid?.[0]?.USER_LOGINID;
+  //           setUserId(user_id);
+  //           localStorage.setItem("lgd_un", user_id);
+  //         }
+  //       }
+  //       setIsLoggedIn(true);
+  //       setExpiry(expiry);
+  //       localStorage.setItem("token", theToken);
+  //     } else {
+  //       setError(res?.data?.error || "An error occurred during login.");
+  //     }
+  //   } catch (err) {
+  //     const errorHandle = err?.response?.data?.title;
+  //     if (errorHandle === "Unauthorized") {
+  //       setError("Invalid username or password.");
+  //     } else {
+  //       setError("An unexpected error occurred. Please try again later.");
+  //     }
+  //   }
+  //   setIsLoading(false);
+  // };
+
   const handleLoginClick = async () => {
-    const hashedPassword = hashPassword(signupData.Password);
     try {
       setIsLoading(true);
+
+      // Send login request
       const res = await axios.post(LOGIN_URL, {
         Username: signupData.UserName,
         Password: signupData.Password,
       });
+
       if (res?.data) {
-        const theToken = res?.data?.token;
-        const expiry = res?.data?.expiration;
-        const userId = res?.data?.un;
-        setUserId(userId);
+        const { token: theToken, expiration: expiry, un: userId } = res.data;
+
+        if (userId) {
+          try {
+            // Fetch user ID details
+            const response = await axios.post(
+              '/api/open_gate',
+              {
+                containerId: ["getUserID"],
+                useremail: userId,
+              },
+              {
+                headers: {
+                  "Content-Type": "application/json",
+                },
+              }
+            );
+
+            const user_id = response?.data?.[0]?.data?.userid?.[0]?.USER_LOGINID;
+
+            if (user_id) {
+              setUserId(user_id);
+              localStorage.setItem("lgd_un", user_id);
+            }
+          } catch (fetchError) {
+            console.error("Error fetching user ID:", fetchError);
+            setError("Failed to fetch user details.");
+          }
+        }
+
+        // Update application state
         setIsLoggedIn(true);
         setExpiry(expiry);
         localStorage.setItem("token", theToken);
-        localStorage.setItem("lgd_un", userId);
       } else {
         setError(res?.data?.error || "An error occurred during login.");
       }
@@ -131,11 +205,14 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
       if (errorHandle === "Unauthorized") {
         setError("Invalid username or password.");
       } else {
+        console.error("Unexpected error:", err);
         setError("An unexpected error occurred. Please try again later.");
       }
+    } finally {
+      setIsLoading(false);
     }
-    setIsLoading(false);
   };
+
 
   const handleSignup = async () => {
     const passwordIsMatched = passwordMatched();
@@ -151,6 +228,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
         containerId: ["webUserSignup"],
         signupEmail: signupData.signupEmail,
         signupPassword: signupData.signupPassword,
+        name: signupData.name,
         existingUser: existingUser ? 1 : 0,
       });
       if (response) {
@@ -547,6 +625,31 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
 
                   {otpVerified ? (
                     <>
+                      <FormControl id="name">
+                        <FormLabel style={styles.textStyles.paragraphStyles}>
+                          Name
+                        </FormLabel>
+                        <styles.styledElements.FlexContainer
+                          ai="center"
+                          p={styles.paddings.small}
+                          br={styles.radius.small}
+                          style={{
+                            border: `1px solid ${styles.colors.black[200]}`,
+                          }}
+                        >
+                          <Input
+                            variant="Input"
+                            border="none"
+                            outline="none"
+                            p={0}
+                            type={"text"}
+                            name="name"
+                            value={signupData?.name}
+                            onChange={handleSignupDetailsChange}
+                          />
+
+                        </styles.styledElements.FlexContainer>
+                      </FormControl>
                       <FormControl id="password">
                         <FormLabel style={styles.textStyles.paragraphStyles}>
                           Password

@@ -140,25 +140,21 @@ const CheckoutAddressCard = () => {
         enqueueSnackbar(`Something went wrong ${err}`, {
           autoHideDuration: 3000,
           variant: "error",
-          // anchorOrigin: { vertical: "bottom", horizontal: "center" },
         });
       }
     } else {
       enqueueSnackbar("Please login again", {
         autoHideDuration: 3000,
         variant: "warning",
-        // anchorOrigin: { vertical: "bottom", horizontal: "center" },
       });
     }
   };
 
-  // rendering
   useEffect(() => {
     if (userId) {
       GetCustomerAddress();
     }
   }, [userId, listRefresh]);
-  // set to cart context
 useEffect(()=>{
   const delivry_location = defaultAddress?.ACCONDET_DOCTYPE?.includes('@')?"PPM":"PARTY";
 const addressUId = defaultAddress?.ACCONDET_UID

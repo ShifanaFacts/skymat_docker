@@ -342,7 +342,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
               fontSize: "12px",
               background: "#F1F5F9",
               padding: "4px 6px",
-              borderRadius: "3px",
+              borderRadius: "5px"
             }}
           >
             Quantity: {Math.floor(productAvailableQty ?? 0) ?? 0}
