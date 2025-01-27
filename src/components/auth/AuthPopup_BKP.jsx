@@ -81,7 +81,6 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
   // login
   const handleLoginClick = async (e) => {
     const hashedPassword = hashPassword(signupData.Password);
-    console.log(hashedPassword,'hashedPassword')
     try {
       const res = await axios.post(LOGIN_URL, {
         Username: signupData.UserName,

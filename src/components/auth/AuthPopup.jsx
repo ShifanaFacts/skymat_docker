@@ -96,8 +96,6 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
       ...prev,
       [dataFor]: value,
     }));
-
-    console.log(e.target.value, e.target.name, "signupchange");
   };
 
 

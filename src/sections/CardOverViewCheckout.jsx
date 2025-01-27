@@ -145,12 +145,13 @@ const CardOverViewCheckout = ({
   // functions
   const checkoutCart = async () => {
     if (the_addr_UID == "") {
-      alert("Please select a delivery address")
+      alert("Please select a delivery address");
     }
-    setLoading(true)
+    setLoading(true);
     if (paymentMethod === "Debit/Credit Card") {
       try {
-        const paymentLinkResponse = await axios.post(`${PGAPI_URL}/api/payment`,
+        const paymentLinkResponse = await axios.post(
+          `${PGAPI_URL}/api/payment`,
           {
             userId: userId,
           },
@@ -164,45 +165,41 @@ const CardOverViewCheckout = ({
         const { ResponseCode, SMSLink, Txn_ID } =
           paymentLinkResponse?.data || {};
 
-
         const urlObj = new URL(SMSLink);
-        const ipgId = urlObj?.hash?.replace("#/", "?")?.split('TransID=')?.[1];
+        const ipgId = urlObj?.hash?.replace("#/", "?")?.split("TransID=")?.[1];
 
         if (Txn_ID && Txn_ID !== "") {
-
           try {
-            const token = localStorage.getItem('token');
+            const token = localStorage.getItem("token");
 
             const saveTransactionIdResponse = await axios.post(
-              '/api/secure_gate',
+              "/api/secure_gate",
               {
                 containerId: ["UpdateShoppingCart"],
                 strUserId: userId,
                 paymentMethod: paymentMethod,
                 txnId: Txn_ID,
-                ipgId: ipgId
+                ipgId: ipgId,
               },
               {
                 headers: {
-                  Authorization: token ? `Bearer ${token}` : '',
+                  Authorization: token ? `Bearer ${token}` : "",
                   "Content-Type": "application/json",
                 },
               }
             );
 
-
-
             // Log the update response for debugging purposes
             if (SMSLink) {
               // Redirect to payment link if available
               router.replace(SMSLink);
-              setLoading(false)
+              setLoading(false);
             } else {
-              setLoading(false)
+              setLoading(false);
               throw new Error("Payment link is missing");
             }
           } catch (err) {
-            setLoading(false)
+            setLoading(false);
             console.error("Failed to save transaction ID:", err.message);
             enqueueSnackbar("Failed to save transaction ID. Please try again", {
               autoHideDuration: 3000,
@@ -211,7 +208,7 @@ const CardOverViewCheckout = ({
             });
           }
         } else {
-          setLoading(false)
+          setLoading(false);
           enqueueSnackbar("Failed to generate payment link. Please try again", {
             autoHideDuration: 3000,
             variant: "error",
@@ -232,10 +229,27 @@ const CardOverViewCheckout = ({
     if (paymentMethod === "Cash On Delivery") {
       if (userId) {
         try {
-          const token = localStorage.getItem('token');
+          const token = localStorage.getItem("token");
+
+          await axios.post(
+            "/api/secure_gate",
+            {
+              containerId: ["UpdateShoppingCart"],
+              strUserId: userId,
+              paymentMethod: paymentMethod,
+              txnId: "",
+              ipgId: "",
+            },
+            {
+              headers: {
+                Authorization: token ? `Bearer ${token}` : "",
+                "Content-Type": "application/json",
+              },
+            }
+          );
 
           const response = await axios.post(
-            '/api/secure_gate',
+            "/api/secure_gate",
             {
               containerId: ["CheckoutCart"],
               strUserId: userId,
@@ -245,7 +259,7 @@ const CardOverViewCheckout = ({
             },
             {
               headers: {
-                Authorization: token ? `Bearer ${token}` : '',
+                Authorization: token ? `Bearer ${token}` : "",
                 "Content-Type": "application/json",
               },
             }
@@ -292,7 +306,7 @@ const CardOverViewCheckout = ({
         });
       }
     }
-    setLoading(false)
+    setLoading(false);
   };
 
   return (
@@ -333,7 +347,7 @@ const CardOverViewCheckout = ({
         {paymentMethod ? (
           <StyledButton
             onClick={checkoutCart}
-          // onClick={()=>router.push("/online/checkout")}
+            // onClick={()=>router.push("/online/checkout")}
           >
             Place Order
           </StyledButton>

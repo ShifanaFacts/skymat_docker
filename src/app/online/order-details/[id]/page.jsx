@@ -39,7 +39,7 @@ const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 const OrderDetails = () => {
   const [isLargerThan768] = useMediaQuery("(min-width: 768px)");
   // Assuming you fetch the order status from an API
-  const [orderStatus, setOrderStatus] = useState(1);
+  const [orderStatus, setOrderStatus] = useState("");
   const [orderList, setOrderList] = useState([]);
   const [formattedDate, setFormattedDate] = useState("");
 
@@ -77,6 +77,7 @@ const OrderDetails = () => {
         setOrderList(theData);
         if (theData?.[0]?.SALDET_DOCDATE) {
           const date = new Date(theData?.[0]?.SALDET_DOCDATE);
+          setOrderStatus(theData?.[0]?.DOC_STATUS)
           const Dateformatted = format(date, "MMMM do, yyyy, h:mm a");
           setFormattedDate(Dateformatted);
         }

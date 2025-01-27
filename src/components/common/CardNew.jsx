@@ -146,7 +146,6 @@ const ProductCard = ({ product, cardminWidth = null }) => {
             },
           }
         );
-        // console.log(response,'order response')
         if (response?.data?.[0]?.data?.orders) {
           const theData = response?.data?.[0]?.data?.orders;
           updateCartCount(theData?.length);

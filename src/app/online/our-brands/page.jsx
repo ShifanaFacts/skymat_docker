@@ -30,7 +30,6 @@ const page = () => {
 
       if(response){
         setBrands(response.data[0].data.brands);
-        // console.log(response.data[0].data.brands,'brands')
       }
     } catch (error) {
       console.error(error);

@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import { TbShoppingCartCopy } from "react-icons/tb";
 import { FcProcess } from "react-icons/fc";
@@ -12,13 +12,21 @@ import { useMediaQuery } from "@chakra-ui/react";
 
 const OrderStepper = ({ activeStep }) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+  const [stepperon,setStepperOn] = useState(0);
 
   const steps = [
-    "Order received",
-    "Processing",
-    "Out for Delivery",
-    "Delivered",
+    "order received",
+    "processing",
+    "out for delivery",
+    "delivered",
   ];
+
+  useEffect(()=>{
+    setStepperOn(()=>{
+       return steps.indexOf(activeStep?.toLowerCase());
+    })
+
+  },[activeStep])
 
   // styles
   const StepperContainer = styled.div`
@@ -86,19 +94,19 @@ const OrderStepper = ({ activeStep }) => {
       {steps?.map((label, index) => (
         <Step
           key={label}
-          active={index === activeStep}
-          completed={index < activeStep}
+          active={index === stepperon}
+          completed={index < stepperon}
         >
           <StepCircle
-            active={index === activeStep}
-            completed={index < activeStep}
+            active={index === stepperon}
+            completed={index < stepperon}
           >
-            {index < activeStep ? <MdOutlineDone /> : index + 1}{" "}
+            {index < stepperon ? <MdOutlineDone /> : index + 1}{" "}
           </StepCircle>
 
           <StepLabel
-            active={index === activeStep}
-            completed={index < activeStep}
+            active={index === stepperon}
+            completed={index < stepperon}
           >
             {label}
           </StepLabel>

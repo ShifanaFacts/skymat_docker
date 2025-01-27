@@ -48,7 +48,6 @@ const PasswordResetPage = () => {
     }, [token]);
 
     const handlePasswordReset = async () => {
-        console.log(sha256(confirmPassword),'confirmPassword')
         if (resetPassword === confirmPassword) {
             const response = await axios.post("/api/open_gate", {
                 containerId: ["updateUserPassword"],
