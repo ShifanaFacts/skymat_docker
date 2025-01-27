@@ -467,7 +467,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
   };
 
   return (
-    <Modal isOpen={isLoginOpen} onClose={() => onCloseLogin()}>
+    <Modal isOpen={isLoginOpen}>
       <ModalOverlay
         bg="none"
         backdropFilter="auto"

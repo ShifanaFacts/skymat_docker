@@ -14,9 +14,8 @@ const OrderStepper = ({ activeStep }) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
   const steps = [
-    "Order Placed",
+    "Order received",
     "Processing",
-    "Shipped",
     "Out for Delivery",
     "Delivered",
   ];

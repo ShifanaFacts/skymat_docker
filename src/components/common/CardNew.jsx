@@ -63,7 +63,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
     setButtonText(() =>
       product?.ProductOnRequest == 0
         ? "ADD TO CART"
-        : "REQUEST EARLY"
+        : "SEND A PRODUCT REQUEST"
     );
 
     const parsedPrice = JSON.parse(product?.prc);
@@ -441,7 +441,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
 
           {isLoggedIn &&
             (buttonText == "ADD TO CART" ||
-              buttonText == "REQUEST EARLY") && (
+              buttonText == "SEND A PRODUCT REQUEST") && (
               <GlassButton text={buttonText} onClick={handleAddClick} />
             )}
           {isLoggedIn &&

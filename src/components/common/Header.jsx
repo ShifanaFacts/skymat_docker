@@ -203,6 +203,7 @@ const ResponsiveHeader = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("lgd_un");
     setIsLoggedIn(false);
+    router.push('/')
     enqueueSnackbar("Logged Out", {
       autoHideDuration: 3000,
       variant: "success",
