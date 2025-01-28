@@ -125,6 +125,8 @@ const CardOverViewCheckout = ({
   paymentMethod,
   setOrderPlacedStatus,
   setOrderPlacedDetails,
+  addressValid,
+  isAddressSelected
 }) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   const [loading, setLoading] = useState(false);
@@ -139,13 +141,14 @@ const CardOverViewCheckout = ({
     delry_loc_type,
     the_addr_UID,
   } = useCartContext();
-  const { isLoggedIn, userId } = useUserContext();
+  const { isLoggedIn, userId,hasValidAddress } = useUserContext();
 
   const { enqueueSnackbar } = useSnackbar();
   // functions
   const checkoutCart = async () => {
     if (the_addr_UID == "") {
-      alert("Please select a delivery address");
+      alert("Please provide a valid delivery address.");
+      return;
     }
     setLoading(true);
     if (paymentMethod === "Debit/Credit Card") {

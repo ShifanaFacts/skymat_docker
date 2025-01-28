@@ -1,6 +1,13 @@
 "use client";
 import React, { useEffect, useState, useRef } from "react";
-import { Text, Divider, Button, useDisclosure ,Image,Box} from "@chakra-ui/react";
+import {
+  Text,
+  Divider,
+  Button,
+  useDisclosure,
+  Image,
+  Box,
+} from "@chakra-ui/react";
 import styled from "styled-components";
 import { MdDelete } from "react-icons/md";
 import { useMediaQuery } from "@chakra-ui/react";
@@ -20,14 +27,19 @@ import styles from "@/styles/styles";
 // style
 const CardWrapper = styled.div`
   display: flex;
-  flex:1;
+  flex: 1;
   flex-direction: column;
   box-shadow: rgba(149, 157, 165, 0.2) 0px 4px 12px;
   padding: 8px;
   background-clip: padding-box;
-  border-radius: 10px; 
-  border: 1px solid transparent; 
-  border-image: linear-gradient(90deg, rgba(56, 161, 219, 1) 27%, rgba(86, 61, 145, 0.964) 100%) 1;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  border-image: linear-gradient(
+      90deg,
+      rgba(56, 161, 219, 1) 27%,
+      rgba(86, 61, 145, 0.964) 100%
+    )
+    1;
   background: #ffffff;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 
@@ -61,7 +73,7 @@ const AddressSection = styled.div`
   flex: 10;
   display: flex;
   flex-direction: column;
-  gap:5px;
+  gap: 5px;
 `;
 
 const IconWrapper = styled.div`
@@ -76,17 +88,21 @@ const FlexRow = styled.div`
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
-
 `;
 
-const CheckoutAddressCard = () => {
+const CheckoutAddressCard = ({ IstheAddressValid, isAddressSelected }) => {
   // constants
   const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
   const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
   // context
-  const { userId } = useUserContext();
-  const { setDelryLocType,setTheAddressUID,delry_loc_type,the_addr_UID} = useCartContext();
+  const { userId, hasValidAddress, setHasValidAddress } = useUserContext();
+  const {
+    setDelryLocType,
+    setTheAddressUID,
+    delry_loc_type,
+    the_addr_UID,
+  } = useCartContext();
 
   // hooks
   const { enqueueSnackbar } = useSnackbar();
@@ -94,6 +110,8 @@ const CheckoutAddressCard = () => {
   const [defaultAddress, setDefaultAddress] = useState(null);
   const [pickupPointAddress, setPickupPointAddress] = useState([]);
   const [tempSelectedAddress, setTempSelectedAddress] = useState(null);
+
+  const [isAddressValid, setIsAddressValid] = useState(false);
 
   // modal open
   const { isOpen, onOpen, onClose } = useDisclosure();
@@ -108,17 +126,17 @@ const CheckoutAddressCard = () => {
   const GetCustomerAddress = async () => {
     if (userId) {
       try {
-        const token = localStorage.getItem('token'); 
+        const token = localStorage.getItem("token");
 
         const response = await axios.post(
-          '/api/secure_gate',
+          "/api/secure_gate",
           {
             containerId: ["GetContactDetailsList"],
             userloginid: userId,
           },
           {
             headers: {
-              Authorization: token ? `Bearer ${token}` : '',
+              Authorization: token ? `Bearer ${token}` : "",
               "Content-Type": "application/json",
             },
           }
@@ -126,15 +144,16 @@ const CheckoutAddressCard = () => {
 
         if (response?.data) {
           const customerList = response?.data[0]?.data?.contactDetails?.Table;
-          const PickupPointList =response?.data[0]?.data?.contactDetails?.Table1;
-          setPickupPointAddress(PickupPointList)
-          setCustomerAddressList(customerList);
+          const PickupPointList =
+            response?.data[0]?.data?.contactDetails?.Table1;
+          setPickupPointAddress(PickupPointList);
+          setCustomerAddressList(customerList ?? []);
           const theDefault = customerList?.find(
             (addr) => addr?.ACCONDET_DEFAULT == 1
           );
-          setDefaultAddress(theDefault ?? customerList[0]);
-          setTempSelectedAddress(theDefault ?? customerList[0]); // set temp address to default
-         
+
+          setDefaultAddress(theDefault ?? customerList?.[0] );
+          setTempSelectedAddress(theDefault ?? null); // set temp address to default
         }
       } catch (err) {
         enqueueSnackbar(`Something went wrong ${err}`, {
@@ -155,121 +174,130 @@ const CheckoutAddressCard = () => {
       GetCustomerAddress();
     }
   }, [userId, listRefresh]);
-useEffect(()=>{
-  const delivry_location = defaultAddress?.ACCONDET_DOCTYPE?.includes('@')?"PPM":"PARTY";
-const addressUId = defaultAddress?.ACCONDET_UID
-  setTheAddressUID(addressUId??"")
-  setDelryLocType(delivry_location??"")
-},[defaultAddress])
+  useEffect(() => {
+    const delivry_location = defaultAddress?.ACCONDET_DOCTYPE?.includes("@")
+      ? "PPM"
+      : "PARTY";
+    const addressUId = defaultAddress?.ACCONDET_UID;
+    setTheAddressUID(addressUId ?? "");
+    setDelryLocType(delivry_location ?? "");
+    // isAddressSelected(defaultAddress ? true : false);
+  }, [defaultAddress]);
 
-
-// 
+  //
   return (
-    <CardWrapper >
-      {the_addr_UID? (<>
-        <FlexRow>
-        {/* <Text fontSize="sm" color="gray.600" fontWeight="600">
+    <CardWrapper>
+      {the_addr_UID ? (
+        <>
+          <FlexRow>
+            {/* <Text fontSize="sm" color="gray.600" fontWeight="600">
           {defaultAddress?.ACCONDET_DOCTYPE?.includes('@')? "PickUp Point": "Address"}
         </Text> */}
-    
-      </FlexRow>
-      <Divider orientation="horizontal" />
-      <DescriptionContainer>
-        {/* <IconWrapper>
+          </FlexRow>
+          <Divider orientation="horizontal" />
+          <DescriptionContainer>
+            {/* <IconWrapper>
           {defaultAddress?.ACCONDET_DOCTYPE?.includes('@')? <FaShop/>: <HiOutlineLocationMarker fontSize="1.5em" />}
         </IconWrapper> */}
-        <AddressSection>
-        
-          {/* <Divider orientation="horizontal" /> */}
-          <div style={{display:"flex",gap:"10px",alignItems:"center"}}>
-          <IoIosPerson/>
-          <Text fontSize="sm" fontWeight="500" color="black.600">
-            {defaultAddress?.ACCONDET_NAME}
-          </Text>
-          </div>
-          <div style={{display:"flex",gap:"10px",alignItems:"center"}}>
-            <BiSolidLandmark/>
-          <Text fontSize="sm" fontWeight="500"color="gray.600">
-            {[
-              defaultAddress?.ACCONDET_ADDRESS?.includes("/")
-                ? defaultAddress.ACCONDET_ADDRESS.split("/")[0]
-                : defaultAddress?.ACCONDET_ADDRESS,
-              defaultAddress?.ACCONDET_COUNTRY,
-              defaultAddress?.ACCONDET_STATE,
-              defaultAddress?.ACCONDET_STREET,
-            ]
-              .filter(Boolean)
-              .join(", ")}
-          </Text>
-          </div>
-          <div style={{display:"flex",gap:"10px",alignItems:"center"}}>
-          <IoIosCall />
+            <AddressSection>
+              {/* <Divider orientation="horizontal" /> */}
+              <div
+                style={{ display: "flex", gap: "10px", alignItems: "center" }}
+              >
+                <IoIosPerson />
+                <Text fontSize="sm" fontWeight="500" color="black.600">
+                  {defaultAddress?.ACCONDET_NAME}
+                </Text>
+              </div>
+              <div
+                style={{ display: "flex", gap: "10px", alignItems: "center" }}
+              >
+                <BiSolidLandmark />
+                <Text fontSize="sm" fontWeight="500" color="gray.600">
+                  {[
+                    defaultAddress?.ACCONDET_ADDRESS?.includes("/")
+                      ? defaultAddress.ACCONDET_ADDRESS.split("/")[0]
+                      : defaultAddress?.ACCONDET_ADDRESS,
+                    defaultAddress?.ACCONDET_COUNTRY,
+                    defaultAddress?.ACCONDET_STATE,
+                    defaultAddress?.ACCONDET_STREET,
+                  ]
+                    .filter(Boolean)
+                    .join(", ")}
+                </Text>
+              </div>
+              <div
+                style={{ display: "flex", gap: "10px", alignItems: "center" }}
+              >
+                <IoIosCall />
 
-          <Text
-            fontWeight="500"
-            fontSize={isLargerThan576 ? "14px" : "16px"}
-            mb="2"
-          >
-           {defaultAddress?.ACCONDET_MOBILE ?? ""}
-          </Text>
-          </div>
-        </AddressSection>
-        <IconWrapper>
-          <RiArrowRightWideLine
-            cursor="pointer"
+                <Text
+                  fontWeight="500"
+                  fontSize={isLargerThan576 ? "14px" : "16px"}
+                  mb="2"
+                >
+                  {defaultAddress?.ACCONDET_MOBILE ?? ""}
+                </Text>
+              </div>
+            </AddressSection>
+            <IconWrapper>
+              <RiArrowRightWideLine
+                cursor="pointer"
+                onClick={() => {
+                  onOpen();
+                  setModalView("list");
+                }}
+                ref={btnRef}
+              />
+            </IconWrapper>
+          </DescriptionContainer>
+          <Button
             onClick={() => {
               onOpen();
               setModalView("list");
+              setTempSelectedAddress(defaultAddress);
             }}
             ref={btnRef}
-          />
-        </IconWrapper>
-      </DescriptionContainer>
-      <Button
-        onClick={() => {
-          onOpen();
-          setModalView("list");
-          setTempSelectedAddress(defaultAddress);
-        }}
-        ref={btnRef}
-      >
-        Select Delivery Address
-      </Button>
-      {/* - */}
-  
-
-      </>):(
+          >
+            Select Delivery Address
+          </Button>
+          {/* - */}
+        </>
+      ) : (
         <Box
-        width= "100%"
-       style={{display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center"}}
-
-        gap={2}
-      >
-        <Image
-          src="/assets/images/shipping.png"
-          alt=""
-          // boxSize={{ base: "100%", md: "150px" }}
-          boxSize={isLargerThan576 ? "120px" : "80px"}
-          objectFit="contain"
-          borderRadius="md"
-          mr={{ base: 0, md: 4 }}
-          mb={{ base: 4, md: 0 }}
-        />
-            <Button
-        onClick={() => {
-          onOpen();
-          setModalView("PARTY");
-        }}
-        ref={btnRef}
-        width="100%"
-      >
-        Select Delivery Address
-      </Button>
-
-      </Box>
-     )}
-          {/* Address Modal */}
-          <DeliveryAddressModal
+          width="100%"
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+          gap={2}
+        >
+          <Image
+            src="/assets/images/shipping.png"
+            alt=""
+            // boxSize={{ base: "100%", md: "150px" }}
+            boxSize={isLargerThan576 ? "120px" : "80px"}
+            objectFit="contain"
+            borderRadius="md"
+            mr={{ base: 0, md: 4 }}
+            mb={{ base: 4, md: 0 }}
+          />
+          <Button
+            onClick={() => {
+              onOpen();
+              setModalView("PARTY");
+            }}
+            ref={btnRef}
+            width="100%"
+          >
+            Select Delivery Address
+          </Button>
+        </Box>
+      )}
+      {/* Address Modal */}
+      <DeliveryAddressModal
         isOpenAddress={isOpen}
         onCloseAddress={onClose}
         modalView={modalView}
@@ -282,6 +310,7 @@ const addressUId = defaultAddress?.ACCONDET_UID
         setTempSelectedAddress={setTempSelectedAddress}
         setDefaultAddress={setDefaultAddress}
         pickupPointAddress={pickupPointAddress}
+        setIsAddressValid={setIsAddressValid}
       />
     </CardWrapper>
   );

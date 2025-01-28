@@ -73,6 +73,7 @@ const DeliveryAddressModal = ({
   tempSelectedAddress,
   setTempSelectedAddress,
   pickupPointAddress,
+  setIsAddressValid
 }) => {
   // constants
 
@@ -342,7 +343,7 @@ const DeliveryAddressModal = ({
                 >
                   Add New Address
                 </Button>
-                <Button
+                {/* <Button
                   colorScheme="blue"
                   variant="link"
                   mt={2}
@@ -352,7 +353,7 @@ const DeliveryAddressModal = ({
                   }}
                 >
                   Choose the pickup point
-                </Button>
+                </Button> */}
               </FlexRowFooter>
               <FlexRowFooter>
                 <Button
@@ -387,6 +388,7 @@ const DeliveryAddressModal = ({
             setListRefresh={setListRefresh}
             customerAddressList={customerAddressList}
             onCloseAddress={onCloseAddress}
+            setIsAddressValid={setIsAddressValid}
           />
         )}
         {modalView == "PPM" && (

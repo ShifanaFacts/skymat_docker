@@ -10,6 +10,7 @@ export const UserProvider = ({ children }) => {
   const [locationConfigured, setLocationConfigured] = useState(false);
   const [kioskLocation, setKioskLocation] = useState(false);
   const [triedLogin, setTriedLogin] = useState(false);
+  const [hasValidAddress,setHasValidAddress] = useState(false);
 
   const [hasToken, setHasToken] = useState(false);
   useEffect(() => {
@@ -69,6 +70,8 @@ export const UserProvider = ({ children }) => {
         setTriedLogin,
         triedLogin,
         hasToken,
+        hasValidAddress,
+        setHasValidAddress
       }}
     >
       {children}

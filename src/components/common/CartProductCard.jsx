@@ -106,7 +106,7 @@ const CartProductCard = ({
           containerId: ["handleProductReturn"],
           customerID: userId,
           OrderId: orderId,
-          productId:productId
+          productId: productId
         },
         {
           headers: {
@@ -176,7 +176,8 @@ const CartProductCard = ({
 
         {/* Conditional Buttons for Order Management */}
         <Box mb={2}>
-          {splitTheUrl === "order-details" && orderStatus < 2 && (
+          {/* {splitTheUrl === "order-details" &&  ( */}
+          {orderId && (
             <Button
               onClick={() => {
                 setProductCancelOpen(true);

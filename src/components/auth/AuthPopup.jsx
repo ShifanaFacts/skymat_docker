@@ -244,7 +244,6 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
         if (message == "User Created Successfully") {
           alert(message);
         }
-        // console.log(response, "normal signup");
       }
     } catch (err) {
       console.error("Error occurred while signing up: ", err);
@@ -294,7 +293,6 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
         alert(message);
         setShowSignup(false);
         setShowNoExtUserMsg(false);
-        // console.log(response, "response");
       }
     } catch (err) {
       console.error("Error occurred while submitting remark: ", err);
@@ -383,7 +381,6 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
       });
 
       if (response) {
-        console.log(response, "email response");
       }
     } catch (err) {
       toast({

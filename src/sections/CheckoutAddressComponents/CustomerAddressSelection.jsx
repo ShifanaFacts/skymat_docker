@@ -56,13 +56,14 @@ function CustomerAddressSelection({
   setTheSeletedAddress,
   setListRefresh,
   customerAddressList,
+  setIsAddressValid
 }) {
   // constants
   const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
   const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
   const modalBodyRef = useRef(null); // body scroll
-  const { userId } = useUserContext();
+  const { userId ,hasValidAddress,setHasValidAddress} = useUserContext();
   const { enqueueSnackbar } = useSnackbar();
   const [address, setAddress] = useState([]);
   const [warning, setWarning] = useState("");
@@ -247,6 +248,7 @@ function CustomerAddressSelection({
         );
 
         if (response) {
+          setHasValidAddress(true)
           enqueueSnackbar("New Address Created", {
             autoHideDuration: 3000,
             variant: "success",

@@ -4,7 +4,7 @@ import styles from "@/styles/styles";
 import CheckoutAddressCard from "./CheckoutAddressComponents/CheckoutAddressCard";
 
 
-const CheckoutAddress = ({ title = "Shipping Address" }) => {
+const CheckoutAddress = ({ title = "Shipping Address",IstheAddressValid,AddressSelected }) => {
   // context 
 
   return (
@@ -15,7 +15,7 @@ const CheckoutAddress = ({ title = "Shipping Address" }) => {
 
       {/* Cart item list */}
       <styles.styledElements.FlexContainer fldir="column" gap="20px">
-            <CheckoutAddressCard/>
+            <CheckoutAddressCard IstheAddressValid={IstheAddressValid} isAddressSelected={AddressSelected}/>
       </styles.styledElements.FlexContainer>
     </styles.styledElements.FlexContainer>
   );

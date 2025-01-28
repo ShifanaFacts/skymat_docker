@@ -33,13 +33,13 @@ const Cart = () => {
 
 
 
-  useEffect(() => {
-    if (hasToken) {
-      setIsLoggedIn(true);
-    } else {
-      redirect("/online");
-    }
-  }, [hasToken]);
+  // useEffect(() => {
+  //   if (hasToken) {
+  //     setIsLoggedIn(true);
+  //   } else {
+  //     redirect("/online");
+  //   }
+  // }, [hasToken]);
   //
 
   //

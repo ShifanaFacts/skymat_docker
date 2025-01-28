@@ -26,8 +26,6 @@ const Products = () => {
   const { productFilter, updateFilter, setTriggerFilter, triggerFilter } = useFilterContext();
   const { userId, isLoggedIn } = useUserContext();
 
-
-  console.log(params,'urlparamsbrand')
   //   brand id from URL
   const brandId = params?.slug?.[0];
 

@@ -110,14 +110,14 @@ const OrderPDF = ({ orderDetails, orderId }) => {
                                 <Text style={styles.boldText}>Date:</Text> {orderDetails?.[0]?.SALDET_DOCDATE?.split('T')?.[0]}
                             </Text>
                         </View>
-                        <View>
+                        {/* <View>
                             <Text style={styles.orderInfoText}>
                                 <Text style={styles.boldText}>Customer:</Text> John Doe
                             </Text>
                             <Text style={styles.orderInfoText}>
                                 <Text style={styles.boldText}>Contact:</Text> +971 55 123 4567
                             </Text>
-                        </View>
+                        </View> */}
                     </View>
                 </View>
 

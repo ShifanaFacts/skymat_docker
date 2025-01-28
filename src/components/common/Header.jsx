@@ -214,7 +214,7 @@ const ResponsiveHeader = () => {
     { id: 1, header: "HOME", link: "/online", media: "sm-md" },
     {
       id: 2,
-      header: "PRODUCTS (ONLINE)",
+      header: "PRODUCTS",
       link: "/online/shop",
       media: "sm-md",
       dropItem: productCategories,
@@ -623,42 +623,49 @@ const ResponsiveHeader = () => {
                   )}
                 </Grid>
               </Grid>
+              
               <Flex align="center" gap={2}>
-                <Link href="/online/cart">
-                  <Box
-                    as="button"
-                    sx={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      padding: "8px",
-                      borderRadius: "md",
-                      transition: "background-color 0.2s",
-                      position: "relativae",
-                      _hover: {
-                        backgroundColor: "gray.200",
-                      },
-                    }}
-                  >
-                    <IoMdCart style={styles.iconStyle.headerIconsStyle} />
-                    <span
-                      style={{
-                        marginLeft: "13px",
-                        position: "absolute",
-                        top: "18px",
-                        backgroundColor: "red",
-                        color: "white",
-                        borderRadius: "50%",
-                        padding: "3px 6px",
-                        fontSize: "12px",
-                        fontWeight: "bold",
-                        lineHeight: 1,
+
+                {
+                  isLoggedIn && (
+                    <Link href="/online/cart">
+                    <Box
+                      as="button"
+                      sx={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        padding: "8px",
+                        borderRadius: "md",
+                        transition: "background-color 0.2s",
+                        position: "relativae",
+                        _hover: {
+                          backgroundColor: "gray.200",
+                        },
                       }}
                     >
-                      {cartCount}
-                    </span>
-                  </Box>
-                </Link>
+                      <IoMdCart style={styles.iconStyle.headerIconsStyle} />
+                      <span
+                        style={{
+                          marginLeft: "13px",
+                          position: "absolute",
+                          top: "18px",
+                          backgroundColor: "red",
+                          color: "white",
+                          borderRadius: "50%",
+                          padding: "3px 6px",
+                          fontSize: "12px",
+                          fontWeight: "bold",
+                          lineHeight: 1,
+                        }}
+                      >
+                        {cartCount}
+                      </span>
+                    </Box>
+                  </Link>
+                  )
+                }
+             
                 {/* account */}
                 <Box
                   ref={dropdownRef}

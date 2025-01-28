@@ -444,10 +444,10 @@ const ProductCard = ({ product, cardminWidth = null }) => {
               <GlassButton text={buttonText} onClick={handleAddClick} />
             )}
           {isLoggedIn &&
-            (buttonText == "ADDED" || buttonText == "REQUESTED") && (
+            (buttonText == "ADDED TO CART" || buttonText == "REQUESTED") && (
               <div
                 style={{
-                  background: "green",
+                  backgroundColor: "green",
                   color: "#fff",
                   padding: "10px",
                   fontSize: "14px",
