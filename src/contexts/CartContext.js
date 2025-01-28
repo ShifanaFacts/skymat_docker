@@ -12,6 +12,7 @@ export const CartProvider = ({ children }) => {
     const [grandTotal, setGrandTotal] = useState(0);
     const [delry_loc_type, setDelryLocType] = useState("");
     const [the_addr_UID, setTheAddressUID] = useState("");
+    const [addressValid, setAddressValid] = useState(true);
 
     const updateCartCount = (newState) => {
         setCartCount(newState);
@@ -31,7 +32,8 @@ export const CartProvider = ({ children }) => {
             setTheAddressUID ,
             delry_loc_type,
             the_addr_UID,
-           
+            setAddressValid,
+            addressValid
 
         }}>
             {children}

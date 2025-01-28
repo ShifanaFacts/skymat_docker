@@ -102,6 +102,8 @@ const CheckoutAddressCard = ({ IstheAddressValid, isAddressSelected }) => {
     setTheAddressUID,
     delry_loc_type,
     the_addr_UID,
+    setAddressValid,
+    addressValid
   } = useCartContext();
 
   // hooks
@@ -121,6 +123,14 @@ const CheckoutAddressCard = ({ IstheAddressValid, isAddressSelected }) => {
   // state
   const [customerAddressList, setCustomerAddressList] = useState([]);
   const [listRefresh, setListRefresh] = useState(false);
+
+  useEffect(()=>{
+    if(defaultAddress && defaultAddress?.ACCONDET_ADDRESS){
+      setAddressValid(true)
+    }else{
+      setAddressValid(false)
+    }
+  },[defaultAddress])
 
   // fetch customer address list
   const GetCustomerAddress = async () => {

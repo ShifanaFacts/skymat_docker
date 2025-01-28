@@ -10,6 +10,7 @@ import { useSnackbar } from "notistack";
 import { useRouter } from "next/navigation";
 import { VscDebugReverseContinue } from "react-icons/vsc";
 import Link from "next/link";
+
 // Styled components
 
 const CheckoutOverViewContainer = styled(Box)`
@@ -125,8 +126,7 @@ const CardOverViewCheckout = ({
   paymentMethod,
   setOrderPlacedStatus,
   setOrderPlacedDetails,
-  addressValid,
-  isAddressSelected
+  isAddressSelected,
 }) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   const [loading, setLoading] = useState(false);
@@ -140,13 +140,15 @@ const CardOverViewCheckout = ({
     grandTotal,
     delry_loc_type,
     the_addr_UID,
+    setAddressValid,
+    addressValid,
   } = useCartContext();
-  const { isLoggedIn, userId,hasValidAddress } = useUserContext();
+  const { isLoggedIn, userId, hasValidAddress } = useUserContext();
 
   const { enqueueSnackbar } = useSnackbar();
   // functions
   const checkoutCart = async () => {
-    if (the_addr_UID == "") {
+    if (the_addr_UID == "" || !addressValid) {
       alert("Please provide a valid delivery address.");
       return;
     }

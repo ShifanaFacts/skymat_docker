@@ -55,10 +55,10 @@ const OrderDetails = () => {
 
   const getOrderDetails = async (id) => {
     try {
-      const token = localStorage.getItem('token');
+      const token = localStorage.getItem("token");
 
       const response = await axios.post(
-        '/api/secure_gate',
+        "/api/secure_gate",
         {
           containerId: ["GetOrdersDetails"],
           customerID: userId,
@@ -66,7 +66,7 @@ const OrderDetails = () => {
         },
         {
           headers: {
-            Authorization: token ? `Bearer ${token}` : '',
+            Authorization: token ? `Bearer ${token}` : "",
             "Content-Type": "application/json",
           },
         }
@@ -77,7 +77,7 @@ const OrderDetails = () => {
         setOrderList(theData);
         if (theData?.[0]?.SALDET_DOCDATE) {
           const date = new Date(theData?.[0]?.SALDET_DOCDATE);
-          setOrderStatus(theData?.[0]?.DOC_STATUS)
+          setOrderStatus(theData?.[0]?.DOC_STATUS);
           const Dateformatted = format(date, "MMMM do, yyyy, h:mm a");
           setFormattedDate(Dateformatted);
         }
@@ -113,7 +113,7 @@ const OrderDetails = () => {
     {
       id: 4,
       type: "Estimated Delivery On",
-      value: "Aug 20, 2024",
+      value: orderList?.[0]?.DELIVERY_DATE && format(orderList?.[0]?.DELIVERY_DATE,'MMMM do,yyyy'),
       icon: <CiCalendarDate style={iconStyle} />,
       isDownload: false,
     },
@@ -141,10 +141,10 @@ const OrderDetails = () => {
                 style={
                   detail?.isDownload
                     ? {
-                      ...spanStyle,
-                      textDecoration: "underline",
-                      cursor: "pointer",
-                    }
+                        ...spanStyle,
+                        textDecoration: "underline",
+                        cursor: "pointer",
+                      }
                     : spanStyle
                 }
               >
