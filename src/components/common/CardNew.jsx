@@ -228,7 +228,25 @@ const ProductCard = ({ product, cardminWidth = null }) => {
       >
         New
       </div> */}
-      {productOnRequest && <PriceTag price="Back Soon" />}
+      {/* {productOnRequest && <PriceTag price="Back Soon" />} */}
+      {productOnRequest && (
+        <span
+          style={{
+            position: "relative",
+            top: "0",
+            background: "#fff",
+            width: "fit-content",
+            padding: "5px 10px",
+            fontSize: "12px",
+            color: "red",
+            border:"2px solid red",
+            borderRadius: "6px",
+            fontWeight:"500"
+          }}
+        >
+          BACK SOON
+        </span>
+      )}
 
       <Link
         href={`/online/product-details/${product.STKMST_DOCNO}/${product.STKMST_DESC}`}

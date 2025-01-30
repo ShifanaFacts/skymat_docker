@@ -41,7 +41,7 @@ const BrandLogo = styled.img`
   height: 300px;
   object-fit: contain;
   z-index: 1;
-  filter: blur(0.9px) brightness(0.9);
+  // filter: blur(0.9px) brightness(0.9);
   transition: filter 0.3s ease;
 
   &:hover {

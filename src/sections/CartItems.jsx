@@ -27,8 +27,20 @@ const CartItems = ({
       height="100%"
       br={styles.radius.small}
     >
-      <h2 style={styles.textStyles.subHeadingStyles}>
-        {title} ({cartCount})
+      <h2 style={{...styles.textStyles.subHeadingStyles,alignItems:"center"}}>
+        {title} ({cartCount}) | <span
+              onClick={() => router.push("/online/user-profile")}
+              style={{
+                cursor: "pointer",
+                background: "#4f65ae",
+                padding: "5px 10px",
+                borderRadius: "3px",
+                color: "#fff",
+                fontSize: "11px",
+              }}
+            >
+              Order history
+            </span>
       </h2>
 
       {/* Cart item list */}
@@ -50,19 +62,7 @@ const CartItems = ({
             <p className="font-normal text-sm">
               Your shopping cart looks empty!{" "}
             </p>
-            <span
-              onClick={() => router.push("/online/user-profile")}
-              style={{
-                cursor: "pointer",
-                background: "green",
-                padding: "5px 10px",
-                borderRadius: "3px",
-                color: "#fff",
-                fontSize: "12px",
-              }}
-            >
-              Order history
-            </span>
+           
           </div>
         )}
         {productsList?.length > 0 &&
