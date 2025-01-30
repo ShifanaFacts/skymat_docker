@@ -41,6 +41,7 @@ export const UserProvider = ({ children }) => {
         setExpiry(null);
         // Optionally clear the token if expired
         localStorage.removeItem("token");
+        localStorage?.removeItem("lgd_un");
       }
     } else if (token == "Admin") {
       setIsLoggedIn(true);

@@ -146,10 +146,10 @@ const UserCard = () => {
                 </styles.styledElements.FlexContainer>
             </styles.styledElements.FlexContainer>
 
-            <StyledButton>
+            {/* <StyledButton>
                 EDIT PROFILE
                 <FaRegEdit style={{ fontSize: "18px" }} />
-            </StyledButton>
+            </StyledButton> */}
         </styles.styledElements.FlexContainer>
     );
 };

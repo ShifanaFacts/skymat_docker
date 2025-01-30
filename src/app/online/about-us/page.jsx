@@ -123,7 +123,7 @@ const AboutUs = () => {
         </Box> */}
       </VStack>
 
-      <VStack marginTop={10}>
+      {/* <VStack marginTop={10}>
       <Box  p={isLargerThan768?6:2} width={"100%"} bgGradient="linear(to-r, blue.400, purple.600)" borderRadius="md">
           <List fontSize={!isLargerThan768&&12} spacing={4} color="white">
 
@@ -154,7 +154,7 @@ const AboutUs = () => {
 
           </List>
         </Box>
-      </VStack>
+      </VStack> */}
 
       {/* Footer Section: Useful Links */}
 
@@ -166,17 +166,17 @@ const AboutUs = () => {
           <List spacing={4}>
             <ListItem>
               <Link
-                href="https://www.youtube.com/watch?v=5v2uiYLLQLw"
+                href="https://www.linkedin.com/posts/skymat-building-materials-trading-l-l-c_britta-brittauae-brittapremium-activity-7277209413067661313-ijYX?utm_source=social_share_sheet&utm_medium=member_desktop_web"
                 isExternal
                 color="blue.500"
                 display="flex"
                 alignItems="center"
               >
                 <IoIosLink style={{ marginRight: "8px" }} />
-                Triton Middle East LLC. Cover
+                Britta
               </Link>
             </ListItem>
-            <ListItem>
+            {/* <ListItem>
               <Link
                 href="https://www.youtube.com/watch?v=A7iQUlAOEXU"
                 isExternal
@@ -187,7 +187,7 @@ const AboutUs = () => {
                 <IoIosLink style={{ marginRight: "8px" }} />
                 Triton Middle East LLC.
               </Link>
-            </ListItem>
+            </ListItem> */}
           </List>
         </HStack>
       </Box>

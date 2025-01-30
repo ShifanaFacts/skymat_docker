@@ -56,14 +56,10 @@ const ProductCard = ({ product, cardminWidth = null }) => {
     // setProductAvailableQty(() =>
     //   product?.ProductAvailableQty ? product?.ProductAvailableQty : "0"
     // );
-    setProductOnRequest(() =>
-      product?.ProductOnRequest == 1 ? true : false
-    );
-    setQuantity(()=>product?.ProductOnRequest == 1 ? 0 : 1)
+    setProductOnRequest(() => (product?.ProductOnRequest == 1 ? true : false));
+    setQuantity(() => (product?.ProductOnRequest == 1 ? 0 : 1));
     setButtonText(() =>
-      product?.ProductOnRequest == 0
-        ? "ADD TO CART"
-        : "SEND A PRODUCT REQUEST"
+      product?.ProductOnRequest == 0 ? "ADD TO CART" : "SEND A PRODUCT REQUEST"
     );
 
     const parsedPrice = JSON.parse(product?.prc);
@@ -101,8 +97,8 @@ const ProductCard = ({ product, cardminWidth = null }) => {
 
   const handleAddClick = async () => {
     const token = localStorage.getItem("token");
-    if(quantity <1){
-      alert("Please enter the required quantity!")
+    if (quantity < 1) {
+      alert("Please enter the required quantity!");
       // toast({
       //   title: "Invalid Quantity",
       //   description: "Quantity should be greater than zero",
@@ -113,7 +109,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
       return;
     }
 
-    if(!token){
+    if (!token) {
       alert("Please login to place your order.");
       // toast({
       //   title: "Login Required",
@@ -125,8 +121,8 @@ const ProductCard = ({ product, cardminWidth = null }) => {
       // return;
     }
 
-    if(token == "Admin"){
-      alert("Please login again to add item to cart")
+    if (token == "Admin") {
+      alert("Please login again to add item to cart");
     }
     if (token && token !== "Admin") {
       try {
@@ -232,7 +228,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
       >
         New
       </div> */}
-      {productOnRequest &&  <PriceTag price="Back Soon" />}
+      {productOnRequest && <PriceTag price="Back Soon" />}
 
       <Link
         href={`/online/product-details/${product.STKMST_DOCNO}/${product.STKMST_DESC}`}
@@ -295,6 +291,25 @@ const ProductCard = ({ product, cardminWidth = null }) => {
 
       {/* Product Info */}
       <Flex flexDirection="column" justifyContent="space-between" gap="2">
+        {userId && userId == "ARRE02111" && (
+          <Text
+            fontSize={["xs", "sm"]}
+            fontWeight="500"
+            textAlign="start"
+            color="#fff"
+            background="#5062ac"
+            width="fit-content"
+            padding="3px 6px"
+            borderRadius="3px"
+            letterSpacing="1px"
+            overflow="hidden"
+            display="-webkit-box"
+            WebkitBoxOrient="vertical"
+          >
+            {product?.STKMST_DOCNO}
+          </Text>
+        )}
+
         {/* Product Name */}
         <Tooltip label={product?.STKMST_DESC} hasArrow>
           <Text
@@ -341,7 +356,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
               fontSize: "12px",
               background: "#F1F5F9",
               padding: "4px 6px",
-              borderRadius: "5px"
+              borderRadius: "5px",
             }}
           >
             Quantity: {Math.floor(productAvailableQty ?? 0) ?? 0}
@@ -374,7 +389,6 @@ const ProductCard = ({ product, cardminWidth = null }) => {
             if (filteredPrice) {
               setItemPrice(filteredPrice.STKPRICE_PRICE);
               setProductAvailableQty(filteredPrice.AvailableQty ?? 0);
-
             }
           }}
         >
@@ -524,7 +538,7 @@ const PriceTag = ({ price }) => {
       <div style={priceTagStyle}>
         <span style={triangleStyle}></span>
         <span style={circleStyle}></span>
-        <p style={{fontSize:"12px"}}>{price}</p>
+        <p style={{ fontSize: "12px" }}>{price}</p>
       </div>
     </div>
   );

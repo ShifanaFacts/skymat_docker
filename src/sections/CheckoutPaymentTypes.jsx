@@ -31,12 +31,12 @@ const CheckoutPaymentTypes = ({
   // functions
   const paymentTypes = [
     { Id: 0, Icon: <FaCreditCard />, PaymentType: "Debit/Credit Card" },
-    {
-      Id: 1,
-      Icon: <BsCash />,
-      PaymentType: "Cash On Delivery",
-      color: "#6FA059",
-    },
+    // {
+    //   Id: 1,
+    //   Icon: <BsCash />,
+    //   PaymentType: "Cash On Delivery",
+    //   color: "#6FA059",
+    // },
   ];
 
   // payment type selection
