@@ -111,14 +111,6 @@ const ProductCard = ({ product, cardminWidth = null }) => {
 
     if (!token) {
       alert("Please login to place your order.");
-      // toast({
-      //   title: "Login Required",
-      //   description: "Please login to add item to cart.",
-      //   status: "warning",
-      //   duration: 5000,
-      //   isClosable: true,
-      // });
-      // return;
     }
 
     if (token == "Admin") {

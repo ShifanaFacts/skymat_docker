@@ -116,6 +116,8 @@ const ProductCard = forwardRef(({
   const [itemPrice, setItemPrice] = useState("");
   const [priceNqty, setPriceNqty] = useState([]);
   const [quantity, setQuantity] = useState(1);
+  const [productOnRequest, setProductOnRequest] = useState(false);
+
 
   // context
   const { userId, isLoggedIn, setTriedLogin } = useUserContext();
@@ -127,6 +129,7 @@ const ProductCard = forwardRef(({
   useEffect(() => {
     const parsedPrice = JSON.parse(product?.prc);
     setItemPrice(parsedPrice?.[0]?.STKPRICE_PRICE);
+    setProductOnRequest(() => (product?.ProductOnRequest == 1 ? true : false));
     setSubmitData((prev) => {
       return {
         ...prev,
@@ -175,11 +178,12 @@ const ProductCard = forwardRef(({
 
   const handleAddClick = async (e) => {
     const tokenPresent = localStorage?.getItem("token")
+    if (!tokenPresent) {
+      alert("Please login to place your order.");
+    }
 
-    if (tokenPresent) {
+    if (tokenPresent && tokenPresent !== "Admin") {
       try {
-        const token = localStorage.getItem('token');
-
         const response = await axios.post(
           '/api/secure_gate',
           {
@@ -190,7 +194,7 @@ const ProductCard = forwardRef(({
           },
           {
             headers: {
-              Authorization: token ? `Bearer ${token}` : '',
+              Authorization: token ? `Bearer ${tokenPresent}` : '',
               "Content-Type": "application/json",
             },
           }
@@ -231,6 +235,11 @@ const ProductCard = forwardRef(({
       }));
     }
   };
+  if(productOnRequest){
+    return (
+      <></>
+    )
+  }
   return (
     <CardWrapper ref={ref}>
       <DescriptionContainer>

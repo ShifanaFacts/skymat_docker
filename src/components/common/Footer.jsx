@@ -102,7 +102,7 @@ const Footer = () => {
           {/* copyright */}
 
           <p style={{ color: "#5F6F65", fontSize:"14px" }}>
-            © 2024 Triton Middle East LLC. All rights reserved.
+            © 2025 Skymat Building Materials Trading LLC. All rights reserved.
           </p>
 
           {/* social media icons */}
@@ -326,7 +326,7 @@ const FooterColumns = ({ isLargerThan1024, isLargerThan480 }) => {
           {/* copyright */}
 
           <p style={{ color: "#5F6F65", fontSize:"10px" }}>
-            © 2024 Triton Middle East LLC. All rights reserved.
+          © 2025 Skymat Building Materials Trading LLC. All rights reserved.
           </p>
 
           {/* social media icons */}
