@@ -201,7 +201,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
       h="100%"
       overflow="hidden"
       style={{ position: "relative" }}
-      // _hover={{ transform: "translateY(-2px)", boxShadow: "rgba(0, 0, 0, 0.12) 0px 8px 16px" }}
+    // _hover={{ transform: "translateY(-2px)", boxShadow: "rgba(0, 0, 0, 0.12) 0px 8px 16px" }}
     >
       {/* Product Image */}
 
@@ -231,14 +231,14 @@ const ProductCard = ({ product, cardminWidth = null }) => {
             padding: "5px 10px",
             fontSize: "12px",
             color: "red",
-            border:"2px solid red",
+            border: "2px solid red",
             borderRadius: "6px",
-            fontWeight:"500"
+            fontWeight: "500"
           }}
         >
           BACK SOON
         </span>
-      ):(
+      ) : (
         <span
           style={{
             position: "relative",
@@ -248,7 +248,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
             padding: "5px 10px",
             fontSize: "12px",
             borderRadius: "6px",
-            fontWeight:"500"
+            fontWeight: "500"
           }}
         >
         </span>)}
@@ -382,7 +382,8 @@ const ProductCard = ({ product, cardminWidth = null }) => {
               borderRadius: "5px",
             }}
           >
-            Quantity: {Math.floor(productAvailableQty ?? 0) ?? 0}
+
+            Quantity: {productOnRequest ? "0" : Math.floor(productAvailableQty ?? 0) ?? 0}
           </p>
         )}
 
