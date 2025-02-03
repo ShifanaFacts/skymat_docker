@@ -229,14 +229,16 @@ const ProductCard = ({ product, cardminWidth = null }) => {
             background: "#fff",
             width: "fit-content",
             padding: "5px 10px",
-            fontSize: "12px",
+            fontSize: "10px",
             color: "red",
             border: "2px solid red",
             borderRadius: "6px",
-            fontWeight: "500"
+            fontWeight: "500",
+            zIndex:90,
+            textTransform: "uppercase",
           }}
         >
-          BACK SOON
+          Available upon request
         </span>
       ) : (
         <span
