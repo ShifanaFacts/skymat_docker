@@ -234,12 +234,12 @@ const ResponsiveHeader = () => {
       link: "/online/user-profile",
       icon: <HiOutlineUserCircle />,
     },
-    {
-      id: 2,
-      header: "ADDRESS",
-      link: "/online/address",
-      icon: <FaRegAddressCard />,
-    },
+    // {
+    //   id: 2,
+    //   header: "ADDRESS",
+    //   link: "/online/address",
+    //   icon: <FaRegAddressCard />,
+    // },
     {
       id: 4,
       header: hasToken ? "Log Out" : "Log In",

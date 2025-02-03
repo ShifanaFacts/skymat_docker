@@ -30,8 +30,8 @@ const CartOverview = ({ refreshPage }) => {
   const { enqueueSnackbar } = useSnackbar();
 
   return (
-    <div className="w-full px-4 py-2 rounded-md sticky bg-white  transition-transform duration-200 ease-in-out shadow-lg" 
-    style={{boxShadow:"rgba(0, 0, 0, 0.16) 0px 1px 4px"}}>
+    <div className="w-full px-4 py-2 rounded-md sticky bg-white  transition-transform duration-200 ease-in-out shadow-lg"
+      style={{ boxShadow: "rgba(0, 0, 0, 0.16) 0px 1px 4px" }}>
       <div className="SummarySection">
         <Text fontSize="lg" fontWeight="bold" mb={2}>
           CART TOTALS
@@ -50,12 +50,19 @@ const CartOverview = ({ refreshPage }) => {
           <Text fontSize="sm">Tax (5% VAT):</Text>
           <Text fontSize="sm">AED {((5 * grandTotal) / 100)?.toFixed(2)}</Text>
         </Box>
+        {Number(grandTotal) > 0 && (
+          <Box display="flex" justifyContent="space-between">
+            <Text fontSize="sm">Delivery Charge:</Text>
+            <Text fontSize="sm">AED 10.00</Text>
+          </Box>
+        )}
+
         <Box display="flex" justifyContent="space-between">
           <Text fontSize="sm" fontWeight="bold">
             Total (Incl.tax):
           </Text>
           <Text fontSize="sm" fontWeight="bold">
-            AED {grandTotal?.toFixed(2)}
+            AED {Number(grandTotal) > 0 ? Number(grandTotal + 10)?.toFixed(2) : Number(grandTotal)?.toFixed(2)}
           </Text>
         </Box>
       </div>

@@ -30,6 +30,21 @@ const AddressInput = styled.div`
   justify-content: center;
   align-items: center;
 `;
+const AddrSelect = styled.select`
+  flex: 1;
+  padding: 8px;
+  font-size: 1em;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: white;
+  cursor: pointer;
+  outline: none;
+
+  &:focus {
+    border-color: #007bff;
+  }
+`;
+
 const LabelText = styled(Text)`
   font-size: 1em;
   font-weight: 600;
@@ -63,7 +78,7 @@ function CustomerAddressSelection({
   const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
   const modalBodyRef = useRef(null); // body scroll
-  const { userId ,hasValidAddress,setHasValidAddress} = useUserContext();
+  const { userId, hasValidAddress, setHasValidAddress } = useUserContext();
   const { enqueueSnackbar } = useSnackbar();
   const [address, setAddress] = useState([]);
   const [warning, setWarning] = useState("");
@@ -79,7 +94,7 @@ function CustomerAddressSelection({
     ACCONDET_MOBILE: "",
     ACCONDET_EMAIL: "",
     ACCONDET_ADDRESS: "",
-    ACCONDET_COUNTRY: "UAE",
+    ACCONDET_COUNTRY: "United Arab Emirates",
     ACCONDET_STATE: "",
     ACCONDET_STREET: "",
     ACCONDET_ZIPCODE: "",
@@ -122,7 +137,7 @@ function CustomerAddressSelection({
   const customerDetailsEditView = async () => {
     if (userId) {
       try {
-        const token = localStorage.getItem('token'); 
+        const token = localStorage.getItem('token');
 
         const response = await axios.post(
           '/api/secure_gate',
@@ -211,7 +226,7 @@ function CustomerAddressSelection({
     if (userId) {
       if (miisingFieldCheck()) return;
       try {
-        const token = localStorage.getItem('token'); 
+        const token = localStorage.getItem('token');
 
         const isDefault =
           customerAddressList?.length === 0 ||
@@ -468,7 +483,7 @@ function CustomerAddressSelection({
               placeholder="Country"
             />
           </AddressInput>
-          <AddressInput>
+          {/* <AddressInput>
             <LabelText isLargerThan768={isLargerThan768}>State</LabelText>
             <AddrInput
               name="ACCONDET_STATE"
@@ -476,7 +491,22 @@ function CustomerAddressSelection({
               onChange={handleChange}
               placeholder="State"
             />
+          </AddressInput> */}
+          <AddressInput>
+            <LabelText isLargerThan768={isLargerThan768}>State</LabelText>
+            <AddrSelect
+              name="ACCONDET_STATE"
+              value={formData.ACCONDET_STATE}
+              onChange={handleChange}
+            >
+              <option value="" disabled>Select a State</option>
+              <option value="Dubai">Dubai</option>
+              <option value="Sharjah">Sharjah</option>
+              <option value="Ajman">Ajman</option>
+              <option value="Umm Al Quwain">Umm Al Quwain</option>
+            </AddrSelect>
           </AddressInput>
+
           <AddressInput>
             <LabelText isLargerThan768={isLargerThan768}>Street</LabelText>
             <AddrInput
