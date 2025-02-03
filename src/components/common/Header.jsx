@@ -120,12 +120,12 @@ const ResponsiveHeader = () => {
     setTriggerFilter,
   } = useFilterContext();
 
-  useEffect(() => {
-    const activeNav = sessionStorage.getItem("NavActive");
-    if (activeNav) {
-      setIsHovered(activeNav);
-    }
-  }, [isHovered]);
+  // useEffect(() => {
+  //   const activeNav = sessionStorage.getItem("NavActive");
+  //   if (activeNav) {
+  //     setIsHovered(activeNav);
+  //   }
+  // }, [isHovered]);
 
   // show logout option only if it is logged in
   useEffect(() => {
@@ -280,15 +280,19 @@ const ResponsiveHeader = () => {
   // Close dropdown if clicked outside
   useEffect(() => {
     function handleClickOutside(event) {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+      if (dropdownRef.current.contains(event.target)) {
+        setShowDropDown(true);
+      } else {
         setShowDropDown(false);
       }
     }
-    document.addEventListener("mouseenter", handleClickOutside);
+    document.addEventListener("mousemove", handleClickOutside);
     return () => {
-      document.removeEventListener("mouseenter", handleClickOutside);
+      document.removeEventListener("mousemove", handleClickOutside);
     };
   }, [dropdownRef]);
+
+ 
   return (
     <>
       {/* {showDropDown && <HeaderDrop />} */}
@@ -451,15 +455,16 @@ const ResponsiveHeader = () => {
                         href={item.link}
                       >
                         <div
-                          onClick={() => {
-                            localStorage.setItem("NavActive", item.header);
-                          }}
+                          // onClick={() => {
+                          //   localStorage.setItem("NavActive", item.header);
+                          // }}
+                          ref={categoriesDropRef}
                           onMouseEnter={() => {
                             setIsHovered(item.header);
                             handleCatDropShow(item.header);
                           }}
                           onMouseLeave={() => {
-                            setIsHovered("");
+                            setIsHovered(false);
                           }}
                           style={{
                             // padding: "10px 14px",

@@ -103,14 +103,14 @@ const Cart = () => {
               <CartOverview refreshPage={refreshPage} />
             </div>
           </div>
-          <p style={{
+          {/* <p style={{
             fontSize:isLargerThan480?"22px":"18px",
             fontWeight:isLargerThan480?"600":"500",
             margin:isLargerThan480?"20px 0px":"15px 0px"
             }}>
             Most purchased products
-          </p>
-          <GradientCard />
+          </p> */}
+          {/* <GradientCard /> */}
         </div>
       )}
     </Suspense>

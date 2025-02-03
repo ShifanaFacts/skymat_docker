@@ -375,7 +375,7 @@ const page = () => {
             gap="10px"
             fldir={!isLargerThan768 && "column"}
           >
-             {productDetails?.[0]?.ProductOnRequest === 1 && (<div style={{ backgroundColor: "red",borderRadius:"5px", padding: "10px", color: "#fff" }}>OUT OF STOCK</div>)}
+             {productDetails?.[0]?.ProductOnRequest === 1 && (<div style={{ backgroundColor: "red",borderRadius:"5px", padding: "10px", color: "#fff" }}>AVAILABLE ON REQUEST</div>)}
 
             {productDetails?.[0]?.ProductOnRequest !== 1 && (
               <StyledButton
