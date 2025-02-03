@@ -144,17 +144,17 @@ const ResponsiveHeader = () => {
 
   const getCartDetails = async () => {
     try {
-      const token = localStorage.getItem('token'); 
+      const token = localStorage.getItem("token");
 
       const productsList = await axios.post(
-        '/api/secure_gate',
+        "/api/secure_gate",
         {
           containerId: ["GetCartDetails"],
           customerID: userId,
         },
         {
           headers: {
-            Authorization: token ? `Bearer ${token}` : '',
+            Authorization: token ? `Bearer ${token}` : "",
             "Content-Type": "application/json",
           },
         }
@@ -173,7 +173,7 @@ const ResponsiveHeader = () => {
   const getProductCategories = async () => {
     try {
       const { data } = await axios.post(
-        '/api/open_gate',
+        "/api/open_gate",
         {
           containerId: ["GetProductsCategory"],
           loginId: userId || "", // Use empty string if userId is not available
@@ -203,7 +203,7 @@ const ResponsiveHeader = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("lgd_un");
     setIsLoggedIn(false);
-    router.push('/')
+    router.push("/");
     enqueueSnackbar("Logged Out", {
       autoHideDuration: 3000,
       variant: "success",
@@ -248,7 +248,7 @@ const ResponsiveHeader = () => {
         hasToken ? logoutIndicateFunction() : setTriedLogin(true);
       },
       icon: <AiOutlineLogout />,
-    }
+    },
   ];
 
   // search called
@@ -513,8 +513,9 @@ const ResponsiveHeader = () => {
                           <div
                             ref={categoriesDropRef}
                             onMouseLeave={() => {
-                              setIsHovered("");
-                              setShowCatDrop(false)}}
+                              handleCatDropShow(false);
+                              setShowCatDrop(false);
+                            }}
                             style={{
                               position: "absolute",
                               top: "50px",
@@ -532,7 +533,7 @@ const ResponsiveHeader = () => {
                           >
                             {item?.dropItem?.map((cat, i) => (
                               <p
-                              key={i}
+                                key={i}
                                 onClick={(e) => {
                                   e.preventDefault();
                                   e.stopPropagation();
@@ -625,12 +626,10 @@ const ResponsiveHeader = () => {
                   )}
                 </Grid>
               </Grid>
-              
-              <Flex align="center" gap={2}>
 
-                {
-                  isLoggedIn && (
-                    <Link href="/online/cart">
+              <Flex align="center" gap={2}>
+                {isLoggedIn && (
+                  <Link href="/online/cart">
                     <Box
                       as="button"
                       sx={{
@@ -665,9 +664,8 @@ const ResponsiveHeader = () => {
                       </span>
                     </Box>
                   </Link>
-                  )
-                }
-             
+                )}
+
                 {/* account */}
                 <Box
                   ref={dropdownRef}

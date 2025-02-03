@@ -160,14 +160,14 @@ const OnlineSearchBar = ({ setSearchText, enterClicked, searchText }) => {
                     >
                       <div className="w-2/12">
                         <Image
-                          src={`https://skymat.cloudtb.online/FactsERP_Thumbnail/tritorod.png`}
+                          src={product?.DED_FILE_NAME}
                           alt={product?.STKMST_DESC}
                           objectFit="fill"
-                          filter="brightness(0.7) contrast(1.2)"
                           fontSize="6px"
+                          // maxHeight="80px"
                         />
                       </div>
-                      <div className="w-8/12 text-[0.8em] items-left text-left" >
+                      <div className="w-8/12 text-[0.8em] items-left text-left ml-2" >
                         {product?.STKMST_DESC}
                       </div>
                       <div
