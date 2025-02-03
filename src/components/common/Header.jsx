@@ -512,7 +512,9 @@ const ResponsiveHeader = () => {
                         {item?.dropItem && showCatDrop === item.header && (
                           <div
                             ref={categoriesDropRef}
-                            onMouseLeave={() => setShowCatDrop(false)}
+                            onMouseLeave={() => {
+                              setIsHovered("");
+                              setShowCatDrop(false)}}
                             style={{
                               position: "absolute",
                               top: "50px",

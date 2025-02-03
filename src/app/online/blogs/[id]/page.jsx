@@ -19,7 +19,7 @@ const StyledBlogImage = styled.img`
 
 const BlogDetailContainer = styled.div`
   max-width: 80%;
-  position:static;
+  position: static;
   margin: 0 auto;
   padding: ${styles.paddings.large};
   margin-bottom: 80px;
@@ -58,6 +58,7 @@ const BlogTags = styled.div`
 
 const BlogDetailPage = () => {
   const [blogdata, setBlog] = useState({});
+  const [loading, setLoading] = useState(false);
   const blogId = useParams()?.id;
 
   useEffect(() => {
@@ -67,7 +68,7 @@ const BlogDetailPage = () => {
   const getBlog = async () => {
     try {
       const token = localStorage.getItem("token");
-
+      setLoading(true);
       const response = await axios.post(
         "/api/open_gate",
         {
@@ -83,29 +84,36 @@ const BlogDetailPage = () => {
       );
       if (response?.data?.[0]?.data?.blogs) {
         const blog = response?.data?.[0]?.data?.blogs[0];
+        setLoading(false);
         setBlog(blog);
       }
     } catch (error) {
+      setLoading(false);
       console.error("Error fetching blog:", error);
     }
   };
 
   return (
-    <BlogDetailContainer
-   
-    >
-      <StyledBlogImage
-        src={blogdata?.ImageURL}
-        alt="Blog image"
-        width={900}
-        height={400}
-      
-      />
-      <BlogTitle
-      
-      >
-        {blogdata?.BlogTitle}
-      </BlogTitle>
+    <BlogDetailContainer>
+      {loading ? (
+        <StyledBlogImage
+          src={
+            "https://skymat-ecom.s3.me-central-1.amazonaws.com/placeholders/bannerplaceholder.png"
+          }
+          alt="Blog image"
+          width={900}
+          height={400}
+        />
+      ) : (
+        <StyledBlogImage
+          src={blogdata?.ImageURL}
+          alt="Blog image"
+          width={900}
+          height={400}
+        />
+      )}
+
+      <BlogTitle>{blogdata?.BlogTitle}</BlogTitle>
       <BlogMeta>
         <p>
           Date:{" "}
@@ -113,9 +121,7 @@ const BlogDetailPage = () => {
         </p>
         <p>Author: {blogdata?.Author}</p>
       </BlogMeta>
-      <BlogContent
-     
-      >
+      <BlogContent>
         <div
           style={{
             ...styles.textStyles.paragraphStyles,
