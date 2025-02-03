@@ -53,7 +53,7 @@ const UserCard = () => {
     const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
     const [userDetails, setUserDetails] = useState([]);
 
-    const { userId } = useUserContext();
+    const { userId, setUserEmail } = useUserContext();
 
     useEffect(() => {
         if (userId) {
@@ -64,7 +64,7 @@ const UserCard = () => {
 
     const getUserDetails = async () => {
         try {
-            const token = localStorage.getItem('token'); 
+            const token = localStorage.getItem('token');
 
             const response = await axios.post(
                 '/api/secure_gate',
@@ -74,15 +74,19 @@ const UserCard = () => {
                 },
                 {
                     headers: {
-                      Authorization: token ? `Bearer ${token}` : '',
-                      "Content-Type": "application/json",
+                        Authorization: token ? `Bearer ${token}` : '',
+                        "Content-Type": "application/json",
                     },
-                  }
+                }
             );
 
             if (response?.data?.[0]?.data?.userdetails) {
                 const thedData = response?.data?.[0]?.data?.userdetails;
+                if (thedData?.[0]?.PARTYMST_EMAIL_ID1) {
+                    setUserEmail(thedData?.[0]?.PARTYMST_EMAIL_ID1)
+                }
                 setUserDetails(thedData);
+
             }
         } catch (error) {
             console.error(error);

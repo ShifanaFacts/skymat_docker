@@ -31,7 +31,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
   const [buttonText, setButtonText] = useState("ADD TO CART");
   const [isLargerThan1024] = useMediaQuery("(min-width: 1024px)");
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
-  const { userId, isLoggedIn, setTriedLogin } = useUserContext();
+  const { userId, isLoggedIn, setTriedLogin, userEmail } = useUserContext();
   const [submitData, setSubmitData] = useState({
     productCode: product?.STKMST_DOCNO,
     orderQuantity: 1,
@@ -354,6 +354,25 @@ const ProductCard = ({ product, cardminWidth = null }) => {
             {product?.STKMST_DESC}
           </Text>
         </Tooltip>
+       
+          <Text
+            fontWeight="500"
+            textAlign="start"
+            color="gray.600"
+            fontSize="12px"
+            overflow="hidden"
+            display="-webkit-box"
+            WebkitBoxOrient="vertical"
+            minHeight={75}
+            maxHeight={75}
+            sx={{
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "normal",
+            }}
+          >
+            {product?.STKMST_DETAILS}
+          </Text>
 
         {/* Price */}
         <Box
