@@ -59,7 +59,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
     setProductOnRequest(() => (product?.ProductOnRequest == 1 ? true : false));
     setQuantity(() => (product?.ProductOnRequest == 1 ? 0 : 1));
     setButtonText(() =>
-      product?.ProductOnRequest == 0 ? "ADD TO CART" : "SEND A PRODUCT REQUEST"
+      product?.ProductOnRequest == 0 ? "ADD TO CART" : "SEND A REQUEST"
     );
 
     const parsedPrice = JSON.parse(product?.prc);
@@ -201,7 +201,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
       h="100%"
       overflow="hidden"
       style={{ position: "relative" }}
-    // _hover={{ transform: "translateY(-2px)", boxShadow: "rgba(0, 0, 0, 0.12) 0px 8px 16px" }}
+      // _hover={{ transform: "translateY(-2px)", boxShadow: "rgba(0, 0, 0, 0.12) 0px 8px 16px" }}
     >
       {/* Product Image */}
 
@@ -234,7 +234,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
             border: "2px solid red",
             borderRadius: "6px",
             fontWeight: "500",
-            zIndex:90,
+            zIndex: 90,
             textTransform: "uppercase",
           }}
         >
@@ -248,12 +248,19 @@ const ProductCard = ({ product, cardminWidth = null }) => {
             background: "#fff",
             width: "fit-content",
             padding: "5px 10px",
-            fontSize: "12px",
+            fontSize: "10px",
+            color: "red",
+            border: "2px solid red",
             borderRadius: "6px",
-            fontWeight: "500"
+            fontWeight: "500",
+            zIndex: 90,
+            textTransform: "uppercase",
+            visibility: "hidden",
           }}
         >
-        </span>)}
+          Dummy
+        </span>
+      )}
 
       <Link
         href={`/online/product-details/${product.STKMST_DOCNO}/${product.STKMST_DESC}`}
@@ -356,25 +363,25 @@ const ProductCard = ({ product, cardminWidth = null }) => {
             {product?.STKMST_DESC}
           </Text>
         </Tooltip>
-       
-          <Text
-            fontWeight="500"
-            textAlign="start"
-            color="gray.600"
-            fontSize="12px"
-            overflow="hidden"
-            display="-webkit-box"
-            WebkitBoxOrient="vertical"
-            minHeight={75}
-            maxHeight={75}
-            sx={{
-              overflow: "hidden",
-              textOverflow: "ellipsis",
-              whiteSpace: "normal",
-            }}
-          >
-            {product?.STKMST_DETAILS}
-          </Text>
+
+        <Text
+          fontWeight="500"
+          textAlign="start"
+          color="gray.600"
+          fontSize="12px"
+          overflow="hidden"
+          display="-webkit-box"
+          WebkitBoxOrient="vertical"
+          minHeight={75}
+          maxHeight={75}
+          sx={{
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+            whiteSpace: "normal",
+          }}
+        >
+          {product?.STKMST_DETAILS}
+        </Text>
 
         {/* Price */}
         <Box
@@ -403,8 +410,8 @@ const ProductCard = ({ product, cardminWidth = null }) => {
               borderRadius: "5px",
             }}
           >
-
-            Quantity: {productOnRequest ? "0" : Math.floor(productAvailableQty ?? 0) ?? 0}
+            Quantity:{" "}
+            {productOnRequest ? "0" : Math.floor(productAvailableQty ?? 0) ?? 0}
           </p>
         )}
 
@@ -498,8 +505,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
           )}
 
           {isLoggedIn &&
-            (buttonText == "ADD TO CART" ||
-              buttonText == "SEND A PRODUCT REQUEST") && (
+            (buttonText == "ADD TO CART" || buttonText == "SEND A REQUEST") && (
               <GlassButton text={buttonText} onClick={handleAddClick} />
             )}
           {isLoggedIn &&
