@@ -337,12 +337,22 @@ const CardOverViewCheckout = ({
               AED {((5 * grandTotal) / 100)?.toFixed(2)}
             </Text>
           </Box>
+          {
+            grandTotal > 0 && (
+              <Box display="flex" justifyContent="space-between" py={1}>
+              <Text fontSize="sm">Delivery Charge:</Text>
+              <Text fontSize="sm">
+                AED {Number("10")?.toFixed(2)}
+              </Text>
+            </Box>
+            )
+          }
           <Box display="flex" justifyContent="space-between" py={1}>
             <Text fontSize="sm" fontWeight="bold">
               Total (Incl.tax):
             </Text>
             <Text fontSize="sm" fontWeight="bold">
-              AED {grandTotal?.toFixed(2)}
+              AED {Number(grandTotal + 10)?.toFixed(2)}
             </Text>
           </Box>
         </SummarySection>

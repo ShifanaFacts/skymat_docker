@@ -235,7 +235,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
             borderRadius: "6px",
             fontWeight: "500",
             zIndex: 90,
-            textTransform: "uppercase",
+            textTransform: "uppercase"
           }}
         >
           Available upon request
