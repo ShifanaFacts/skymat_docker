@@ -85,7 +85,10 @@ export default function ContactForm() {
   const validateFields = () => {
     const newErrors = {};
     if (!contactData.name) newErrors.name = "Name is required";
-    if (!contactData.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactData.email))
+    if (
+      !contactData.email ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactData.email)
+    )
       newErrors.email = "Invalid email address";
     if (!contactData.message) newErrors.message = "Message is required";
 
@@ -98,23 +101,110 @@ export default function ContactForm() {
     if (!validateFields()) return;
 
     try {
-      const response = await axios.post(
-        "/api/open_gate",
-        {
-          containerId: ["EnquirySave"],
-          data: contactData,
-          strUserId: userId ?? "",
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
+      const response = await axios.post("/api/open_gate", {
+        containerId: ["SendCustomEmail"],
+        customerEmail: "info@skymat.co",
+        subject: `Contact form entry by ${contactData?.name}(${contactData?.email})`,
+        body: `<!DOCTYPE html>
+        <html lang="en">
+      <head>
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <title>Customer Enquiry</title>
+          <style>
+              body {
+                  font-family: 'Arial', sans-serif;
+                  background-color: #f4f4f4;
+                  margin: 0;
+                  padding: 0;
+              }
+              .container {
+                  max-width: 600px;
+                  margin: 30px auto;
+                  background-color: #ffffff;
+                  padding: 25px;
+                  border-radius: 10px;
+                  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+                  border-left: 5px solid #007BFF;
+              }
+              .header {
+                  text-align: center;
+                  padding-bottom: 15px;
+                  border-bottom: 2px solid #ddd;
+              }
+              .header h1 {
+                  margin: 0;
+                  font-size: 24px;
+                  color: #007BFF;
+              }
+              .content {
+                  padding: 20px 0;
+                  text-align: left;
+              }
+              .content p {
+                  font-size: 16px;
+                  color: #333;
+                  margin: 10px 0;
+              }
+              .info-box {
+                  background-color: #f9f9f9;
+                  padding: 15px;
+                  border-radius: 5px;
+                  font-size: 16px;
+                  color: #555;
+                  border: 1px solid #ddd;
+                  margin-bottom: 15px;
+              }
+              .message-box {
+                  background-color: #eef7ff;
+                  padding: 15px;
+                  border-radius: 5px;
+                  font-size: 16px;
+                  color: #333;
+                  border: 1px solid #007BFF;
+                  margin-top: 10px;
+              }
+              .footer {
+                  text-align: center;
+                  padding-top: 15px;
+                  border-top: 2px solid #ddd;
+                  font-size: 14px;
+                  color: #777;
+              }
+              .footer a {
+                  color: #007BFF;
+                  text-decoration: none;
+                  font-weight: bold;
+              }
+          </style>
+      </head>
+      <body>
+          <div class="container">
+              <!-- Header -->
+              <div class="header">
+                  <h1>New Customer Enquiry</h1>
+              </div>
 
-      if (response?.data[0]?.data?.enquiry) {
-        enqueueSnackbar("Message sent successfully!", { variant: "success" });
+              <!-- Content -->
+              <div class="content">
+                  <p><strong>Customer Email:</strong></p>
+                  <div class="info-box">
+                      ${contactData?.email}
+                  </div>
+
+                  <p><strong>Message:</strong></p>
+                  <div class="message-box">
+                      ${contactData?.message}
+                  </div>
+              </div>      
+          </div>
+      </body>
+      </html>
+      `,
+      });
+      if (response?.data?.[0]?.data) {
+        alert("Message sent successfully!");
         setContactData({ name: "", email: "", message: "" });
-      } else {
-        enqueueSnackbar("Something went wrong. Please try again.", { variant: "error" });
       }
     } catch (err) {
       enqueueSnackbar("Failed to send message. Please check your connection.", {
@@ -155,7 +245,9 @@ export default function ContactForm() {
         error={errors.message}
         placeholder="Enter your message"
       />
-      {errors.message && <small style={{ color: "red" }}>{errors.message}</small>}
+      {errors.message && (
+        <small style={{ color: "red" }}>{errors.message}</small>
+      )}
 
       <Button type="submit">Send Message</Button>
     </Form>

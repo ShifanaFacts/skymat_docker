@@ -309,7 +309,7 @@ const page = () => {
                 fontSize: !isLargerThan480 && "14px",
               }}
             >
-              {productDetails?.[0]?.STKMST_DESC ?? ""}
+              {productDetails?.[0]?.STKMST_DETAILS ?? ""}
             </p>
           </styles.styledElements.FlexContainer>
           <styles.styledElements.FlexContainer ai="center" gap="10px">

@@ -352,8 +352,8 @@ const ProductCard = ({ product, cardminWidth = null }) => {
             overflow="hidden"
             display="-webkit-box"
             WebkitBoxOrient="vertical"
-            minHeight={75}
-            maxHeight={75}
+            minHeight={65}
+            maxHeight={65}
             sx={{
               overflow: "hidden",
               textOverflow: "ellipsis",
@@ -372,15 +372,13 @@ const ProductCard = ({ product, cardminWidth = null }) => {
           overflow="hidden"
           display="-webkit-box"
           WebkitBoxOrient="vertical"
-          minHeight={75}
-          maxHeight={75}
           sx={{
             overflow: "hidden",
             textOverflow: "ellipsis",
             whiteSpace: "normal",
           }}
         >
-          {product?.STKMST_DETAILS}
+          {product?.STKMST_UD_TXT3}
         </Text>
 
         {/* Price */}
