@@ -42,6 +42,7 @@ const OrderDetails = () => {
   const [orderStatus, setOrderStatus] = useState("");
   const [orderList, setOrderList] = useState([]);
   const [formattedDate, setFormattedDate] = useState("");
+  const [productCancelled,setProductCancelled] = useState(true);
 
   const { id } = useParams();
   // context
@@ -77,6 +78,8 @@ const OrderDetails = () => {
         setOrderList(theData);
         if (theData?.[0]?.SALDET_DOCDATE) {
           const date = new Date(theData?.[0]?.SALDET_DOCDATE);
+          const cancelStat = theData?.[0]?.SAL_DOCUMENT_STATUS_DOCNO;
+          setProductCancelled(cancelStat?.toLowerCase() === 'cancelled' || false);
           setOrderStatus(theData?.[0]?.DOC_STATUS);
           const Dateformatted = format(date, "MMMM do, yyyy, h:mm a");
           setFormattedDate(Dateformatted);
@@ -99,7 +102,7 @@ const OrderDetails = () => {
     {
       id: 2,
       type: "Order Document",
-      value: <DownloadPDFButton orderId={id} orderDetails={orderList} />,
+      value: <DownloadPDFButton customer={userId} orderId={id} orderDetails={orderList} />,
       icon: <TiDocumentText />,
       isDownload: true,
     },
@@ -161,6 +164,8 @@ const OrderDetails = () => {
           w="100%"
           productsList={orderList}
           orderStatus={orderStatus}
+          orderid={id}
+          productCancelled={productCancelled}
         />
       </OrderDetailsContainer>
     </>
