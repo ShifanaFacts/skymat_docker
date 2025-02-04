@@ -378,7 +378,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
             whiteSpace: "normal",
           }}
         >
-          {product?.STKMST_UD_TXT3}
+          {product?.STKMST_COMPOSITION}
         </Text>
 
         {/* Price */}

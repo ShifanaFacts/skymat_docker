@@ -225,10 +225,11 @@ const page = () => {
             key={imgIndex}
             className={`h-[70px] w-[70px] md:h-[100px]  md:w-[100px] box-border border-[1px] border-black object-cover 
                    hover:scale-105 shadow-md transition-transform duration-200 ease-in-out 
-                   ${productVarientImage === variantImage
-                ? "border-4 "
-                : "border-[1px]"
-              }`}
+                   ${
+                     productVarientImage === variantImage
+                       ? "border-4 "
+                       : "border-[1px]"
+                   }`}
             onClick={() => setProductVarientImage(variantImage)}
           >
             <img
@@ -360,7 +361,6 @@ const page = () => {
                 }
               }}
             >
-             
               {priceNqty?.map((item, i) => {
                 return (
                   <option key={i} value={item.STKPRICE_UNIT_DOCNO}>
@@ -375,7 +375,18 @@ const page = () => {
             gap="10px"
             fldir={!isLargerThan768 && "column"}
           >
-             {productDetails?.[0]?.ProductOnRequest === 1 && (<div style={{ backgroundColor: "red",borderRadius:"5px", padding: "10px", color: "#fff" }}>AVAILABLE ON REQUEST</div>)}
+            {productDetails?.[0]?.ProductOnRequest === 1 && (
+              <div
+                style={{
+                  backgroundColor: "red",
+                  borderRadius: "5px",
+                  padding: "10px",
+                  color: "#fff",
+                }}
+              >
+                AVAILABLE ON REQUEST
+              </div>
+            )}
 
             {productDetails?.[0]?.ProductOnRequest !== 1 && (
               <StyledButton
