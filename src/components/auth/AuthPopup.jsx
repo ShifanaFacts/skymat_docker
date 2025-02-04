@@ -38,7 +38,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     name: "",
     signupPassword: "",
     ConfirmPassword: "",
-    Password: ""
+    Password: "",
   });
   const [resetEmail, setResetEmail] = useState("");
   const [resetUsername, setResetUsername] = useState("");
@@ -98,57 +98,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     }));
   };
 
-
-  // login
-  // const handleLoginClick = async () => {
-  //   try {
-  //     setIsLoading(true);
-  //     const res = await axios.post(LOGIN_URL, {
-  //       Username: signupData.UserName,
-  //       Password: signupData.Password,
-  //     });
-  //     if (res?.data) {
-  //       const theToken = res?.data?.token;
-  //       const expiry = res?.data?.expiration;
-  //       const userId = res?.data?.un;
-
-
-  //       if(userId){
-  //         const response = await axios.post(
-  //           '/api/open_gate',
-  //           {
-  //             containerId: ["getUserID"],
-  //             useremail: userId,
-  //           },
-  //           {
-  //             headers: {
-  //               "Content-Type": "application/json",
-  //             },
-  //           }
-  //         );
-
-  //         if(response?.data?.[0]?.data?.userid?.[0]?.USER_LOGINID){
-  //           const user_id = response?.data?.[0]?.data?.userid?.[0]?.USER_LOGINID;
-  //           setUserId(user_id);
-  //           localStorage.setItem("lgd_un", user_id);
-  //         }
-  //       }
-  //       setIsLoggedIn(true);
-  //       setExpiry(expiry);
-  //       localStorage.setItem("token", theToken);
-  //     } else {
-  //       setError(res?.data?.error || "An error occurred during login.");
-  //     }
-  //   } catch (err) {
-  //     const errorHandle = err?.response?.data?.title;
-  //     if (errorHandle === "Unauthorized") {
-  //       setError("Invalid username or password.");
-  //     } else {
-  //       setError("An unexpected error occurred. Please try again later.");
-  //     }
-  //   }
-  //   setIsLoading(false);
-  // };
+ 
 
   const handleLoginClick = async () => {
     try {
@@ -167,7 +117,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
           try {
             // Fetch user ID details
             const response = await axios.post(
-              '/api/open_gate',
+              "/api/open_gate",
               {
                 containerId: ["getUserID"],
                 useremail: userId,
@@ -179,7 +129,8 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
               }
             );
 
-            const user_id = response?.data?.[0]?.data?.userid?.[0]?.USER_LOGINID;
+            const user_id =
+              response?.data?.[0]?.data?.userid?.[0]?.USER_LOGINID;
 
             if (user_id) {
               setUserId(user_id);
@@ -211,7 +162,6 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     }
   };
 
-
   const handleSignup = async () => {
     const passwordIsMatched = passwordMatched();
 
@@ -236,7 +186,6 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
         }
         if (message == "User Created Successfully") {
           setShowSignup(false);
-
         }
         if (message == "Loginid already in use!!") {
           setError(message);
@@ -252,35 +201,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     // onCloseLogin();
   };
 
-  // const handleExistingUserSignup = async () => {
-  //   try {
-  //     // setIsLoading(true);
-  //     const response = await axios.post("/api/open_gate", {
-  //       containerId: ["webUserSignup"],
-  //       signupEmail: signupData.signupEmail,
-  //       remarks: signupData.remarks,
-  //       existingUser: existingUser ? 1 : 0,
-  //     });
-  //     if (response?.data) {
-  //       // const message = response.data?.[0]?.data?.signup?.[0]?.Messages
-  //       const message = response?.data;
-  //       console.log(message, "existing signup");
-  //       // if (message == 'No Customer Found') {
-  //       //   setShowNoExtUserMsg(true)
-  //       // }
-  //       // if(message == 'User Created Successfully'){
-  //       //   setShowSignup(false)
-  //       // }
-  //       // if(message == 'Loginid already in use!!'){
-  //       // alert(message)
-  //       // }
-  //     }
-  //   } catch (err) {
-  //     console.error("Error occurred while signing up: ", err);
-  //   }
-  //   setIsLoading(false);
-  // };
-  // procedure not com
+
   const handleExtUserRemarkSubmission = async () => {
     try {
       const response = await axios.post("/api/open_gate", {
@@ -299,109 +220,207 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     }
   };
 
-  const sendEmail = async (email, subject, text, sentence) => {
-    let template = ` 
-       <html>
-        <head>
-            <meta charset="UTF-8">
-            <title>Password Reset</title>
-            <style>
-                body {
-                    font-family: Arial, sans-serif;
-                    margin: 0;
-                    padding: 0;
-                    background-color: #f4f4f9;
-                }
-                .email-container {
-                    max-width: 600px;
-                    margin: 50px auto;
-                    background-color: #ffffff;
-                    border-radius: 10px;
-                    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-                    overflow: hidden;
-                    padding: 20px;
-                }
-                .header {
-                    background-color: #007bff;
-                    color: #ffffff;
-                    text-align: center;
-                    padding: 20px 0;
-                    font-size: 24px;
-                }
-                .content {
-                    text-align: center;
-                    padding: 20px;
-                    color: #333333;
-                }
-                .cta-button {
-                    display: inline-block;
-                    background-color: #007bff;
-                    color: #ffffff;
-                    text-decoration: none;
-                    padding: 15px 30px;
-                    font-size: 16px;
-                    border-radius: 5px;
-                    margin-top: 20px;
-                }
-                .cta-button:hover {
-                    background-color: #0056b3;
-                }
-                .footer {
-                    text-align: center;
-                    font-size: 14px;
-                    color: #aaaaaa;
-                    margin-top: 20px;
-                }
-            </style>
-        </head>
-        <body>
-            <div class="email-container">
-                <div class="header">
-                    Password Reset Request
-                </div>
-                <div class="content">
-                    <p>We received a request to reset your password. Click the button below to reset your password:</p>
-                    <a href="${text}" class="cta-button">Reset Password</a>
-                    <p>If you did not request this, please ignore this email or contact support.</p>
-                </div>
-                <div class="footer">
-                    &copy; 2025 Your Company. All rights reserved.
-                </div>
-            </div>
-        </body>
-        </html>
-
-        `;
+  const sendCustomEmail = async (customerEmail, subject, body, params) => {
     try {
-      const response = await axios.post("/api/email", {
-        to: email,
+      const response = await axios.post("/api/open_gate", {
+        containerId: ["SendCustomEmail"],
+        customerEmail: customerEmail,
         subject: subject,
-        text: sentence + " " + text,
-        html: template,
+        body: body,
       });
-
       if (response) {
+        console.log(response);
       }
     } catch (err) {
-      toast({
-        title: "Error",
-        description: "An error occurred while sending the email.",
-        status: "error",
-        duration: 5000,
-        isClosable: true,
-      });
+      console.error("Error occurred while sending email: ", err);
     }
   };
+
+  // const sendEmail = async (email, subject, text, sentence) => {
+  //   let template = `
+  //      <html>
+  //       <head>
+  //           <meta charset="UTF-8">
+  //           <title>Password Reset</title>
+  //           <style>
+  //               body {
+  //                   font-family: Arial, sans-serif;
+  //                   margin: 0;
+  //                   padding: 0;
+  //                   background-color: #f4f4f9;
+  //               }
+  //               .email-container {
+  //                   max-width: 600px;
+  //                   margin: 50px auto;
+  //                   background-color: #ffffff;
+  //                   border-radius: 10px;
+  //                   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  //                   overflow: hidden;
+  //                   padding: 20px;
+  //               }
+  //               .header {
+  //                   background-color: #007bff;
+  //                   color: #ffffff;
+  //                   text-align: center;
+  //                   padding: 20px 0;
+  //                   font-size: 24px;
+  //               }
+  //               .content {
+  //                   text-align: center;
+  //                   padding: 20px;
+  //                   color: #333333;
+  //               }
+  //               .cta-button {
+  //                   display: inline-block;
+  //                   background-color: #007bff;
+  //                   color: #ffffff;
+  //                   text-decoration: none;
+  //                   padding: 15px 30px;
+  //                   font-size: 16px;
+  //                   border-radius: 5px;
+  //                   margin-top: 20px;
+  //               }
+  //               .cta-button:hover {
+  //                   background-color: #0056b3;
+  //               }
+  //               .footer {
+  //                   text-align: center;
+  //                   font-size: 14px;
+  //                   color: #aaaaaa;
+  //                   margin-top: 20px;
+  //               }
+  //           </style>
+  //       </head>
+  //       <body>
+  //           <div class="email-container">
+  //               <div class="header">
+  //                   Password Reset Request
+  //               </div>
+  //               <div class="content">
+  //                   <p>We received a request to reset your password. Click the button below to reset your password:</p>
+  //                   <a href="${text}" class="cta-button">Reset Password</a>
+  //                   <p>If you did not request this, please ignore this email or contact support.</p>
+  //               </div>
+  //               <div class="footer">
+  //                   &copy; 2025 Your Company. All rights reserved.
+  //               </div>
+  //           </div>
+  //       </body>
+  //       </html>
+
+  //       `;
+  //   try {
+  //     const response = await axios.post("/api/email", {
+  //       to: email,
+  //       subject: subject,
+  //       text: sentence + " " + text,
+  //       html: template,
+  //     });
+
+  //     if (response) {
+  //     }
+  //   } catch (err) {
+  //     toast({
+  //       title: "Error",
+  //       description: "An error occurred while sending the email.",
+  //       status: "error",
+  //       duration: 5000,
+  //       isClosable: true,
+  //     });
+  //   }
+  // };
 
   const generateOTP = async () => {
     const theRandomNum = Math.floor(100000 + Math.random() * 900000);
     setGeneratedOTP(theRandomNum);
-    sendEmail(
-      signupData.signupEmail,
-      "OTP verification",
-      theRandomNum,
-      "Your OTP is: "
-    );
+    let OTPtemplate = `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>OTP Email</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f4f4f4;
+                margin: 0;
+                padding: 0;
+            }
+            .container {
+                max-width: 600px;
+                margin: 20px auto;
+                background-color: #ffffff;
+                padding: 20px;
+                border-radius: 8px;
+                box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            }
+            .header {
+                text-align: center;
+                padding-bottom: 20px;
+                border-bottom: 1px solid #ddd;
+            }
+            .header h1 {
+                margin: 0;
+                font-size: 24px;
+                color: #333;
+            }
+            .content {
+                padding: 20px 0;
+                text-align: center;
+            }
+            .content h2 {
+                font-size: 20px;
+                color: #333;
+                margin-bottom: 10px;
+            }
+            .otp {
+                font-size: 32px;
+                font-weight: bold;
+                color: #007BFF;
+                margin: 20px 0;
+                padding: 10px;
+                background-color: #f1f1f1;
+                border-radius: 5px;
+                display: inline-block;
+            }
+            .footer {
+                text-align: center;
+                padding-top: 20px;
+                border-top: 1px solid #ddd;
+                font-size: 14px;
+                color: #777;
+            }
+            .footer a {
+                color: #007BFF;
+                text-decoration: none;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <!-- Header -->
+            <div class="header">
+                <h1>Your One-Time Password (OTP)</h1>
+            </div>
+    
+            <!-- Content -->
+            <div class="content">
+              
+                <p>Your One-Time Password (OTP) for verification is:</p>
+                <div class="otp">${theRandomNum}</div>
+                <p>This OTP is valid for the next <strong>10 minutes</strong>. Please do not share it with anyone.</p>
+                <p>If you did not request this OTP, please ignore this email or contact support.</p>
+            </div>
+    
+            <!-- Footer -->
+            <div class="footer">
+                <p>Thank you,<br>SKYMAT BUILDING MATERIALS LLC</p>
+                <p>Need help? <a href="mailto:info@skymat.co">Contact Support</a></p>
+            </div>
+        </div>
+    </body>
+    </html>`;
+    sendCustomEmail(signupData.signupEmail, "SKYMAT - OTP", OTPtemplate, "");
     setOTPsent(true);
   };
 
@@ -425,12 +444,110 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
       if (response?.data?.[0]?.data?.resetpassword) {
         const data = response?.data?.[0]?.data?.resetpassword?.[0]?.resetlink;
         setPWDresetLink(data);
-        await sendEmail(
+        let passwordResetTemplate = `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Reset</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            color: #333;
+        }
+        .content {
+            padding: 20px 0;
+            text-align: center;
+        }
+        .content h2 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .button {
+            display: inline-block;
+            padding: 12px 20px;
+            font-size: 18px;
+            font-weight: bold;
+      margin-bottom:30px;
+            color: #ffffff;
+            background-color: #007BFF;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        .button:hover {
+            background-color: #0056b3;
+        }
+        .footer {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            font-size: 14px;
+            color: #777;
+        }
+        .footer a {
+            color: #007BFF;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Password Reset Request</h1>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+    
+            <p>You recently requested to reset your password. Click the button below to proceed:</p>
+            <a href=${data} class="button">Reset Password</a>
+            <p>If you did not request a password reset, please ignore this email or contact support.</p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Thank you,<br>SKYMAT BUILDING MATERIALS LLC</p>
+            <p>Need help? <a href="mailto:info@skymat.co">Contact Support</a></p>
+        </div>
+    </div>
+</body>
+</html>
+`;
+        sendCustomEmail(
           resetEmail,
           "SKYMAT - Password Reset Link",
-          data,
-          "Click the link to reset your password: "
+          passwordResetTemplate,
+          ""
         );
+        // await sendEmail(
+        //   resetEmail,
+        //   "SKYMAT - Password Reset Link",
+        //   data,
+        //   "Click the link to reset your password: "
+        // );
         setTimeout(() => {
           setShowResetPassword(false);
           setPWDresetLink(null);
@@ -642,7 +759,6 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
                             value={signupData?.name}
                             onChange={handleSignupDetailsChange}
                           />
-
                         </styles.styledElements.FlexContainer>
                       </FormControl>
                       <FormControl id="password">

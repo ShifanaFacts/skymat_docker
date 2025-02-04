@@ -177,7 +177,7 @@ const CartProductCard = ({
         {/* Conditional Buttons for Order Management */}
         <Box mb={2}>
           {/* {splitTheUrl === "order-details" &&  ( */}
-          {orderId && (
+          {/* {orderId  && orderStatus == '10' &&(
             <Button
               onClick={() => {
                 setProductCancelOpen(true);
@@ -191,7 +191,7 @@ const CartProductCard = ({
             >
               {!theItemCanceled ? "Cancel Item" : "Canceled"}
             </Button>
-          )}
+          )} */}
           {splitTheUrl === "order-details" && orderStatus === 5 && (
             <Button
               onClick={() => {

@@ -23,9 +23,8 @@ const OrderStepper = ({ activeStep }) => {
 
   useEffect(()=>{
     setStepperOn(()=>{
-       return steps.indexOf(activeStep?.toLowerCase());
+       return activeStep?.split('')?.[0]
     })
-
   },[activeStep])
 
   // styles
