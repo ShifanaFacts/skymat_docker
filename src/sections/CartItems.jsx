@@ -39,7 +39,7 @@ const CartItems = ({
                 fontSize: "11px",
               }}
             >
-              Order history
+             View order history
             </span>
       </h2>
 
