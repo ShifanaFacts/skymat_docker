@@ -286,9 +286,9 @@ const ResponsiveHeader = () => {
         setShowDropDown(false);
       }
     }
-    document.addEventListener("mousemove", handleClickOutside);
+    document.addEventListener("mouseclick", handleClickOutside);
     return () => {
-      document.removeEventListener("mousemove", handleClickOutside);
+      document.removeEventListener("mouseclick", handleClickOutside);
     };
   }, [dropdownRef]);
 
