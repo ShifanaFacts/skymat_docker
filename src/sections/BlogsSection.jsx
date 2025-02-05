@@ -5,7 +5,7 @@ import BlogCard from "@/components/common/BlogCard";
 import styles from "@/styles/styles";
 import { useMediaQuery, Spinner, Text } from "@chakra-ui/react";
 import axios from "axios";
-
+import SectionHeadings from "@/components/common/SectionHeadings";
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
@@ -48,14 +48,19 @@ const BlogsSection = () => {
       p={styles.paddings.medium}
       style={{ minWidth: "70%" }}
     >
-      {/* <h3 style={styles.textStyles.headingStyles}>BLOGS</h3> */}
+      {!isLargerThan576 && ( <SectionHeadings
+          title="Blogs"
+          showBottomBorder={true}
+          showTopBorder={true}
+        />)}
+     
       <styles.styledElements.FlexContainer
         fldir="column"
         gap="20px"
         style={{
           overflowY: "scroll",
           height: isLargerThan576 ? "500px" : "700px",
-          padding: isLargerThan576 ? "10px 0px" : "10px",
+          padding: isLargerThan576 ? "10px 0px" : "0px",
         }}
       >
         {loading ? (
