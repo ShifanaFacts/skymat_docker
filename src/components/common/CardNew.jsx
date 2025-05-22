@@ -235,7 +235,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
             borderRadius: "6px",
             fontWeight: "500",
             zIndex: 90,
-            textTransform: "uppercase"
+            textTransform: "uppercase",
           }}
         >
           Available upon request
@@ -408,7 +408,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
               borderRadius: "5px",
             }}
           >
-            Quantity:{" "}
+            Available Quantity:{" "}
             {productOnRequest ? "0" : Math.floor(productAvailableQty ?? 0) ?? 0}
           </p>
         )}
