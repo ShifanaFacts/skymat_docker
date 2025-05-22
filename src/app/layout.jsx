@@ -35,19 +35,6 @@ export default function RootLayout({ children }) {
       window.addEventListener("scroll", handleScoller);
     };
   }, []);
-  useEffect(() => {
-    const setFavicon = () => {
-      let link = document.querySelector("link[rel~='icon']");
-      if (!link) {
-        link = document.createElement("link");
-        link.rel = "icon";
-        document.head.appendChild(link);
-      }
-      link.type = "image/x-icon";
-      link.href = "/favicon.ico"; // path in public folder
-    };
-    setFavicon();
-  }, []);
 
   return (
     <html lang="en">
