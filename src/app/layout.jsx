@@ -35,12 +35,9 @@ export default function RootLayout({ children }) {
       window.addEventListener("scroll", handleScoller);
     };
   }, []);
+
   return (
     <html lang="en">
-      <head>
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon.ico" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon.ico" />
-      </head>
       <body className={poppins.className}>
         <NextTopLoader
           color={loaderColor}
