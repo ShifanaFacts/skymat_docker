@@ -5,8 +5,7 @@ import { useState } from "react";
 import { useSnackbar } from "notistack";
 import { useUserContext } from "@/contexts/UserContext";
 import axios from "axios";
-import { format } from 'date-fns';
-
+import { format } from "date-fns";
 
 const Form = styled.form`
   width: 100%;
@@ -101,8 +100,7 @@ export default function ContactForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validateFields()) return;
-    const formattedDateTime = format(new Date(), 'MMM d, yyyy, hh:mm a');
-
+    const formattedDateTime = format(new Date(), "MMM d, yyyy, hh:mm a");
 
     try {
       const response = await axios.post("/api/open_gate", {

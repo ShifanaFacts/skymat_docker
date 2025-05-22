@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect,useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import { Inter } from "next/font/google";
 import { Poppins } from "next/font/google";
@@ -15,24 +15,32 @@ const poppins = Poppins({
   weight: ["400", "500", "700"], // Specify font weights you need
   display: "swap", // Ensures text is visible while font loads
 });
-  // context
+// context
 
 export default function RootLayout({ children }) {
   const router = useRouter();
   const [loaderColor, setLoaderColor] = useState("#ffffff");
-  useEffect(()=>{
-    const handleScoller=()=>{
-      if(window.scrollY>0){
-        setLoaderColor("linear-gradient(90deg, rgba(56, 161, 219, 1) 27%, rgba(86, 61, 145, 0.96) 100%)")
-      }else{
-        setLoaderColor("#ffffff")
+  useEffect(() => {
+    const handleScoller = () => {
+      if (window.scrollY > 0) {
+        setLoaderColor(
+          "linear-gradient(90deg, rgba(56, 161, 219, 1) 27%, rgba(86, 61, 145, 0.96) 100%)"
+        );
+      } else {
+        setLoaderColor("#ffffff");
       }
-    }
-   window.addEventListener("scroll",handleScoller)
-   return()=>{window.addEventListener("scroll",handleScoller)}
-  },[])
+    };
+    window.addEventListener("scroll", handleScoller);
+    return () => {
+      window.addEventListener("scroll", handleScoller);
+    };
+  }, []);
   return (
     <html lang="en">
+      <head>
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon.ico" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon.ico" />
+      </head>
       <body className={poppins.className}>
         <NextTopLoader
           color={loaderColor}

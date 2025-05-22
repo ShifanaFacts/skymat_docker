@@ -14,7 +14,6 @@ import {
 
 import { FaLinkedin } from "react-icons/fa";
 
-
 import styles from "@/styles/styles";
 import { FaFacebookF } from "react-icons/fa";
 import { FaInstagram } from "react-icons/fa";
@@ -63,7 +62,12 @@ const Footer = () => {
     <div style={footerContainerStyle}>
       <div className="md:flex md:flex-row px-10">
         {isLargerThan768 && (
-          <Flex direction="column" alignItems="start" gap="20px" className="w-4/12">
+          <Flex
+            direction="column"
+            alignItems="start"
+            gap="20px"
+            className="w-4/12"
+          >
             <Image src="/assets/images/logo/logo.jpg" style={footerLogoStyle} />
             <List
               style={footerParaStyles}
@@ -98,15 +102,16 @@ const Footer = () => {
                 </Link>
               </ListItem>
             </List>
-            <div style={{display:"flex",justifyContent:"start"}}>
-          {/* copyright */}
+            <div style={{ display: "flex", justifyContent: "start" }}>
+              {/* copyright */}
 
-          <p style={{ color: "#5F6F65", fontSize:"14px" }}>
-            © 2025 Skymat Building Materials Trading LLC. All rights reserved.
-          </p>
+              <p style={{ color: "#5F6F65", fontSize: "14px" }}>
+                © 2025 Skymat Building Materials Trading LLC. All rights
+                reserved.
+              </p>
 
-          {/* social media icons */}
-        </div>
+              {/* social media icons */}
+            </div>
           </Flex>
         )}
         <div className="md:w-8/12">
@@ -115,8 +120,6 @@ const Footer = () => {
             isLargerThan480={isLargerThan480}
           />
         </div>
-
-        
       </div>
     </div>
   );
@@ -125,7 +128,6 @@ const Footer = () => {
 const FooterColumns = ({ isLargerThan1024, isLargerThan480 }) => {
   return (
     <div className="flex flex-col sm:flex-row justify-between gap-6">
-
       {/* <Box>
         <Heading
           style={footerHeadingStyle}
@@ -167,64 +169,70 @@ const FooterColumns = ({ isLargerThan1024, isLargerThan480 }) => {
         </List>
       </Box> */}
       <Box>
-  <Heading
-    style={footerHeadingStyle}
-    fontSize={isLargerThan1024 ? "20px" : "16px"}
-  >
-    CONTACT INFO
-  </Heading>
-  <List style={footerParaStyles} fontSize={isLargerThan1024 ? "14px" : "12px"}>
-    
-    {/* Head office Address */}
-    <ListItem>
-      <Link
-        style={{ display: "flex", gap: "10px", alignItems: "center" }}
-        href="https://maps.app.goo.gl/nvphCSwccnJZfH6i9"
-        isExternal
-      >
-        <IoLocationOutline style={{ color: "#387F39" }} />
-        Head office: P.O Box 3350, New Industrial Area, Umm Al Thoub, <br/>Umm Al Quwain, United Arab Emirates.
-      </Link>
-    </ListItem>
+        <Heading
+          style={footerHeadingStyle}
+          fontSize={isLargerThan1024 ? "20px" : "16px"}
+        >
+          CONTACT INFO
+        </Heading>
+        <List
+          style={footerParaStyles}
+          fontSize={isLargerThan1024 ? "14px" : "12px"}
+        >
+          {/* Head office Address */}
+          <ListItem>
+            <Link
+              style={{ display: "flex", gap: "10px", alignItems: "center" }}
+              href="https://maps.app.goo.gl/nvphCSwccnJZfH6i9"
+              isExternal
+            >
+              <IoLocationOutline style={{ color: "#387F39" }} />
+              Head office: P.O Box 3350, New Industrial Area, Umm Al Thoub,{" "}
+              <br />
+              Umm Al Quwain, United Arab Emirates.
+            </Link>
+          </ListItem>
 
-    {/* Sharjah Branch Address */}
-    <ListItem>
-      <Link
-        style={{ display: "flex", gap: "10px", alignItems: "center" }}
-        href="https://maps.app.goo.gl/nvphCSwccnJZfH6i9" // Change to relevant link for Sharjah if needed
-        isExternal
-      >
-        <IoLocationOutline style={{ color: "#387F39" }} />
-        Sharjah Branch: P.O Box 3350, B14 WH1/2, MAG Logistics Park, Industrial Area 18, Maleha Road,<br/>Sharjah, United Arab Emirates.
-      </Link>
-    </ListItem>
+          {/* Sharjah Branch Address */}
+          <ListItem>
+            <Link
+              style={{ display: "flex", gap: "10px", alignItems: "center" }}
+              href="https://maps.app.goo.gl/3dB6uLz6beUHakjz7" // Change to relevant link for Sharjah if needed
+              isExternal
+            >
+              <IoLocationOutline style={{ color: "#387F39" }} />
+              Sharjah Branch: P.O Box 3350, B14 WH1/2, MAG Logistics Park,
+              Industrial Area 18, Maleha Road,
+              <br />
+              Sharjah, United Arab Emirates.
+            </Link>
+          </ListItem>
 
-    {/* Phone number (same for both locations) */}
-    <ListItem>
-      <Link
-        style={{ display: "flex", gap: "10px", alignItems: "center" }}
-        href="tel:+06067672327" // Use the full phone number format for calling
-        isExternal
-      >
-        <MdLocalPhone style={{ color: "#5F6F65" }} />
-        06 76 72327
-      </Link>
-    </ListItem>
+          {/* Phone number (same for both locations) */}
+          <ListItem>
+            <Link
+              style={{ display: "flex", gap: "10px", alignItems: "center" }}
+              href="tel:+06067672327" // Use the full phone number format for calling
+              isExternal
+            >
+              <MdLocalPhone style={{ color: "#5F6F65" }} />
+              06 76 72327
+            </Link>
+          </ListItem>
 
-    {/* Email address */}
-    <ListItem>
-      <Link
-        style={{ display: "flex", gap: "10px", alignItems: "center" }}
-        href="mailto:info@skymat.co"
-        isExternal
-      >
-        <TfiEmail style={{ color: "#522258" }} />
-        info@skymat.co
-      </Link>
-    </ListItem>
-  </List>
-</Box>
-
+          {/* Email address */}
+          <ListItem>
+            <Link
+              style={{ display: "flex", gap: "10px", alignItems: "center" }}
+              href="mailto:info@skymat.co"
+              isExternal
+            >
+              <TfiEmail style={{ color: "#522258" }} />
+              info@skymat.co
+            </Link>
+          </ListItem>
+        </List>
+      </Box>
 
       <Box>
         <Heading
@@ -233,7 +241,10 @@ const FooterColumns = ({ isLargerThan1024, isLargerThan480 }) => {
         >
           CONNECT WITH US
         </Heading>
-        <List style={footerParaStyles} fontSize={isLargerThan1024 ? "14px" : "12px"}>
+        <List
+          style={footerParaStyles}
+          fontSize={isLargerThan1024 ? "14px" : "12px"}
+        >
           <ListItem>
             <Link
               style={{ display: "flex", gap: "10px", alignItems: "center" }}
@@ -265,7 +276,8 @@ const FooterColumns = ({ isLargerThan1024, isLargerThan480 }) => {
                   color: "#fff",
                   borderRadius: "3px",
                   background: "rgb(249,206,52)",
-                  background: "linear-gradient(84deg, rgba(249,206,52,1) 0%, rgba(239,52,119,1) 70%, rgba(55,20,151,1) 100%)",
+                  background:
+                    "linear-gradient(84deg, rgba(249,206,52,1) 0%, rgba(239,52,119,1) 70%, rgba(55,20,151,1) 100%)",
                   padding: "0px",
                 }}
               />
@@ -278,9 +290,7 @@ const FooterColumns = ({ isLargerThan1024, isLargerThan480 }) => {
               href="https://www.linkedin.com/company/skymat-building-materials-trading-l-l-c/"
               isExternal
             >
-              <FaLinkedin
-                style={{ color: "#1877F2" }} 
-              />
+              <FaLinkedin style={{ color: "#1877F2" }} />
               LinkedIn
             </Link>
           </ListItem>
@@ -290,47 +300,50 @@ const FooterColumns = ({ isLargerThan1024, isLargerThan480 }) => {
       {/* Add Terms and Conditions in mobile view */}
       {!isLargerThan480 && (
         <>
-        <Box>
-          <List style={footerParaStyles} fontSize={isLargerThan1024 ? "14px" : "12px"}>
-            <ListItem>
-              <Link
-                style={{
-                  display: "flex",
-                  gap: "10px",
-                  alignItems: "center",
-                  color: "#6482AD",
-                }}
-                href="/online/terms"
-                isExternal
-              >
-                Terms and Conditions
-              </Link>
-            </ListItem>
-            <ListItem>
-              <Link
-                style={{
-                  display: "flex",
-                  gap: "10px",
-                  alignItems: "center",
-                  color: "#6482AD",
-                }}
-                href="/online/privacy"
-                isExternal
-              >
-                Privacy Policy
-              </Link>
-            </ListItem>
-          </List>
-        </Box>
-        <div style={{display:"flex",justifyContent:"center"}}>
-          {/* copyright */}
+          <Box>
+            <List
+              style={footerParaStyles}
+              fontSize={isLargerThan1024 ? "14px" : "12px"}
+            >
+              <ListItem>
+                <Link
+                  style={{
+                    display: "flex",
+                    gap: "10px",
+                    alignItems: "center",
+                    color: "#6482AD",
+                  }}
+                  href="/online/terms"
+                  isExternal
+                >
+                  Terms and Conditions
+                </Link>
+              </ListItem>
+              <ListItem>
+                <Link
+                  style={{
+                    display: "flex",
+                    gap: "10px",
+                    alignItems: "center",
+                    color: "#6482AD",
+                  }}
+                  href="/online/privacy"
+                  isExternal
+                >
+                  Privacy Policy
+                </Link>
+              </ListItem>
+            </List>
+          </Box>
+          <div style={{ display: "flex", justifyContent: "center" }}>
+            {/* copyright */}
 
-          <p style={{ color: "#5F6F65", fontSize:"10px" }}>
-          © 2025 Skymat Building Materials Trading LLC. All rights reserved.
-          </p>
+            <p style={{ color: "#5F6F65", fontSize: "10px" }}>
+              © 2025 Skymat Building Materials Trading LLC. All rights reserved.
+            </p>
 
-          {/* social media icons */}
-        </div>
+            {/* social media icons */}
+          </div>
         </>
       )}
     </div>
