@@ -134,10 +134,7 @@ const page = () => {
   const varientImageArray = [
     {
       productId: "123",
-      varientImages: [
-        "https://skymat.cloud/FactsERP_ProductImages/TRITOSIL_GP.png",
-        "https://skymat.cloud/FactsERP_ProductImages/TRITOSIL_GP.png",
-      ],
+      varientImages: ["", ""],
     },
   ];
   // functions
@@ -227,14 +224,14 @@ const page = () => {
                    hover:scale-105 shadow-md transition-transform duration-200 ease-in-out 
                    ${
                      productVarientImage === variantImage
-                       ? "border-4 "
+                       ? "border-4px "
                        : "border-[1px]"
                    }`}
             onClick={() => setProductVarientImage(variantImage)}
           >
             <img
-              src={variantImage}
-              alt={`variant-image-${imgIndex}`}
+              src={variantImage ? variantImage : "/assets/icons/no-image.png"}
+              alt="No image available"
               className="w-full h-full object-cover"
             />
           </div>
@@ -283,7 +280,7 @@ const page = () => {
         ai="center"
       >
         <ProductDetailsImage productVarientImage={productVarientImage} />
-        {!isLargerThan768 && <VarientImageComponent />}
+        {/* {!isLargerThan768 && <VarientImageComponent />} */}
         <styles.styledElements.FlexContainer
           fldir="column"
           width={isLargerThan768 ? "60%" : "100%"}
