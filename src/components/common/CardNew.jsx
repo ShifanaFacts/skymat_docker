@@ -180,7 +180,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
   };
 
   const handleDecrement = () => {
-    if (quantity > 1) {
+    if (quantity > 0) {
       setQuantity((prev) => prev - 1);
       setSubmitData((prev) => ({
         ...prev,
@@ -191,7 +191,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
 
   return (
     <Box
-      className="flex flex-col p-4 rounded-lg shadow-md transition-transform duration-200 ease-in-out"
+      className="flex flex-col p-2 md:p-4 rounded-lg shadow-md transition-transform duration-200 ease-in-out"
       backgroundColor="white"
       boxShadow="rgba(0, 0, 0, 0.08) 0px 4px 12px"
       borderRadius="12px"
@@ -273,7 +273,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
           alt={product?.STKMST_DESC}
           borderRadius="lg"
           objectFit="contain"
-          boxSize={isLargerThan480 ? "180px" : "140px"}
+          boxSize={isLargerThan480 ? "180px" : "90px"}
           mx="auto"
           mb="4"
           transition="transform 0.3s ease-in-out"
@@ -352,7 +352,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
             overflow="hidden"
             display="-webkit-box"
             WebkitBoxOrient="vertical"
-            minHeight={65}
+            minHeight={isLargerThan480 ? 65 : 35}
             maxHeight={65}
             sx={{
               overflow: "hidden",

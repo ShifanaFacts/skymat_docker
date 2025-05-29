@@ -60,7 +60,7 @@ const Footer = () => {
 
   return (
     <div style={footerContainerStyle}>
-      <div className="md:flex md:flex-row px-10">
+      <div className="md:flex md:flex-row px-2 md:px-10">
         {isLargerThan768 && (
           <Flex
             direction="column"
