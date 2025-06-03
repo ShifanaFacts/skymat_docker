@@ -19,6 +19,7 @@ import { useEffect, useState } from "react";
 import { BiHide, BiShow } from "react-icons/bi";
 import axios from "axios";
 import { useUserContext } from "@/contexts/UserContext";
+import { useCartContext } from "@/contexts/CartContext";
 
 const logoStyle = {
   marginTop: "10px",
@@ -54,12 +55,11 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
   const [showExtUserMsg, setShowNoExtUserMsg] = useState(false);
 
   // context
-  const {
-    setUserId,
-    setIsLoggedIn,
-    setExpiry,
-    setTriedLogin,
-  } = useUserContext();
+  const { setUserId, setIsLoggedIn, setExpiry, setTriedLogin } =
+    useUserContext();
+  // context
+  const { products } = useCartContext();
+  const guestCartPresent = localStorage.getItem("guest_cart");
 
   useEffect(() => {
     window.addEventListener("keypress", handleKeyPress);
@@ -98,8 +98,6 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     }));
   };
 
- 
-
   const handleLoginClick = async () => {
     try {
       setIsLoading(true);
@@ -136,12 +134,19 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
               setUserId(user_id);
               localStorage.setItem("lgd_un", user_id);
             }
+            // handle guestcart items
           } catch (fetchError) {
             console.error("Error fetching user ID:", fetchError);
             setError("Failed to fetch user details.");
           }
         }
-
+        if (guestCartPresent) {
+          if (products) {
+            console.log("hello");
+            localStorage.removeItem("guest_cart");
+            setIsLoading(true);
+          }
+        }
         // Update application state
         setIsLoggedIn(true);
         setExpiry(expiry);
@@ -200,7 +205,6 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     setIsLoading(false);
     // onCloseLogin();
   };
-
 
   const handleExtUserRemarkSubmission = async () => {
     try {

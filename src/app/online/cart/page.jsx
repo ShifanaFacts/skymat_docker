@@ -1,5 +1,11 @@
 "use client";
-import React, { useEffect, useState, useLayoutEffect, Suspense } from "react";
+import React, {
+  useEffect,
+  useState,
+  useLayoutEffect,
+  Suspense,
+  use,
+} from "react";
 import CartOverview from "@/sections/CartOverview";
 import CartItems from "@/sections/CartItems";
 import { useMediaQuery } from "@chakra-ui/react";
@@ -15,23 +21,18 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 const Cart = () => {
-  const [products, setProducts] = useState([]);
+  // const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [triggerRefresh, setTriggerRefresh] = useState(0);
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
+  const [guestCartItems, setGuestCartItems] = useState([]);
 
   //
-  const { updateCartCount, setGrandTotal, cartCount } = useCartContext();
-  const {
-    userId,
-    setIsLoggedIn,
-    isLoggedIn,
-    setTriedLogin,
-    hasToken,
-  } = useUserContext();
+  const { updateCartCount, setGrandTotal, cartCount, setProducts, products } =
+    useCartContext();
+  const { userId, setIsLoggedIn, isLoggedIn, setTriedLogin, hasToken } =
+    useUserContext();
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
-
-
 
   // useEffect(() => {
   //   if (hasToken) {
@@ -43,9 +44,21 @@ const Cart = () => {
   //
 
   //
+
+  // useEffect(() => {
+  //   if (!hasToken && !isLoggedIn) {
+  //     setGuestCartItems(JSON.parse(localStorage.getItem("guest_cart")) || "[]");
+  //   }
+  // }, [cartCount]);
+
   useEffect(() => {
-    getCartDetails();
-  }, [triggerRefresh, userId, isLoggedIn,cartCount]);
+    if (!isLoggedIn) {
+      const guestCart = JSON.parse(localStorage.getItem("guest_cart"));
+      guestCartDetails(guestCart || []);
+    } else {
+      getCartDetails();
+    }
+  }, [triggerRefresh, userId, isLoggedIn, cartCount]);
   //
   const refreshPage = () => {
     setTriggerRefresh((prev) => prev + 1);
@@ -55,17 +68,17 @@ const Cart = () => {
     if (hasToken) {
       setLoading(true);
       try {
-        const token = localStorage.getItem('token'); 
+        const token = localStorage.getItem("token");
 
         const { data } = await axios.post(
-          '/api/secure_gate',
+          "/api/secure_gate",
           {
             containerId: ["GetCartDetails"],
             customerID: userId,
           },
           {
             headers: {
-              Authorization: token ? `Bearer ${token}` : '',
+              Authorization: token ? `Bearer ${token}` : "",
               "Content-Type": "application/json",
             },
           }
@@ -88,16 +101,66 @@ const Cart = () => {
     }
   };
 
+  // functions handle cart before loggin
+  const guestCartDetails = async (ProductArray, userId = "") => {
+    const productIds = ProductArray?.map((item) => item.productCode) || [];
+
+    try {
+      const response = await axios.post("/api/open_gate", {
+        containerId: ["getProductDetails"],
+        loginId: userId ?? "",
+        productId: productIds,
+      });
+
+      if (response) {
+        setLoading(false);
+        const theData = response?.data?.[0]?.data?.productdetails?.Table;
+        const getProductCategory = [
+          ...new Map(
+            theData.map((item) => [item?.STKMST_DOCNO, item])
+          ).values(),
+        ];
+
+        const guestCart = JSON.parse(
+          localStorage?.getItem("guest_cart") || "[]"
+        );
+        const guestAndUserCart = getProductCategory?.map((product) => {
+          const sameProduct = guestCart?.find(
+            (item) => item.productCode === product.STKMST_DOCNO
+          );
+          return {
+            ...product,
+            orderQuantity: sameProduct?.orderQuantity || 0,
+          };
+        });
+        setProducts(guestAndUserCart);
+        const grandTotal = guestAndUserCart?.reduce((total, item) => {
+          const price = parseFloat(item.STKPRICE_PRICE) || 0;
+          const quantity = parseInt(item.orderQuantity) || 0;
+          return total + price * quantity;
+        }, 0);
+        console.log(grandTotal, "grandTotal");
+        setGrandTotal(grandTotal);
+      } else {
+        setLoading(false);
+      }
+    } catch (err) {
+      console.log(err);
+      setLoading(false);
+    }
+  };
   return (
     <Suspense fallback={<LoadingSpinner />}>
-     
       {loading ? (
         <LoadingSpinner />
       ) : (
         <div className="flex flex-col bg-white p-3 lg:p-8">
           <div className="flex flex-col md:flex-row gap-3">
             <div className="md:w-9/12">
-              <CartItems refreshPage={refreshPage} productsList={products} />
+              <CartItems
+                refreshPage={refreshPage}
+                // productsList={products} setProducts={setProducts}
+              />
             </div>
             <div className="md:w-5/12">
               <CartOverview refreshPage={refreshPage} />

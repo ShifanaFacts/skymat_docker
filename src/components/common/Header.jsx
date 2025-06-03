@@ -128,15 +128,17 @@ const ResponsiveHeader = () => {
   // }, [isHovered]);
 
   // show logout option only if it is logged in
+
   useEffect(() => {
     setShowDropDown(false);
     getProductCategories();
+
     if (hasToken) {
       getCartDetails();
     } else {
-      updateCartCount(0);
+      updateCartCount(cartCount ? cartCount : 0);
     }
-  }, [hasToken]);
+  }, [hasToken, params, pathname]);
 
   const handleCatDropShow = (headerItem) => {
     setShowCatDrop(headerItem);
@@ -192,7 +194,7 @@ const ResponsiveHeader = () => {
         setProductCategories([]); // Handle case where categories are not found
       }
     } catch (err) {
-      setError("Error fetching product categories.");
+      // setError("Error fetching product categories.");
       console.error("Error fetching product categories: ", err);
     }
   };
@@ -292,7 +294,6 @@ const ResponsiveHeader = () => {
     };
   }, [dropdownRef]);
 
- 
   return (
     <>
       {/* {showDropDown && <HeaderDrop />} */}
@@ -633,44 +634,43 @@ const ResponsiveHeader = () => {
               </Grid>
 
               <Flex align="center" gap={2}>
-                {isLoggedIn && (
-                  <Link href="/online/cart">
-                    <Box
-                      as="button"
-                      sx={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        padding: "8px",
-                        borderRadius: "md",
-                        transition: "background-color 0.2s",
-                        position: "relativae",
-                        _hover: {
-                          backgroundColor: "gray.200",
-                        },
+                {/* {isLoggedIn && ( */}
+                <Link href="/online/cart">
+                  <Box
+                    as="button"
+                    sx={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      padding: "8px",
+                      borderRadius: "md",
+                      transition: "background-color 0.2s",
+                      position: "relativae",
+                      _hover: {
+                        backgroundColor: "gray.200",
+                      },
+                    }}
+                  >
+                    <IoMdCart style={styles.iconStyle.headerIconsStyle} />
+                    <span
+                      style={{
+                        marginLeft: "13px",
+                        position: "absolute",
+                        top: "18px",
+                        backgroundColor: "red",
+                        color: "white",
+                        borderRadius: "50%",
+                        padding: "3px 6px",
+                        fontSize: "12px",
+                        fontWeight: "bold",
+                        lineHeight: 1,
                       }}
                     >
-                      <IoMdCart style={styles.iconStyle.headerIconsStyle} />
-                      <span
-                        style={{
-                          marginLeft: "13px",
-                          position: "absolute",
-                          top: "18px",
-                          backgroundColor: "red",
-                          color: "white",
-                          borderRadius: "50%",
-                          padding: "3px 6px",
-                          fontSize: "12px",
-                          fontWeight: "bold",
-                          lineHeight: 1,
-                        }}
-                      >
-                        {cartCount}
-                      </span>
-                    </Box>
-                  </Link>
-                )}
-
+                      {cartCount}
+                    </span>
+                  </Box>
+                </Link>
+                {/* // )} */}
                 {/* account */}
                 <Box
                   ref={dropdownRef}

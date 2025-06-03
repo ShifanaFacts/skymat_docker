@@ -16,13 +16,14 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
 const Cart = () => {
-  const [products, setProducts] = useState([]);
+  // const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [triggerRefresh, setTriggerRefresh] = useState(0);
   // context
-  const { cartCount, updateCartCount,setGrandTotal } = useCartContext();
+  const { cartCount, updateCartCount, setGrandTotal, products, setProducts } =
+    useCartContext();
   const { isLoggedIn, userId } = useUserContext();
-  // 
+  //
   useEffect(() => {
     const token = localStorage?.getItem("token");
     if (token && userId) {
@@ -39,19 +40,19 @@ const Cart = () => {
 
   const getCartDetails = async () => {
     if (userId) {
-    setLoading(true);
+      setLoading(true);
       try {
-        const token = localStorage.getItem('token'); 
+        const token = localStorage.getItem("token");
 
         const productsList = await axios.post(
-          '/api/secure_gate',
+          "/api/secure_gate",
           {
             containerId: ["GetCartDetails"],
             customerID: userId,
           },
           {
             headers: {
-              Authorization: token ? `Bearer ${token}` : '',
+              Authorization: token ? `Bearer ${token}` : "",
               "Content-Type": "application/json",
             },
           }
@@ -62,7 +63,7 @@ const Cart = () => {
           const cartOverview = productsList?.data?.[0]?.data?.cartItems?.Table1;
           setProducts(productsData);
           updateCartCount(productsData?.length ?? 0);
-          setGrandTotal(cartOverview?.[0]?.CART_TOTAL)
+          setGrandTotal(cartOverview?.[0]?.CART_TOTAL);
 
           setLoading(false);
         }
@@ -72,23 +73,23 @@ const Cart = () => {
       }
     }
   };
-  // 
+  //
 
   return (
     <>
       {/* {loading && <LoadingSpinner />} */}
       <div className="flex lg:flex-row px-5 w-full flex-col">
         {/* <CartTop/> */}
-        <div className="flex justify-between flex-col lg:flex-row gap-[15px] w-full" >
+        <div className="flex justify-between flex-col lg:flex-row gap-[15px] w-full">
           <div className="flex flex-col gap-3 lg:w-8/12 ">
-            <AddressCart /> 
+            <AddressCart />
             <KioskCart refreshPage={refreshPage} productsList={products} />
           </div>
-          <div className="lg:w-4/12 lg:fixed  right-0 z-10" > 
-          <KioskCartOverView refreshPage={refreshPage} />
+          <div className="lg:w-4/12 lg:fixed  right-0 z-10">
+            <KioskCartOverView refreshPage={refreshPage} />
           </div>
+        </div>
       </div>
-      </div>  
     </>
   );
 };

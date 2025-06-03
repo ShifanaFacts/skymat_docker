@@ -13,7 +13,6 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 // Styled components
 
-
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
@@ -25,13 +24,21 @@ const CartOverview = ({ refreshPage }) => {
 
   // context
   const { cartCount, cartSubTotal, tax, grandTotal } = useCartContext();
-  const { isLoggedIn, userId } = useUserContext();
+  const { isLoggedIn, userId, setTriedLogin } = useUserContext();
 
   const { enqueueSnackbar } = useSnackbar();
-
+  const CartItemsCheckout = () => {
+    if (isLoggedIn && userId) {
+      router.push("/online/checkout");
+    } else {
+      setTriedLogin(true);
+    }
+  };
   return (
-    <div className="w-full px-4 py-2 rounded-md sticky bg-white  transition-transform duration-200 ease-in-out shadow-lg"
-      style={{ boxShadow: "rgba(0, 0, 0, 0.16) 0px 1px 4px" }}>
+    <div
+      className="w-full px-4 py-2 rounded-md sticky bg-white  transition-transform duration-200 ease-in-out shadow-lg"
+      style={{ boxShadow: "rgba(0, 0, 0, 0.16) 0px 1px 4px" }}
+    >
       <div className="SummarySection">
         <Text fontSize="lg" fontWeight="bold" mb={2}>
           CART TOTALS
@@ -62,24 +69,29 @@ const CartOverview = ({ refreshPage }) => {
             Total (Incl.tax):
           </Text>
           <Text fontSize="sm" fontWeight="bold">
-            AED {Number(grandTotal) > 0 ? Number(grandTotal + 10)?.toFixed(2) : Number(grandTotal)?.toFixed(2)}
+            AED{" "}
+            {Number(grandTotal) > 0
+              ? Number(grandTotal + 10)?.toFixed(2)
+              : Number(grandTotal)?.toFixed(2)}
           </Text>
         </Box>
       </div>
 
       <div className="ButtonContainer">
-        <Link href="/online/checkout">
-          {cartCount > 0 && (
-            <div className="StyledButton"
-            //  onClick={checkoutCart}
-            >
-              Checkout Cart
-              <MdShoppingCartCheckout style={{ fontSize: "20px" }} />
-            </div>
-          )}
-        </Link>
+        {cartCount > 0 && (
+          <div
+            className="StyledButton"
+            style={{ cursor: "pointer" }}
+            onClick={() => CartItemsCheckout()}
+          >
+            Checkout Cart
+            <MdShoppingCartCheckout style={{ fontSize: "20px" }} />
+          </div>
+        )}
         <div className="StyledButton1">
-          <Link prefetch={true} href="/online/shop">Continue Shopping</Link>
+          <Link prefetch={true} href="/online/shop">
+            Continue Shopping
+          </Link>
           <VscDebugContinueSmall style={{ fontSize: "20px" }} />
         </div>
       </div>

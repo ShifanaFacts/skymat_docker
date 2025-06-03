@@ -94,8 +94,33 @@ const ProductCard = ({ product, cardminWidth = null }) => {
       orderQuantity: value,
     }));
   };
-
+  // guest add to cart
   const handleAddClick = async () => {
+    if (!isLoggedIn) {
+      if (quantity < 1) {
+        alert("Please enter the required quantity!");
+        return;
+      }
+
+      const guestCart = JSON.parse(localStorage.getItem("guest_cart") || "[]");
+      const existingIndex = guestCart?.findIndex(
+        (item) => item.productCode === submitData.productCode
+      );
+
+      if (existingIndex !== -1) {
+        guestCart[existingIndex].orderQuantity += submitData.orderQuantity;
+      } else {
+        guestCart.push(submitData);
+      }
+      localStorage.setItem("guest_cart", JSON.stringify(guestCart));
+      updateCartCount(guestCart.length);
+      enqueueSnackbar("Item added to cart", {
+        autoHideDuration: 4000,
+        variant: "success",
+        anchorOrigin: { vertical: "bottom", horizontal: "right" },
+      });
+    }
+
     const token = localStorage.getItem("token");
     if (quantity < 1) {
       alert("Please enter the required quantity!");
@@ -109,9 +134,10 @@ const ProductCard = ({ product, cardminWidth = null }) => {
       return;
     }
 
-    if (!token) {
-      alert("Please login to place your order.");
-    }
+    // if (!token) {
+    //   alert("Please login to place your order.");
+    //   setTriedLogin(true);
+    // }
 
     if (token == "Admin") {
       alert("Please login again to add item to cart");
@@ -160,7 +186,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
         console.error("Error occurred while placing order: ", err);
       }
     } else {
-      setTriedLogin(true);
+      // setTriedLogin(true);
       enqueueSnackbar("Please login to place order", {
         autoHideDuration: 3000,
         variant: "error",
@@ -455,58 +481,61 @@ const ProductCard = ({ product, cardminWidth = null }) => {
         <Flex flexDirection="column" gap="3" alignItems="center" mt="2">
           {/* Plus, Minus, and Input Quantity */}
 
-          {isLoggedIn && (
-            <Flex
-              alignItems="center"
-              gap="2"
+          {/* {isLoggedIn && ( */}
+          <Flex
+            alignItems="center"
+            gap="2"
+            width="100%"
+            justifyContent="space-between"
+          >
+            <IconButton
+              icon={<AiOutlineMinusCircle />}
+              onClick={handleDecrement}
+              aria-label="Decrease quantity"
+              size="sm"
+              variant="solid"
+              backgroundColor="gray.200"
+              color="gray.600"
+              borderRadius="md"
+              _hover={{ backgroundColor: "gray.300", color: "gray.700" }}
+              _active={{ backgroundColor: "gray.400", color: "gray.800" }}
+              boxShadow="sm"
+            />
+
+            <Input
+              type="number"
+              size="sm"
+              value={quantity}
+              textAlign="center"
+              onChange={handleQuantityChange}
               width="100%"
-              justifyContent="space-between"
-            >
-              <IconButton
-                icon={<AiOutlineMinusCircle />}
-                onClick={handleDecrement}
-                aria-label="Decrease quantity"
-                size="sm"
-                variant="solid"
-                backgroundColor="gray.200"
-                color="gray.600"
-                borderRadius="md"
-                _hover={{ backgroundColor: "gray.300", color: "gray.700" }}
-                _active={{ backgroundColor: "gray.400", color: "gray.800" }}
-                boxShadow="sm"
-              />
+              min="1"
+              borderRadius="md"
+            />
+            <IconButton
+              icon={<AiOutlinePlusCircle />}
+              onClick={handleIncrement}
+              aria-label="Increase quantity"
+              size="sm"
+              variant="solid"
+              backgroundColor="gray.200"
+              color="gray.600"
+              borderRadius="md"
+              _hover={{ backgroundColor: "gray.300", color: "gray.700" }}
+              _active={{ backgroundColor: "gray.400", color: "gray.800" }}
+              boxShadow="sm"
+            />
+          </Flex>
+          {/* )} */}
 
-              <Input
-                type="number"
-                size="sm"
-                value={quantity}
-                textAlign="center"
-                onChange={handleQuantityChange}
-                width="100%"
-                min="1"
-                borderRadius="md"
-              />
-              <IconButton
-                icon={<AiOutlinePlusCircle />}
-                onClick={handleIncrement}
-                aria-label="Increase quantity"
-                size="sm"
-                variant="solid"
-                backgroundColor="gray.200"
-                color="gray.600"
-                borderRadius="md"
-                _hover={{ backgroundColor: "gray.300", color: "gray.700" }}
-                _active={{ backgroundColor: "gray.400", color: "gray.800" }}
-                boxShadow="sm"
-              />
-            </Flex>
-          )}
-
-          {isLoggedIn &&
+          {
+            // isLoggedIn &&
             (buttonText == "ADD TO CART" || buttonText == "SEND A REQUEST") && (
               <GlassButton text={buttonText} onClick={handleAddClick} />
-            )}
-          {isLoggedIn &&
+            )
+          }
+          {
+            // isLoggedIn &&
             (buttonText == "ADDED TO CART" || buttonText == "REQUESTED") && (
               <div
                 style={{
@@ -526,7 +555,8 @@ const ProductCard = ({ product, cardminWidth = null }) => {
               >
                 {buttonText}
               </div>
-            )}
+            )
+          }
         </Flex>
       </Flex>
     </Box>
