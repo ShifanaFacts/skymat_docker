@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Flex,
   Image,
@@ -32,6 +32,7 @@ const CartProductCard = ({
   showRemoveButton = true,
   orderStatus,
   orderId,
+  itemIndex,
 }) => {
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
   const [quantity, setQuantity] = useState(orderQty);
@@ -39,14 +40,20 @@ const CartProductCard = ({
   const [theItemCanceled, setTheItemsCanceled] = useState(false);
   const [productReturned, setProductReturned] = useState(false);
   const [thePopUpText, setThePopUpText] = useState("");
+  const [guestCartArray, setGuestCartArray] = useState([]);
 
   const pathname = usePathname();
   const splitTheUrl = pathname?.split("/")[2];
   const { enqueueSnackbar } = useSnackbar();
-  const { updateCartCount } = useCartContext();
+  const { updateCartCount, cartCount, products, setProducts } =
+    useCartContext();
   const { userId } = useUserContext();
+  useEffect(() => {
+    const guestCartItems = localStorage?.getItem("guest_cart");
+    setGuestCartArray(JSON.parse(guestCartItems));
+  }, [cartCount]);
 
-  const handleRemoveItem = async (id) => {
+  const handleRemoveItem = async (id, itemIndex) => {
     if (userId) {
       try {
         const token = localStorage.getItem("token");
@@ -88,11 +95,32 @@ const CartProductCard = ({
         });
       }
     } else {
-      enqueueSnackbar("Please log in again to remove items from cart", {
-        autoHideDuration: 3000,
-        variant: "warning",
-        // anchorOrigin: { vertical: "bottom", horizontal: "center" },
-      });
+      // remove guest cartitem
+      try {
+        const guestCartArray = JSON.parse(
+          localStorage.getItem("guest_cart") || "[]"
+        );
+
+        if (guestCartArray) {
+          const updatedCart = guestCartArray.filter(
+            (item, index) => !(item.productCode === id && index === itemIndex)
+          );
+
+          localStorage.setItem("guest_cart", JSON.stringify(updatedCart));
+          updateCartCount(updatedCart.length);
+        }
+        enqueueSnackbar("Item removed from cart", {
+          autoHideDuration: 3000,
+          variant: "success",
+        });
+      } catch (error) {
+        console.error("Error updating guest cart:", error);
+        enqueueSnackbar("Please log in again to remove items from cart", {
+          autoHideDuration: 3000,
+          variant: "warning",
+          // anchorOrigin: { vertical: "bottom", horizontal: "center" },
+        });
+      }
     }
   };
 
@@ -106,7 +134,7 @@ const CartProductCard = ({
           containerId: ["handleProductReturn"],
           customerID: userId,
           OrderId: orderId,
-          productId: productId
+          productId: productId,
         },
         {
           headers: {
@@ -236,7 +264,7 @@ const CartProductCard = ({
               size={"sm"}
               width={!isLargerThan480 && "100%"}
               leftIcon={<MdDelete />}
-              onClick={() => handleRemoveItem(productId)}
+              onClick={() => handleRemoveItem(productId, itemIndex)}
             >
               Remove Item
             </Button>

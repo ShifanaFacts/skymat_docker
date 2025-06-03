@@ -4,10 +4,10 @@ import styles from "@/styles/styles";
 import CartProductCard from "@/components/common/CartProductCard";
 import { useMediaQuery } from "@chakra-ui/react";
 import { useCartContext } from "@/contexts/CartContext";
+import { useUserContext } from "@/contexts/UserContext";
 import { useRouter } from "next/navigation";
 
 const CartItems = ({
-  productsList,
   refreshPage,
   title = "Cart Items",
   w = "80%",
@@ -15,8 +15,10 @@ const CartItems = ({
 }) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   // context
-  const { cartCount, updateCartCount } = useCartContext();
+  const { cartCount, updateCartCount, products } = useCartContext();
+  const { isLoggedIn } = useUserContext();
   const router = useRouter();
+  console.log(products, "products");
   return (
     <styles.styledElements.FlexContainer
       shadow={styles.shadows.primary}
@@ -27,25 +29,28 @@ const CartItems = ({
       height="100%"
       br={styles.radius.small}
     >
-      <h2 style={{...styles.textStyles.subHeadingStyles,alignItems:"center"}}>
-        {title} ({cartCount}) | <span
-              onClick={() => router.push("/online/user-profile")}
-              style={{
-                cursor: "pointer",
-                background: "#4f65ae",
-                padding: "5px 10px",
-                borderRadius: "3px",
-                color: "#fff",
-                fontSize: "11px",
-              }}
-            >
-             View order history
-            </span>
+      <h2
+        style={{ ...styles.textStyles.subHeadingStyles, alignItems: "center" }}
+      >
+        {title} ({cartCount}) |{" "}
+        <span
+          onClick={() => router.push("/online/user-profile")}
+          style={{
+            cursor: "pointer",
+            background: "#4f65ae",
+            padding: "5px 10px",
+            borderRadius: "3px",
+            color: "#fff",
+            fontSize: "11px",
+          }}
+        >
+          View order history
+        </span>
       </h2>
 
       {/* Cart item list */}
       <styles.styledElements.FlexContainer fldir="column" gap="20px">
-        {productsList?.length === 0 && (
+        {products?.length === 0 && (
           <div
             style={{
               display: "flex",
@@ -62,20 +67,21 @@ const CartItems = ({
             <p className="font-normal text-sm">
               Your shopping cart looks empty!{" "}
             </p>
-           
           </div>
         )}
-        {productsList?.length > 0 &&
-          productsList?.map((item, index) => {
+        {products?.length > 0 &&
+          products?.map((item, index) => {
             return (
               <CartProductCard
                 key={index}
-                productId={item.SCLS_STOCK_DOCNO}
+                itemIndex={index}
+                // productId={item?.SCLS_STOCK_DOCNO}
+                productId={item?.STKMST_DOCNO || item?.SCLS_STOCK_DOCNO}
                 imageUrl={item?.DED_FILE_NAME}
                 title={item.SCLS_STOCK_DESC}
                 description={item.SCLS_STOCK_DESC}
-                orderQty={item.SCLS_QTY}
-                rate={item.SCLS_RATE}
+                orderQty={isLoggedIn ? item.SCLS_QTY : item.orderQuantity}
+                rate={item.SCLS_RATE || item.STKPRICE_PRICE}
                 productUnit={item.scls_unit_docno}
                 refreshPage={refreshPage}
                 showRemoveButton={showRemoveButton}
