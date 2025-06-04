@@ -59,8 +59,8 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     useUserContext();
   // context
   const { products } = useCartContext();
-  const guestCartPresent = localStorage.getItem("guest_cart");
-
+  const guestCartPresent = localStorage.getItem("guest_cart") || [];
+  console.log(products, "products");
   useEffect(() => {
     window.addEventListener("keypress", handleKeyPress);
     return () => {
@@ -129,10 +129,45 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
 
             const user_id =
               response?.data?.[0]?.data?.userid?.[0]?.USER_LOGINID;
-
             if (user_id) {
               setUserId(user_id);
               localStorage.setItem("lgd_un", user_id);
+              if (guestCartPresent) {
+                if (products) {
+                  try {
+                    const response = await Promise.all(
+                      products?.map((item) =>
+                        axios.post(
+                          "/api/secure_gate",
+                          {
+                            containerId: ["handleOrders"],
+                            orderQuantity: item.orderQuantity,
+                            orderType: "PUT",
+                            productRate: Number(item.STKPRICE_PRICE),
+                            customerID: user_id,
+                            productOnReq: item.ProductOnRequest,
+                            productCode: item?.STKMST_DOCNO,
+                          },
+                          {
+                            headers: {
+                              Authorization: theToken
+                                ? `Bearer ${theToken}`
+                                : "",
+                              "Content-Type": "application/json",
+                            },
+                          }
+                        )
+                      )
+                    );
+
+                    console.log(response, "response");
+                    localStorage.removeItem("guest_cart");
+                    setIsLoading(true);
+                  } catch (error) {
+                    console.error("Error submitting guest cart order:", error);
+                  }
+                }
+              }
             }
             // handle guestcart items
           } catch (fetchError) {
@@ -140,14 +175,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
             setError("Failed to fetch user details.");
           }
         }
-        if (guestCartPresent) {
-          if (products) {
-            console.log("hello");
-            localStorage.removeItem("guest_cart");
-            setIsLoading(true);
-          }
-        }
-        // Update application state
+
         setIsLoggedIn(true);
         setExpiry(expiry);
         localStorage.setItem("token", theToken);

@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import React, { useState, useEffect } from "react";
 import { VscDebugContinueSmall } from "react-icons/vsc";
 import { FaLocationCrosshairs } from "react-icons/fa6";
@@ -12,7 +12,7 @@ function OrderPlacedPopup({
   setSelectedAddress,
   selectedAddress,
   pickupPointAddress,
-  orderNumber
+  orderNumber,
 }) {
   // style
   const header = "text-center font-bold text-black";
@@ -56,7 +56,6 @@ function OrderPlacedPopup({
             ) : (
               <div className="flex flex-col items-center justify-center">
                 <img
-               
                   src="/assets/icons/done.png"
                   alt="icon"
                   height="90px"
@@ -69,10 +68,13 @@ function OrderPlacedPopup({
                   <p
                     className={`mb-4 text-2xl md:text-3xl tracking-wide text-emerald-500 ${header}`}
                   >
-                 <span className="text-[0.9em] font-medium">Order Number:</span>  #{orderNumber}
+                    <span className="text-[0.9em] font-medium">
+                      Order Number:
+                    </span>{" "}
+                    #{orderNumber}
                   </p>
                 </div>
-          
+
                 <div
                   className={` kiosk-continue-gradient w-8/12 mt-4 flex justify-center items-center rounded-md`}
                 >
@@ -85,7 +87,7 @@ function OrderPlacedPopup({
               <div className="b-0 flex justify-end gap-3">
                 <button
                   className={`px-5 py-2  border-violet-500 rounded-md text-white kiosk-checkout-gradient `}
-                  onClick={onClose}
+                  onClick={() => onClose()}
                 >
                   Confirm
                 </button>
