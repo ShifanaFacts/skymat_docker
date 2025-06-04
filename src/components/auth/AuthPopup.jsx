@@ -53,15 +53,16 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [generatedOTP, setGeneratedOTP] = useState(null);
   const [showExtUserMsg, setShowNoExtUserMsg] = useState(false);
+  const [guestCartPresent, setGuestCartPresent] = useState([]);
 
   // context
   const { setUserId, setIsLoggedIn, setExpiry, setTriedLogin } =
     useUserContext();
   // context
   const { products } = useCartContext();
-  const guestCartPresent = localStorage.getItem("guest_cart") || [];
-  console.log(products, "products");
+  console.log(products, "product......");
   useEffect(() => {
+    setGuestCartPresent(localStorage.getItem("guest_cart") || []);
     window.addEventListener("keypress", handleKeyPress);
     return () => {
       window.removeEventListener("keypress", handleKeyPress);
