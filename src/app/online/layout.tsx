@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect,useRef } from "react";
 import { Inter } from "next/font/google";
 import { Montserrat } from "next/font/google";
 import { Poppins } from "next/font/google";
@@ -36,6 +36,7 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+    const containerRef = useRef<HTMLDivElement>(null);
   const [loginOpen, setLoginOpen] = useState(false);
   const [authChecked, setAuthChecked] = useState(false);
 
@@ -62,20 +63,21 @@ export default function RootLayout({
   };
 
   return (
-    <div className={poppins.className}>
+ 
+    <div  ref={containerRef} className={poppins.className}>
       <UserProvider>
         <Provider>
-          <SnackbarProvider
-            anchorOrigin={{
-              vertical: "bottom",
-              horizontal: "right",
-            }}
-            
-          >
+            <SnackbarProvider
+      maxSnack={3}
+      anchorOrigin={{ vertical: "top", horizontal: "right" }}
+      autoHideDuration={4000}
+    >
             {/* <PrimeReactProvider> */}
               <FilterProvider>
                 <CartProvider>
                   <AuthManager />
+
+
                   <Appbar />
                   <Header />
                   {children}
@@ -86,7 +88,9 @@ export default function RootLayout({
             {/* </PrimeReactProvider> */}
           </SnackbarProvider>
         </Provider>
+       
       </UserProvider>
     </div>
+   
   );
 }

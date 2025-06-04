@@ -87,7 +87,7 @@ const Cart = () => {
         const productsData = data?.[0]?.data?.cartItems?.Table;
         const cartOverview = data?.[0]?.data?.cartItems?.Table1;
 
-        setProducts(productsData);
+        setProducts(productsData || []);
         updateCartCount(productsData?.length);
         setGrandTotal(cartOverview?.[0]?.CART_TOTAL);
       } catch (err) {
@@ -115,11 +115,16 @@ const Cart = () => {
       if (response) {
         setLoading(false);
         const theData = response?.data?.[0]?.data?.productdetails?.Table;
-        const getProductCategory = [
-          ...new Map(
-            theData.map((item) => [item?.STKMST_DOCNO, item])
-          ).values(),
-        ];
+        console.log(theData, "theData");
+        const getProductCategory = Object.values(
+          theData?.reduce((acc, item) => {
+            const key = String(item?.STKMST_DOCNO).trim();
+            if (!acc[key]) {
+              acc[key] = item;
+            }
+            return acc;
+          }, {})
+        );
 
         const guestCart = JSON.parse(
           localStorage?.getItem("guest_cart") || "[]"
@@ -133,7 +138,7 @@ const Cart = () => {
             orderQuantity: sameProduct?.orderQuantity || 0,
           };
         });
-        setProducts(guestAndUserCart);
+        setProducts(guestAndUserCart || []);
         const grandTotal = guestAndUserCart?.reduce((total, item) => {
           const price = parseFloat(item.STKPRICE_PRICE) || 0;
           const quantity = parseInt(item.orderQuantity) || 0;

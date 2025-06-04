@@ -54,6 +54,7 @@ const CartProductCard = ({
   }, [cartCount]);
 
   const handleRemoveItem = async (id, itemIndex) => {
+    console.log(id, itemIndex);
     if (userId) {
       try {
         const token = localStorage.getItem("token");
@@ -106,6 +107,7 @@ const CartProductCard = ({
             (item, index) => !(item.productCode === id && index === itemIndex)
           );
 
+          console.log(updatedCart, "updatedCart");
           localStorage.setItem("guest_cart", JSON.stringify(updatedCart));
           updateCartCount(updatedCart.length);
         }
