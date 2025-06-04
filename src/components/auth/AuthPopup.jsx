@@ -60,7 +60,6 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     useUserContext();
   // context
   const { products } = useCartContext();
-  console.log(products, "product......");
   useEffect(() => {
     setGuestCartPresent(localStorage.getItem("guest_cart") || []);
     window.addEventListener("keypress", handleKeyPress);
