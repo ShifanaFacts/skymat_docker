@@ -18,7 +18,6 @@ const CartItems = ({
   const { cartCount, updateCartCount, products } = useCartContext();
   const { isLoggedIn } = useUserContext();
   const router = useRouter();
-  console.log(products, "products");
   return (
     <styles.styledElements.FlexContainer
       shadow={styles.shadows.primary}
