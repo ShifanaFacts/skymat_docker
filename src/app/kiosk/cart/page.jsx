@@ -24,6 +24,7 @@ const Cart = () => {
     useCartContext();
   const { isLoggedIn, userId } = useUserContext();
   //
+  console.log(products, "products");
   useEffect(() => {
     const token = localStorage.getItem("token");
     if (token && userId) {
@@ -64,7 +65,6 @@ const Cart = () => {
           setProducts(productsData);
           updateCartCount(productsData?.length ?? 0);
           setGrandTotal(cartOverview?.[0]?.CART_TOTAL);
-
           setLoading(false);
         }
       } catch (err) {

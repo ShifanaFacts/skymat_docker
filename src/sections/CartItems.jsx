@@ -18,6 +18,8 @@ const CartItems = ({
   const { cartCount, updateCartCount, products } = useCartContext();
   const { isLoggedIn } = useUserContext();
   const router = useRouter();
+  console.log(products, "products");
+
   return (
     <styles.styledElements.FlexContainer
       shadow={styles.shadows.primary}
@@ -77,8 +79,10 @@ const CartItems = ({
                 // productId={item?.SCLS_STOCK_DOCNO}
                 productId={item?.STKMST_DOCNO || item?.SCLS_STOCK_DOCNO}
                 imageUrl={item?.DED_FILE_NAME}
-                title={item.SCLS_STOCK_DESC}
-                description={item.SCLS_STOCK_DESC}
+                title={isLoggedIn ? item.SCLS_STOCK_DESC : item.STKMST_DESC}
+                description={
+                  isLoggedIn ? item.SCLS_STOCK_DESC : item.STKMST_DESC
+                }
                 orderQty={isLoggedIn ? item.SCLS_QTY : item.orderQuantity}
                 rate={item.SCLS_RATE || item.STKPRICE_PRICE}
                 productUnit={item.scls_unit_docno}
