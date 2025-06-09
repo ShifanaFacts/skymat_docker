@@ -59,9 +59,11 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
   const { setUserId, setIsLoggedIn, setExpiry, setTriedLogin } =
     useUserContext();
   // context
-  const { products } = useCartContext();
+  const { products, requestedProducts, cartCount, requestCount } =
+    useCartContext();
   useEffect(() => {
     setGuestCartPresent(localStorage.getItem("guest_cart") || []);
+
     window.addEventListener("keypress", handleKeyPress);
     return () => {
       window.removeEventListener("keypress", handleKeyPress);
@@ -97,8 +99,10 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
       [dataFor]: value,
     }));
   };
-
   const handleLoginClick = async () => {
+    const cartAndRequestProduct = [...products, ...requestedProducts];
+    console.log(cartAndRequestProduct, "cartAndRequestProduct");
+
     try {
       setIsLoading(true);
 
@@ -133,10 +137,10 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
               setUserId(user_id);
               localStorage.setItem("lgd_un", user_id);
               if (guestCartPresent) {
-                if (products) {
+                if (cartAndRequestProduct) {
                   try {
                     const response = await Promise.all(
-                      products?.map((item) =>
+                      cartAndRequestProduct?.map((item) =>
                         axios.post(
                           "/api/secure_gate",
                           {

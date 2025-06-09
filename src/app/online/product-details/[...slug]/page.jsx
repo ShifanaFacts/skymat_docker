@@ -167,7 +167,28 @@ const page = () => {
   };
   const handleAddToCartClick = async () => {
     if (!isLoggedIn) {
-      alert("Please login to place ordes.");
+      // alert("Please login to place ordes.");
+      const guestCart = JSON.parse(localStorage.getItem("guest_cart") || "[]");
+      const existingIndex = guestCart?.findIndex(
+        (item) => item.productCode === submitData.productCode
+      );
+
+      if (existingIndex !== -1) {
+        guestCart[existingIndex].orderQuantity += submitData.orderQuantity;
+      } else {
+        guestCart?.push(submitData);
+      }
+      localStorage.setItem("guest_cart", JSON.stringify(guestCart));
+
+      const availableCartItems = guestCart?.filter(
+        (item) => item.orderType === "PUT"
+      );
+      updateCartCount(availableCartItems?.length);
+      enqueueSnackbar("Item added to cart", {
+        autoHideDuration: 4000,
+        variant: "success",
+        anchorOrigin: { vertical: "bottom", horizontal: "right" },
+      });
       return;
     }
     if (isLoggedIn && userId) {

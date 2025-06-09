@@ -45,13 +45,22 @@ const CartProductCard = ({
   const pathname = usePathname();
   const splitTheUrl = pathname?.split("/")[2];
   const { enqueueSnackbar } = useSnackbar();
-  const { updateCartCount, cartCount, products, setProducts } =
-    useCartContext();
+  const {
+    updateCartCount,
+    cartCount,
+    products,
+    updateRequestCount,
+    setRequestedProducts,
+    setProducts,
+    requestCount,
+    requestedProducts,
+    setGrandTotal,
+  } = useCartContext();
   const { userId } = useUserContext();
   useEffect(() => {
     const guestCartItems = localStorage?.getItem("guest_cart");
     setGuestCartArray(JSON.parse(guestCartItems));
-  }, [cartCount]);
+  }, [cartCount, requestCount]);
 
   const handleRemoveItem = async (id, itemIndex) => {
     console.log(id, itemIndex);
@@ -81,6 +90,9 @@ const CartProductCard = ({
         if (response?.data[0]?.data?.orders) {
           const theData = response?.data[0]?.data?.orders;
           updateCartCount(theData?.length);
+          splitTheUrl === "request"
+            ? updateRequestCount(theData.length)
+            : updateCartCount(theData.length);
           refreshPage();
           enqueueSnackbar("Item removed from cart", {
             autoHideDuration: 3000,
@@ -101,16 +113,42 @@ const CartProductCard = ({
         const guestCartArray = JSON.parse(
           localStorage.getItem("guest_cart") || "[]"
         );
-
+        //
         if (guestCartArray) {
+          // Remove the item from the guest cart by productCode
           const updatedCart = guestCartArray.filter(
-            (item, index) => !(item.productCode === id && index === itemIndex)
+            (item) => item.productCode !== id
           );
 
-          console.log(updatedCart, "updatedCart");
           localStorage.setItem("guest_cart", JSON.stringify(updatedCart));
-          updateCartCount(updatedCart.length);
+
+          // Update products only if on the cart page
+          const updatedProductCodes = updatedCart.map(
+            (item) => item.productCode
+          );
+
+          if (splitTheUrl === "cart") {
+            const filteredProducts = products?.filter((product) =>
+              updatedProductCodes.includes(product.STKMST_DOCNO)
+            );
+            setProducts(filteredProducts);
+            updateCartCount(filteredProducts?.length);
+            const grandTotal = filteredProducts?.reduce((total, item) => {
+              const price = parseFloat(item.STKPRICE_PRICE) || 0;
+              const quantity = parseInt(item.orderQuantity) || 0;
+              return total + price * quantity;
+            }, 0);
+
+            setGrandTotal(grandTotal);
+          } else {
+            const filteredReqProducts = requestedProducts?.filter((product) =>
+              updatedProductCodes.includes(product.STKMST_DOCNO)
+            );
+            updateRequestCount(filteredReqProducts?.length);
+            setRequestedProducts(filteredReqProducts);
+          }
         }
+
         enqueueSnackbar("Item removed from cart", {
           autoHideDuration: 3000,
           variant: "success",

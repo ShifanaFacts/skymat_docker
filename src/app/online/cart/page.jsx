@@ -25,7 +25,6 @@ const Cart = () => {
   const [loading, setLoading] = useState(true);
   const [triggerRefresh, setTriggerRefresh] = useState(0);
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
-  const [guestCartItems, setGuestCartItems] = useState([]);
 
   //
   const { updateCartCount, setGrandTotal, cartCount, setProducts, products } =
@@ -54,11 +53,14 @@ const Cart = () => {
   useEffect(() => {
     if (!isLoggedIn) {
       const guestCart = JSON.parse(localStorage.getItem("guest_cart"));
-      guestCartDetails(guestCart || []);
+      const cartItems = guestCart?.filter(
+        (items) => items.productOnRequest === false
+      );
+      guestCartDetails(cartItems || []);
     } else {
       getCartDetails();
     }
-  }, [triggerRefresh, userId, isLoggedIn, cartCount]);
+  }, [triggerRefresh, userId, isLoggedIn]);
   //
   const refreshPage = () => {
     setTriggerRefresh((prev) => prev + 1);
@@ -104,7 +106,6 @@ const Cart = () => {
   // functions handle cart before loggin
   const guestCartDetails = async (ProductArray, userId = "") => {
     const productIds = ProductArray?.map((item) => item.productCode) || [];
-
     try {
       const response = await axios.post("/api/open_gate", {
         containerId: ["getProductDetails"],
@@ -115,7 +116,6 @@ const Cart = () => {
       if (response) {
         setLoading(false);
         const theData = response?.data?.[0]?.data?.productdetails?.Table;
-        console.log(theData, "theData");
         const getProductCategory = Object.values(
           theData?.reduce((acc, item) => {
             const key = String(item?.STKMST_DOCNO).trim();
@@ -138,13 +138,15 @@ const Cart = () => {
             orderQuantity: sameProduct?.orderQuantity || 0,
           };
         });
+
         setProducts(guestAndUserCart || []);
         const grandTotal = guestAndUserCart?.reduce((total, item) => {
           const price = parseFloat(item.STKPRICE_PRICE) || 0;
           const quantity = parseInt(item.orderQuantity) || 0;
           return total + price * quantity;
         }, 0);
-        console.log(grandTotal, "grandTotal");
+
+        updateCartCount(guestAndUserCart?.length);
         setGrandTotal(grandTotal);
       } else {
         setLoading(false);

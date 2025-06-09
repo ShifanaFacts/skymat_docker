@@ -6,6 +6,7 @@ const CartContext = createContext();
 
 export const CartProvider = ({ children }) => {
   const [cartCount, setCartCount] = useState(0);
+  const [requestCount, updateRequestCount] = useState(0);
   const [cartSubTotal, setCartSubTotal] = useState(0);
   const [tax, setTax] = useState(0);
   const [grandTotal, setGrandTotal] = useState(0);
@@ -14,6 +15,7 @@ export const CartProvider = ({ children }) => {
   const [addressValid, setAddressValid] = useState(true);
   const [cartItems, setCartItems] = useState([]);
   const [products, setProducts] = useState([]);
+  const [requestedProducts, setRequestedProducts] = useState([]);
 
   const { isLoggedIn } = useUserContext();
   const updateCartCount = (newState) => {
@@ -25,7 +27,15 @@ export const CartProvider = ({ children }) => {
       if (savedCart) {
         setCartItems(JSON.parse(savedCart));
         const guestCart = JSON.parse(savedCart || "[]");
-        setCartCount(guestCart?.length);
+        const cartItems = guestCart?.filter(
+          (item) => item.productOnRequest === false
+        );
+        const requestItems = guestCart?.filter(
+          (item) => item.productOnRequest === true
+        );
+
+        setCartCount(cartItems?.length);
+        updateRequestCount(requestItems?.length);
       }
     }
   }, []);
@@ -49,6 +59,10 @@ export const CartProvider = ({ children }) => {
         addressValid,
         setProducts,
         products,
+        updateRequestCount,
+        requestCount,
+        setRequestedProducts,
+        requestedProducts,
       }}
     >
       {children}
