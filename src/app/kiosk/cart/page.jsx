@@ -24,7 +24,6 @@ const Cart = () => {
     useCartContext();
   const { isLoggedIn, userId } = useUserContext();
   //
-  console.log(products, "products");
   useEffect(() => {
     const token = localStorage.getItem("token");
     if (token && userId) {

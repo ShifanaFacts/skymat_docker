@@ -41,16 +41,14 @@ const ProductCard = ({ product, cardminWidth = null }) => {
   const [quantity, setQuantity] = useState(1);
   const [itemPrice, setItemPrice] = useState("");
   const [priceNqty, setPriceNqty] = useState([]);
-
+  const [productOnRequest, setProductOnRequest] = useState(false);
   const [showProductQty, setShowProductQty] = useState(false);
   const [productAvailableQty, setProductAvailableQty] = useState("");
-  const [productOnRequest, setProductOnRequest] = useState(false);
 
   const { enqueueSnackbar } = useSnackbar();
   const toast = useToast();
 
-  const { updateCartCount } = useCartContext();
-
+  const { updateCartCount, updateRequestCount } = useCartContext();
   useEffect(() => {
     setShowProductQty(() => (product?.ShowProductQty == "1" ? false : true));
     // setProductAvailableQty(() =>
@@ -59,7 +57,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
     setProductOnRequest(() => (product?.ProductOnRequest == 1 ? true : false));
     setQuantity(() => (product?.ProductOnRequest == 1 ? 0 : 1));
     setButtonText(() =>
-      product?.ProductOnRequest == 0 ? "ADD TO CART" : "SEND A REQUEST"
+      product?.ProductOnRequest == 0 ? "ADD TO CART" : "REQUEST TO ORDER"
     );
 
     const parsedPrice = JSON.parse(product?.prc);
@@ -85,7 +83,6 @@ const ProductCard = ({ product, cardminWidth = null }) => {
 
     setQuantity(1);
   };
-
   const handleQuantityChange = (e) => {
     const value = Number(e.target.value);
     setQuantity(value > 0 ? value : 1);
@@ -110,10 +107,18 @@ const ProductCard = ({ product, cardminWidth = null }) => {
       if (existingIndex !== -1) {
         guestCart[existingIndex].orderQuantity += submitData.orderQuantity;
       } else {
-        guestCart.push(submitData);
+        guestCart.push({ ...submitData, productOnRequest: productOnRequest });
       }
       localStorage.setItem("guest_cart", JSON.stringify(guestCart));
-      updateCartCount(guestCart.length);
+
+      const availableCartItems = guestCart.filter(
+        (item) => item.productOnRequest === false
+      );
+      const availableRequestItems = guestCart.filter(
+        (item) => item.productOnRequest === true
+      );
+      updateCartCount(availableCartItems?.length);
+      updateRequestCount(availableRequestItems?.length);
       enqueueSnackbar("Item added to cart", {
         autoHideDuration: 4000,
         variant: "success",
@@ -523,7 +528,8 @@ const ProductCard = ({ product, cardminWidth = null }) => {
 
           {
             // isLoggedIn &&
-            (buttonText == "ADD TO CART" || buttonText == "SEND A REQUEST") && (
+            (buttonText == "ADD TO CART" ||
+              buttonText == "REQUEST TO ORDER") && (
               <GlassButton text={buttonText} onClick={handleAddClick} />
             )
           }

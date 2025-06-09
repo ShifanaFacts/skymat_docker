@@ -17,6 +17,8 @@ import {
 } from "@chakra-ui/react";
 import { FaBars } from "react-icons/fa";
 import { IoMdCart } from "react-icons/io";
+import { MdFavoriteBorder } from "react-icons/md";
+import { FaRegHourglassHalf } from "react-icons/fa6";
 import Filter from "@/components/common/Filter";
 import Image from "next/image";
 import { MdFilterListAlt } from "react-icons/md";
@@ -102,7 +104,13 @@ const ResponsiveHeader = () => {
   const pathname = usePathname();
   const params = useParams();
   // context
-  const { cartCount, updateCartCount } = useCartContext();
+  const {
+    cartCount,
+    updateCartCount,
+    updateRequestCount,
+    requestCount,
+    productOnRequest,
+  } = useCartContext();
   const {
     setIsLoggedIn,
     userId,
@@ -136,7 +144,18 @@ const ResponsiveHeader = () => {
     if (hasToken) {
       getCartDetails();
     } else {
-      updateCartCount(cartCount ? cartCount : 0);
+      const guestCart = localStorage.getItem("guest_cart" || "[]");
+      const cartItems = JSON.parse(guestCart);
+      const availableCartItems = cartItems?.filter(
+        (item) => item.productOnRequest === false
+      );
+      const availableReqItems = cartItems?.filter(
+        (item) => item.productOnRequest === true
+      );
+
+      updateCartCount(availableCartItems ? availableCartItems?.length : 0);
+      updateRequestCount(availableReqItems ? availableReqItems?.length : 0);
+      // updateCartCount(cartCount ? cartCount : 0);
     }
   }, [hasToken, params, pathname]);
 
@@ -145,29 +164,31 @@ const ResponsiveHeader = () => {
   };
 
   const getCartDetails = async () => {
-    try {
-      const token = localStorage.getItem("token");
+    if (hasToken) {
+      try {
+        const token = localStorage.getItem("token");
 
-      const productsList = await axios.post(
-        "/api/secure_gate",
-        {
-          containerId: ["GetCartDetails"],
-          customerID: userId,
-        },
-        {
-          headers: {
-            Authorization: token ? `Bearer ${token}` : "",
-            "Content-Type": "application/json",
+        const productsList = await axios.post(
+          "/api/secure_gate",
+          {
+            containerId: ["GetCartDetails"],
+            customerID: userId,
           },
-        }
-      );
+          {
+            headers: {
+              Authorization: token ? `Bearer ${token}` : "",
+              "Content-Type": "application/json",
+            },
+          }
+        );
 
-      if (productsList?.data?.[0]?.data?.cartItems) {
-        const productsData = productsList?.data?.[0]?.data?.cartItems?.Table;
-        updateCartCount(productsData?.length);
+        if (productsList?.data?.[0]?.data?.cartItems) {
+          const productsData = productsList?.data?.[0]?.data?.cartItems?.Table;
+          updateCartCount(productsData?.length);
+        }
+      } catch (err) {
+        console.error("Error fetching products list: ", err);
       }
-    } catch (err) {
-      console.error("Error fetching products list: ", err);
     }
   };
 
@@ -635,6 +656,43 @@ const ResponsiveHeader = () => {
 
               <Flex align="center" gap={2}>
                 {/* {isLoggedIn && ( */}
+                <Link href="/online/request">
+                  <Box
+                    as="button"
+                    sx={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      padding: "8px",
+                      borderRadius: "md",
+                      transition: "background-color 0.2s",
+                      position: "relativae",
+                      _hover: {
+                        backgroundColor: "gray.200",
+                      },
+                    }}
+                  >
+                    <FaRegHourglassHalf
+                      style={styles.iconStyle.headerIconsStyle}
+                    />
+                    <span
+                      style={{
+                        marginLeft: "13px",
+                        position: "absolute",
+                        top: "18px",
+                        backgroundColor: "red",
+                        color: "white",
+                        borderRadius: "50%",
+                        padding: "3px 6px",
+                        fontSize: "12px",
+                        fontWeight: "bold",
+                        lineHeight: 1,
+                      }}
+                    >
+                      {requestCount}
+                    </span>
+                  </Box>
+                </Link>
                 <Link href="/online/cart">
                   <Box
                     as="button"
