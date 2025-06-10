@@ -103,6 +103,8 @@ const ResponsiveHeader = () => {
   const router = useRouter();
   const pathname = usePathname();
   const params = useParams();
+  const isrequestActive = pathname === "/online/request";
+  const iscartActive = pathname === "/online/cart";
   // context
   const {
     cartCount,
@@ -676,6 +678,7 @@ const ResponsiveHeader = () => {
                       style={{
                         ...styles.iconStyle.headerIconsStyle,
                         fontSize: "20px",
+                        color: isrequestActive ? "#38a1db" : "#000",
                       }}
                     />
                     <span
@@ -712,7 +715,12 @@ const ResponsiveHeader = () => {
                       },
                     }}
                   >
-                    <IoMdCart style={styles.iconStyle.headerIconsStyle} />
+                    <IoMdCart
+                      style={{
+                        ...styles.iconStyle.headerIconsStyle,
+                        color: iscartActive ? "#38a1db" : "#000",
+                      }}
+                    />
                     <span
                       style={{
                         marginLeft: "13px",
@@ -866,6 +874,7 @@ const ResponsiveHeader = () => {
                       style={{
                         ...styles.iconStyle.headerIconsStyle,
                         fontSize: "20px",
+                        color: isrequestActive ? "#38a1db" : "#000",
                       }}
                     />
                     <span
@@ -906,6 +915,7 @@ const ResponsiveHeader = () => {
                       style={{
                         ...styles.iconStyle.headerIconsStyle,
                         fontSize: "22px",
+                        color: iscartActive ? "#38a1db" : "#000",
                       }}
                     />
                     <span
