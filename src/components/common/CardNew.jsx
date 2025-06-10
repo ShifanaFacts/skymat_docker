@@ -167,7 +167,10 @@ const ProductCard = ({ product, cardminWidth = null }) => {
         );
         if (response?.data?.[0]?.data?.orders) {
           const theData = response?.data?.[0]?.data?.orders;
-          updateCartCount(theData?.length);
+          const cartData = response?.data?.[0]?.data?.orders?.Table;
+          const requestedData = response?.data?.[0]?.data?.orders?.Table1;
+          updateCartCount(cartData?.length);
+          updateRequestCount(requestedData?.length);
           // setButtonText(productOnRequest ? "REQUESTED" : "ADDED TO CART");
           // setTimeout(() => {
           //   setButtonText(

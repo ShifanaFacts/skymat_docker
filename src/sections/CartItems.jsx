@@ -92,15 +92,32 @@ const CartItems = ({
               <CartProductCard
                 key={index}
                 itemIndex={index}
-                // productId={item?.SCLS_STOCK_DOCNO}
-                productId={item?.STKMST_DOCNO || item?.SCLS_STOCK_DOCNO}
-                imageUrl={item?.DED_FILE_NAME}
-                title={isLoggedIn ? item.SCLS_STOCK_DESC : item.STKMST_DESC}
-                description={
-                  isLoggedIn ? item.SCLS_STOCK_DESC : item.STKMST_DESC
+                productId={
+                  isLoggedIn
+                    ? item?.PRQST_STOCK_DOCNO || item?.SCLS_STOCK_DOCNO
+                    : item?.STKMST_DOCNO
                 }
-                orderQty={isLoggedIn ? item.SCLS_QTY : item.orderQuantity}
-                rate={item.SCLS_RATE || item.STKPRICE_PRICE}
+                imageUrl={item?.DED_FILE_NAME}
+                title={
+                  isLoggedIn
+                    ? item.SCLS_STOCK_DESC || item.PRQST_STOCK_DESC
+                    : item.STKMST_DESC
+                }
+                description={
+                  isLoggedIn
+                    ? item.SCLS_STOCK_DESC || item.PRQST_STOCK_DESC
+                    : item.STKMST_DESC
+                }
+                orderQty={
+                  isLoggedIn
+                    ? item.SCLS_QTY || item.PRQST_QTY
+                    : item.orderQuantity
+                }
+                rate={
+                  isLoggedIn
+                    ? item.SCLS_RATE || item.PRQST_RATE
+                    : item.STKPRICE_PRICE
+                }
                 productUnit={item.scls_unit_docno}
                 refreshPage={refreshPage}
                 showRemoveButton={showRemoveButton}

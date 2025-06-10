@@ -25,6 +25,7 @@ const Cart = () => {
   const [loading, setLoading] = useState(true);
   const [triggerRefresh, setTriggerRefresh] = useState(0);
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
+  const { enqueueSnackbar } = useSnackbar();
 
   //
   const {
@@ -32,30 +33,14 @@ const Cart = () => {
     setGrandTotal,
     setRequestedProducts,
     productOnRequest,
-    setCartCount,
+    updateCartCount,
     cartCount,
     requestCount,
+    setProducts,
   } = useCartContext();
   const { userId, setIsLoggedIn, isLoggedIn, setTriedLogin, hasToken } =
     useUserContext();
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
-
-  // useEffect(() => {
-  //   if (hasToken) {
-  //     setIsLoggedIn(true);
-  //   } else {
-  //     redirect("/online");
-  //   }
-  // }, [hasToken]);
-  //
-
-  //
-
-  // useEffect(() => {
-  //   if (!hasToken && !isLoggedIn) {
-  //     setGuestCartItems(JSON.parse(localStorage.getItem("guest_cart")) || "[]");
-  //   }
-  // }, [cartCount]);
 
   useEffect(() => {
     if (!isLoggedIn) {
@@ -67,7 +52,7 @@ const Cart = () => {
     } else {
       getRequestDetails();
     }
-  }, [triggerRefresh, userId, isLoggedIn]);
+  }, [triggerRefresh, userId, isLoggedIn, hasToken]);
   //
   const refreshPage = () => {
     setTriggerRefresh((prev) => prev + 1);
@@ -93,11 +78,13 @@ const Cart = () => {
           }
         );
 
-        const productsData = data?.[0]?.data?.cartItems?.Table;
-        const cartOverview = data?.[0]?.data?.cartItems?.Table1;
-
-        setRequestedProducts(productsData || []);
-        updateRequestCount(productsData?.length);
+        const requestedProducts = data?.[0]?.data?.cartItems?.Table2;
+        const cartProducts = data?.[0]?.data?.cartItems?.Table;
+        console.log(requestedProducts, "requestedProducts............");
+        setRequestedProducts(requestedProducts || []);
+        setProducts(cartProducts || []);
+        updateRequestCount(requestedProducts?.length);
+        updateCartCount(cartProducts?.length);
         // setGrandTotal(cartOverview?.[0]?.CART_TOTAL);
       } catch (err) {
         console.error("Error fetching products list: ", err);
@@ -123,6 +110,7 @@ const Cart = () => {
 
       if (response) {
         setLoading(false);
+        console.log(response, "response");
         const theData = response?.data?.[0]?.data?.productdetails?.Table;
         const getProductCategory = Object.values(
           theData?.reduce((acc, item) => {
@@ -156,6 +144,34 @@ const Cart = () => {
       setLoading(false);
     }
   };
+
+  //  sent mail to  request products
+  const requestTheItems = async () => {
+    if (hasToken && userId) {
+      try {
+        const response = await axios.post("/api/open_gate", {
+          containerId: ["ProductRequestMail"],
+          customerId: userId,
+        });
+        if (response) {
+          setRequestedProducts([]);
+          updateRequestCount(0);
+        }
+        console.log("Request sent:", response.data);
+        enqueueSnackbar("Item added to cart", {
+          autoHideDuration: 4000,
+          variant: "success",
+          anchorOrigin: { vertical: "bottom", horizontal: "right" },
+        });
+      } catch (error) {
+        console.error("Error sending request:", error);
+        // Handle error (optional)
+      }
+    } else {
+      setTriedLogin(true);
+    }
+  };
+
   return (
     <Suspense fallback={<LoadingSpinner />}>
       {loading ? (
@@ -164,10 +180,16 @@ const Cart = () => {
         <div className="flex flex-col bg-white p-3 lg:p-8">
           <div className="flex flex-col gap-3">
             <div className="md:w-full">
-              <CartItems refreshPage={refreshPage} title="Requested Items" />
+              <CartItems
+                refreshPage={refreshPage}
+                title="Items To be Requested"
+              />
             </div>
             {requestCount && (
-              <button className="bg-gradient-to-br from-[#38a1db] to-violet-500 text-white font-semibold px-6 py-3 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 ease-in-out">
+              <button
+                onClick={() => requestTheItems()}
+                className="bg-gradient-to-br from-[#38a1db] to-violet-500 text-white font-semibold px-6 py-3 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 ease-in-out"
+              >
                 Request Products
               </button>
             )}

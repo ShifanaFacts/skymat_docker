@@ -20,6 +20,7 @@ import { BiHide, BiShow } from "react-icons/bi";
 import axios from "axios";
 import { useUserContext } from "@/contexts/UserContext";
 import { useCartContext } from "@/contexts/CartContext";
+import LoadingSpinner from "@/components/animated/Spinner";
 
 const logoStyle = {
   marginTop: "10px",
@@ -51,19 +52,23 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
   const [error, setError] = useState("");
   const [existingUser, setExistingUser] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [loginLoading, setLoginLoading] = useState(false);
   const [generatedOTP, setGeneratedOTP] = useState(null);
   const [showExtUserMsg, setShowNoExtUserMsg] = useState(false);
-  const [guestCartPresent, setGuestCartPresent] = useState([]);
 
   // context
   const { setUserId, setIsLoggedIn, setExpiry, setTriedLogin } =
     useUserContext();
   // context
-  const { products, requestedProducts, cartCount, requestCount } =
-    useCartContext();
+  const {
+    products,
+    requestedProducts,
+    updateRequestCount,
+    setCartCount,
+    setRequestedProducts,
+    setProducts,
+  } = useCartContext();
   useEffect(() => {
-    setGuestCartPresent(localStorage.getItem("guest_cart") || []);
-
     window.addEventListener("keypress", handleKeyPress);
     return () => {
       window.removeEventListener("keypress", handleKeyPress);
@@ -100,8 +105,8 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     }));
   };
   const handleLoginClick = async () => {
+    const guestCartPresent = localStorage.getItem("guest_cart") || [];
     const cartAndRequestProduct = [...products, ...requestedProducts];
-    console.log(cartAndRequestProduct, "cartAndRequestProduct");
 
     try {
       setIsLoading(true);
@@ -139,6 +144,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
               if (guestCartPresent) {
                 if (cartAndRequestProduct) {
                   try {
+                    setLoginLoading(true);
                     const response = await Promise.all(
                       cartAndRequestProduct?.map((item) =>
                         axios.post(
@@ -163,12 +169,14 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
                         )
                       )
                     );
-
-                    console.log(response, "response");
-                    localStorage.removeItem("guest_cart");
-                    setIsLoading(true);
+                    if (response) {
+                      localStorage.removeItem("guest_cart");
+                      setIsLoading(true);
+                      setLoginLoading(false);
+                    }
                   } catch (error) {
                     console.error("Error submitting guest cart order:", error);
+                    setLoginLoading(false);
                   }
                 }
               }
@@ -228,6 +236,9 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
           setError(message);
         }
         if (message == "User Created Successfully") {
+          alert(message);
+        }
+        if (message == "There is already same Email id in use!!") {
           alert(message);
         }
       }
@@ -615,457 +626,470 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
   };
 
   return (
-    <Modal isOpen={isLoginOpen}>
-      <ModalOverlay
-        bg="none"
-        backdropFilter="auto"
-        backdropInvert="20%"
-        backdropBlur="2px"
-      />
-      <ModalContent>
-        <img src="/assets/images/logo/logo.jpg" style={logoStyle} alt="logo" />
-        <ModalCloseButton onClick={() => setTriedLogin(false)} />
-        {showResetPassword ? (
-          <ModalBody>
-            <Stack spacing={4} marginTop={5}>
-              <FormControl id="email">
-                <FormLabel style={styles.textStyles.paragraphStyles}>
-                  Enter your email
-                </FormLabel>
-                <Input
-                  type="email"
-                  placeholder="username@gmail.com"
-                  value={resetEmail}
-                  onChange={(e) => setResetEmail(e.target.value)}
-                />
-              </FormControl>
-              <Button
-                style={{
-                  ...styles.textStyles.gradientButtonStyle,
-                  fontWeight: 400,
-                }}
-                onClick={handleResetPassword}
-                marginTop={3}
-              >
-                {PWDresetLink ? "Check your email" : "Get Password Reset Link"}
-              </Button>
-              <Button
-                variant="link"
-                onClick={() => setShowResetPassword(false)}
-                style={{
-                  marginTop: "10px",
-                  color: styles.colors.green[600],
-                  fontWeight: 400,
-                }}
-              >
-                Back to Login
-              </Button>
-            </Stack>
-          </ModalBody>
-        ) : showSignup ? (
-          <ModalBody>
-            <Stack spacing={4} marginTop={5}>
-              <FormControl id="existing">
-                <Checkbox onChange={existingUserChbox} isChecked={existingUser}>
-                  Existing customer?{" "}
-                </Checkbox>
-              </FormControl>
+    <>
+      {loginLoading && <LoadingSpinner />}
 
-              {existingUser ? (
-                <>
-                  <FormControl id="email">
-                    <FormLabel style={styles.textStyles.paragraphStyles}>
-                      Please enter your email
-                    </FormLabel>
-                    <styles.styledElements.FlexContainer
-                      ai="center"
-                      p={styles.paddings.small}
-                      br={styles.radius.small}
-                      style={{
-                        border: `1px solid ${styles.colors.black[200]}`,
-                      }}
-                    >
-                      <Input
-                        variant="Input"
-                        border="none"
-                        outline="none"
-                        p={0}
-                        type="email"
-                        name="signupEmail"
-                        onChange={handleSignupDetailsChange}
-                      />
-                    </styles.styledElements.FlexContainer>
-                  </FormControl>
-                  {showExtUserMsg && (
-                    <>
-                      <p style={{ color: "#D84040" }}>
-                        Provided email id not found in our records, Please make
-                        sure that you've entered the correct email id.
-                      </p>
-                      <p style={{ color: "#155E95" }}>
-                        If you're unsure about the email id shared with us
-                        please enter your company name or customed ID in the
-                        below area and wait for the confirmation from our side.
-                        Thankyou
-                      </p>
+      <Modal isOpen={isLoginOpen} onClose={onCloseLogin}>
+        <ModalOverlay
+          bg="none"
+          backdropFilter="auto"
+          backdropInvert="20%"
+          backdropBlur="2px"
+        />
+        <ModalContent>
+          <img
+            src="/assets/images/logo/logo.jpg"
+            style={logoStyle}
+            alt="logo"
+          />
+          <ModalCloseButton onClick={() => setTriedLogin(false)} />
+          {showResetPassword ? (
+            <ModalBody>
+              <Stack spacing={4} marginTop={5}>
+                <FormControl id="email">
+                  <FormLabel style={styles.textStyles.paragraphStyles}>
+                    Enter your email
+                  </FormLabel>
+                  <Input
+                    type="email"
+                    placeholder="username@gmail.com"
+                    value={resetEmail}
+                    onChange={(e) => setResetEmail(e.target.value)}
+                  />
+                </FormControl>
+                <Button
+                  style={{
+                    ...styles.textStyles.gradientButtonStyle,
+                    fontWeight: 400,
+                  }}
+                  onClick={handleResetPassword}
+                  marginTop={3}
+                >
+                  {PWDresetLink
+                    ? "Check your email"
+                    : "Get Password Reset Link"}
+                </Button>
+                <Button
+                  variant="link"
+                  onClick={() => setShowResetPassword(false)}
+                  style={{
+                    marginTop: "10px",
+                    color: styles.colors.green[600],
+                    fontWeight: 400,
+                  }}
+                >
+                  Back to Login
+                </Button>
+              </Stack>
+            </ModalBody>
+          ) : showSignup ? (
+            <ModalBody>
+              <Stack spacing={4} marginTop={5}>
+                <FormControl id="existing">
+                  <Checkbox
+                    onChange={existingUserChbox}
+                    isChecked={existingUser}
+                  >
+                    Existing customer?{" "}
+                  </Checkbox>
+                </FormControl>
 
-                      <FormControl id="remarks">
-                        <Textarea
-                          placeholder="Add your remarks"
-                          name="remarks"
+                {existingUser ? (
+                  <>
+                    <FormControl id="email">
+                      <FormLabel style={styles.textStyles.paragraphStyles}>
+                        Please enter your email
+                      </FormLabel>
+                      <styles.styledElements.FlexContainer
+                        ai="center"
+                        p={styles.paddings.small}
+                        br={styles.radius.small}
+                        style={{
+                          border: `1px solid ${styles.colors.black[200]}`,
+                        }}
+                      >
+                        <Input
+                          variant="Input"
+                          border="none"
+                          outline="none"
+                          p={0}
+                          type="email"
+                          name="signupEmail"
                           onChange={handleSignupDetailsChange}
                         />
-                      </FormControl>
-                      <Button
-                        style={{
-                          background: styles.colors.green[700],
-                          color: styles.colors.white[100],
-                        }}
-                        onClick={handleExtUserRemarkSubmission}
-                        //   marginTop={5}
-                        mb={5}
-                      >
-                        {isLoading ? "Loading..." : "Submit"}
-                      </Button>
-                    </>
-                  )}
+                      </styles.styledElements.FlexContainer>
+                    </FormControl>
+                    {showExtUserMsg && (
+                      <>
+                        <p style={{ color: "#D84040" }}>
+                          Provided email id not found in our records, Please
+                          make sure that you've entered the correct email id.
+                        </p>
+                        <p style={{ color: "#155E95" }}>
+                          If you're unsure about the email id shared with us
+                          please enter your company name or customed ID in the
+                          below area and wait for the confirmation from our
+                          side. Thankyou
+                        </p>
 
-                  {!showExtUserMsg && (
-                    <Button
-                      style={{
-                        background: styles.colors.green[700],
-                        color: styles.colors.white[100],
-                      }}
-                      onClick={handleSignup}
-                      //   marginTop={5}
-                      mb={5}
-                    >
-                      {isLoading ? "Loading..." : "Sign Up"}
-                    </Button>
-                  )}
-                </>
-              ) : (
-                <>
-                  <FormControl id="email">
-                    <FormLabel style={styles.textStyles.paragraphStyles}>
-                      Email
-                    </FormLabel>
-                    <styles.styledElements.FlexContainer
-                      ai="center"
-                      p={styles.paddings.small}
-                      br={styles.radius.small}
-                      style={{
-                        border: `1px solid ${styles.colors.black[200]}`,
-                      }}
-                    >
-                      <Input
-                        variant="Input"
-                        border="none"
-                        outline="none"
-                        p={0}
-                        type="email"
-                        name="signupEmail"
-                        placeholder="username@gmail.com"
-                        onChange={handleSignupDetailsChange}
-                      />
-                    </styles.styledElements.FlexContainer>
-                  </FormControl>
-
-                  {otpVerified ? (
-                    <>
-                      <FormControl id="name">
-                        <FormLabel style={styles.textStyles.paragraphStyles}>
-                          Name
-                        </FormLabel>
-                        <styles.styledElements.FlexContainer
-                          ai="center"
-                          p={styles.paddings.small}
-                          br={styles.radius.small}
-                          style={{
-                            border: `1px solid ${styles.colors.black[200]}`,
-                          }}
-                        >
-                          <Input
-                            variant="Input"
-                            border="none"
-                            outline="none"
-                            p={0}
-                            type={"text"}
-                            name="name"
-                            value={signupData?.name}
+                        <FormControl id="remarks">
+                          <Textarea
+                            placeholder="Add your remarks"
+                            name="remarks"
                             onChange={handleSignupDetailsChange}
                           />
-                        </styles.styledElements.FlexContainer>
-                      </FormControl>
-                      <FormControl id="password">
-                        <FormLabel style={styles.textStyles.paragraphStyles}>
-                          Password
-                        </FormLabel>
-                        <styles.styledElements.FlexContainer
-                          ai="center"
-                          p={styles.paddings.small}
-                          br={styles.radius.small}
+                        </FormControl>
+                        <Button
                           style={{
-                            border: `1px solid ${styles.colors.black[200]}`,
+                            background: styles.colors.green[700],
+                            color: styles.colors.white[100],
                           }}
+                          onClick={handleExtUserRemarkSubmission}
+                          //   marginTop={5}
+                          mb={5}
                         >
-                          <Input
-                            variant="Input"
-                            border="none"
-                            outline="none"
-                            p={0}
-                            type={showPassword ? "text" : "password"}
-                            placeholder="********"
-                            name="signupPassword"
-                            value={signupData?.signupPassword}
-                            onChange={handleSignupDetailsChange}
-                          />
-                          {showPassword ? (
-                            <BiHide
-                              onClick={() => setShowPassword(false)}
-                              cursor="pointer"
-                            />
-                          ) : (
-                            <BiShow
-                              onClick={() => setShowPassword(true)}
-                              cursor="pointer"
-                            />
-                          )}
-                        </styles.styledElements.FlexContainer>
-                      </FormControl>
-                      <FormControl id="confirm-password">
-                        <FormLabel style={styles.textStyles.paragraphStyles}>
-                          Confirm password
-                        </FormLabel>
-                        <styles.styledElements.FlexContainer
-                          ai="center"
-                          p={styles.paddings.small}
-                          br={styles.radius.small}
-                          style={{
-                            border: `1px solid ${styles.colors.black[200]}`,
-                          }}
-                        >
-                          <Input
-                            variant="Input"
-                            border="none"
-                            outline="none"
-                            p={0}
-                            type={showPassword ? "text" : "password"}
-                            placeholder="********"
-                            name="ConfirmPassword"
-                            value={signupData?.ConfirmPassword}
-                            onChange={handleSignupDetailsChange}
-                          />
-                          {showPassword ? (
-                            <BiHide
-                              onClick={() => setShowPassword(false)}
-                              cursor="pointer"
-                            />
-                          ) : (
-                            <BiShow
-                              onClick={() => setShowPassword(true)}
-                              cursor="pointer"
-                            />
-                          )}
-                        </styles.styledElements.FlexContainer>
-                      </FormControl>
+                          {isLoading ? "Loading..." : "Submit"}
+                        </Button>
+                      </>
+                    )}
 
-                      <p className="text-red-700">{error}</p>
-
+                    {!showExtUserMsg && (
                       <Button
                         style={{
                           background: styles.colors.green[700],
                           color: styles.colors.white[100],
                         }}
                         onClick={handleSignup}
+                        //   marginTop={5}
                         mb={5}
                       >
                         {isLoading ? "Loading..." : "Sign Up"}
                       </Button>
-                    </>
-                  ) : (
-                    <>
-                      {otpSent && !otpVerified ? (
-                        <>
-                          <FormControl id="otp">
-                            <FormLabel
-                              style={styles.textStyles.paragraphStyles}
-                            >
-                              OTP
-                            </FormLabel>
-                            <styles.styledElements.FlexContainer
-                              ai="center"
-                              p={styles.paddings.small}
-                              br={styles.radius.small}
-                              style={{
-                                border: `1px solid ${styles.colors.black[200]}`,
-                              }}
-                            >
-                              <Input
-                                variant="Input"
-                                border="none"
-                                outline="none"
-                                p={0}
-                                type="text"
-                                value={otp}
-                                name="signupOTP"
-                                onChange={(e) => setOTP(e.target.value)}
+                    )}
+                  </>
+                ) : (
+                  <>
+                    <FormControl id="email">
+                      <FormLabel style={styles.textStyles.paragraphStyles}>
+                        Email
+                      </FormLabel>
+                      <styles.styledElements.FlexContainer
+                        ai="center"
+                        p={styles.paddings.small}
+                        br={styles.radius.small}
+                        style={{
+                          border: `1px solid ${styles.colors.black[200]}`,
+                        }}
+                      >
+                        <Input
+                          variant="Input"
+                          border="none"
+                          outline="none"
+                          p={0}
+                          type="email"
+                          name="signupEmail"
+                          placeholder="username@gmail.com"
+                          onChange={handleSignupDetailsChange}
+                        />
+                      </styles.styledElements.FlexContainer>
+                    </FormControl>
+
+                    {otpVerified ? (
+                      <>
+                        <FormControl id="name">
+                          <FormLabel style={styles.textStyles.paragraphStyles}>
+                            Name
+                          </FormLabel>
+                          <styles.styledElements.FlexContainer
+                            ai="center"
+                            p={styles.paddings.small}
+                            br={styles.radius.small}
+                            style={{
+                              border: `1px solid ${styles.colors.black[200]}`,
+                            }}
+                          >
+                            <Input
+                              variant="Input"
+                              border="none"
+                              outline="none"
+                              p={0}
+                              type={"text"}
+                              name="name"
+                              value={signupData?.name}
+                              onChange={handleSignupDetailsChange}
+                            />
+                          </styles.styledElements.FlexContainer>
+                        </FormControl>
+                        <FormControl id="password">
+                          <FormLabel style={styles.textStyles.paragraphStyles}>
+                            Password
+                          </FormLabel>
+                          <styles.styledElements.FlexContainer
+                            ai="center"
+                            p={styles.paddings.small}
+                            br={styles.radius.small}
+                            style={{
+                              border: `1px solid ${styles.colors.black[200]}`,
+                            }}
+                          >
+                            <Input
+                              variant="Input"
+                              border="none"
+                              outline="none"
+                              p={0}
+                              type={showPassword ? "text" : "password"}
+                              placeholder="********"
+                              name="signupPassword"
+                              value={signupData?.signupPassword}
+                              onChange={handleSignupDetailsChange}
+                            />
+                            {showPassword ? (
+                              <BiHide
+                                onClick={() => setShowPassword(false)}
+                                cursor="pointer"
                               />
-                            </styles.styledElements.FlexContainer>
-                          </FormControl>
-                          <Button
+                            ) : (
+                              <BiShow
+                                onClick={() => setShowPassword(true)}
+                                cursor="pointer"
+                              />
+                            )}
+                          </styles.styledElements.FlexContainer>
+                        </FormControl>
+                        <FormControl id="confirm-password">
+                          <FormLabel style={styles.textStyles.paragraphStyles}>
+                            Confirm password
+                          </FormLabel>
+                          <styles.styledElements.FlexContainer
+                            ai="center"
+                            p={styles.paddings.small}
+                            br={styles.radius.small}
                             style={{
-                              background: styles.colors.green[700],
-                              color: styles.colors.white[100],
+                              border: `1px solid ${styles.colors.black[200]}`,
                             }}
-                            onClick={verifyOTP}
-                            mb={5}
                           >
-                            {isLoading ? "Loading..." : "Verify OTP"}
-                          </Button>
-                        </>
-                      ) : (
-                        <>
-                          <Button
-                            style={{
-                              background: styles.colors.green[700],
-                              color: styles.colors.white[100],
-                            }}
-                            onClick={generateOTP}
-                            mb={5}
-                          >
-                            {isLoading ? "Loading..." : "Verify Email"}
-                          </Button>
-                        </>
-                      )}
-                    </>
-                  )}
-                </>
-              )}
+                            <Input
+                              variant="Input"
+                              border="none"
+                              outline="none"
+                              p={0}
+                              type={showPassword ? "text" : "password"}
+                              placeholder="********"
+                              name="ConfirmPassword"
+                              value={signupData?.ConfirmPassword}
+                              onChange={handleSignupDetailsChange}
+                            />
+                            {showPassword ? (
+                              <BiHide
+                                onClick={() => setShowPassword(false)}
+                                cursor="pointer"
+                              />
+                            ) : (
+                              <BiShow
+                                onClick={() => setShowPassword(true)}
+                                cursor="pointer"
+                              />
+                            )}
+                          </styles.styledElements.FlexContainer>
+                        </FormControl>
 
-              <p style={{ ...styles.textStyles.paragraphStyles }}>
-                Already have an account?
-                <span
-                  style={{
-                    ...styles.textStyles.paragraphStyles,
-                    cursor: "pointer",
-                    color: styles.colors.green[600],
-                  }}
-                  onClick={() => {
-                    setShowSignup(false);
-                  }}
-                >
-                  Sign in
-                </span>
-              </p>
-            </Stack>
-          </ModalBody>
-        ) : (
-          <ModalBody spacing={4}>
-            <Stack spacing={4} marginTop={5}>
-              <p className="text-red-700">{error}</p>
-              <FormControl id="email">
-                <FormLabel style={styles.textStyles.paragraphStyles}>
-                  Email
-                </FormLabel>
-                <styles.styledElements.FlexContainer
-                  ai="center"
-                  p={styles.paddings.small}
-                  br={styles.radius.small}
-                  style={{
-                    border: `1px solid ${styles.colors.black[200]}`,
-                  }}
-                >
-                  <Input
-                    variant="Input"
-                    border="none"
-                    outline="none"
-                    p={0}
-                    type="email"
-                    id="UserName"
-                    placeholder="username"
-                    onChange={handleSignInChange}
-                  />
-                </styles.styledElements.FlexContainer>
-              </FormControl>
-              <FormControl id="Password">
-                <FormLabel style={styles.textStyles.paragraphStyles}>
-                  Password
-                </FormLabel>
-                <styles.styledElements.FlexContainer
-                  ai="center"
-                  p={styles.paddings.small}
-                  br={styles.radius.small}
-                  style={{
-                    border: `1px solid ${styles.colors.black[200]}`,
-                  }}
-                >
-                  <Input
-                    variant="Input"
-                    border="none"
-                    outline="none"
-                    id="Password"
-                    value={signupData?.Password}
-                    p={0}
-                    type={showPassword ? "text" : "password"}
-                    placeholder="**********"
-                    onChange={handleSignInChange}
-                  />
-                  {showPassword ? (
-                    <BiHide
-                      onClick={() => setShowPassword(false)}
-                      cursor="pointer"
-                    />
-                  ) : (
-                    <BiShow
-                      onClick={() => setShowPassword(true)}
-                      cursor="pointer"
-                    />
-                  )}
-                </styles.styledElements.FlexContainer>
-              </FormControl>
-              <p style={{ ...styles.textStyles.paragraphStyles }}>
-                Forgot password?{" "}
-                <span
-                  style={{
-                    ...styles.textStyles.paragraphStyles,
-                    cursor: "pointer",
-                    color: styles.colors.green[600],
-                  }}
-                  onClick={() => setShowResetPassword(true)}
-                >
-                  Click here to reset
-                </span>
-              </p>
+                        <p className="text-red-700">{error}</p>
 
-              <Button
-                style={styles.textStyles.gradientButtonStyle}
-                onClick={handleLoginClick}
-                marginTop={3}
-                mb={3}
-              >
-                {isLoading ? "Loading..." : "Login"}
-              </Button>
-              <p style={{ ...styles.textStyles.paragraphStyles }}>
-                Don't have an account?{" "}
-                <span
-                  style={{
-                    ...styles.textStyles.paragraphStyles,
-                    cursor: "pointer",
-                    color: styles.colors.green[600],
-                  }}
-                  onClick={() => {
-                    setShowSignup(true);
-                  }}
+                        <Button
+                          style={{
+                            background: styles.colors.green[700],
+                            color: styles.colors.white[100],
+                          }}
+                          onClick={handleSignup}
+                          mb={5}
+                        >
+                          {isLoading ? "Loading..." : "Sign Up"}
+                        </Button>
+                      </>
+                    ) : (
+                      <>
+                        {otpSent && !otpVerified ? (
+                          <>
+                            <FormControl id="otp">
+                              <FormLabel
+                                style={styles.textStyles.paragraphStyles}
+                              >
+                                OTP
+                              </FormLabel>
+                              <styles.styledElements.FlexContainer
+                                ai="center"
+                                p={styles.paddings.small}
+                                br={styles.radius.small}
+                                style={{
+                                  border: `1px solid ${styles.colors.black[200]}`,
+                                }}
+                              >
+                                <Input
+                                  variant="Input"
+                                  border="none"
+                                  outline="none"
+                                  p={0}
+                                  type="text"
+                                  value={otp}
+                                  name="signupOTP"
+                                  onChange={(e) => setOTP(e.target.value)}
+                                />
+                              </styles.styledElements.FlexContainer>
+                            </FormControl>
+                            <Button
+                              style={{
+                                background: styles.colors.green[700],
+                                color: styles.colors.white[100],
+                              }}
+                              onClick={verifyOTP}
+                              mb={5}
+                            >
+                              {isLoading ? "Loading..." : "Verify OTP"}
+                            </Button>
+                          </>
+                        ) : (
+                          <>
+                            <Button
+                              style={{
+                                background: styles.colors.green[700],
+                                color: styles.colors.white[100],
+                              }}
+                              onClick={generateOTP}
+                              mb={5}
+                            >
+                              {isLoading ? "Loading..." : "Verify Email"}
+                            </Button>
+                          </>
+                        )}
+                      </>
+                    )}
+                  </>
+                )}
+
+                <p style={{ ...styles.textStyles.paragraphStyles }}>
+                  Already have an account?
+                  <span
+                    style={{
+                      ...styles.textStyles.paragraphStyles,
+                      cursor: "pointer",
+                      color: styles.colors.green[600],
+                    }}
+                    onClick={() => {
+                      setShowSignup(false);
+                    }}
+                  >
+                    Sign in
+                  </span>
+                </p>
+              </Stack>
+            </ModalBody>
+          ) : (
+            <ModalBody spacing={4}>
+              <Stack spacing={4} marginTop={5}>
+                <p className="text-red-700">{error}</p>
+                <FormControl id="email">
+                  <FormLabel style={styles.textStyles.paragraphStyles}>
+                    Email
+                  </FormLabel>
+                  <styles.styledElements.FlexContainer
+                    ai="center"
+                    p={styles.paddings.small}
+                    br={styles.radius.small}
+                    style={{
+                      border: `1px solid ${styles.colors.black[200]}`,
+                    }}
+                  >
+                    <Input
+                      variant="Input"
+                      border="none"
+                      outline="none"
+                      p={0}
+                      type="email"
+                      id="UserName"
+                      placeholder="username"
+                      onChange={handleSignInChange}
+                    />
+                  </styles.styledElements.FlexContainer>
+                </FormControl>
+                <FormControl id="Password">
+                  <FormLabel style={styles.textStyles.paragraphStyles}>
+                    Password
+                  </FormLabel>
+                  <styles.styledElements.FlexContainer
+                    ai="center"
+                    p={styles.paddings.small}
+                    br={styles.radius.small}
+                    style={{
+                      border: `1px solid ${styles.colors.black[200]}`,
+                    }}
+                  >
+                    <Input
+                      variant="Input"
+                      border="none"
+                      outline="none"
+                      id="Password"
+                      value={signupData?.Password}
+                      p={0}
+                      type={showPassword ? "text" : "password"}
+                      placeholder="**********"
+                      onChange={handleSignInChange}
+                    />
+                    {showPassword ? (
+                      <BiHide
+                        onClick={() => setShowPassword(false)}
+                        cursor="pointer"
+                      />
+                    ) : (
+                      <BiShow
+                        onClick={() => setShowPassword(true)}
+                        cursor="pointer"
+                      />
+                    )}
+                  </styles.styledElements.FlexContainer>
+                </FormControl>
+                <p style={{ ...styles.textStyles.paragraphStyles }}>
+                  Forgot password?{" "}
+                  <span
+                    style={{
+                      ...styles.textStyles.paragraphStyles,
+                      cursor: "pointer",
+                      color: styles.colors.green[600],
+                    }}
+                    onClick={() => setShowResetPassword(true)}
+                  >
+                    Click here to reset
+                  </span>
+                </p>
+
+                <Button
+                  style={styles.textStyles.gradientButtonStyle}
+                  onClick={handleLoginClick}
+                  marginTop={3}
+                  mb={3}
                 >
-                  Signup
-                </span>
-              </p>
-            </Stack>
-          </ModalBody>
-        )}
-      </ModalContent>
-    </Modal>
+                  {isLoading ? "Loading..." : "Login"}
+                </Button>
+                <p style={{ ...styles.textStyles.paragraphStyles }}>
+                  Don't have an account?{" "}
+                  <span
+                    style={{
+                      ...styles.textStyles.paragraphStyles,
+                      cursor: "pointer",
+                      color: styles.colors.green[600],
+                    }}
+                    onClick={() => {
+                      setShowSignup(true);
+                    }}
+                  >
+                    Signup
+                  </span>
+                </p>
+              </Stack>
+            </ModalBody>
+          )}
+        </ModalContent>
+      </Modal>
+    </>
   );
 };
 

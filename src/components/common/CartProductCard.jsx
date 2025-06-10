@@ -63,7 +63,6 @@ const CartProductCard = ({
   }, [cartCount, requestCount]);
 
   const handleRemoveItem = async (id, itemIndex) => {
-    console.log(id, itemIndex);
     if (userId) {
       try {
         const token = localStorage.getItem("token");
@@ -76,7 +75,7 @@ const CartProductCard = ({
             productCode: id,
             orderQuantity: orderQty,
             productRate: rate,
-            orderType: "cancel",
+            orderType: splitTheUrl === "request" ? "request_cancel" : "cancel",
             productUnit: productUnit,
           },
           {
@@ -88,11 +87,11 @@ const CartProductCard = ({
         );
 
         if (response?.data[0]?.data?.orders) {
-          const theData = response?.data[0]?.data?.orders;
-          updateCartCount(theData?.length);
+          const thCarteData = response?.data[0]?.data?.orders?.Table;
+          const theRequestData = response?.data[0]?.data?.orders?.Table1;
           splitTheUrl === "request"
-            ? updateRequestCount(theData.length)
-            : updateCartCount(theData.length);
+            ? updateRequestCount(theRequestData.length)
+            : updateCartCount(thCarteData.length);
           refreshPage();
           enqueueSnackbar("Item removed from cart", {
             autoHideDuration: 3000,
