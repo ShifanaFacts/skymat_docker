@@ -27,10 +27,22 @@ const Cart = () => {
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
 
   //
-  const { updateCartCount, setGrandTotal, cartCount, setProducts, products } =
-    useCartContext();
-  const { userId, setIsLoggedIn, isLoggedIn, setTriedLogin, hasToken } =
-    useUserContext();
+  const {
+    updateCartCount,
+    setGrandTotal,
+    cartCount,
+    setProducts,
+    updateRequestCount,
+    setRequestedProducts,
+  } = useCartContext();
+  const {
+    userId,
+    setIsLoggedIn,
+    isLoggedIn,
+    setTriedLogin,
+    hasToken,
+    triedLogin,
+  } = useUserContext();
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
 
   // useEffect(() => {
@@ -60,7 +72,7 @@ const Cart = () => {
     } else {
       getCartDetails();
     }
-  }, [triggerRefresh, userId, isLoggedIn]);
+  }, [triedLogin, userId, isLoggedIn, hasToken]);
   //
   const refreshPage = () => {
     setTriggerRefresh((prev) => prev + 1);
@@ -88,9 +100,12 @@ const Cart = () => {
 
         const productsData = data?.[0]?.data?.cartItems?.Table;
         const cartOverview = data?.[0]?.data?.cartItems?.Table1;
-
+        const requestProducts = data?.[0]?.data?.cartItems?.Table2;
+        console.log(productsData, "productsData");
         setProducts(productsData || []);
+        setRequestedProducts(requestProducts || []);
         updateCartCount(productsData?.length);
+        updateRequestCount(requestProducts?.length);
         setGrandTotal(cartOverview?.[0]?.CART_TOTAL);
       } catch (err) {
         console.error("Error fetching products list: ", err);
@@ -116,6 +131,7 @@ const Cart = () => {
       if (response) {
         setLoading(false);
         const theData = response?.data?.[0]?.data?.productdetails?.Table;
+        console.log(response, "response");
         const getProductCategory = Object.values(
           theData?.reduce((acc, item) => {
             const key = String(item?.STKMST_DOCNO).trim();
