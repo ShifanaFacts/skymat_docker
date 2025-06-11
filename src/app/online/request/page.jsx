@@ -58,7 +58,7 @@ const Cart = () => {
     } else {
       getRequestDetails();
     }
-  }, [userId, requestCount]);
+  }, [userId]);
   //
   const refreshPage = () => {
     setTriggerRefresh((prev) => prev + 1);
