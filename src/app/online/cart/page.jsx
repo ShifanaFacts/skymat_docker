@@ -72,7 +72,7 @@ const Cart = () => {
     } else {
       getCartDetails();
     }
-  }, [userId, cartCount]);
+  }, [userId]);
   //
   const refreshPage = () => {
     setTriggerRefresh((prev) => prev + 1);

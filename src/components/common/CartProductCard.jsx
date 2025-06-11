@@ -87,12 +87,18 @@ const CartProductCard = ({
         );
 
         if (response?.data[0]?.data?.orders) {
+          console.log(response);
           const thCarteData = response?.data[0]?.data?.orders?.Table;
           const theRequestData = response?.data[0]?.data?.orders?.Table1;
+          const cartOverView = response?.data[0]?.data?.orders?.Table2;
           splitTheUrl === "request"
             ? updateRequestCount(theRequestData.length)
             : updateCartCount(thCarteData.length);
-          refreshPage();
+          splitTheUrl === "request"
+            ? setRequestedProducts(theRequestData)
+            : setProducts(thCarteData);
+          setGrandTotal(cartOverView?.[0]?.CART_TOTAL);
+          // refreshPage();
           enqueueSnackbar("Item removed from cart", {
             autoHideDuration: 3000,
             variant: "success",

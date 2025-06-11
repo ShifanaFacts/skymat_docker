@@ -94,28 +94,38 @@ const CartItems = ({
                 itemIndex={index}
                 productId={
                   isLoggedIn
-                    ? item?.PRQST_STOCK_DOCNO || item?.SCLS_STOCK_DOCNO
+                    ? isCart
+                      ? item?.scls_stock_docno || item?.SCLS_STOCK_DOCNO
+                      : item?.PRQST_STOCK_DOCNO
                     : item?.STKMST_DOCNO
                 }
                 imageUrl={item?.DED_FILE_NAME}
                 title={
                   isLoggedIn
-                    ? item.SCLS_STOCK_DESC || item.PRQST_STOCK_DESC
+                    ? isCart
+                      ? item.SCLS_STOCK_DESC || item.scls_stock_desc
+                      : item.PRQST_STOCK_DESC
                     : item.STKMST_DESC
                 }
                 description={
                   isLoggedIn
-                    ? item.SCLS_STOCK_DESC || item.PRQST_STOCK_DESC
+                    ? isCart
+                      ? item.SCLS_STOCK_DESC || item.scls_stock_desc
+                      : item.PRQST_STOCK_DESC
                     : item.STKMST_DESC
                 }
                 orderQty={
                   isLoggedIn
-                    ? item.SCLS_QTY || item.PRQST_QTY
+                    ? isCart
+                      ? item.SCLS_QTY || item.scls_qty
+                      : item.PRQST_QTY
                     : item.orderQuantity
                 }
                 rate={
                   isLoggedIn
-                    ? item.SCLS_RATE || item.PRQST_RATE
+                    ? isCart
+                      ? item.SCLS_RATE || item.scls_rate
+                      : item.PRQST_RATE
                     : item.STKPRICE_PRICE
                 }
                 productUnit={item.scls_unit_docno}
