@@ -38,12 +38,18 @@ const Cart = () => {
     requestCount,
     setProducts,
   } = useCartContext();
-  const { userId, setIsLoggedIn, isLoggedIn, setTriedLogin, hasToken } =
-    useUserContext();
+  const {
+    userId,
+    setIsLoggedIn,
+    isLoggedIn,
+    setTriedLogin,
+    hasToken,
+    triedLogin,
+  } = useUserContext();
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
 
   useEffect(() => {
-    if (!isLoggedIn) {
+    if (!isLoggedIn && !hasToken) {
       const guestCart = JSON.parse(localStorage.getItem("guest_cart"));
       const requestItems = guestCart?.filter(
         (items) => items.productOnRequest == 1
@@ -52,14 +58,14 @@ const Cart = () => {
     } else {
       getRequestDetails();
     }
-  }, [triggerRefresh, userId, isLoggedIn, hasToken]);
+  }, [userId, requestCount]);
   //
   const refreshPage = () => {
     setTriggerRefresh((prev) => prev + 1);
   };
 
   const getRequestDetails = async () => {
-    if (hasToken) {
+    if (hasToken && userId) {
       setLoading(true);
       try {
         const token = localStorage.getItem("token");
@@ -77,10 +83,9 @@ const Cart = () => {
             },
           }
         );
-
         const requestedProducts = data?.[0]?.data?.cartItems?.Table2;
         const cartProducts = data?.[0]?.data?.cartItems?.Table;
-        console.log(requestedProducts, "requestedProducts............");
+
         setRequestedProducts(requestedProducts || []);
         setProducts(cartProducts || []);
         updateRequestCount(requestedProducts?.length);
@@ -110,7 +115,6 @@ const Cart = () => {
 
       if (response) {
         setLoading(false);
-        console.log(response, "response");
         const theData = response?.data?.[0]?.data?.productdetails?.Table;
         const getProductCategory = Object.values(
           theData?.reduce((acc, item) => {
