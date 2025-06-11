@@ -72,14 +72,14 @@ const Cart = () => {
     } else {
       getCartDetails();
     }
-  }, [triedLogin, userId, isLoggedIn, hasToken]);
+  }, [userId, cartCount]);
   //
   const refreshPage = () => {
     setTriggerRefresh((prev) => prev + 1);
   };
 
   const getCartDetails = async () => {
-    if (hasToken) {
+    if (hasToken && userId) {
       setLoading(true);
       try {
         const token = localStorage.getItem("token");
@@ -101,7 +101,6 @@ const Cart = () => {
         const productsData = data?.[0]?.data?.cartItems?.Table;
         const cartOverview = data?.[0]?.data?.cartItems?.Table1;
         const requestProducts = data?.[0]?.data?.cartItems?.Table2;
-        console.log(productsData, "productsData");
         setProducts(productsData || []);
         setRequestedProducts(requestProducts || []);
         updateCartCount(productsData?.length);
@@ -131,6 +130,7 @@ const Cart = () => {
       if (response) {
         setLoading(false);
         const theData = response?.data?.[0]?.data?.productdetails?.Table;
+
         console.log(response, "response");
         const getProductCategory = Object.values(
           theData?.reduce((acc, item) => {

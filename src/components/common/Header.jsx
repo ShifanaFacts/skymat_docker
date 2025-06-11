@@ -159,14 +159,14 @@ const ResponsiveHeader = () => {
       updateRequestCount(availableReqItems ? availableReqItems?.length : 0);
       // updateCartCount(cartCount ? cartCount : 0);
     }
-  }, [hasToken, params, pathname]);
+  }, [hasToken, params, pathname, userId]);
 
   const handleCatDropShow = (headerItem) => {
     setShowCatDrop(headerItem);
   };
 
   const getCartDetails = async () => {
-    if (hasToken) {
+    if (userId) {
       try {
         const token = localStorage.getItem("token");
 
@@ -185,8 +185,12 @@ const ResponsiveHeader = () => {
         );
 
         if (productsList?.data?.[0]?.data?.cartItems) {
+          console.log(productsList, "productsList");
           const productsData = productsList?.data?.[0]?.data?.cartItems?.Table;
+          const RequestedData =
+            productsList?.data?.[0]?.data?.cartItems?.Table2;
           updateCartCount(productsData?.length);
+          updateRequestCount(RequestedData?.length);
         }
       } catch (err) {
         console.error("Error fetching products list: ", err);

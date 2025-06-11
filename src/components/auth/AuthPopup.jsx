@@ -64,7 +64,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     products,
     requestedProducts,
     updateRequestCount,
-    setCartCount,
+    updateCartCount,
     setRequestedProducts,
     setProducts,
   } = useCartContext();
@@ -119,7 +119,10 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
 
       if (res?.data) {
         const { token: theToken, expiration: expiry, un: userId } = res.data;
-
+        console.log(userId, "userId");
+        setIsLoggedIn(true);
+        setExpiry(expiry);
+        localStorage.setItem("token", theToken);
         if (userId) {
           try {
             // Fetch user ID details
@@ -187,10 +190,6 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
             setError("Failed to fetch user details.");
           }
         }
-
-        setIsLoggedIn(true);
-        setExpiry(expiry);
-        localStorage.setItem("token", theToken);
       } else {
         setError(res?.data?.error || "An error occurred during login.");
       }
