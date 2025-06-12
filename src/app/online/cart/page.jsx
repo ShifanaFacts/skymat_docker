@@ -72,7 +72,7 @@ const Cart = () => {
     } else {
       getCartDetails();
     }
-  }, [userId]);
+  }, [userId, cartCount]);
   //
   const refreshPage = () => {
     setTriggerRefresh((prev) => prev + 1);
@@ -97,8 +97,9 @@ const Cart = () => {
             },
           }
         );
-
         const productsData = data?.[0]?.data?.cartItems?.Table;
+        console.log(productsData, "productsData");
+
         const cartOverview = data?.[0]?.data?.cartItems?.Table1;
         const requestProducts = data?.[0]?.data?.cartItems?.Table2;
         setProducts(productsData || []);
