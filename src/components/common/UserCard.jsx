@@ -69,6 +69,7 @@ const UserCard = () => {
   const [showResetPassword, setShowResetPassword] = useState(false);
   const [resetEmail, setResetEmail] = useState("");
   const { userId, setUserEmail } = useUserContext();
+  const [PWDresetLink, setPWDresetLink] = useState(null);
 
   useEffect(() => {
     if (userId) {
@@ -246,10 +247,20 @@ const UserCard = () => {
       });
     }
   };
+  console.log(showResetPassword, "showResetPassword");
   return (
     <>
-      <div>
-        {showResetPassword && (
+      <Modal
+        isOpen={showResetPassword}
+        onClose={() => setShowResetPassword(false)}
+      >
+        <ModalOverlay
+          bg="none"
+          backdropFilter="auto"
+          backdropInvert="20%"
+          backdropBlur="2px"
+        />
+        <ModalContent>
           <ModalBody>
             <Stack spacing={4} marginTop={5}>
               <FormControl id="email">
@@ -286,8 +297,9 @@ const UserCard = () => {
               </Button>
             </Stack>
           </ModalBody>
-        )}
-      </div>
+        </ModalContent>
+      </Modal>
+
       <styles.styledElements.FlexContainer
         br={styles.radius.medium}
         bgc={styles.colors.white[300]}
@@ -341,16 +353,10 @@ const UserCard = () => {
             </p>
           </styles.styledElements.FlexContainer>
         </styles.styledElements.FlexContainer>
-        <span
-          style={{
-            ...styles.textStyles.paragraphStyles,
-            cursor: "pointer",
-            color: styles.colors.green[600],
-          }}
-          onClick={() => setShowResetPassword(true)}
-        >
+
+        <StyledButton onClick={() => setShowResetPassword(true)}>
           Reset Password
-        </span>
+        </StyledButton>
         {/* <StyledButton>
                 EDIT PROFILE
                 <FaRegEdit style={{ fontSize: "18px" }} />

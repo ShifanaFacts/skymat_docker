@@ -7,7 +7,10 @@ import {
   Button,
   Box,
   useMediaQuery,
+  IconButton,
+  Input,
 } from "@chakra-ui/react";
+
 import { MdDelete } from "react-icons/md";
 import axios from "axios";
 import { useSnackbar } from "notistack";
@@ -16,6 +19,7 @@ import { useUserContext } from "@/contexts/UserContext";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import ConfirmDialogue from "@/components/common/ConfirmDialogue";
+import { AiOutlineMinusCircle, AiOutlinePlusCircle } from "react-icons/ai"; // Import minus and plus icons
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
@@ -211,6 +215,31 @@ const CartProductCard = ({
       });
     }
   };
+  const handleIncrement = () => {
+    setQuantity((prev) => prev + 1);
+    setSubmitData((prev) => ({
+      ...prev,
+      orderQuantity: quantity + 1,
+    }));
+  };
+
+  const handleDecrement = () => {
+    if (quantity > 1) {
+      setQuantity((prev) => prev - 1);
+      setSubmitData((prev) => ({
+        ...prev,
+        orderQuantity: quantity - 1,
+      }));
+    }
+  };
+  const handleQuantityChange = (e) => {
+    const value = Number(e.target.value);
+    setQuantity(value > 0 ? value : 1);
+    setSubmitData((prev) => ({
+      ...prev,
+      orderQuantity: value,
+    }));
+  };
   return (
     <Flex
       direction={isLargerThan480 ? "row" : "column"}
@@ -285,6 +314,50 @@ const CartProductCard = ({
         </Box>
 
         {/* Quantity and Subtotal Information */}
+        <Flex
+          alignItems="center"
+          gap="2"
+          width="40%"
+          justifyContent="space-between"
+        >
+          <IconButton
+            icon={<AiOutlineMinusCircle />}
+            onClick={handleDecrement}
+            aria-label="Decrease quantity"
+            size="sm"
+            variant="solid"
+            backgroundColor="gray.200"
+            color="gray.600"
+            borderRadius="md"
+            _hover={{ backgroundColor: "gray.300", color: "gray.700" }}
+            _active={{ backgroundColor: "gray.400", color: "gray.800" }}
+            boxShadow="sm"
+          />
+
+          <Input
+            type="number"
+            size="sm"
+            value={quantity}
+            textAlign="center"
+            onChange={handleQuantityChange}
+            width="100%"
+            min="1"
+            borderRadius="md"
+          />
+          <IconButton
+            icon={<AiOutlinePlusCircle />}
+            onClick={handleIncrement}
+            aria-label="Increase quantity"
+            size="sm"
+            variant="solid"
+            backgroundColor="gray.200"
+            color="gray.600"
+            borderRadius="md"
+            _hover={{ backgroundColor: "gray.300", color: "gray.700" }}
+            _active={{ backgroundColor: "gray.400", color: "gray.800" }}
+            boxShadow="sm"
+          />
+        </Flex>
         <Flex
           direction={isLargerThan480 ? "row" : "column"}
           justifyContent={isLargerThan480 ? "space-between" : "start"}
