@@ -131,7 +131,6 @@ const Cart = () => {
         setLoading(false);
         const theData = response?.data?.[0]?.data?.productdetails?.Table;
 
-        console.log(response, "response");
         const getProductCategory = Object.values(
           theData?.reduce((acc, item) => {
             const key = String(item?.STKMST_DOCNO).trim();

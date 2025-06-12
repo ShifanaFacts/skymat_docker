@@ -119,11 +119,14 @@ const ProductCard = ({ product, cardminWidth = null }) => {
       );
       updateCartCount(availableCartItems?.length);
       updateRequestCount(availableRequestItems?.length);
-      enqueueSnackbar("Item added to cart", {
-        autoHideDuration: 4000,
-        variant: "success",
-        anchorOrigin: { vertical: "bottom", horizontal: "right" },
-      });
+      enqueueSnackbar(
+        productOnRequest ? "item added to Request cart" : "Item added to cart",
+        {
+          autoHideDuration: 4000,
+          variant: "success",
+          anchorOrigin: { vertical: "bottom", horizontal: "right" },
+        }
+      );
     }
 
     const token = localStorage.getItem("token");
@@ -184,10 +187,13 @@ const ProductCard = ({ product, cardminWidth = null }) => {
           //   duration: 5000,
           //   isClosable: true,
           // });
-          enqueueSnackbar("Item added to cart", {
-            autoHideDuration: 4000,
-            variant: "success",
-          });
+          enqueueSnackbar(
+            productOnRequest ? "item added to request" : "Item added to cart",
+            {
+              autoHideDuration: 4000,
+              variant: "success",
+            }
+          );
         }
       } catch (err) {
         console.error("Error occurred while placing order: ", err);

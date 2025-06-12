@@ -119,7 +119,6 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
 
       if (res?.data) {
         const { token: theToken, expiration: expiry, un: userId } = res.data;
-        console.log(userId, "userId");
         setIsLoggedIn(true);
         setExpiry(expiry);
         localStorage.setItem("token", theToken);

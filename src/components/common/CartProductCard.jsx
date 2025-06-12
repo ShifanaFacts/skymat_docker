@@ -87,7 +87,6 @@ const CartProductCard = ({
         );
 
         if (response?.data[0]?.data?.orders) {
-          console.log(response);
           const thCarteData = response?.data[0]?.data?.orders?.Table;
           const theRequestData = response?.data[0]?.data?.orders?.Table1;
           const cartOverView = response?.data[0]?.data?.orders?.Table2;
@@ -99,11 +98,16 @@ const CartProductCard = ({
             : setProducts(thCarteData);
           setGrandTotal(cartOverView?.[0]?.CART_TOTAL);
           // refreshPage();
-          enqueueSnackbar("Item removed from cart", {
-            autoHideDuration: 3000,
-            variant: "success",
-            // anchorOrigin: { vertical: "bottom", horizontal: "center" },
-          });
+          enqueueSnackbar(
+            splitTheUrl === "cart"
+              ? "Item removed from cart"
+              : "item removed from request cart",
+            {
+              autoHideDuration: 3000,
+              variant: "success",
+              // anchorOrigin: { vertical: "bottom", horizontal: "center" },
+            }
+          );
         }
       } catch (err) {
         enqueueSnackbar("Something went wrong", {

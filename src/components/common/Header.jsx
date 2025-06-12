@@ -185,7 +185,6 @@ const ResponsiveHeader = () => {
         );
 
         if (productsList?.data?.[0]?.data?.cartItems) {
-          console.log(productsList, "productsList");
           const productsData = productsList?.data?.[0]?.data?.cartItems?.Table;
           const RequestedData =
             productsList?.data?.[0]?.data?.cartItems?.Table2;

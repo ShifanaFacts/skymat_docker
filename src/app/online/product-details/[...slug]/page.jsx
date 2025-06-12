@@ -10,7 +10,14 @@ import { MdAddShoppingCart } from "react-icons/md";
 import { IoDocumentTextOutline } from "react-icons/io5";
 import { IoArrowBackSharp } from "react-icons/io5";
 import ProductCard from "@/components/common/ProductCard";
-import { useMediaQuery, Select } from "@chakra-ui/react";
+import {
+  useMediaQuery,
+  Select,
+  Flex,
+  IconButton,
+  Input,
+} from "@chakra-ui/react";
+import { AiOutlineMinusCircle, AiOutlinePlusCircle } from "react-icons/ai";
 import { useUserContext } from "@/contexts/UserContext";
 import { useCartContext } from "@/contexts/CartContext";
 import { useSnackbar } from "notistack";
@@ -95,6 +102,7 @@ const page = () => {
   const [productDetails, setProductDetails] = useState([]);
   const [relatedProducts, setRelatedProducts] = useState([]);
   const [productVarientImage, setProductVarientImage] = useState(null);
+  const [productOnRequest, setProductOnRequest] = useState(false);
   const [submitData, setSubmitData] = useState({
     productCode: null,
     orderQuantity: 1,
@@ -103,16 +111,16 @@ const page = () => {
   });
   const [itemPrice, setItemPrice] = useState("");
   const [priceNqty, setPriceNqty] = useState([]);
+  const [quantity, setQuantity] = useState(1);
 
   //
   const { isLoggedIn, userId } = useUserContext();
   const { slug } = useParams();
   const router = useRouter();
   const { enqueueSnackbar } = useSnackbar();
-  const { updateCartCount } = useCartContext();
+  const { updateCartCount, updateRequestCount } = useCartContext();
 
   const productId = slug?.[0];
-
   useEffect(() => {
     setSubmitData((prev) => {
       return { ...prev, productCode: productId };
@@ -147,9 +155,13 @@ const page = () => {
       });
 
       if (response) {
+        console.log(response, "response");
         const theData = response?.data?.[0]?.data?.productdetails;
         setProductDetails(theData?.Table);
         setRelatedProducts(theData?.Table1);
+        setProductOnRequest(
+          theData?.Table?.[0]?.ProductOnRequest === 1 ? true : false
+        );
         setProductVarientImage(theData?.Table?.[0]?.DED_FILE_NAME);
         const parsedPrice = JSON.parse(theData?.Table?.[0]?.prc);
         setItemPrice(parsedPrice?.[0]?.STKPRICE_PRICE);
@@ -165,9 +177,14 @@ const page = () => {
       console.log(err);
     }
   };
+
   const handleAddToCartClick = async () => {
     if (!isLoggedIn) {
-      // alert("Please login to place ordes.");
+      if (quantity < 1) {
+        alert("Please enter the required quantity!");
+        return;
+      }
+
       const guestCart = JSON.parse(localStorage.getItem("guest_cart") || "[]");
       const existingIndex = guestCart?.findIndex(
         (item) => item.productCode === submitData.productCode
@@ -176,25 +193,48 @@ const page = () => {
       if (existingIndex !== -1) {
         guestCart[existingIndex].orderQuantity += submitData.orderQuantity;
       } else {
-        guestCart?.push(submitData);
+        guestCart.push({ ...submitData, productOnRequest: productOnRequest });
       }
       localStorage.setItem("guest_cart", JSON.stringify(guestCart));
 
-      const availableCartItems = guestCart?.filter(
-        (item) => item.orderType === "PUT"
+      const availableCartItems = guestCart.filter(
+        (item) => item.productOnRequest === false
+      );
+      const availableRequestItems = guestCart.filter(
+        (item) => item.productOnRequest === true
       );
       updateCartCount(availableCartItems?.length);
+      updateRequestCount(availableRequestItems?.length);
       enqueueSnackbar("Item added to cart", {
         autoHideDuration: 4000,
         variant: "success",
         anchorOrigin: { vertical: "bottom", horizontal: "right" },
       });
+    }
+
+    const token = localStorage.getItem("token");
+    if (quantity < 1) {
+      alert("Please enter the required quantity!");
+      // toast({
+      //   title: "Invalid Quantity",
+      //   description: "Quantity should be greater than zero",
+      //   status: "error",
+      //   duration: 2000,
+      //   isClosable: true,
+      // });
       return;
     }
-    if (isLoggedIn && userId) {
-      try {
-        const token = localStorage.getItem("token");
 
+    // if (!token) {
+    //   alert("Please login to place your order.");
+    //   setTriedLogin(true);
+    // }
+
+    if (token == "Admin") {
+      alert("Please login again to add item to cart");
+    }
+    if (token && token !== "Admin") {
+      try {
         const response = await axios.post(
           "/api/secure_gate",
           {
@@ -202,6 +242,7 @@ const page = () => {
             ...submitData,
             productRate: Number(itemPrice),
             customerID: userId,
+            productOnReq: productOnRequest ? 1 : 0,
           },
           {
             headers: {
@@ -212,28 +253,109 @@ const page = () => {
         );
         if (response?.data?.[0]?.data?.orders) {
           const theData = response?.data?.[0]?.data?.orders;
-          updateCartCount(theData?.length);
-          setButonText("Added to Cart");
-          setTimeout(() => {
-            setButonText("Add more");
-          }, 3000);
-          enqueueSnackbar("Item added to cart", {
-            autoHideDuration: 3000,
-            variant: "success",
-            // anchorOrigin: { vertical: "bottom", horizontal: "center" },
-          });
+          const cartData = theData?.Table;
+          const requestedData = theData?.Table1;
+          updateCartCount(cartData?.length);
+          updateRequestCount(requestedData?.length);
+          // setButtonText(productOnRequest ? "REQUESTED" : "ADDED TO CART");
+          // setTimeout(() => {
+          //   setButtonText(
+          //     productOnRequest ? "REQUEST EARLY" : "ADD TO CART"
+          //   );
+          // }, 3000);
+          // toast({
+          //   title: "Item added to cart.",
+          //   description: "Item added to cart.",
+          //   status: "success",
+          //   duration: 5000,
+          //   isClosable: true,
+          // });
+          enqueueSnackbar(
+            productOnRequest === 0
+              ? "Item added to cart"
+              : "Item added to Request Cart",
+            {
+              autoHideDuration: 4000,
+              variant: "success",
+            }
+          );
         }
       } catch (err) {
         console.error("Error occurred while placing order: ", err);
       }
     } else {
-      setTriedLogin(true);
-      enqueueSnackbar("Please login to place order", {
-        autoHideDuration: 3000,
-        variant: "error",
-      });
+      // setTriedLogin(true);
     }
   };
+  // const handleAddToCartClick = async () => {
+  //   if (!isLoggedIn) {
+  //     // alert("Please login to place ordes.");
+  //     const guestCart = JSON.parse(localStorage.getItem("guest_cart") || "[]");
+  //     const existingIndex = guestCart?.findIndex(
+  //       (item) => item.productCode === submitData.productCode
+  //     );
+
+  //     if (existingIndex !== -1) {
+  //       guestCart[existingIndex].orderQuantity += submitData.orderQuantity;
+  //     } else {
+  //       guestCart?.push(submitData);
+  //     }
+  //     localStorage.setItem("guest_cart", JSON.stringify(guestCart));
+
+  //     const availableCartItems = guestCart?.filter(
+  //       (item) => item.orderType === "PUT"
+  //     );
+  //     updateCartCount(availableCartItems?.length);
+  //     enqueueSnackbar("Item added to cart", {
+  //       autoHideDuration: 4000,
+  //       variant: "success",
+  //       anchorOrigin: { vertical: "bottom", horizontal: "right" },
+  //     });
+  //     return;
+  //   }
+  //   if (isLoggedIn && userId) {
+  //     try {
+  //       const token = localStorage.getItem("token");
+
+  //       const response = await axios.post(
+  //         "/api/secure_gate",
+  //         {
+  //           containerId: ["handleOrders"],
+  //           ...submitData,
+  //           productRate: Number(itemPrice),
+  //           customerID: userId,
+  //         },
+  //         {
+  //           headers: {
+  //             Authorization: token ? `Bearer ${token}` : "",
+  //             "Content-Type": "application/json",
+  //           },
+  //         }
+  //       );
+  //       if (response?.data?.[0]?.data?.orders) {
+  //         const theData = response?.data?.[0]?.data?.orders;
+  //         updateCartCount(theData?.length);
+  //         setButonText("Added to Cart");
+  //         setTimeout(() => {
+  //           setButonText("Add more");
+  //         }, 3000);
+  //         enqueueSnackbar("Item added to cart", {
+  //           autoHideDuration: 3000,
+  //           variant: "success",
+  //           // anchorOrigin: { vertical: "bottom", horizontal: "center" },
+  //         });
+  //       }
+  //     } catch (err) {
+  //       console.error("Error occurred while placing order: ", err);
+  //     }
+  //   } else {
+  //     setTriedLogin(true);
+  //     enqueueSnackbar("Please login to place order", {
+  //       autoHideDuration: 3000,
+  //       variant: "error",
+  //     });
+  //   }
+  // };
   //   varient images component
   const VarientImageComponent = () => {
     return varientImageArray?.map((item, groupIndex) => (
@@ -270,6 +392,35 @@ const page = () => {
     ? `Details about ${productDetails?.[0]?.STKMST_DESC}.`
     : "Details about product.";
 
+  //
+  const handleQuantityChange = (e) => {
+    const value = Number(e.target.value);
+    setQuantity(value > 0 ? value : 1);
+    setSubmitData((prev) => ({
+      ...prev,
+      orderQuantity: value,
+    }));
+  };
+  // Increment and Decrement Handlers
+  const handleIncrement = () => {
+    setQuantity((prev) => prev + 1);
+    setSubmitData((prev) => ({
+      ...prev,
+      orderQuantity: quantity + 1,
+    }));
+  };
+
+  const handleDecrement = () => {
+    if (quantity > 0) {
+      setQuantity((prev) => prev - 1);
+      setSubmitData((prev) => ({
+        ...prev,
+        orderQuantity: quantity - 1,
+      }));
+    }
+  };
+
+  console.log(priceNqty, "priceNqty");
   return (
     <>
       {/* SEO Tags */}
@@ -379,50 +530,99 @@ const page = () => {
                 }
               }}
             >
-              {priceNqty?.map((item, i) => {
-                return (
-                  <option key={i} value={item.STKPRICE_UNIT_DOCNO}>
-                    {item.STKPRICE_UNIT_DOCNO}
-                  </option>
-                );
-              })}
+              {[
+                ...new Map(
+                  priceNqty.map((item) => [item.STKPRICE_UNIT_DOCNO, item])
+                ).values(),
+              ].map((item, i) => (
+                <option key={i} value={item.STKPRICE_UNIT_DOCNO}>
+                  {item.STKPRICE_UNIT_DOCNO}
+                </option>
+              ))}
             </Select>
           </styles.styledElements.FlexContainer>
-          <styles.styledElements.FlexContainer
-            ai="center"
-            gap="10px"
-            fldir={!isLargerThan768 && "column"}
-          >
-            {productDetails?.[0]?.ProductOnRequest === 1 && (
-              <div
-                style={{
-                  backgroundColor: "red",
-                  borderRadius: "5px",
-                  padding: "10px",
-                  color: "#fff",
-                }}
-              >
-                AVAILABLE ON REQUEST
-              </div>
-            )}
 
-            {productDetails?.[0]?.ProductOnRequest !== 1 && (
-              <StyledButton
-                onClick={handleAddToCartClick}
-                background={
-                  buttonText?.toLowerCase() == "add to cart"
-                    ? "#38a1db"
-                    : "green"
-                }
-                hoverColor="#2b91ca"
-                fs={isLargerThan768 ? "18px" : "14px"}
-                width={isLargerThan768 ? "auto" : "100%"}
-              >
-                {buttonText}
-                <MdAddShoppingCart style={{ fontSize: "18px" }} />
-              </StyledButton>
-            )}
-          </styles.styledElements.FlexContainer>
+          <Flex gap={3}>
+            <Flex
+              alignItems="center"
+              gap="2"
+              width="50%"
+              justifyContent="space-between"
+            >
+              <IconButton
+                icon={<AiOutlineMinusCircle />}
+                onClick={handleDecrement}
+                aria-label="Decrease quantity"
+                size="sm"
+                variant="solid"
+                backgroundColor="gray.200"
+                color="gray.600"
+                borderRadius="md"
+                _hover={{ backgroundColor: "gray.300", color: "gray.700" }}
+                _active={{ backgroundColor: "gray.400", color: "gray.800" }}
+                boxShadow="sm"
+              />
+
+              <Input
+                type="number"
+                size="sm"
+                value={quantity}
+                textAlign="center"
+                onChange={handleQuantityChange}
+                width="100%"
+                min="1"
+                borderRadius="md"
+              />
+              <IconButton
+                icon={<AiOutlinePlusCircle />}
+                onClick={handleIncrement}
+                aria-label="Increase quantity"
+                size="sm"
+                variant="solid"
+                backgroundColor="gray.200"
+                color="gray.600"
+                borderRadius="md"
+                _hover={{ backgroundColor: "gray.300", color: "gray.700" }}
+                _active={{ backgroundColor: "gray.400", color: "gray.800" }}
+                boxShadow="sm"
+              />
+            </Flex>
+            <styles.styledElements.FlexContainer
+              ai="center"
+              gap="10px"
+              fldir={!isLargerThan768 && "column"}
+            >
+              {productDetails?.[0]?.ProductOnRequest === 1 && (
+                <StyledButton
+                  onClick={handleAddToCartClick}
+                  background="#38a1db"
+                  hoverColor="#2b91ca"
+                  fs={isLargerThan768 ? "18px" : "14px"}
+                  width={isLargerThan768 ? "auto" : "100%"}
+                >
+                  REQUEST TO ORDER
+                </StyledButton>
+              )}
+
+              {productDetails?.[0]?.ProductOnRequest !== 1 && (
+                <StyledButton
+                  onClick={handleAddToCartClick}
+                  background={
+                    buttonText?.toLowerCase() == "add to cart"
+                      ? "#38a1db"
+                      : "green"
+                  }
+                  hoverColor="#2b91ca"
+                  fs={isLargerThan768 ? "18px" : "14px"}
+                  width={isLargerThan768 ? "auto" : "100%"}
+                >
+                  {buttonText}
+                  <MdAddShoppingCart style={{ fontSize: "18px" }} />
+                </StyledButton>
+              )}
+            </styles.styledElements.FlexContainer>
+          </Flex>
+
           {/* {isLargerThan768 && <VarientImageComponent />} */}
         </styles.styledElements.FlexContainer>
       </styles.styledElements.FlexContainer>
