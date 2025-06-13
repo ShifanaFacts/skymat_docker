@@ -122,12 +122,7 @@ const ProductCard = ({ imageUrl, title, description, price }) => {
           </DetailBox>
         </DescriptionContainer>
       </Link>
-      <Box
-        display="flex"
-        flexDirection={"column"}
-        gap="10px"
-        mt="10px"
-      >
+      <Box display="flex" flexDirection={"column"} gap="10px" mt="10px">
         <DynamicButton
           bgc="#38a1db"
           hvc="#218bc5"
