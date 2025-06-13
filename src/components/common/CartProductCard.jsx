@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState, useRef } from "react";
 import {
   Flex,
   Image,
@@ -24,6 +24,21 @@ import { AiOutlineMinusCircle, AiOutlinePlusCircle } from "react-icons/ai"; // I
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
+const useDebounce = (callback, delay) => {
+  const timeoutRef = useRef(null);
+
+  return useCallback(
+    (...args) => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+      timeoutRef.current = setTimeout(() => {
+        callback(...args);
+      }, delay);
+    },
+    [callback, delay]
+  );
+};
 const CartProductCard = ({
   productId,
   imageUrl,
@@ -64,9 +79,12 @@ const CartProductCard = ({
   useEffect(() => {
     const guestCartItems = localStorage?.getItem("guest_cart");
     setGuestCartArray(JSON.parse(guestCartItems));
-  }, [cartCount, requestCount]);
+  }, [cartCount, requestCount, quantity]);
 
-  const handleRemoveItem = async (id, itemIndex) => {
+  const productItemsActions = async (id, quantityChange, actionType) => {
+    console.log("productItemsActions");
+    const removeItemType =
+      splitTheUrl === "request" ? "request_cancel" : "cancel";
     if (userId) {
       try {
         const token = localStorage.getItem("token");
@@ -77,10 +95,11 @@ const CartProductCard = ({
             containerId: ["handleOrders"],
             customerID: userId,
             productCode: id,
-            orderQuantity: orderQty,
+            orderQuantity: quantityChange,
             productRate: rate,
-            orderType: splitTheUrl === "request" ? "request_cancel" : "cancel",
+            orderType: actionType == "remove" ? removeItemType : actionType,
             productUnit: productUnit,
+            productOnReq: splitTheUrl === "request" ? 1 : 0,
           },
           {
             headers: {
@@ -114,7 +133,7 @@ const CartProductCard = ({
           );
         }
       } catch (err) {
-        enqueueSnackbar("Something went wrong", {
+        enqueueSnackbar(`Something went wrong ${err}`, {
           autoHideDuration: 3000,
           variant: "error",
           // anchorOrigin: { vertical: "bottom", horizontal: "center" },
@@ -211,35 +230,34 @@ const CartProductCard = ({
       enqueueSnackbar("Something went wrong", {
         autoHideDuration: 3000,
         variant: "error",
-        // anchorOrigin: { vertical: "bottom", horizontal: "center" },
       });
     }
   };
-  const handleIncrement = () => {
-    setQuantity((prev) => prev + 1);
-    setSubmitData((prev) => ({
-      ...prev,
-      orderQuantity: quantity + 1,
-    }));
+  // manual typing changing quantity
+  const debouncedProductItemsActions = useDebounce((id, newQty) => {
+    productItemsActions(id, newQty, "manual_quantity_change");
+  }, 800);
+
+  const handleQuantityChange = (e, id) => {
+    const newQty = Math.max(1, Number(e.target.value));
+    setQuantity(newQty);
+    debouncedProductItemsActions(id, newQty);
   };
 
-  const handleDecrement = () => {
+  const handleIncrement = (id) => {
+    const newQty = quantity + 1;
+    setQuantity(newQty);
+    productItemsActions(id, 1, "PUT");
+  };
+
+  const handleDecrement = (id) => {
     if (quantity > 1) {
-      setQuantity((prev) => prev - 1);
-      setSubmitData((prev) => ({
-        ...prev,
-        orderQuantity: quantity - 1,
-      }));
+      const newQty = quantity - 1;
+      setQuantity(newQty);
+      productItemsActions(id, 1, "remove");
     }
   };
-  const handleQuantityChange = (e) => {
-    const value = Number(e.target.value);
-    setQuantity(value > 0 ? value : 1);
-    setSubmitData((prev) => ({
-      ...prev,
-      orderQuantity: value,
-    }));
-  };
+
   return (
     <Flex
       direction={isLargerThan480 ? "row" : "column"}
@@ -317,12 +335,12 @@ const CartProductCard = ({
         <Flex
           alignItems="center"
           gap="2"
-          width="40%"
+          width="25%"
           justifyContent="space-between"
         >
           <IconButton
             icon={<AiOutlineMinusCircle />}
-            onClick={handleDecrement}
+            onClick={() => handleDecrement(productId)}
             aria-label="Decrease quantity"
             size="sm"
             variant="solid"
@@ -339,14 +357,14 @@ const CartProductCard = ({
             size="sm"
             value={quantity}
             textAlign="center"
-            onChange={handleQuantityChange}
+            onChange={(e) => handleQuantityChange(e, productId)}
             width="100%"
             min="1"
             borderRadius="md"
           />
           <IconButton
             icon={<AiOutlinePlusCircle />}
-            onClick={handleIncrement}
+            onClick={() => handleIncrement(productId)}
             aria-label="Increase quantity"
             size="sm"
             variant="solid"
@@ -373,12 +391,35 @@ const CartProductCard = ({
               width: !isLargerThan480 && "100%",
             }}
           >
-            <Text fontWeight="semibold" fontSize="sm">
+            {/* <Text fontWeight="semibold" fontSize="sm">
               Quantity: {quantity}
-            </Text>
-            <Text fontWeight="semibold" fontSize="sm">
-              Subtotal: AED {(rate * quantity)?.toFixed(2)}
-            </Text>
+            </Text> */}
+
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "row",
+                justifyContent: "center",
+                alignItems: "center",
+                gap: "4px",
+              }}
+            >
+              <Text fontWeight="semibold" fontSize="sm">
+                Subtotal: AED {(rate * quantity)?.toFixed(2)}
+              </Text>
+              <div
+                style={{
+                  padding: "1px 5px",
+                  background: "green",
+                  color: "#fff",
+                  background: "#38a1db",
+                  borderRadius: "5px",
+                  fontSize: "14px",
+                }}
+              >
+                {productUnit}
+              </div>
+            </div>
           </div>
           {showRemoveButton && (
             <Button
@@ -386,7 +427,7 @@ const CartProductCard = ({
               size={"sm"}
               width={!isLargerThan480 && "100%"}
               leftIcon={<MdDelete />}
-              onClick={() => handleRemoveItem(productId, itemIndex)}
+              onClick={() => productItemsActions(productId, quantity, "remove")}
             >
               Remove Item
             </Button>

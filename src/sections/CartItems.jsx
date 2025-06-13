@@ -34,6 +34,7 @@ const CartItems = ({
       isCart ? products : isRequest ? requestedProducts : null
     );
   }, [cartCount, requestCount]);
+
   return (
     <styles.styledElements.FlexContainer
       shadow={styles.shadows.primary}
@@ -128,7 +129,7 @@ const CartItems = ({
                       : item.PRQST_RATE
                     : item.STKPRICE_PRICE
                 }
-                productUnit={item.scls_unit_docno}
+                productUnit={item.scls_unit_docno || item?.PRQST_UNIT_DOCNO}
                 refreshPage={refreshPage}
                 showRemoveButton={showRemoveButton}
               />
