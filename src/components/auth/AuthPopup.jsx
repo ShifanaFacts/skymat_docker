@@ -107,6 +107,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
   const handleLoginClick = async () => {
     const guestCartPresent = localStorage.getItem("guest_cart") || [];
     const cartAndRequestProduct = [...products, ...requestedProducts];
+    console.log(cartAndRequestProduct, "cartAndRequestProduct");
 
     try {
       setIsLoading(true);

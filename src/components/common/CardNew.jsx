@@ -107,7 +107,10 @@ const ProductCard = ({ product, cardminWidth = null }) => {
       if (existingIndex !== -1) {
         guestCart[existingIndex].orderQuantity += submitData.orderQuantity;
       } else {
-        guestCart.push({ ...submitData, productOnRequest: productOnRequest });
+        guestCart.push({
+          ...submitData,
+          productOnRequest: productOnRequest,
+        });
       }
       localStorage.setItem("guest_cart", JSON.stringify(guestCart));
 

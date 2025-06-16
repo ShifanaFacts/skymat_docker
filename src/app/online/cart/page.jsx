@@ -24,7 +24,8 @@ const Cart = () => {
   // const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [triggerRefresh, setTriggerRefresh] = useState(0);
-  const [showSuccessPopup, setShowSuccessPopup] = useState(false);
+  const [quantityRerender, setQuantityRerender] = useState(false);
+  const [quantityPrice, setQuantityPrice] = useState("");
 
   //
   const {
@@ -34,6 +35,8 @@ const Cart = () => {
     setProducts,
     updateRequestCount,
     setRequestedProducts,
+    products,
+    itemQuantityChange,
   } = useCartContext();
   const {
     userId,
@@ -45,26 +48,10 @@ const Cart = () => {
   } = useUserContext();
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
 
-  // useEffect(() => {
-  //   if (hasToken) {
-  //     setIsLoggedIn(true);
-  //   } else {
-  //     redirect("/online");
-  //   }
-  // }, [hasToken]);
-  //
-
-  //
-
-  // useEffect(() => {
-  //   if (!hasToken && !isLoggedIn) {
-  //     setGuestCartItems(JSON.parse(localStorage.getItem("guest_cart")) || "[]");
-  //   }
-  // }, [cartCount]);
-
   useEffect(() => {
     if (!isLoggedIn) {
       const guestCart = JSON.parse(localStorage.getItem("guest_cart"));
+
       const cartItems = guestCart?.filter(
         (items) => items.productOnRequest === false
       );
@@ -72,7 +59,7 @@ const Cart = () => {
     } else {
       getCartDetails();
     }
-  }, [userId, cartCount]);
+  }, [userId, cartCount, itemQuantityChange]);
   //
   const refreshPage = () => {
     setTriggerRefresh((prev) => prev + 1);
@@ -98,7 +85,6 @@ const Cart = () => {
           }
         );
         const productsData = data?.[0]?.data?.cartItems?.Table;
-        console.log(productsData, "productsData");
 
         const cartOverview = data?.[0]?.data?.cartItems?.Table1;
         const requestProducts = data?.[0]?.data?.cartItems?.Table2;
@@ -132,7 +118,7 @@ const Cart = () => {
         setLoading(false);
         const theData = response?.data?.[0]?.data?.productdetails?.Table;
 
-        const getProductCategory = Object.values(
+        const getProductCategory = Object?.values(
           theData?.reduce((acc, item) => {
             const key = String(item?.STKMST_DOCNO).trim();
             if (!acc[key]) {
@@ -142,20 +128,19 @@ const Cart = () => {
           }, {})
         );
 
-        const guestCart = JSON.parse(
-          localStorage?.getItem("guest_cart") || "[]"
-        );
         const guestAndUserCart = getProductCategory?.map((product) => {
-          const sameProduct = guestCart?.find(
+          const sameProduct = ProductArray?.find(
             (item) => item.productCode === product.STKMST_DOCNO
           );
           return {
             ...product,
             orderQuantity: sameProduct?.orderQuantity || 0,
+            STKPRICE_PRICE: sameProduct?.STKPRICE_PRICE || 0,
           };
         });
 
         setProducts(guestAndUserCart || []);
+
         const grandTotal = guestAndUserCart?.reduce((total, item) => {
           const price = parseFloat(item.STKPRICE_PRICE) || 0;
           const quantity = parseInt(item.orderQuantity) || 0;
@@ -164,6 +149,7 @@ const Cart = () => {
 
         updateCartCount(guestAndUserCart?.length);
         setGrandTotal(grandTotal);
+        setQuantityRerender((prev) => !prev);
       } else {
         setLoading(false);
       }
@@ -182,7 +168,7 @@ const Cart = () => {
             <div className="md:w-9/12">
               <CartItems
                 refreshPage={refreshPage}
-                // productsList={products} setProducts={setProducts}
+                quantityRerender={quantityRerender}
               />
             </div>
             <div className="md:w-5/12">

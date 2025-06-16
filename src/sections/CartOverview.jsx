@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useEffect } from "react";
 import styled from "styled-components";
 import { MdShoppingCartCheckout } from "react-icons/md";
 import { VscDebugContinueSmall } from "react-icons/vsc";
@@ -27,6 +27,7 @@ const CartOverview = ({ refreshPage }) => {
   const { isLoggedIn, userId, setTriedLogin } = useUserContext();
 
   const { enqueueSnackbar } = useSnackbar();
+  useEffect(() => {}, [grandTotal]);
   const CartItemsCheckout = () => {
     if (isLoggedIn && userId) {
       router.push("/online/checkout");

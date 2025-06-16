@@ -9,6 +9,7 @@ import {
   useMediaQuery,
   IconButton,
   Input,
+  Select,
 } from "@chakra-ui/react";
 
 import { MdDelete } from "react-icons/md";
@@ -20,6 +21,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import ConfirmDialogue from "@/components/common/ConfirmDialogue";
 import { AiOutlineMinusCircle, AiOutlinePlusCircle } from "react-icons/ai"; // Import minus and plus icons
+import { Column } from "primereact/column";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
@@ -52,14 +54,19 @@ const CartProductCard = ({
   orderStatus,
   orderId,
   itemIndex,
+  prc,
 }) => {
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
   const [quantity, setQuantity] = useState(orderQty);
   const [productCancelOpen, setProductCancelOpen] = useState(false);
   const [theItemCanceled, setTheItemsCanceled] = useState(false);
   const [productReturned, setProductReturned] = useState(false);
+  const [itemPrice, setItemPrice] = useState(false);
+  const [productAvailableQty, setProductAvailableQty] = useState(false);
+  const [submitData, setSubmitData] = useState(false);
   const [thePopUpText, setThePopUpText] = useState("");
   const [guestCartArray, setGuestCartArray] = useState([]);
+  const [priceNqty, setPriceNqty] = useState([]);
 
   const pathname = usePathname();
   const splitTheUrl = pathname?.split("/")[2];
@@ -74,15 +81,36 @@ const CartProductCard = ({
     requestCount,
     requestedProducts,
     setGrandTotal,
+    setItemQuantityChange,
   } = useCartContext();
   const { userId } = useUserContext();
   useEffect(() => {
-    const guestCartItems = localStorage?.getItem("guest_cart");
-    setGuestCartArray(JSON.parse(guestCartItems));
-  }, [cartCount, requestCount, quantity]);
+    const parsedPrice = JSON.parse(prc || "[]");
+    setItemPrice(parsedPrice?.[0]?.STKPRICE_PRICE);
+    setProductAvailableQty(parsedPrice?.[0]?.AvailableQty);
+    const unitPrice = [
+      ...new Map(
+        parsedPrice?.map((item) => [item.STKPRICE_UNIT_DOCNO, item])
+      ).values(),
+    ];
+    setSubmitData((prev) => {
+      return {
+        ...prev,
+        productUnit: unitPrice?.[0]?.STKPRICE_UNIT,
+      };
+    });
 
-  const productItemsActions = async (id, quantityChange, actionType) => {
-    console.log("productItemsActions");
+    setPriceNqty(unitPrice ?? []);
+  }, [cartCount, requestCount]);
+
+  const productItemsActions = async (
+    id,
+    quantityChange,
+    actionType,
+    mode,
+    selectedQty,
+    qtyPrice
+  ) => {
     const removeItemType =
       splitTheUrl === "request" ? "request_cancel" : "cancel";
     if (userId) {
@@ -96,9 +124,9 @@ const CartProductCard = ({
             customerID: userId,
             productCode: id,
             orderQuantity: quantityChange,
-            productRate: rate,
+            productRate: qtyPrice ? qtyPrice : rate,
             orderType: actionType == "remove" ? removeItemType : actionType,
-            productUnit: productUnit,
+            productUnit: selectedQty ? selectedQty : productUnit,
             productOnReq: splitTheUrl === "request" ? 1 : 0,
           },
           {
@@ -110,6 +138,7 @@ const CartProductCard = ({
         );
 
         if (response?.data[0]?.data?.orders) {
+          console.log(response, "response");
           const thCarteData = response?.data[0]?.data?.orders?.Table;
           const theRequestData = response?.data[0]?.data?.orders?.Table1;
           const cartOverView = response?.data[0]?.data?.orders?.Table2;
@@ -121,16 +150,38 @@ const CartProductCard = ({
             : setProducts(thCarteData);
           setGrandTotal(cartOverView?.[0]?.CART_TOTAL);
           // refreshPage();
-          enqueueSnackbar(
-            splitTheUrl === "cart"
-              ? "Item removed from cart"
-              : "item removed from request cart",
-            {
-              autoHideDuration: 3000,
-              variant: "success",
-              // anchorOrigin: { vertical: "bottom", horizontal: "center" },
+          if (actionType === "remove") {
+            if (mode === "item_decre") {
+              enqueueSnackbar("Item Quantity Updated", {
+                autoHideDuration: 3000,
+                variant: "success",
+                // anchorOrigin: { vertical: "bottom", horizontal: "center" },
+              });
+            } else if (mode === "item_remove") {
+              enqueueSnackbar(
+                splitTheUrl === "cart"
+                  ? "Item removed from cart"
+                  : "Item removed from request cart",
+                {
+                  autoHideDuration: 3000,
+                  variant: "success",
+                  // anchorOrigin: { vertical: "bottom", horizontal: "center" },
+                }
+              );
             }
-          );
+          } else {
+            enqueueSnackbar(
+              // splitTheUrl === "cart"
+              //   ? "Cart Quantity Updated"
+              //   : "Request cart Quantity Updated",
+              "Item Quantity Updated",
+              {
+                autoHideDuration: 3000,
+                variant: "success",
+                // anchorOrigin: { vertical: "bottom", horizontal: "center" },
+              }
+            );
+          }
         }
       } catch (err) {
         enqueueSnackbar(`Something went wrong ${err}`, {
@@ -140,57 +191,78 @@ const CartProductCard = ({
         });
       }
     } else {
-      // remove guest cartitem
+      // Guest user cart handling
       try {
         const guestCartArray = JSON.parse(
           localStorage.getItem("guest_cart") || "[]"
         );
-        //
         if (guestCartArray) {
-          // Remove the item from the guest cart by productCode
-          const updatedCart = guestCartArray.filter(
-            (item) => item.productCode !== id
-          );
+          let updatedCart = [];
+
+          if (actionType === "remove") {
+            if (mode === "item_remove") {
+              updatedCart = guestCartArray?.filter(
+                (item) => item.productCode !== id
+              );
+
+              enqueueSnackbar("Item removed from cart", {
+                autoHideDuration: 3000,
+                variant: "success",
+              });
+            } else {
+              updatedCart = guestCartArray?.map((item) => {
+                if (item.productCode === id) {
+                  return {
+                    ...item,
+                    orderQuantity: item.orderQuantity - 1,
+                  };
+                }
+                return item;
+              });
+              enqueueSnackbar("Item quantity updated ", {
+                autoHideDuration: 3000,
+                variant: "success",
+              });
+            }
+          } else if (actionType === "PUT") {
+            updatedCart = guestCartArray?.map((item) => {
+              if (item.productCode === id) {
+                return {
+                  ...item,
+                  orderQuantity: item.orderQuantity + quantityChange,
+                };
+              }
+
+              return item;
+            });
+            enqueueSnackbar("Item quantity updated ", {
+              autoHideDuration: 3000,
+              variant: "success",
+            });
+          } else if (actionType === "manual_quantity_change") {
+            updatedCart = guestCartArray?.map((item) => {
+              if (item.productCode === id) {
+                return {
+                  ...item,
+                  orderQuantity: quantityChange,
+                };
+              }
+              return item;
+            });
+            enqueueSnackbar("Item quantity updated ", {
+              autoHideDuration: 3000,
+              variant: "success",
+            });
+          }
 
           localStorage.setItem("guest_cart", JSON.stringify(updatedCart));
-
-          // Update products only if on the cart page
-          const updatedProductCodes = updatedCart.map(
-            (item) => item.productCode
-          );
-
-          if (splitTheUrl === "cart") {
-            const filteredProducts = products?.filter((product) =>
-              updatedProductCodes.includes(product.STKMST_DOCNO)
-            );
-            setProducts(filteredProducts);
-            updateCartCount(filteredProducts?.length);
-            const grandTotal = filteredProducts?.reduce((total, item) => {
-              const price = parseFloat(item.STKPRICE_PRICE) || 0;
-              const quantity = parseInt(item.orderQuantity) || 0;
-              return total + price * quantity;
-            }, 0);
-
-            setGrandTotal(grandTotal);
-          } else {
-            const filteredReqProducts = requestedProducts?.filter((product) =>
-              updatedProductCodes.includes(product.STKMST_DOCNO)
-            );
-            updateRequestCount(filteredReqProducts?.length);
-            setRequestedProducts(filteredReqProducts);
-          }
+          setItemQuantityChange((prev) => !prev);
         }
-
-        enqueueSnackbar("Item removed from cart", {
-          autoHideDuration: 3000,
-          variant: "success",
-        });
       } catch (error) {
         console.error("Error updating guest cart:", error);
-        enqueueSnackbar("Please log in again to remove items from cart", {
+        enqueueSnackbar("Please log in again to update items in the cart", {
           autoHideDuration: 3000,
           variant: "warning",
-          // anchorOrigin: { vertical: "bottom", horizontal: "center" },
         });
       }
     }
@@ -254,7 +326,53 @@ const CartProductCard = ({
     if (quantity > 1) {
       const newQty = quantity - 1;
       setQuantity(newQty);
-      productItemsActions(id, 1, "remove");
+      productItemsActions(id, 1, "remove", "item_decre");
+    }
+  };
+
+  const changeInItemUnit = (e, id) => {
+    const selectedQty = e.target.value;
+    const filteredPrice = priceNqty?.find(
+      (item) => item.STKPRICE_UNIT_DOCNO === selectedQty
+    );
+    if (filteredPrice) {
+      if (userId) {
+        productItemsActions(
+          id,
+          quantity,
+          "PUT",
+          null,
+          selectedQty,
+          filteredPrice.STKPRICE_PRICE
+        );
+      }
+    } else {
+      const guestCartArray = JSON.parse(
+        localStorage.getItem("guest_cart") || "[]"
+      );
+
+      // Find matching price and stock info
+      const filteredPrice = priceNqty?.find(
+        (item) => item.STKPRICE_UNIT_DOCNO === selectedQty
+      );
+
+      if (filteredPrice) {
+        setItemPrice(filteredPrice.STKPRICE_PRICE);
+        setProductAvailableQty(filteredPrice.AvailableQty ?? 0);
+        const updatedCart = guestCartArray?.map((item) => {
+          if (item.productCode === id) {
+            return {
+              ...item,
+              productUnit: selectedQty,
+              STKPRICE_PRICE: filteredPrice.STKPRICE_PRICE,
+            };
+          }
+          return item;
+        });
+        // Save updated cart back to localStorage
+        setItemQuantityChange((prev) => !prev);
+        localStorage.setItem("guest_cart", JSON.stringify(updatedCart));
+      }
     }
   };
 
@@ -335,7 +453,7 @@ const CartProductCard = ({
         <Flex
           alignItems="center"
           gap="2"
-          width="25%"
+          width={isLargerThan480 && "25%"}
           justifyContent="space-between"
         >
           <IconButton
@@ -388,46 +506,74 @@ const CartProductCard = ({
               padding: "5px",
               borderRadius: "3px",
               marginBottom: !isLargerThan480 && "10px",
-              width: !isLargerThan480 && "100%",
+              width: "100%",
+              display: "flex",
+              flexDirection: "row",
+              gap: isLargerThan480 ? "10px" : "2px",
             }}
           >
             {/* <Text fontWeight="semibold" fontSize="sm">
               Quantity: {quantity}
             </Text> */}
-
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "row",
-                justifyContent: "center",
-                alignItems: "center",
-                gap: "4px",
-              }}
-            >
-              <Text fontWeight="semibold" fontSize="sm">
-                Subtotal: AED {(rate * quantity)?.toFixed(2)}
-              </Text>
+            <div style={{ display: "flex", flexDirection: Column }}>
+              {" "}
               <div
                 style={{
-                  padding: "1px 5px",
-                  background: "green",
-                  color: "#fff",
-                  background: "#38a1db",
-                  borderRadius: "5px",
-                  fontSize: "14px",
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  gap: "10px",
                 }}
               >
-                {productUnit}
+                <Text fontWeight="semibold" fontSize="sm">
+                  Subtotal: AED {(rate * quantity)?.toFixed(2)}
+                </Text>
               </div>
             </div>
+            <Select
+              backgroundColor="#fff"
+              border="2px solid #F1F5F9"
+              borderRadius="lg"
+              textAlign="start"
+              fontWeight="500"
+              width={isLargerThan480 ? "7rem" : "50%"}
+              color="gray.800"
+              variant="filled" //
+              height={30}
+              _hover={{ backgroundColor: "#fff" }}
+              _focus={{
+                borderColor: "blue.500",
+                boxShadow: "0 0 0 1px blue.500",
+              }}
+              onChange={(e) => {
+                changeInItemUnit(e, productId);
+              }}
+            >
+              {priceNqty?.map((item, i) => {
+                return (
+                  <option key={i} value={item.STKPRICE_UNIT_DOCNO}>
+                    {item.STKPRICE_UNIT_DOCNO}
+                  </option>
+                );
+              })}
+            </Select>
           </div>
+
           {showRemoveButton && (
             <Button
               colorScheme="red"
               size={"sm"}
               width={!isLargerThan480 && "100%"}
               leftIcon={<MdDelete />}
-              onClick={() => productItemsActions(productId, quantity, "remove")}
+              onClick={() =>
+                productItemsActions(
+                  productId,
+                  quantity,
+                  "remove",
+                  "item_remove"
+                )
+              }
             >
               Remove Item
             </Button>
