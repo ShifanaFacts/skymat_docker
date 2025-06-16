@@ -25,6 +25,7 @@ const Cart = () => {
   const [loading, setLoading] = useState(true);
   const [triggerRefresh, setTriggerRefresh] = useState(0);
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
+  const [quantityRerender, setQuantityRerender] = useState(false);
   const { enqueueSnackbar } = useSnackbar();
 
   //
@@ -37,6 +38,7 @@ const Cart = () => {
     cartCount,
     requestCount,
     setProducts,
+    itemQuantityChange,
   } = useCartContext();
   const {
     userId,
@@ -58,7 +60,7 @@ const Cart = () => {
     } else {
       getRequestDetails();
     }
-  }, [userId, requestCount]);
+  }, [userId, requestCount, itemQuantityChange]);
   //
   const refreshPage = () => {
     setTriggerRefresh((prev) => prev + 1);
@@ -136,10 +138,12 @@ const Cart = () => {
           return {
             ...product,
             orderQuantity: sameProduct?.orderQuantity || 0,
+            STKPRICE_PRICE: sameProduct?.STKPRICE_PRICE || 0,
           };
         });
         setRequestedProducts(guestAndUserRequest || []);
         updateRequestCount(guestAndUserRequest?.length);
+        setQuantityRerender((prev) => !prev);
       } else {
         setLoading(false);
       }
@@ -161,7 +165,6 @@ const Cart = () => {
           setRequestedProducts([]);
           updateRequestCount(0);
         }
-        console.log("Request sent:", response.data);
         enqueueSnackbar("Item added to cart", {
           autoHideDuration: 4000,
           variant: "success",
@@ -187,6 +190,7 @@ const Cart = () => {
               <CartItems
                 refreshPage={refreshPage}
                 title="Items To be Requested"
+                quantityRerender={quantityRerender}
               />
             </div>
             {requestCount && (

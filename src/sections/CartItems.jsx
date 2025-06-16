@@ -12,6 +12,7 @@ const CartItems = ({
   title = "Cart Items",
   w = "80%",
   showRemoveButton,
+  quantityRerender,
 }) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   // context
@@ -33,8 +34,8 @@ const CartItems = ({
     setDisplayProducts(
       isCart ? products : isRequest ? requestedProducts : null
     );
-  }, [cartCount, requestCount]);
-
+  }, [cartCount, requestCount, quantityRerender]);
+  console.log(displayProducts, "displayProducts");
   return (
     <styles.styledElements.FlexContainer
       shadow={styles.shadows.primary}
@@ -132,6 +133,7 @@ const CartItems = ({
                 productUnit={item.scls_unit_docno || item?.PRQST_UNIT_DOCNO}
                 refreshPage={refreshPage}
                 showRemoveButton={showRemoveButton}
+                prc={item.prc}
               />
             );
           })}
