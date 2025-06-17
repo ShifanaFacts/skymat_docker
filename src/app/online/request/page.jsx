@@ -138,7 +138,9 @@ const Cart = () => {
           return {
             ...product,
             orderQuantity: sameProduct?.orderQuantity || 0,
-            STKPRICE_PRICE: sameProduct?.STKPRICE_PRICE || 0,
+            STKPRICE_PRICE: sameProduct?.STKPRICE_PRICE
+              ? sameProduct?.STKPRICE_PRICE
+              : product?.STKPRICE_PRICE || 0,
           };
         });
         setRequestedProducts(guestAndUserRequest || []);
