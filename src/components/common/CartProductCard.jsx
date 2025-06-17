@@ -505,7 +505,7 @@ const CartProductCard = ({
               marginBottom: !isLargerThan480 && "10px",
               width: "100%",
               display: "flex",
-              flexDirection: "row",
+              flexDirection: isLargerThan480 ? "row" : "column",
               gap: isLargerThan480 ? "10px" : "2px",
             }}
           >

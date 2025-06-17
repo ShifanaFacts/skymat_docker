@@ -894,7 +894,7 @@ const ResponsiveHeader = () => {
                         lineHeight: 1,
                       }}
                     >
-                      {cartCount}
+                      {requestCount}
                     </span>
                   </Box>
                 </Link>
