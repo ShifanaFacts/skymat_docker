@@ -61,7 +61,7 @@ const CartProductCard = ({
   const [productCancelOpen, setProductCancelOpen] = useState(false);
   const [theItemCanceled, setTheItemsCanceled] = useState(false);
   const [productReturned, setProductReturned] = useState(false);
-  const [itemPrice, setItemPrice] = useState(false);
+  const [itemPrice, setItemPrice] = useState("");
   const [productAvailableQty, setProductAvailableQty] = useState(false);
   const [submitData, setSubmitData] = useState(false);
   const [thePopUpText, setThePopUpText] = useState("");
@@ -86,7 +86,6 @@ const CartProductCard = ({
   const { userId } = useUserContext();
   useEffect(() => {
     const parsedPrice = JSON.parse(prc || "[]");
-    setItemPrice(parsedPrice?.[0]?.STKPRICE_PRICE);
     setProductAvailableQty(parsedPrice?.[0]?.AvailableQty);
     const unitPrice = [
       ...new Map(
@@ -113,7 +112,11 @@ const CartProductCard = ({
   ) => {
     const removeItemType =
       splitTheUrl === "request" ? "request_cancel" : "cancel";
+    console.log(qtyPrice, "qtyPrice");
+    console.log(userId, "userId");
     if (userId) {
+      console.log(qtyPrice, "qtyPrice");
+      console.log(userId, "userId");
       try {
         const token = localStorage.getItem("token");
 
@@ -329,36 +332,30 @@ const CartProductCard = ({
       productItemsActions(id, 1, "remove", "item_decre");
     }
   };
-
+  // changing unit
   const changeInItemUnit = (e, id) => {
     const selectedQty = e.target.value;
     const filteredPrice = priceNqty?.find(
       (item) => item.STKPRICE_UNIT_DOCNO === selectedQty
     );
+
+    setItemPrice(filteredPrice.STKPRICE_PRICE);
+    setProductAvailableQty(filteredPrice.AvailableQty ?? 0);
     if (filteredPrice) {
       if (userId) {
         productItemsActions(
           id,
-          quantity,
+          0,
           "PUT",
           null,
           selectedQty,
           filteredPrice.STKPRICE_PRICE
         );
-      }
-    } else {
-      const guestCartArray = JSON.parse(
-        localStorage.getItem("guest_cart") || "[]"
-      );
+      } else {
+        const guestCartArray = JSON.parse(
+          localStorage.getItem("guest_cart") || "[]"
+        );
 
-      // Find matching price and stock info
-      const filteredPrice = priceNqty?.find(
-        (item) => item.STKPRICE_UNIT_DOCNO === selectedQty
-      );
-
-      if (filteredPrice) {
-        setItemPrice(filteredPrice.STKPRICE_PRICE);
-        setProductAvailableQty(filteredPrice.AvailableQty ?? 0);
         const updatedCart = guestCartArray?.map((item) => {
           if (item.productCode === id) {
             return {

@@ -35,7 +35,6 @@ const CartItems = ({
       isCart ? products : isRequest ? requestedProducts : null
     );
   }, [cartCount, requestCount, quantityRerender]);
-  console.log(displayProducts, "displayProducts");
   return (
     <styles.styledElements.FlexContainer
       shadow={styles.shadows.primary}
