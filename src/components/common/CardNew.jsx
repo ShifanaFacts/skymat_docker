@@ -48,7 +48,12 @@ const ProductCard = ({ product, cardminWidth = null }) => {
   const { enqueueSnackbar } = useSnackbar();
   const toast = useToast();
 
-  const { updateCartCount, updateRequestCount } = useCartContext();
+  const {
+    updateCartCount,
+    updateRequestCount,
+    setRequestedProducts,
+    setProducts,
+  } = useCartContext();
   useEffect(() => {
     setShowProductQty(() => (product?.ShowProductQty == "1" ? false : true));
     // setProductAvailableQty(() =>
@@ -149,7 +154,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
     //   alert("Please login to place your order.");
     //   setTriedLogin(true);
     // }
-
+    console.log(product, "product");
     if (token == "Admin") {
       alert("Please login again to add item to cart");
     }
@@ -163,6 +168,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
             productRate: Number(itemPrice),
             customerID: userId,
             productOnReq: productOnRequest ? 1 : 0,
+            uniqueEntryId: product?.SCLS_NEW_ID,
           },
           {
             headers: {
@@ -177,6 +183,8 @@ const ProductCard = ({ product, cardminWidth = null }) => {
           const requestedData = response?.data?.[0]?.data?.orders?.Table1;
           updateCartCount(cartData?.length);
           updateRequestCount(requestedData?.length);
+          // setRequestedProducts(requestedData);
+          // setProducts(cartData);
           // setButtonText(productOnRequest ? "REQUESTED" : "ADDED TO CART");
           // setTimeout(() => {
           //   setButtonText(

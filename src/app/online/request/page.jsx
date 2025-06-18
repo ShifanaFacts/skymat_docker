@@ -15,7 +15,7 @@ import LoadingSpinner from "@/components/animated/Spinner";
 import { useUserContext } from "@/contexts/UserContext";
 import GradientCard from "@/components/common/NewProductsCard";
 import { useSnackbar } from "notistack";
-import { redirect } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
@@ -26,6 +26,9 @@ const Cart = () => {
   const [triggerRefresh, setTriggerRefresh] = useState(0);
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
   const [quantityRerender, setQuantityRerender] = useState(false);
+  const [itemQuantityChange, setItemQuantityChange] = useState(false);
+  const [changeInUnitsLoader, setChangeInUnitsLoader] = useState(false);
+  const [displayProducts, setDisplayProducts] = useState([]);
   const { enqueueSnackbar } = useSnackbar();
 
   //
@@ -38,7 +41,6 @@ const Cart = () => {
     cartCount,
     requestCount,
     setProducts,
-    itemQuantityChange,
   } = useCartContext();
   const {
     userId,
@@ -49,18 +51,21 @@ const Cart = () => {
     triedLogin,
   } = useUserContext();
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
-
+  const pathname = usePathname();
+  const pageType = pathname.split("/").pop();
+  const isCart = pageType === "cart";
+  const isRequest = pageType === "request";
   useEffect(() => {
-    if (!isLoggedIn && !hasToken) {
+    if (hasToken) {
+      getRequestDetails();
+    } else {
       const guestCart = JSON.parse(localStorage.getItem("guest_cart"));
       const requestItems = guestCart?.filter(
-        (items) => items.productOnRequest == 1
+        (items) => items.productOnRequest == true
       );
       getGuestRequestDetails(requestItems || []);
-    } else {
-      getRequestDetails();
     }
-  }, [userId, requestCount, itemQuantityChange]);
+  }, [isRequest, itemQuantityChange]);
   //
   const refreshPage = () => {
     setTriggerRefresh((prev) => prev + 1);
@@ -92,6 +97,7 @@ const Cart = () => {
         setProducts(cartProducts || []);
         updateRequestCount(requestedProducts?.length);
         updateCartCount(cartProducts?.length);
+        setQuantityRerender((prev) => !prev);
         // setGrandTotal(cartOverview?.[0]?.CART_TOTAL);
       } catch (err) {
         console.error("Error fetching products list: ", err);
@@ -164,10 +170,11 @@ const Cart = () => {
           customerId: userId,
         });
         if (response) {
-          setRequestedProducts([]);
+          console.log(response, "response");
+          setDisplayProducts([]);
           updateRequestCount(0);
         }
-        enqueueSnackbar("Item added to cart", {
+        enqueueSnackbar("Request Send", {
           autoHideDuration: 4000,
           variant: "success",
           anchorOrigin: { vertical: "bottom", horizontal: "right" },
@@ -183,7 +190,7 @@ const Cart = () => {
 
   return (
     <Suspense fallback={<LoadingSpinner />}>
-      {loading ? (
+      {requestCount < 0 ? (
         <LoadingSpinner />
       ) : (
         <div className="flex flex-col bg-white p-3 lg:p-8">
@@ -193,6 +200,10 @@ const Cart = () => {
                 refreshPage={refreshPage}
                 title="Items To be Requested"
                 quantityRerender={quantityRerender}
+                setItemQuantityChange={setItemQuantityChange}
+                itemQuantityChange={itemQuantityChange}
+                setDisplayProducts={setDisplayProducts}
+                displayProducts={displayProducts}
               />
             </div>
             {requestCount && (

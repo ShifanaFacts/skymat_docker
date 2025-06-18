@@ -243,6 +243,7 @@ const page = () => {
             productRate: Number(itemPrice),
             customerID: userId,
             productOnReq: productOnRequest ? 1 : 0,
+            uniqueEntryId: productDetails?.SCLS_NEW_ID,
           },
           {
             headers: {

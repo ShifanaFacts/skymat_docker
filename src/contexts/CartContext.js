@@ -16,7 +16,6 @@ export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState([]);
   const [products, setProducts] = useState([]);
   const [requestedProducts, setRequestedProducts] = useState([]);
-  const [itemQuantityChange, setItemQuantityChange] = useState(false);
 
   const { isLoggedIn } = useUserContext();
   const updateCartCount = (newState) => {
@@ -64,8 +63,6 @@ export const CartProvider = ({ children }) => {
         requestCount,
         setRequestedProducts,
         requestedProducts,
-        setItemQuantityChange,
-        itemQuantityChange,
       }}
     >
       {children}

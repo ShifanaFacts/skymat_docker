@@ -15,7 +15,7 @@ import LoadingSpinner from "@/components/animated/Spinner";
 import { useUserContext } from "@/contexts/UserContext";
 import GradientCard from "@/components/common/NewProductsCard";
 import { useSnackbar } from "notistack";
-import { redirect } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
@@ -26,7 +26,8 @@ const Cart = () => {
   const [triggerRefresh, setTriggerRefresh] = useState(0);
   const [quantityRerender, setQuantityRerender] = useState(false);
   const [quantityPrice, setQuantityPrice] = useState("");
-
+  const [itemQuantityChange, setItemQuantityChange] = useState(false);
+  const [changeInUnitsLoader, setChangeInUnitsLoader] = useState(false);
   //
   const {
     updateCartCount,
@@ -36,7 +37,6 @@ const Cart = () => {
     updateRequestCount,
     setRequestedProducts,
     products,
-    itemQuantityChange,
   } = useCartContext();
   const {
     userId,
@@ -47,11 +47,13 @@ const Cart = () => {
     triedLogin,
   } = useUserContext();
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
-
+  const pathname = usePathname();
+  const pageType = pathname.split("/").pop();
+  const isCart = pageType === "cart";
+  const isRequest = pageType === "request";
   useEffect(() => {
     if (!isLoggedIn) {
       const guestCart = JSON.parse(localStorage.getItem("guest_cart"));
-
       const cartItems = guestCart?.filter(
         (items) => items.productOnRequest === false
       );
@@ -59,7 +61,7 @@ const Cart = () => {
     } else {
       getCartDetails();
     }
-  }, [userId, cartCount, itemQuantityChange]);
+  }, [isCart, itemQuantityChange]);
   //
   const refreshPage = () => {
     setTriggerRefresh((prev) => prev + 1);
@@ -93,6 +95,7 @@ const Cart = () => {
         updateCartCount(productsData?.length);
         updateRequestCount(requestProducts?.length);
         setGrandTotal(cartOverview?.[0]?.CART_TOTAL);
+        setQuantityRerender((prev) => !prev);
       } catch (err) {
         console.error("Error fetching products list: ", err);
       } finally {
@@ -162,7 +165,7 @@ const Cart = () => {
   };
   return (
     <Suspense fallback={<LoadingSpinner />}>
-      {loading ? (
+      {cartCount < 0 ? (
         <LoadingSpinner />
       ) : (
         <div className="flex flex-col bg-white p-3 lg:p-8">
@@ -171,6 +174,8 @@ const Cart = () => {
               <CartItems
                 refreshPage={refreshPage}
                 quantityRerender={quantityRerender}
+                setItemQuantityChange={setItemQuantityChange}
+                itemQuantityChange={itemQuantityChange}
               />
             </div>
             <div className="md:w-5/12">

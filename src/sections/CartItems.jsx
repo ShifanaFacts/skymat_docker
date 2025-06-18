@@ -13,6 +13,10 @@ const CartItems = ({
   w = "80%",
   showRemoveButton,
   quantityRerender,
+  itemQuantityChange,
+  setItemQuantityChange,
+  setDisplayProducts,
+  displayProducts,
 }) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   // context
@@ -29,12 +33,13 @@ const CartItems = ({
   const pageType = pathname.split("/").pop();
   const isCart = pageType === "cart";
   const isRequest = pageType === "request";
-  const [displayProducts, setDisplayProducts] = useState([]);
+
   useEffect(() => {
     setDisplayProducts(
       isCart ? products : isRequest ? requestedProducts : null
     );
-  }, [cartCount, requestCount, quantityRerender]);
+  }, [quantityRerender]);
+  console.log(displayProducts, "displayProducts");
   return (
     <styles.styledElements.FlexContainer
       shadow={styles.shadows.primary}
@@ -133,6 +138,11 @@ const CartItems = ({
                 refreshPage={refreshPage}
                 showRemoveButton={showRemoveButton}
                 prc={item.prc}
+                itemUniqueId={item.SCLS_NEW_ID || item.PRQST_NEW_ID}
+                itemQuantityChange={itemQuantityChange}
+                setItemQuantityChange={setItemQuantityChange}
+                setDisplayProducts={setDisplayProducts}
+                displayProducts={displayProducts}
               />
             );
           })}
