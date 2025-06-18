@@ -22,7 +22,7 @@ import Link from "next/link";
 import ConfirmDialogue from "@/components/common/ConfirmDialogue";
 import { AiOutlineMinusCircle, AiOutlinePlusCircle } from "react-icons/ai"; // Import minus and plus icons
 import { Column } from "primereact/column";
-
+import { LuLoaderCircle } from "react-icons/lu";
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
@@ -55,17 +55,17 @@ const CartProductCard = ({
   orderId,
   itemIndex,
   prc,
+  itemUniqueId,
+  setItemQuantityChange,
+  itemQuantityChange,
 }) => {
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
   const [quantity, setQuantity] = useState(orderQty);
   const [productCancelOpen, setProductCancelOpen] = useState(false);
   const [theItemCanceled, setTheItemsCanceled] = useState(false);
   const [productReturned, setProductReturned] = useState(false);
-  const [itemPrice, setItemPrice] = useState("");
   const [productAvailableQty, setProductAvailableQty] = useState(false);
-  const [submitData, setSubmitData] = useState(false);
   const [thePopUpText, setThePopUpText] = useState("");
-  const [guestCartArray, setGuestCartArray] = useState([]);
   const [priceNqty, setPriceNqty] = useState([]);
 
   const pathname = usePathname();
@@ -81,42 +81,30 @@ const CartProductCard = ({
     requestCount,
     requestedProducts,
     setGrandTotal,
-    setItemQuantityChange,
   } = useCartContext();
-  const { userId } = useUserContext();
+  const { userId, isLoggedIn, hasToken } = useUserContext();
   useEffect(() => {
     const parsedPrice = JSON.parse(prc || "[]");
-    setProductAvailableQty(parsedPrice?.[0]?.AvailableQty);
     const unitPrice = [
       ...new Map(
         parsedPrice?.map((item) => [item.STKPRICE_UNIT_DOCNO, item])
       ).values(),
     ];
-    setSubmitData((prev) => {
-      return {
-        ...prev,
-        productUnit: unitPrice?.[0]?.STKPRICE_UNIT,
-      };
-    });
 
     setPriceNqty(unitPrice ?? []);
-  }, [cartCount, requestCount]);
+  }, [itemQuantityChange]);
 
   const productItemsActions = async (
     id,
     quantityChange,
     actionType,
-    mode,
     selectedQty,
     qtyPrice
   ) => {
     const removeItemType =
       splitTheUrl === "request" ? "request_cancel" : "cancel";
-    console.log(qtyPrice, "qtyPrice");
-    console.log(userId, "userId");
+
     if (userId) {
-      console.log(qtyPrice, "qtyPrice");
-      console.log(userId, "userId");
       try {
         const token = localStorage.getItem("token");
 
@@ -131,6 +119,7 @@ const CartProductCard = ({
             orderType: actionType == "remove" ? removeItemType : actionType,
             productUnit: selectedQty ? selectedQty : productUnit,
             productOnReq: splitTheUrl === "request" ? 1 : 0,
+            uniqueEntryId: itemUniqueId,
           },
           {
             headers: {
@@ -141,10 +130,10 @@ const CartProductCard = ({
         );
 
         if (response?.data[0]?.data?.orders) {
-          console.log(response, "response");
           const thCarteData = response?.data[0]?.data?.orders?.Table;
           const theRequestData = response?.data[0]?.data?.orders?.Table1;
           const cartOverView = response?.data[0]?.data?.orders?.Table2;
+          setItemQuantityChange((prev) => !prev);
           splitTheUrl === "request"
             ? updateRequestCount(theRequestData.length)
             : updateCartCount(thCarteData.length);
@@ -152,38 +141,24 @@ const CartProductCard = ({
             ? setRequestedProducts(theRequestData)
             : setProducts(thCarteData);
           setGrandTotal(cartOverView?.[0]?.CART_TOTAL);
-          // refreshPage();
+          refreshPage();
           if (actionType === "remove") {
-            if (mode === "item_decre") {
-              enqueueSnackbar("Item Quantity Updated", {
-                autoHideDuration: 3000,
-                variant: "success",
-                // anchorOrigin: { vertical: "bottom", horizontal: "center" },
-              });
-            } else if (mode === "item_remove") {
-              enqueueSnackbar(
-                splitTheUrl === "cart"
-                  ? "Item removed from cart"
-                  : "Item removed from request cart",
-                {
-                  autoHideDuration: 3000,
-                  variant: "success",
-                  // anchorOrigin: { vertical: "bottom", horizontal: "center" },
-                }
-              );
-            }
-          } else {
             enqueueSnackbar(
-              // splitTheUrl === "cart"
-              //   ? "Cart Quantity Updated"
-              //   : "Request cart Quantity Updated",
-              "Item Quantity Updated",
+              splitTheUrl === "cart"
+                ? "Item removed from cart"
+                : "Item removed from request cart",
               {
                 autoHideDuration: 3000,
                 variant: "success",
                 // anchorOrigin: { vertical: "bottom", horizontal: "center" },
               }
             );
+          } else {
+            enqueueSnackbar("Item Quantity Updated", {
+              autoHideDuration: 3000,
+              variant: "success",
+              // anchorOrigin: { vertical: "bottom", horizontal: "center" },
+            });
           }
         }
       } catch (err) {
@@ -203,31 +178,15 @@ const CartProductCard = ({
           let updatedCart = [];
 
           if (actionType === "remove") {
-            if (mode === "item_remove") {
-              updatedCart = guestCartArray?.filter(
-                (item) => item.productCode !== id
-              );
+            updatedCart = guestCartArray?.filter(
+              (item) => item.productCode !== id
+            );
 
-              enqueueSnackbar("Item removed from cart", {
-                autoHideDuration: 3000,
-                variant: "success",
-              });
-            } else {
-              updatedCart = guestCartArray?.map((item) => {
-                if (item.productCode === id) {
-                  return {
-                    ...item,
-                    orderQuantity: item.orderQuantity - 1,
-                  };
-                }
-                return item;
-              });
-              enqueueSnackbar("Item quantity updated ", {
-                autoHideDuration: 3000,
-                variant: "success",
-              });
-            }
-          } else if (actionType === "PUT") {
+            enqueueSnackbar("Item removed from cart", {
+              autoHideDuration: 3000,
+              variant: "success",
+            });
+          } else if (actionType === "qty_incr") {
             updatedCart = guestCartArray?.map((item) => {
               if (item.productCode === id) {
                 return {
@@ -236,6 +195,20 @@ const CartProductCard = ({
                 };
               }
 
+              return item;
+            });
+            enqueueSnackbar("Item quantity updated ", {
+              autoHideDuration: 3000,
+              variant: "success",
+            });
+          } else if (actionType === "qty_decr") {
+            updatedCart = guestCartArray?.map((item) => {
+              if (item.productCode === id) {
+                return {
+                  ...item,
+                  orderQuantity: item.orderQuantity - 1,
+                };
+              }
               return item;
             });
             enqueueSnackbar("Item quantity updated ", {
@@ -257,6 +230,11 @@ const CartProductCard = ({
               variant: "success",
             });
           }
+        } else if (actionType === "unit_change") {
+          enqueueSnackbar("Item Unit Changed ", {
+            autoHideDuration: 3000,
+            variant: "success",
+          });
 
           localStorage.setItem("guest_cart", JSON.stringify(updatedCart));
           setItemQuantityChange((prev) => !prev);
@@ -322,14 +300,14 @@ const CartProductCard = ({
   const handleIncrement = (id) => {
     const newQty = quantity + 1;
     setQuantity(newQty);
-    productItemsActions(id, 1, "PUT");
+    productItemsActions(id, 1, "qty_incr");
   };
 
   const handleDecrement = (id) => {
     if (quantity > 1) {
       const newQty = quantity - 1;
       setQuantity(newQty);
-      productItemsActions(id, 1, "remove", "item_decre");
+      productItemsActions(id, 1, "qty_decr");
     }
   };
   // changing unit
@@ -339,15 +317,12 @@ const CartProductCard = ({
       (item) => item.STKPRICE_UNIT_DOCNO === selectedQty
     );
 
-    setItemPrice(filteredPrice.STKPRICE_PRICE);
-    setProductAvailableQty(filteredPrice.AvailableQty ?? 0);
     if (filteredPrice) {
       if (userId) {
         productItemsActions(
           id,
-          0,
-          "PUT",
-          null,
+          quantity,
+          "unit_change",
           selectedQty,
           filteredPrice.STKPRICE_PRICE
         );
@@ -367,8 +342,9 @@ const CartProductCard = ({
           return item;
         });
         // Save updated cart back to localStorage
-        setItemQuantityChange((prev) => !prev);
+
         localStorage.setItem("guest_cart", JSON.stringify(updatedCart));
+        setItemQuantityChange((prev) => !prev);
       }
     }
   };
@@ -523,8 +499,21 @@ const CartProductCard = ({
                   gap: "10px",
                 }}
               >
-                <Text fontWeight="semibold" fontSize="sm">
-                  Subtotal: AED {(rate * quantity)?.toFixed(2)}
+                <Text
+                  fontWeight="semibold"
+                  fontSize="sm"
+                  display="flex"
+                  alignItems="center"
+                  gap="1"
+                >
+                  Subtotal: AED:
+                  {
+                    // changeInUnitsLoader ? (
+                    //   <LuLoaderCircle className="animate-spin text-black text-lg" />
+                    // ) : (
+                    (rate * quantity)?.toFixed(2)
+                    // )
+                  }
                 </Text>
               </div>
             </div>
@@ -546,6 +535,7 @@ const CartProductCard = ({
               onChange={(e) => {
                 changeInItemUnit(e, productId);
               }}
+              value={productUnit}
             >
               {priceNqty?.map((item, i) => {
                 return (
@@ -563,14 +553,7 @@ const CartProductCard = ({
               size={"sm"}
               width={!isLargerThan480 && "100%"}
               leftIcon={<MdDelete />}
-              onClick={() =>
-                productItemsActions(
-                  productId,
-                  quantity,
-                  "remove",
-                  "item_remove"
-                )
-              }
+              onClick={() => productItemsActions(productId, quantity, "remove")}
             >
               Remove Item
             </Button>

@@ -258,7 +258,7 @@ const FooterColumns = ({ isLargerThan1024, isLargerThan480 }) => {
           <ListItem>
             <Link
               style={{ display: "flex", gap: "10px", alignItems: "center" }}
-              href="whatsapp://"
+              href="https://wa.me/97165245067"
               isExternal
             >
               <FaWhatsapp style={{ color: "#25D366" }} />

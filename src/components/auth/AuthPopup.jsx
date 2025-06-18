@@ -160,6 +160,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
                             customerID: user_id,
                             productOnReq: item.ProductOnRequest,
                             productCode: item?.STKMST_DOCNO,
+                            uniqueEntryId: item?.SCLS_NEW_ID,
                           },
                           {
                             headers: {
@@ -173,7 +174,6 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
                       )
                     );
                     if (response) {
-                      localStorage.removeItem("guest_cart");
                       setIsLoading(true);
                       setLoginLoading(false);
                     }
@@ -182,6 +182,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
                     setLoginLoading(false);
                   }
                 }
+                localStorage.removeItem("guest_cart");
               }
             }
             // handle guestcart items
