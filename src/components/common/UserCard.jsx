@@ -77,7 +77,7 @@ const UserCard = () => {
     }
   }, [userId]);
   // functions
-
+  const toast = useToast();
   const getUserDetails = async () => {
     try {
       const token = localStorage.getItem("token");
@@ -247,7 +247,7 @@ const UserCard = () => {
       });
     }
   };
-  console.log(showResetPassword, "showResetPassword");
+  console.log(userDetails, "userDetails");
   return (
     <>
       <Modal
@@ -323,7 +323,7 @@ const UserCard = () => {
             gap="5px"
           >
             <p style={styles.textStyles.paragraphStyles}>
-              {userDetails?.[0]?.PARTYMST_DESC}
+              {userDetails?.[0]?.USER_NAME}
             </p>
             <FaRegUser />
           </styles.styledElements.FlexContainer>
@@ -349,7 +349,7 @@ const UserCard = () => {
             gap="5px"
           >
             <p style={styles.textStyles.paragraphStyles}>
-              {userDetails?.[0]?.PARTYMST_TEL1}
+              {userDetails?.[0]?.PARTYMST_DESC}
             </p>
           </styles.styledElements.FlexContainer>
         </styles.styledElements.FlexContainer>
