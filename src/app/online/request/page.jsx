@@ -170,7 +170,6 @@ const Cart = () => {
           customerId: userId,
         });
         if (response) {
-          console.log(response, "response");
           setDisplayProducts([]);
           updateRequestCount(0);
         }

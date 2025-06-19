@@ -28,6 +28,7 @@ const Cart = () => {
   const [quantityPrice, setQuantityPrice] = useState("");
   const [itemQuantityChange, setItemQuantityChange] = useState(false);
   const [changeInUnitsLoader, setChangeInUnitsLoader] = useState(false);
+  const [displayProducts, setDisplayProducts] = useState([]);
   //
   const {
     updateCartCount,
@@ -176,6 +177,8 @@ const Cart = () => {
                 quantityRerender={quantityRerender}
                 setItemQuantityChange={setItemQuantityChange}
                 itemQuantityChange={itemQuantityChange}
+                setDisplayProducts={setDisplayProducts}
+                displayProducts={displayProducts}
               />
             </div>
             <div className="md:w-5/12">
