@@ -131,10 +131,6 @@ const CartProductCard = ({
           splitTheUrl === "request"
             ? updateRequestCount(theRequestData.length)
             : updateCartCount(thCarteData.length);
-          // splitTheUrl === "request"
-          //   ? setRequestedProducts(theRequestData)
-          //   : setProducts(thCarteData);
-          // setGrandTotal(cartOverView?.[0]?.CART_TOTAL);
 
           if (actionType === "remove") {
             enqueueSnackbar(
