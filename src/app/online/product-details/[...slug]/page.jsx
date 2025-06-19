@@ -155,7 +155,6 @@ const page = () => {
       });
 
       if (response) {
-        console.log(response, "response");
         const theData = response?.data?.[0]?.data?.productdetails;
         setProductDetails(theData?.Table);
         setRelatedProducts(theData?.Table1);
@@ -421,7 +420,6 @@ const page = () => {
     }
   };
 
-  console.log(priceNqty, "priceNqty");
   return (
     <>
       {/* SEO Tags */}

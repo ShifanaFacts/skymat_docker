@@ -59,7 +59,6 @@ const CartProductCard = ({
   setItemQuantityChange,
   itemQuantityChange,
 }) => {
-  console.log(orderQty, productUnit, rate);
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
   const [quantity, setQuantity] = useState(orderQty);
   const [productCancelOpen, setProductCancelOpen] = useState(false);
@@ -132,10 +131,6 @@ const CartProductCard = ({
           splitTheUrl === "request"
             ? updateRequestCount(theRequestData.length)
             : updateCartCount(thCarteData.length);
-          // splitTheUrl === "request"
-          //   ? setRequestedProducts(theRequestData)
-          //   : setProducts(thCarteData);
-          // setGrandTotal(cartOverView?.[0]?.CART_TOTAL);
 
           if (actionType === "remove") {
             enqueueSnackbar(

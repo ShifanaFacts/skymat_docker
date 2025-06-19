@@ -27,7 +27,7 @@ import Link from "next/link";
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
-const ProductCard = ({ product, cardminWidth = null }) => {
+const ProductCard = ({ product, cardminWidth = null, id }) => {
   const [buttonText, setButtonText] = useState("ADD TO CART");
   const [isLargerThan1024] = useMediaQuery("(min-width: 1024px)");
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
@@ -47,13 +47,13 @@ const ProductCard = ({ product, cardminWidth = null }) => {
 
   const { enqueueSnackbar } = useSnackbar();
   const toast = useToast();
-
   const {
     updateCartCount,
     updateRequestCount,
     setRequestedProducts,
     setProducts,
   } = useCartContext();
+
   useEffect(() => {
     setShowProductQty(() => (product?.ShowProductQty == "1" ? false : true));
     // setProductAvailableQty(() =>
@@ -154,7 +154,6 @@ const ProductCard = ({ product, cardminWidth = null }) => {
     //   alert("Please login to place your order.");
     //   setTriedLogin(true);
     // }
-    console.log(product, "product");
     if (token == "Admin") {
       alert("Please login again to add item to cart");
     }
@@ -235,6 +234,7 @@ const ProductCard = ({ product, cardminWidth = null }) => {
 
   return (
     <Box
+      id={id}
       className="flex flex-col p-2 md:p-4 rounded-lg shadow-md transition-transform duration-200 ease-in-out"
       backgroundColor="white"
       boxShadow="rgba(0, 0, 0, 0.08) 0px 4px 12px"
@@ -309,6 +309,9 @@ const ProductCard = ({ product, cardminWidth = null }) => {
       <Link
         href={`/online/product-details/${product.STKMST_DOCNO}/${product.STKMST_DESC}`}
         style={{ position: "relative" }}
+        onClick={() => {
+          sessionStorage.setItem("scroll-to-product", product.STKMST_DOCNO);
+        }}
       >
         {/* <Skeleton isLoaded={!!product?.DED_FILE_NAME}> */}
         <Image

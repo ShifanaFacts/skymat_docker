@@ -63,7 +63,6 @@ const ProductsSection = ({
         </div>
         {loading && <LoadingSpinner />}
       </styles.styledElements.FlexContainer>
-      
     </>
   );
 };
