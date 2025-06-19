@@ -36,7 +36,7 @@ const GradientCard = ({ listFor = "Newly launched" }) => {
   const getProducts = async () => {
     try {
       const productsList = await axios.post(
-        '/api/open_gate',
+        "/api/open_gate",
         {
           containerId: ["GetNewProducts"],
           loginId: "",
@@ -57,12 +57,11 @@ const GradientCard = ({ listFor = "Newly launched" }) => {
     }
   };
 
-  useEffect(()=>{
-    getProducts()
-  },[])
+  useEffect(() => {
+    getProducts();
+  }, []);
 
   useEffect(() => {
-  
     const container = containerRef.current;
     let scrollAmount = 0;
     const scrollSpeed = 0.4; // Speed of scrolling
@@ -104,7 +103,6 @@ const GradientCard = ({ listFor = "Newly launched" }) => {
     }
   }, [isLargerThan576]);
 
-
   return (
     <styles.styledElements.FlexContainer
       fldir="column"
@@ -115,7 +113,11 @@ const GradientCard = ({ listFor = "Newly launched" }) => {
       <Gradient ref={containerRef}>
         {productsData?.map((item, index) => {
           return (
-            <ProductCard key={index} product={item} cardminWidth={isLargerThan480 ? "250px" : "200px"} />
+            <ProductCard
+              key={index}
+              product={item}
+              cardminWidth={isLargerThan480 ? "250px" : "200px"}
+            />
             // <ProductCard
             //   key={index}
             //   imageUrl="https://skymat.cloud/FactsERP_ProductImages/TRITOSIL_GP.png"
@@ -128,6 +130,6 @@ const GradientCard = ({ listFor = "Newly launched" }) => {
       </Gradient>
     </styles.styledElements.FlexContainer>
   );
-}
+};
 
 export default GradientCard;

@@ -35,7 +35,6 @@ const CartItems = ({
   const isRequest = pageType === "request";
 
   const currentItems = isCart ? products : isRequest ? requestedProducts : [];
-  console.log(currentItems, "currentItems");
   return (
     <styles.styledElements.FlexContainer
       shadow={styles.shadows.primary}

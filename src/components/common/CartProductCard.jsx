@@ -59,7 +59,6 @@ const CartProductCard = ({
   setItemQuantityChange,
   itemQuantityChange,
 }) => {
-  console.log(orderQty, productUnit, rate);
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
   const [quantity, setQuantity] = useState(orderQty);
   const [productCancelOpen, setProductCancelOpen] = useState(false);
