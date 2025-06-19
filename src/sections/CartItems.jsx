@@ -8,15 +8,13 @@ import { useUserContext } from "@/contexts/UserContext";
 import { useRouter, usePathname } from "next/navigation";
 
 const CartItems = ({
-  refreshPage,
   title = "Cart Items",
   w = "80%",
   showRemoveButton,
   quantityRerender,
   itemQuantityChange,
   setItemQuantityChange,
-  setDisplayProducts,
-  displayProducts,
+  ProductEmptyText,
 }) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   // context
@@ -26,6 +24,8 @@ const CartItems = ({
     products,
     requestCount,
     requestedProducts,
+    refreshPage,
+    setProducts,
   } = useCartContext();
   const { isLoggedIn } = useUserContext();
   const router = useRouter();
@@ -34,12 +34,8 @@ const CartItems = ({
   const isCart = pageType === "cart";
   const isRequest = pageType === "request";
 
-  useEffect(() => {
-    setDisplayProducts(
-      isCart ? products : isRequest ? requestedProducts : null
-    );
-  }, [quantityRerender]);
-  console.log(displayProducts, "displayProducts");
+  const currentItems = isCart ? products : isRequest ? requestedProducts : [];
+  console.log(currentItems, "currentItems");
   return (
     <styles.styledElements.FlexContainer
       shadow={styles.shadows.primary}
@@ -73,7 +69,7 @@ const CartItems = ({
 
       {/* Cart item list */}
       <styles.styledElements.FlexContainer fldir="column" gap="20px">
-        {displayProducts?.length === 0 && (
+        {currentItems?.length === 0 && (
           <div
             style={{
               display: "flex",
@@ -87,62 +83,51 @@ const CartItems = ({
               style={{ height: "200px", width: "250px" }}
               alt="empty"
             />
-            <p className="font-normal text-sm">
-              Your shopping cart looks empty!{" "}
-            </p>
+            <p className="font-normal text-sm">{ProductEmptyText}</p>
           </div>
         )}
-        {displayProducts?.length > 0 &&
-          displayProducts?.map((item, index) => {
+        {currentItems?.length > 0 &&
+          currentItems?.map((item, index) => {
             return (
               <CartProductCard
                 key={index}
                 itemIndex={index}
                 productId={
-                  isLoggedIn
-                    ? isCart
-                      ? item?.scls_stock_docno || item?.SCLS_STOCK_DOCNO
-                      : item?.PRQST_STOCK_DOCNO
-                    : item?.STKMST_DOCNO
+                  item?.STKMST_DOCNO ||
+                  (isCart
+                    ? item?.scls_stock_docno || item?.SCLS_STOCK_DOCNO
+                    : item?.PRQST_STOCK_DOCNO)
                 }
                 imageUrl={item?.DED_FILE_NAME}
                 title={
-                  isLoggedIn
-                    ? isCart
-                      ? item.SCLS_STOCK_DESC || item.scls_stock_desc
-                      : item.PRQST_STOCK_DESC
-                    : item.STKMST_DESC
+                  item.STKMST_DESC ||
+                  (isCart
+                    ? item.SCLS_STOCK_DESC || item.scls_stock_desc
+                    : item.PRQST_STOCK_DESC)
                 }
                 description={
-                  isLoggedIn
-                    ? isCart
-                      ? item.SCLS_STOCK_DESC || item.scls_stock_desc
-                      : item.PRQST_STOCK_DESC
-                    : item.STKMST_DESC
+                  item.STKMST_DESC ||
+                  (isCart
+                    ? item.SCLS_STOCK_DESC || item.scls_stock_desc
+                    : item.PRQST_STOCK_DESC)
                 }
                 orderQty={
-                  isLoggedIn
-                    ? isCart
-                      ? item.SCLS_QTY || item.scls_qty
-                      : item.PRQST_QTY
-                    : item.orderQuantity
+                  item.orderQuantity ||
+                  (isCart ? item.SCLS_QTY || item.scls_qty : item.PRQST_QTY)
                 }
                 rate={
-                  isLoggedIn
-                    ? isCart
-                      ? item.SCLS_RATE || item.scls_rate
-                      : item.PRQST_RATE
-                    : item.STKPRICE_PRICE
+                  item.STKPRICE_PRICE ||
+                  (isCart ? item.SCLS_RATE || item.scls_rate : item.PRQST_RATE)
                 }
-                productUnit={item.scls_unit_docno || item?.PRQST_UNIT_DOCNO}
+                productUnit={
+                  isCart ? item.scls_unit_docno : item?.PRQST_UNIT_DOCNO
+                }
                 refreshPage={refreshPage}
                 showRemoveButton={showRemoveButton}
                 prc={item.prc}
                 itemUniqueId={item.SCLS_NEW_ID || item.PRQST_NEW_ID}
                 itemQuantityChange={itemQuantityChange}
                 setItemQuantityChange={setItemQuantityChange}
-                setDisplayProducts={setDisplayProducts}
-                displayProducts={displayProducts}
               />
             );
           })}

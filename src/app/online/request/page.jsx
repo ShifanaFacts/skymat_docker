@@ -28,7 +28,6 @@ const Cart = () => {
   const [quantityRerender, setQuantityRerender] = useState(false);
   const [itemQuantityChange, setItemQuantityChange] = useState(false);
   const [changeInUnitsLoader, setChangeInUnitsLoader] = useState(false);
-  const [displayProducts, setDisplayProducts] = useState([]);
   const { enqueueSnackbar } = useSnackbar();
 
   //
@@ -49,6 +48,7 @@ const Cart = () => {
     setTriedLogin,
     hasToken,
     triedLogin,
+    refreshPage,
   } = useUserContext();
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
   const pathname = usePathname();
@@ -56,7 +56,7 @@ const Cart = () => {
   const isCart = pageType === "cart";
   const isRequest = pageType === "request";
   useEffect(() => {
-    if (hasToken) {
+    if (isLoggedIn) {
       getRequestDetails();
     } else {
       const guestCart = JSON.parse(localStorage.getItem("guest_cart"));
@@ -65,11 +65,8 @@ const Cart = () => {
       );
       getGuestRequestDetails(requestItems || []);
     }
-  }, [isRequest, itemQuantityChange]);
+  }, [pageType, itemQuantityChange, userId, refreshPage, requestCount]);
   //
-  const refreshPage = () => {
-    setTriggerRefresh((prev) => prev + 1);
-  };
 
   const getRequestDetails = async () => {
     if (hasToken && userId) {
@@ -170,7 +167,7 @@ const Cart = () => {
           customerId: userId,
         });
         if (response) {
-          setDisplayProducts([]);
+          setRequestedProducts([]);
           updateRequestCount(0);
         }
         enqueueSnackbar("Request Send", {
@@ -196,13 +193,11 @@ const Cart = () => {
           <div className="flex flex-col gap-3">
             <div className="md:w-full">
               <CartItems
-                refreshPage={refreshPage}
                 title="Items To be Requested"
                 quantityRerender={quantityRerender}
                 setItemQuantityChange={setItemQuantityChange}
                 itemQuantityChange={itemQuantityChange}
-                setDisplayProducts={setDisplayProducts}
-                displayProducts={displayProducts}
+                ProductEmptyText="No Items To Request!"
               />
             </div>
             {requestCount && (

@@ -17,13 +17,15 @@ import Link from "next/link";
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
-const CartOverview = ({ refreshPage }) => {
+const CartOverview = ({}) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
   const router = useRouter();
 
   // context
-  const { cartCount, cartSubTotal, tax, grandTotal } = useCartContext();
+
+  const { cartCount, cartSubTotal, tax, grandTotal, refreshPage } =
+    useCartContext();
   const { isLoggedIn, userId, setTriedLogin } = useUserContext();
 
   const { enqueueSnackbar } = useSnackbar();

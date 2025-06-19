@@ -48,7 +48,7 @@ const CartProductCard = ({
   description,
   rate,
   orderQty,
-  refreshPage,
+
   productUnit,
   showRemoveButton = true,
   orderStatus,
@@ -59,6 +59,7 @@ const CartProductCard = ({
   setItemQuantityChange,
   itemQuantityChange,
 }) => {
+  console.log(orderQty, productUnit, rate);
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
   const [quantity, setQuantity] = useState(orderQty);
   const [productCancelOpen, setProductCancelOpen] = useState(false);
@@ -71,19 +72,11 @@ const CartProductCard = ({
   const pathname = usePathname();
   const splitTheUrl = pathname?.split("/")[2];
   const { enqueueSnackbar } = useSnackbar();
-  const {
-    updateCartCount,
-    cartCount,
-    products,
-    updateRequestCount,
-    setRequestedProducts,
-    setProducts,
-    requestCount,
-    requestedProducts,
-    setGrandTotal,
-  } = useCartContext();
+  const { updateCartCount, updateRequestCount, setRefreshPage } =
+    useCartContext();
   const { userId, isLoggedIn, hasToken } = useUserContext();
   useEffect(() => {
+    setQuantity(orderQty);
     const parsedPrice = JSON.parse(prc || "[]");
     const unitPrice = [
       ...new Map(
@@ -92,7 +85,7 @@ const CartProductCard = ({
     ];
 
     setPriceNqty(unitPrice ?? []);
-  }, [itemQuantityChange]);
+  }, [itemQuantityChange, hasToken, orderQty]);
 
   const productItemsActions = async (
     id,
@@ -130,18 +123,20 @@ const CartProductCard = ({
         );
 
         if (response?.data[0]?.data?.orders) {
+          setRefreshPage();
           const thCarteData = response?.data[0]?.data?.orders?.Table;
           const theRequestData = response?.data[0]?.data?.orders?.Table1;
           const cartOverView = response?.data[0]?.data?.orders?.Table2;
+
           setItemQuantityChange((prev) => !prev);
           splitTheUrl === "request"
             ? updateRequestCount(theRequestData.length)
             : updateCartCount(thCarteData.length);
-          splitTheUrl === "request"
-            ? setRequestedProducts(theRequestData)
-            : setProducts(thCarteData);
-          setGrandTotal(cartOverView?.[0]?.CART_TOTAL);
-          refreshPage();
+          // splitTheUrl === "request"
+          //   ? setRequestedProducts(theRequestData)
+          //   : setProducts(thCarteData);
+          // setGrandTotal(cartOverView?.[0]?.CART_TOTAL);
+
           if (actionType === "remove") {
             enqueueSnackbar(
               splitTheUrl === "cart"
@@ -229,13 +224,12 @@ const CartProductCard = ({
               autoHideDuration: 3000,
               variant: "success",
             });
+          } else if (actionType === "unit_change") {
+            enqueueSnackbar("Item Unit Changed ", {
+              autoHideDuration: 3000,
+              variant: "success",
+            });
           }
-        } else if (actionType === "unit_change") {
-          enqueueSnackbar("Item Unit Changed ", {
-            autoHideDuration: 3000,
-            variant: "success",
-          });
-
           localStorage.setItem("guest_cart", JSON.stringify(updatedCart));
           setItemQuantityChange((prev) => !prev);
         }
