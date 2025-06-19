@@ -28,8 +28,7 @@ const Cart = () => {
   const [quantityPrice, setQuantityPrice] = useState("");
   const [itemQuantityChange, setItemQuantityChange] = useState(false);
   const [changeInUnitsLoader, setChangeInUnitsLoader] = useState(false);
-  const [displayProducts, setDisplayProducts] = useState([]);
-  //
+
   const {
     updateCartCount,
     setGrandTotal,
@@ -38,6 +37,7 @@ const Cart = () => {
     updateRequestCount,
     setRequestedProducts,
     products,
+    refreshPage,
   } = useCartContext();
   const {
     userId,
@@ -62,11 +62,8 @@ const Cart = () => {
     } else {
       getCartDetails();
     }
-  }, [isCart, itemQuantityChange]);
+  }, [pageType, itemQuantityChange, userId, refreshPage, cartCount]);
   //
-  const refreshPage = () => {
-    setTriggerRefresh((prev) => prev + 1);
-  };
 
   const getCartDetails = async () => {
     if (hasToken && userId) {
@@ -173,16 +170,14 @@ const Cart = () => {
           <div className="flex flex-col md:flex-row gap-3">
             <div className="md:w-9/12">
               <CartItems
-                refreshPage={refreshPage}
                 quantityRerender={quantityRerender}
                 setItemQuantityChange={setItemQuantityChange}
                 itemQuantityChange={itemQuantityChange}
-                setDisplayProducts={setDisplayProducts}
-                displayProducts={displayProducts}
+                ProductEmptyText=" Your shopping cart looks empty!"
               />
             </div>
             <div className="md:w-5/12">
-              <CartOverview refreshPage={refreshPage} />
+              <CartOverview />
             </div>
           </div>
           {/* <p style={{

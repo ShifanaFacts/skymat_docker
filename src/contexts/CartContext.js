@@ -16,10 +16,15 @@ export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState([]);
   const [products, setProducts] = useState([]);
   const [requestedProducts, setRequestedProducts] = useState([]);
+  const [refreshPage, setRefreshPages] = useState(false);
 
   const { isLoggedIn } = useUserContext();
   const updateCartCount = (newState) => {
     setCartCount(newState);
+  };
+
+  const setRefreshPage = () => {
+    setRefreshPages((prev) => !prev);
   };
   useEffect(() => {
     if (!isLoggedIn) {
@@ -63,6 +68,8 @@ export const CartProvider = ({ children }) => {
         requestCount,
         setRequestedProducts,
         requestedProducts,
+        setRefreshPage,
+        refreshPage,
       }}
     >
       {children}
