@@ -6,6 +6,7 @@ import styled from "styled-components";
 import { MdOutlineMail } from "react-icons/md";
 import { MdOutlinePhoneAndroid } from "react-icons/md";
 import { FaRegUser } from "react-icons/fa";
+import crypto from "crypto";
 import {
   Modal,
   ModalOverlay,
@@ -78,6 +79,7 @@ const UserCard = () => {
   }, [userId]);
   // functions
   const toast = useToast();
+
   const getUserDetails = async () => {
     try {
       const token = localStorage.getItem("token");
@@ -323,7 +325,7 @@ const UserCard = () => {
             gap="5px"
           >
             <p style={styles.textStyles.paragraphStyles}>
-              {userDetails?.[0]?.USER_NAME}
+              {userDetails?.[0]?.USER_NAME}||{userDetails?.[0]?.PARTYMST_DESC}
             </p>
             <FaRegUser />
           </styles.styledElements.FlexContainer>
@@ -349,7 +351,7 @@ const UserCard = () => {
             gap="5px"
           >
             <p style={styles.textStyles.paragraphStyles}>
-              {userDetails?.[0]?.PARTYMST_DESC}
+              {/* {userDetails?.[0]?.PARTYMST_DESC} */}
             </p>
           </styles.styledElements.FlexContainer>
         </styles.styledElements.FlexContainer>
