@@ -325,7 +325,7 @@ const UserCard = () => {
             gap="5px"
           >
             <p style={styles.textStyles.paragraphStyles}>
-              {userDetails?.[0]?.USER_NAME}||{userDetails?.[0]?.PARTYMST_DESC}
+              {userDetails?.[0]?.USER_NAME}
             </p>
             <FaRegUser />
           </styles.styledElements.FlexContainer>

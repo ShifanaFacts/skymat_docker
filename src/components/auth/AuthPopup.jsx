@@ -21,11 +21,85 @@ import axios from "axios";
 import { useUserContext } from "@/contexts/UserContext";
 import { useCartContext } from "@/contexts/CartContext";
 import LoadingSpinner from "@/components/animated/Spinner";
-
+import styled from "styled-components";
+import { FiCheckCircle } from "react-icons/fi";
 const logoStyle = {
   marginTop: "10px",
   width: "150px",
 };
+const Overlay = styled.div`
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.4);
+  display: ${({ show }) => (show ? "flex" : "none")};
+  justify-content: center;
+  align-items: center;
+  z-index: 1600;
+`;
+
+const PopUpBody = styled.div`
+  background: #fff; /* light green */
+  padding: 2rem;
+  border-radius: 12px;
+  max-width: 400px;
+  text-align: center;
+  animation: fadeInUp 0.3s ease-out;
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+`;
+
+const Title = styled.h3`
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #000;
+  margin: 0.5rem 0;
+`;
+
+const Message = styled.p`
+  font-size: 1rem;
+  color: #000;
+  font-weight: 600;
+`;
+
+const SecondaryText = styled.p`
+  font-size: 0.95rem;
+  color: #000;
+  margin-top: 0.5rem;
+`;
+
+const IconWrapper = styled.div`
+  font-size: 3rem;
+  color: #28a745; /* success green */
+  margin-bottom: 0.5rem;
+`;
+
+const CloseButton = styled.button`
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  color: #14532d;
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #0f5132;
+  }
+`;
 
 // constants
 const LOGIN_URL = process.env.NEXT_PUBLIC_LOGIN_PATH;
@@ -55,6 +129,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
   const [loginLoading, setLoginLoading] = useState(false);
   const [generatedOTP, setGeneratedOTP] = useState(null);
   const [showExtUserMsg, setShowNoExtUserMsg] = useState(false);
+  const [showPopup, setShowPopup] = useState(false);
 
   // context
   const { setUserId, setIsLoggedIn, setExpiry, setTriedLogin } =
@@ -230,13 +305,15 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
           setShowNoExtUserMsg(true);
         }
         if (message == "User Created Successfully") {
-          setShowSignup(false);
+          // setShowSignup(false);
         }
         if (message == "Loginid already in use!!") {
           setError(message);
         }
         if (message == "User Created Successfully") {
-          alert(message);
+          // alert(message);
+          setShowPopup(true);
+          setShowSignup(false);
         }
         if (message == "There is already same Email id in use!!") {
           alert(message);
@@ -282,100 +359,6 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
       console.error("Error occurred while sending email: ", err);
     }
   };
-
-  // const sendEmail = async (email, subject, text, sentence) => {
-  //   let template = `
-  //      <html>
-  //       <head>
-  //           <meta charset="UTF-8">
-  //           <title>Password Reset</title>
-  //           <style>
-  //               body {
-  //                   font-family: Arial, sans-serif;
-  //                   margin: 0;
-  //                   padding: 0;
-  //                   background-color: #f4f4f9;
-  //               }
-  //               .email-container {
-  //                   max-width: 600px;
-  //                   margin: 50px auto;
-  //                   background-color: #ffffff;
-  //                   border-radius: 10px;
-  //                   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  //                   overflow: hidden;
-  //                   padding: 20px;
-  //               }
-  //               .header {
-  //                   background-color: #007bff;
-  //                   color: #ffffff;
-  //                   text-align: center;
-  //                   padding: 20px 0;
-  //                   font-size: 24px;
-  //               }
-  //               .content {
-  //                   text-align: center;
-  //                   padding: 20px;
-  //                   color: #333333;
-  //               }
-  //               .cta-button {
-  //                   display: inline-block;
-  //                   background-color: #007bff;
-  //                   color: #ffffff;
-  //                   text-decoration: none;
-  //                   padding: 15px 30px;
-  //                   font-size: 16px;
-  //                   border-radius: 5px;
-  //                   margin-top: 20px;
-  //               }
-  //               .cta-button:hover {
-  //                   background-color: #0056b3;
-  //               }
-  //               .footer {
-  //                   text-align: center;
-  //                   font-size: 14px;
-  //                   color: #aaaaaa;
-  //                   margin-top: 20px;
-  //               }
-  //           </style>
-  //       </head>
-  //       <body>
-  //           <div class="email-container">
-  //               <div class="header">
-  //                   Password Reset Request
-  //               </div>
-  //               <div class="content">
-  //                   <p>We received a request to reset your password. Click the button below to reset your password:</p>
-  //                   <a href="${text}" class="cta-button">Reset Password</a>
-  //                   <p>If you did not request this, please ignore this email or contact support.</p>
-  //               </div>
-  //               <div class="footer">
-  //                   &copy; 2025 Your Company. All rights reserved.
-  //               </div>
-  //           </div>
-  //       </body>
-  //       </html>
-
-  //       `;
-  //   try {
-  //     const response = await axios.post("/api/email", {
-  //       to: email,
-  //       subject: subject,
-  //       text: sentence + " " + text,
-  //       html: template,
-  //     });
-
-  //     if (response) {
-  //     }
-  //   } catch (err) {
-  //     toast({
-  //       title: "Error",
-  //       description: "An error occurred while sending the email.",
-  //       status: "error",
-  //       duration: 5000,
-  //       isClosable: true,
-  //     });
-  //   }
-  // };
 
   const generateOTP = async () => {
     const theRandomNum = Math.floor(100000 + Math.random() * 900000);
@@ -628,7 +611,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
   return (
     <>
       {loginLoading && <LoadingSpinner />}
-
+      <PopupModal show={showPopup} onClose={() => setShowPopup(false)} />
       <Modal isOpen={isLoginOpen} onClose={onCloseLogin}>
         <ModalOverlay
           bg="none"
@@ -1094,3 +1077,25 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
 };
 
 export default AuthPopups;
+
+export const PopupModal = ({ show, onClose }) => {
+  return (
+    <Overlay show={show}>
+      <PopUpBody>
+        <CloseButton onClick={onClose}>×</CloseButton>
+
+        <IconWrapper>
+          <FiCheckCircle />
+        </IconWrapper>
+        <Title>🎉 Welcome aboard!</Title>
+        <SecondaryText>
+          We've found you in our system.
+          <Message>
+            Account activation link has been sent to your registered email
+            address.
+          </Message>
+        </SecondaryText>
+      </PopUpBody>
+    </Overlay>
+  );
+};
