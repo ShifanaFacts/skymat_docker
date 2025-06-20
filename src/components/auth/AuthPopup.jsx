@@ -129,6 +129,8 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
   const [generatedOTP, setGeneratedOTP] = useState(null);
   const [showExtUserMsg, setShowNoExtUserMsg] = useState(false);
   const [showPopup, setShowPopup] = useState(false);
+  const [message, setMessage] = useState("");
+  const [title, setTitle] = useState("");
 
   // context
   const { setUserId, setIsLoggedIn, setExpiry, setTriedLogin } =
@@ -173,6 +175,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
   const handleSignupDetailsChange = (e) => {
     const dataFor = e.target.name;
     const value = e.target.value;
+
     setSignpData((prev) => ({
       ...prev,
       [dataFor]: value,
@@ -300,22 +303,19 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
       });
       if (response) {
         const message = response.data?.[0]?.data?.signup?.[0]?.Messages;
+        const status = response.data?.[0]?.data?.signup?.[0]?.Status;
         if (message == "No Customer Found") {
           setShowNoExtUserMsg(true);
-        }
-        if (message == "User Created Successfully") {
-          // setShowSignup(false);
-        }
-        if (message == "Loginid already in use!!") {
+        } else if (message == "Loginid already in use!!") {
           setError(message);
-        }
-        if (message == "User Created Successfully") {
+        } else if (message == "User Created Successfully" && status == "TRUE") {
           // alert(message);
           setShowPopup(true);
           setShowSignup(false);
-        }
-        if (message == "There is already same Email id in use!!") {
+        } else if (message == "There is already same Email id in use!!") {
           alert(message);
+        } else {
+          generateOTP();
         }
       }
     } catch (err) {
@@ -343,7 +343,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     }
   };
 
-  const sendCustomEmail = async (customerEmail, subject, body, params) => {
+  const sendCustomEmail = async (customerEmail, subject, body) => {
     try {
       const response = await axios.post("/api/open_gate", {
         containerId: ["SendCustomEmail"],
@@ -449,7 +449,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
         </div>
     </body>
     </html>`;
-    sendCustomEmail(signupData.signupEmail, "SKYMAT - OTP", OTPtemplate, "");
+    sendCustomEmail(signupData.signupEmail, "SKYMAT - OTP", OTPtemplate);
     setOTPsent(true);
   };
 
@@ -568,8 +568,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
         sendCustomEmail(
           resetEmail,
           "SKYMAT - Password Reset Link",
-          passwordResetTemplate,
-          ""
+          passwordResetTemplate
         );
         // await sendEmail(
         //   resetEmail,
@@ -936,7 +935,8 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
                                 background: styles.colors.green[700],
                                 color: styles.colors.white[100],
                               }}
-                              onClick={generateOTP}
+                              // onClick={generateOTP}
+                              onClick={handleSignup}
                               mb={5}
                             >
                               {isLoading ? "Loading..." : "Verify Email"}
