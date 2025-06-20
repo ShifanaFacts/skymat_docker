@@ -253,6 +253,7 @@ const ResponsiveHeader = () => {
     { id: 6, header: "CONTACT US", link: "/online/contact-us", media: "sm-md" },
     { id: 7, header: "MY ACCOUNT", link: "/online/user-profile", media: "sm" },
     { id: 8, header: "CART", link: "/online/cart", media: "sm" },
+    { id: 9, header: "REQUEST", link: "/online/request", media: "sm" },
   ];
   //
   const profileArray = [

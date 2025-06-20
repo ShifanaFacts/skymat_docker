@@ -41,6 +41,7 @@ const Overlay = styled.div`
 `;
 
 const PopUpBody = styled.div`
+  position: relative;
   background: #fff; /* light green */
   padding: 2rem;
   border-radius: 12px;
@@ -83,16 +84,14 @@ const IconWrapper = styled.div`
   font-size: 3rem;
   color: #28a745; /* success green */
   margin-bottom: 0.5rem;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: row;
 `;
 
 const CloseButton = styled.button`
-  position: absolute;
-  top: 10px;
-  right: 15px;
-  background: transparent;
-  border: none;
-  font-size: 1.5rem;
-  color: #14532d;
+  font-size: 2rem;
+  color: #000;
   cursor: pointer;
   transition: color 0.2s ease;
 
@@ -1082,11 +1081,11 @@ export const PopupModal = ({ show, onClose }) => {
   return (
     <Overlay show={show}>
       <PopUpBody>
-        <CloseButton onClick={onClose}>×</CloseButton>
-
         <IconWrapper>
           <FiCheckCircle />
+          <CloseButton onClick={onClose}>×</CloseButton>
         </IconWrapper>
+
         <Title>🎉 Welcome aboard!</Title>
         <SecondaryText>
           We've found you in our system.
