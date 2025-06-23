@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import React from "react";
 import { useState, useRef, useEffect } from "react";
 import {
@@ -71,7 +71,7 @@ function CustomerAddressSelection({
   setTheSeletedAddress,
   setListRefresh,
   customerAddressList,
-  setIsAddressValid
+  setIsAddressValid,
 }) {
   // constants
   const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
@@ -137,17 +137,17 @@ function CustomerAddressSelection({
   const customerDetailsEditView = async () => {
     if (userId) {
       try {
-        const token = localStorage.getItem('token');
+        const token = localStorage.getItem("token");
 
         const response = await axios.post(
-          '/api/secure_gate',
+          "/api/secure_gate",
           {
             containerId: ["ViewContactDetails"],
             acc_uid: theSelectedAddress,
           },
           {
             headers: {
-              Authorization: token ? `Bearer ${token}` : '',
+              Authorization: token ? `Bearer ${token}` : "",
               "Content-Type": "application/json",
             },
           }
@@ -226,13 +226,13 @@ function CustomerAddressSelection({
     if (userId) {
       if (miisingFieldCheck()) return;
       try {
-        const token = localStorage.getItem('token');
+        const token = localStorage.getItem("token");
 
         const isDefault =
           customerAddressList?.length === 0 ||
           (customerAddressList?.length <= 1 && theSelectedAddress);
         const response = await axios.post(
-          '/api/secure_gate',
+          "/api/secure_gate",
           {
             containerId: ["SaveContactDetails"],
             userloginid: userId,
@@ -256,14 +256,14 @@ function CustomerAddressSelection({
           },
           {
             headers: {
-              Authorization: token ? `Bearer ${token}` : '',
+              Authorization: token ? `Bearer ${token}` : "",
               "Content-Type": "application/json",
             },
           }
         );
 
         if (response) {
-          setHasValidAddress(true)
+          setHasValidAddress(true);
           enqueueSnackbar("New Address Created", {
             autoHideDuration: 3000,
             variant: "success",
@@ -499,11 +499,22 @@ function CustomerAddressSelection({
               value={formData.ACCONDET_STATE}
               onChange={handleChange}
             >
-              <option value="" disabled>Select a State</option>
+              <option value="" disabled>
+                Select a State
+              </option>
               <option value="Dubai">Dubai</option>
               <option value="Sharjah">Sharjah</option>
               <option value="Ajman">Ajman</option>
               <option value="Umm Al Quwain">Umm Al Quwain</option>
+              <option value="Umm Al Quwain">
+                Abu Dhabi ⚠(currently Delivery Not Available)
+              </option>
+              <option value="Umm Al Quwain">
+                Ras Al Khaimah ⚠(currently Delivery Not Available)
+              </option>
+              <option value="Umm Al Quwain">
+                Fujairah ⚠(currently Delivery Not Available)
+              </option>
             </AddrSelect>
           </AddressInput>
 
@@ -537,7 +548,7 @@ function CustomerAddressSelection({
           onClick={() => {
             setModalView("list");
             setTheSeletedAddress(null);
-            // onCloseAddress() 
+            // onCloseAddress()
           }}
         >
           Back
