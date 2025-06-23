@@ -307,13 +307,35 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
         if (message == "No Customer Found") {
           setShowNoExtUserMsg(true);
         } else if (message == "Loginid already in use!!") {
-          setError(message);
         } else if (message == "User Created Successfully" && status == "TRUE") {
+          const showupMessage = (
+            <>
+              <Title>🎉 Welcome aboard!</Title>
+              <SecondaryText>
+                We've found you in our system.
+                <Message>
+                  Account activation link has been sent to your registered email
+                  address.
+                </Message>
+              </SecondaryText>
+            </>
+          );
+
           // alert(message);
-          setShowPopup(true);
+          setShowPopup(showupMessage);
           setShowSignup(false);
         } else if (message == "There is already same Email id in use!!") {
-          alert(message);
+          const showupMessage = (
+            <>
+              <Message>
+                "There is already same Email id in use!! Please Login to
+                Continue".
+              </Message>
+            </>
+          );
+
+          setShowPopup(showupMessage);
+          setShowSignup(false);
         } else {
           generateOTP();
         }
@@ -666,14 +688,14 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
           ) : showSignup ? (
             <ModalBody>
               <Stack spacing={4} marginTop={5}>
-                <FormControl id="existing">
+                {/* <FormControl id="existing">
                   <Checkbox
                     onChange={existingUserChbox}
                     isChecked={existingUser}
                   >
                     Existing customer?{" "}
                   </Checkbox>
-                </FormControl>
+                </FormControl> */}
 
                 {existingUser ? (
                   <>
@@ -1086,14 +1108,7 @@ export const PopupModal = ({ show, onClose }) => {
           <CloseButton onClick={onClose}>×</CloseButton>
         </IconWrapper>
 
-        <Title>🎉 Welcome aboard!</Title>
-        <SecondaryText>
-          We've found you in our system.
-          <Message>
-            Account activation link has been sent to your registered email
-            address.
-          </Message>
-        </SecondaryText>
+        {show}
       </PopUpBody>
     </Overlay>
   );
