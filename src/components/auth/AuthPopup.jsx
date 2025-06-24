@@ -284,7 +284,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     }
   };
 
-  const handleSignup = async () => {
+  const handleSignup = async (existingUser = 0) => {
     const passwordIsMatched = passwordMatched();
 
     if (!passwordIsMatched) {
@@ -305,11 +305,28 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
         const message = response.data?.[0]?.data?.signup?.[0]?.Messages;
         const status = response.data?.[0]?.data?.signup?.[0]?.Status;
         if (message == "No Customer Found") {
-          setShowNoExtUserMsg(true);
+          // setShowSignup(false);
+          // setShowNoExtUserMsg(true);
+          generateOTP();
         } else if (message == "Loginid already in use!!") {
+          const showupMessage = (
+            <>
+              <IconWrapper>
+                <CloseButton onClick={onClose}>×</CloseButton>
+              </IconWrapper>
+              <Message>
+                "There is already same Email id in use!! Please Login to
+                Continue".
+              </Message>
+            </>
+          );
         } else if (message == "User Created Successfully" && status == "TRUE") {
           const showupMessage = (
             <>
+              <IconWrapper>
+                <FiCheckCircle />
+                <CloseButton onClick={onClose}>×</CloseButton>
+              </IconWrapper>
               <Title>🎉 Welcome aboard!</Title>
               <SecondaryText>
                 We've found you in our system.
@@ -327,6 +344,9 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
         } else if (message == "There is already same Email id in use!!") {
           const showupMessage = (
             <>
+              <IconWrapper>
+                <CloseButton onClick={onClose}>×</CloseButton>
+              </IconWrapper>
               <Message>
                 "There is already same Email id in use!! Please Login to
                 Continue".
@@ -958,7 +978,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
                                 color: styles.colors.white[100],
                               }}
                               // onClick={generateOTP}
-                              onClick={handleSignup}
+                              onClick={() => handleSignup(1)}
                               mb={5}
                             >
                               {isLoading ? "Loading..." : "Verify Email"}
@@ -1102,14 +1122,7 @@ export default AuthPopups;
 export const PopupModal = ({ show, onClose }) => {
   return (
     <Overlay show={show}>
-      <PopUpBody>
-        <IconWrapper>
-          <FiCheckCircle />
-          <CloseButton onClick={onClose}>×</CloseButton>
-        </IconWrapper>
-
-        {show}
-      </PopUpBody>
+      <PopUpBody>{show}</PopUpBody>
     </Overlay>
   );
 };
