@@ -294,70 +294,44 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
 
     try {
       setIsLoading(true);
+      console.log("hrllo");
+      console.log(signupData);
       const response = await axios.post("/api/open_gate", {
         containerId: ["webUserSignup"],
-        signupEmail: signupData.signupEmail,
-        signupPassword: signupData.signupPassword,
-        name: signupData.name,
-        existingUser: existingUser ? 1 : 0,
+        signupEmail: signupData.signupEmail ?? "",
+        signupPassword: signupData.signupPassword ?? "",
+        name: signupData.name ?? "",
+        existingUser: existingUser,
       });
       if (response) {
+        console.log(response, "response");
         const message = response.data?.[0]?.data?.signup?.[0]?.Messages;
         const status = response.data?.[0]?.data?.signup?.[0]?.Status;
         if (message == "No Customer Found") {
-          // setShowSignup(false);
-          // setShowNoExtUserMsg(true);
+          setShowNoExtUserMsg(true);
           generateOTP();
         } else if (message == "Loginid already in use!!") {
-          const showupMessage = (
-            <>
-              <IconWrapper>
-                <CloseButton onClick={onClose}>×</CloseButton>
-              </IconWrapper>
-              <Message>
-                "There is already same Email id in use!! Please Login to
-                Continue".
-              </Message>
-            </>
-          );
+          setMessage("exists");
+          setShowPopup(true);
+          setShowSignup(false);
         } else if (message == "User Created Successfully" && status == "TRUE") {
-          const showupMessage = (
-            <>
-              <IconWrapper>
-                <FiCheckCircle />
-                <CloseButton onClick={onClose}>×</CloseButton>
-              </IconWrapper>
-              <Title>🎉 Welcome aboard!</Title>
-              <SecondaryText>
-                We've found you in our system.
-                <Message>
-                  Account activation link has been sent to your registered email
-                  address.
-                </Message>
-              </SecondaryText>
-            </>
-          );
-
           // alert(message);
-          setShowPopup(showupMessage);
+          setShowPopup(true);
+          setMessage("created");
+          setShowSignup(false);
+        } else if (
+          message == "User Created with Activation Link" &&
+          status == "TRUE"
+        ) {
+          // alert(message);
+          setShowPopup(true);
+          setMessage("activation");
           setShowSignup(false);
         } else if (message == "There is already same Email id in use!!") {
-          const showupMessage = (
-            <>
-              <IconWrapper>
-                <CloseButton onClick={onClose}>×</CloseButton>
-              </IconWrapper>
-              <Message>
-                "There is already same Email id in use!! Please Login to
-                Continue".
-              </Message>
-            </>
-          );
-
-          setShowPopup(showupMessage);
+          setMessage("exists");
+          setShowPopup(true);
           setShowSignup(false);
         } else {
-          generateOTP();
         }
       }
     } catch (err) {
@@ -651,7 +625,11 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
   return (
     <>
       {loginLoading && <LoadingSpinner />}
-      <PopupModal show={showPopup} onClose={() => setShowPopup(false)} />
+      <PopupModal
+        show={showPopup}
+        onClose={() => setShowPopup(false)}
+        message={message}
+      />
       <Modal isOpen={isLoginOpen} onClose={onCloseLogin}>
         <ModalOverlay
           bg="none"
@@ -782,7 +760,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
                           background: styles.colors.green[700],
                           color: styles.colors.white[100],
                         }}
-                        onClick={handleSignup}
+                        onClick={() => handleSignup(0)}
                         //   marginTop={5}
                         mb={5}
                       >
@@ -923,7 +901,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
                             background: styles.colors.green[700],
                             color: styles.colors.white[100],
                           }}
-                          onClick={handleSignup}
+                          onClick={() => handleSignup(0)}
                           mb={5}
                         >
                           {isLoading ? "Loading..." : "Sign Up"}
@@ -1119,10 +1097,30 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
 
 export default AuthPopups;
 
-export const PopupModal = ({ show, onClose }) => {
+export const PopupModal = ({ show, onClose, message }) => {
   return (
     <Overlay show={show}>
-      <PopUpBody>{show}</PopUpBody>
+      <PopUpBody>
+        <IconWrapper>
+          {(message == "created" || "activation") && <FiCheckCircle />}
+          <CloseButton onClick={onClose}>×</CloseButton>
+        </IconWrapper>
+
+        {message == "activation" && (
+          <>
+            <Title>🎉 Welcome aboard!</Title>
+            <SecondaryText>We've found you in our system.</SecondaryText>
+            <Message>
+              Account activation link has been sent to your registered email
+              address.
+            </Message>
+          </>
+        )}
+        {message == "exists" && (
+          <Message>The Email Id already Exists, Login to continue.</Message>
+        )}
+        {message == "created" && <Message>User Created Sucessfully</Message>}
+      </PopUpBody>
     </Overlay>
   );
 };
