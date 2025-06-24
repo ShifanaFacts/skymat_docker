@@ -105,7 +105,7 @@ export default function ContactForm() {
     try {
       const response = await axios.post("/api/open_gate", {
         containerId: ["SendCustomEmail"],
-        customerEmail: "info@skymat.co",
+        customerEmail: "info@skymat.co;workflow@triton.me;",
         subject: `Contact form entry by ${contactData?.name}(${contactData?.email})`,
         body: `<!DOCTYPE html>
         <html lang="en">
