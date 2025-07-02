@@ -40,6 +40,8 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
   });
   const [quantity, setQuantity] = useState(1);
   const [itemPrice, setItemPrice] = useState("");
+  const [itemBeforeOfferPrice, setItemBeforeOfferPrice] = useState("");
+  const [itemOfferPrice, setItemOfferPrice] = useState("");
   const [priceNqty, setPriceNqty] = useState([]);
   const [productOnRequest, setProductOnRequest] = useState(false);
   const [showProductQty, setShowProductQty] = useState(false);
@@ -66,13 +68,18 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
     );
 
     const parsedPrice = JSON.parse(product?.prc);
-    setItemPrice(parsedPrice?.[0]?.STKPRICE_PRICE);
+    console.log(parsedPrice, "parsedPrice");
+    const itemPrice = parsedPrice?.[0]?.STKPRICE_PRICE;
+    const itemOfferPrice = parsedPrice?.[0]?.STKPRICE_OFFER_PRICE;
+    setItemPrice(itemOfferPrice ? itemOfferPrice : itemPrice);
+    setItemBeforeOfferPrice(itemPrice);
+    setItemOfferPrice(itemOfferPrice);
     setProductAvailableQty(parsedPrice?.[0]?.AvailableQty);
 
     setSubmitData((prev) => {
       return {
         ...prev,
-        productUnit: parsedPrice?.[0]?.STKPRICE_UNIT,
+        productUnit: parsedPrice?.[0]?.STKPRICE_UNIT_DOCNO,
       };
     });
     setPriceNqty(parsedPrice ?? []);
@@ -313,7 +320,6 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
           sessionStorage.setItem("scroll-to-product", product.STKMST_DOCNO);
         }}
       >
-        {/* <Skeleton isLoaded={!!product?.DED_FILE_NAME}> */}
         <Image
           src={product?.DED_FILE_NAME}
           loading="lazy"
@@ -326,45 +332,44 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
           transition="transform 0.3s ease-in-out"
           _hover={{ transform: "scale(1.05)" }}
         />
-        {/* </Skeleton> */}
+
+        {/* Color Circle - Left Top */}
         {product?.STK_GRP8_UD_LABEL1 && (
           <div
             style={{
               position: "absolute",
               top: "5px",
               left: "5px",
-              display: "flex",
-              flexDirection: "column",
-              gap: "5px",
+              width: "20px",
+              height: "20px",
+              background: product?.STK_GRP8_UD_LABEL1,
+              borderRadius: "50%",
+              boxShadow:
+                "rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px",
+              zIndex: 10,
+            }}
+          ></div>
+        )}
+
+        {/* Offer Tag - Right Top */}
+        {itemOfferPrice && (
+          <span
+            style={{
+              position: "absolute",
+              top: "5px",
+              right: "5px",
+              background: "#FF4136",
+              color: "#fff",
+              padding: "4px 8px",
+              fontSize: "10px",
+              fontWeight: "600",
+              borderRadius: "4px",
+              textTransform: "uppercase",
+              zIndex: 10,
             }}
           >
-            <div
-              style={{
-                width: "20px",
-                height: "20px",
-                background: product?.STK_GRP8_UD_LABEL1,
-                borderRadius: "50%",
-                boxShadow:
-                  "rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px",
-              }}
-            ></div>
-            {/* {quantity < 1 && (
-              <span
-                style={{
-                  fontSize: "12px",
-                  fontWeight: "600",
-                  color: "#fff",
-                  background: "red",
-                  padding: "3px 6px",
-                  width: "100%",
-                  // width: "fit-content",
-                  borderRadius: "3px",
-                }}
-              >
-                OUT OF STOCK
-              </span>
-            )} */}
-          </div>
+            Offer
+          </span>
         )}
       </Link>
 
@@ -429,6 +434,7 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
         </Text>
 
         {/* Price */}
+
         <Box
           backgroundColor="#F1F5F9"
           p="2"
@@ -437,10 +443,31 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
           fontWeight="bold"
           fontSize={["sm", "md"]}
           color="gray.800"
+          display="flex"
+          flexDirection="row"
+          gap={3}
+          justifyContent="center"
         >
-          {itemPrice
-            ? "AED" + Number(itemPrice)?.toFixed(2)
-            : "Price not updated"}
+          {itemOfferPrice && (
+            <Box>
+              <Text
+                as="span"
+                fontWeight="bold"
+                fontSize="sm"
+                color="red.500"
+                textDecoration="line-through"
+                mr="2"
+              >
+                {"AED" + Number(itemBeforeOfferPrice)?.toFixed(2)}
+              </Text>
+            </Box>
+          )}
+
+          <Box>
+            {itemPrice
+              ? "AED" + Number(itemPrice)?.toFixed(2)
+              : "Price not updated"}
+          </Box>
         </Box>
         {showProductQty && (
           <p
