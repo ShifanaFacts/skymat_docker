@@ -23,6 +23,8 @@ import { useCartContext } from "@/contexts/CartContext";
 import { useUserContext } from "@/contexts/UserContext";
 import GlassButton from "@/components/common/GlassButton";
 import Link from "next/link";
+import { motion } from "framer-motion";
+import { LuAlarmClock } from "react-icons/lu";
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
@@ -363,23 +365,44 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
 
         {/* Offer Tag - Right Top */}
         {itemOfferPrice && (
-          <span
+          <motion.div
+            initial={{ y: -50, rotate: -10, opacity: 0, skewY: -5 }}
+            animate={{ y: 0, rotate: 0, opacity: 1, skewY: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
             style={{
               position: "absolute",
-              top: "5px",
-              right: "5px",
-              background: "#FF4136",
+              top: "10px",
+              right: "10px",
+              display: "flex",
+              alignItems: "center",
+              gap: "8px",
+              background: "linear-gradient(to right, #3b82f6, #9333ea)",
               color: "#fff",
-              padding: "4px 8px",
-              fontSize: "10px",
-              fontWeight: "600",
-              borderRadius: "4px",
+              padding: "6px 14px",
+              fontSize: "11px",
+              fontWeight: "700",
+              borderRadius: "999px",
               textTransform: "uppercase",
-              zIndex: 10,
+              boxShadow: "0 6px 12px rgba(0, 0, 0, 0.15)",
+              zIndex: 50,
+              letterSpacing: "0.6px",
             }}
           >
+            <motion.span
+              animate={{
+                rotate: [0, -15, 15, -10, 10, -5, 5, 0], // tick-tock effect
+                x: [0, -1.5, 1.5, -1.5, 1.5, 0], // slight shake horizontally
+              }}
+              transition={{
+                duration: 2,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            >
+              <LuAlarmClock size={16} />
+            </motion.span>
             Offer
-          </span>
+          </motion.div>
         )}
       </Link>
 
