@@ -48,7 +48,6 @@ const CartProductCard = ({
   description,
   rate,
   orderQty,
-
   productUnit,
   showRemoveButton = true,
   orderStatus,
@@ -61,13 +60,12 @@ const CartProductCard = ({
 }) => {
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
   const [quantity, setQuantity] = useState(orderQty);
+  const [selectedUnit, setSelectedUnit] = useState(productUnit);
   const [productCancelOpen, setProductCancelOpen] = useState(false);
   const [theItemCanceled, setTheItemsCanceled] = useState(false);
   const [productReturned, setProductReturned] = useState(false);
-  const [productAvailableQty, setProductAvailableQty] = useState(false);
   const [thePopUpText, setThePopUpText] = useState("");
   const [priceNqty, setPriceNqty] = useState([]);
-
   const pathname = usePathname();
   const splitTheUrl = pathname?.split("/")[2];
   const { enqueueSnackbar } = useSnackbar();
@@ -84,8 +82,9 @@ const CartProductCard = ({
     ];
 
     setPriceNqty(unitPrice ?? []);
-  }, [itemQuantityChange, hasToken, orderQty]);
-
+    setSelectedUnit(productUnit);
+  }, [hasToken, isLoggedIn]);
+  console.log(productUnit, "productUnit", selectedUnit);
   const productItemsActions = async (
     id,
     quantityChange,
@@ -126,7 +125,6 @@ const CartProductCard = ({
           const thCarteData = response?.data[0]?.data?.orders?.Table;
           const theRequestData = response?.data[0]?.data?.orders?.Table1;
           const cartOverView = response?.data[0]?.data?.orders?.Table2;
-
           setItemQuantityChange((prev) => !prev);
           splitTheUrl === "request"
             ? updateRequestCount(theRequestData.length)
@@ -176,21 +174,6 @@ const CartProductCard = ({
               autoHideDuration: 3000,
               variant: "success",
             });
-          } else if (actionType === "qty_incr") {
-            updatedCart = guestCartArray?.map((item) => {
-              if (item.productCode === id) {
-                return {
-                  ...item,
-                  orderQuantity: item.orderQuantity + quantityChange,
-                };
-              }
-
-              return item;
-            });
-            enqueueSnackbar("Item quantity updated ", {
-              autoHideDuration: 3000,
-              variant: "success",
-            });
           } else if (actionType === "qty_decr") {
             updatedCart = guestCartArray?.map((item) => {
               if (item.productCode === id) {
@@ -201,6 +184,23 @@ const CartProductCard = ({
               }
               return item;
             });
+            enqueueSnackbar("Item quantity updated ", {
+              autoHideDuration: 3000,
+              variant: "success",
+            });
+          } else if (actionType === "qty_incr") {
+            updatedCart = guestCartArray?.map((item) => {
+              if (item.productCode === id) {
+                return {
+                  ...item,
+                  orderQuantity: item.orderQuantity + 1,
+                };
+              }
+              return item;
+            });
+
+            // localStorage.setItem("guest_cart", JSON.stringify(updatedCart));
+            // setItemQuantityChange((prev) => !prev);
             enqueueSnackbar("Item quantity updated ", {
               autoHideDuration: 3000,
               variant: "success",
@@ -287,9 +287,9 @@ const CartProductCard = ({
   };
 
   const handleIncrement = (id) => {
+    productItemsActions(id, 1, "qty_incr");
     const newQty = quantity + 1;
     setQuantity(newQty);
-    productItemsActions(id, 1, "qty_incr");
   };
 
   const handleDecrement = (id) => {
@@ -302,10 +302,14 @@ const CartProductCard = ({
   // changing unit
   const changeInItemUnit = (e, id) => {
     const selectedQty = e.target.value;
+    setSelectedUnit(selectedQty);
     const filteredPrice = priceNqty?.find(
       (item) => item.STKPRICE_UNIT_DOCNO === selectedQty
     );
-
+    const itemOfferPrice = filteredPrice?.STKPRICE_OFFER_PRICE;
+    const itemPrice = filteredPrice?.STKPRICE_PRICE;
+    const displayPrice = itemOfferPrice ? itemOfferPrice : itemPrice;
+    console.log(itemOfferPrice, itemPrice);
     if (filteredPrice) {
       if (userId) {
         productItemsActions(
@@ -313,7 +317,7 @@ const CartProductCard = ({
           quantity,
           "unit_change",
           selectedQty,
-          filteredPrice.STKPRICE_PRICE
+          displayPrice
         );
       } else {
         const guestCartArray = JSON.parse(
@@ -325,7 +329,7 @@ const CartProductCard = ({
             return {
               ...item,
               productUnit: selectedQty,
-              STKPRICE_PRICE: filteredPrice.STKPRICE_PRICE,
+              STKPRICE_PRICE: displayPrice,
             };
           }
           return item;
@@ -524,7 +528,7 @@ const CartProductCard = ({
               onChange={(e) => {
                 changeInItemUnit(e, productId);
               }}
-              value={productUnit}
+              value={selectedUnit}
             >
               {priceNqty?.map((item, i) => {
                 return (
