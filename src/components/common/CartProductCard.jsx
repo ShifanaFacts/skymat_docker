@@ -60,13 +60,12 @@ const CartProductCard = ({
 }) => {
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
   const [quantity, setQuantity] = useState(orderQty);
+  const [selectedUnit, setSelectedUnit] = useState(productUnit);
   const [productCancelOpen, setProductCancelOpen] = useState(false);
   const [theItemCanceled, setTheItemsCanceled] = useState(false);
   const [productReturned, setProductReturned] = useState(false);
   const [thePopUpText, setThePopUpText] = useState("");
   const [priceNqty, setPriceNqty] = useState([]);
-  const [guestQuantity, setGuestQuantity] = useState(orderQty);
-
   const pathname = usePathname();
   const splitTheUrl = pathname?.split("/")[2];
   const { enqueueSnackbar } = useSnackbar();
@@ -83,7 +82,9 @@ const CartProductCard = ({
     ];
 
     setPriceNqty(unitPrice ?? []);
+    setSelectedUnit(productUnit);
   }, [hasToken, isLoggedIn]);
+  console.log(productUnit, "productUnit", selectedUnit);
   const productItemsActions = async (
     id,
     quantityChange,
@@ -176,18 +177,13 @@ const CartProductCard = ({
           } else if (actionType === "qty_decr") {
             updatedCart = guestCartArray?.map((item) => {
               if (item.productCode === id) {
-                const guestnewQty = item.orderQuantity - 1;
-                if (item.productCode === productId) {
-                  setGuestQuantity(guestnewQty);
-                }
                 return {
                   ...item,
-                  orderQuantity: guestnewQty,
+                  orderQuantity: item.orderQuantity - 1,
                 };
               }
               return item;
             });
-
             enqueueSnackbar("Item quantity updated ", {
               autoHideDuration: 3000,
               variant: "success",
@@ -195,13 +191,9 @@ const CartProductCard = ({
           } else if (actionType === "qty_incr") {
             updatedCart = guestCartArray?.map((item) => {
               if (item.productCode === id) {
-                const guestnewQty = item.orderQuantity + quantityChange;
-                if (item.productCode === productId) {
-                  setGuestQuantity(guestnewQty);
-                }
                 return {
                   ...item,
-                  orderQuantity: guestnewQty,
+                  orderQuantity: item.orderQuantity + 1,
                 };
               }
               return item;
@@ -310,6 +302,7 @@ const CartProductCard = ({
   // changing unit
   const changeInItemUnit = (e, id) => {
     const selectedQty = e.target.value;
+    setSelectedUnit(selectedQty);
     const filteredPrice = priceNqty?.find(
       (item) => item.STKPRICE_UNIT_DOCNO === selectedQty
     );
@@ -446,7 +439,7 @@ const CartProductCard = ({
           <Input
             type="number"
             size="sm"
-            value={isLoggedIn ? quantity : guestQuantity}
+            value={quantity}
             textAlign="center"
             onChange={(e) => handleQuantityChange(e, productId)}
             width="100%"
@@ -535,7 +528,7 @@ const CartProductCard = ({
               onChange={(e) => {
                 changeInItemUnit(e, productId);
               }}
-              value={productUnit}
+              value={selectedUnit}
             >
               {priceNqty?.map((item, i) => {
                 return (

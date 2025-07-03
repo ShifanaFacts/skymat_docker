@@ -53,6 +53,7 @@ const Cart = () => {
   const isCart = pageType === "cart";
   const isRequest = pageType === "request";
   useEffect(() => {
+    console.log("ello");
     if (!isLoggedIn) {
       const guestCart = JSON.parse(localStorage.getItem("guest_cart"));
       const cartItems = guestCart?.filter(
@@ -108,6 +109,7 @@ const Cart = () => {
   // functions handle cart before loggin
   const guestCartDetails = async (ProductArray, userId = "") => {
     const productIds = ProductArray?.map((item) => item.productCode) || [];
+    console.log(ProductArray, "ProductArray");
     try {
       const response = await axios.post("/api/open_gate", {
         containerId: ["getProductDetails"],
@@ -136,9 +138,7 @@ const Cart = () => {
           return {
             ...product,
             orderQuantity: sameProduct?.orderQuantity || 0,
-            STKPRICE_PRICE: sameProduct?.STKPRICE_PRICE
-              ? sameProduct?.STKPRICE_PRICE
-              : product?.STKPRICE_PRICE || 0,
+            STKPRICE_PRICE: sameProduct?.STKPRICE_PRICE || 0,
           };
         });
 

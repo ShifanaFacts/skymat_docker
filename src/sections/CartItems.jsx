@@ -35,6 +35,15 @@ const CartItems = ({
   const isRequest = pageType === "request";
 
   const currentItems = isCart ? products : isRequest ? requestedProducts : [];
+  const [cartItemUnit, setCartItemUnit] = useState("");
+
+  useEffect(() => {
+    const getGuestCartItems = localStorage.getItem("guest_cart") || "[]";
+    const guestCartItemToObject = JSON.parse(getGuestCartItems);
+    const guestCartItems = guestCartItemToObject[0];
+    setCartItemUnit(guestCartItems?.productUnit);
+  }, []);
+  console.log(currentItems, "currentItems");
   return (
     <styles.styledElements.FlexContainer
       shadow={styles.shadows.primary}
@@ -87,6 +96,7 @@ const CartItems = ({
         )}
         {currentItems?.length > 0 &&
           currentItems?.map((item, index) => {
+            const itemPriceBeforeLogin = item.STKPRICE_PRICE;
             return (
               <CartProductCard
                 key={index}
@@ -105,21 +115,22 @@ const CartItems = ({
                     : item.PRQST_STOCK_DESC)
                 }
                 description={
-                  item.STKMST_DESC ||
+                  item?.STKMST_DESC ||
                   (isCart
                     ? item.SCLS_STOCK_DESC || item.scls_stock_desc
                     : item.PRQST_STOCK_DESC)
                 }
                 orderQty={
-                  item.orderQuantity ||
+                  item?.orderQuantity ||
                   (isCart ? item.SCLS_QTY || item.scls_qty : item.PRQST_QTY)
                 }
                 rate={
-                  item.STKPRICE_PRICE ||
+                  itemPriceBeforeLogin ||
                   (isCart ? item.SCLS_RATE || item.scls_rate : item.PRQST_RATE)
                 }
                 productUnit={
-                  isCart ? item.scls_unit_docno : item?.PRQST_UNIT_DOCNO
+                  cartItemUnit ||
+                  (isCart ? item.scls_unit_docno : item?.PRQST_UNIT_DOCNO)
                 }
                 refreshPage={refreshPage}
                 showRemoveButton={showRemoveButton}
