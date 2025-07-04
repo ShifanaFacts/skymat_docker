@@ -23,6 +23,8 @@ import { useCartContext } from "@/contexts/CartContext";
 import { useUserContext } from "@/contexts/UserContext";
 import GlassButton from "@/components/common/GlassButton";
 import Link from "next/link";
+import { motion } from "framer-motion";
+import { LuAlarmClock } from "react-icons/lu";
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
@@ -41,8 +43,7 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
   const [quantity, setQuantity] = useState(1);
 
   const [itemPrice, setItemPrice] = useState("");
-  const [itemBeforeOfferPrice, setItemBeforeOfferPrice] = useState("");
-  const [itemOfferPrice, setItemOfferPrice] = useState("");
+  const [itemOldPrice, setItemOldPrice] = useState("");
   const [priceNqty, setPriceNqty] = useState([]);
   const [productOnRequest, setProductOnRequest] = useState(false);
   const [showProductQty, setShowProductQty] = useState(false);
@@ -85,12 +86,10 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
     const parsedPrice = JSON.parse(product?.prc);
     if (parsedPrice.length > 0) {
       const defaultUnit = parsedPrice[0]?.STKPRICE_UNIT_DOCNO;
-
       const itemPrice = parsedPrice?.[0]?.STKPRICE_PRICE;
-      const itemOfferPrice = parsedPrice?.[0]?.STKPRICE_OFFER_PRICE;
-      setItemPrice(itemOfferPrice || itemPrice);
-      setItemBeforeOfferPrice(itemPrice);
-      setItemOfferPrice(itemOfferPrice);
+      const itemOldPrice = parsedPrice?.[0]?.STKPRICE_OLD_PRICE;
+      setItemPrice(itemPrice);
+      setItemOldPrice(itemOldPrice);
       setSelectedUnit(defaultUnit);
     }
   }, []);
@@ -122,7 +121,9 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
 
       const guestCart = JSON.parse(localStorage.getItem("guest_cart") || "[]");
       const existingIndex = guestCart?.findIndex(
-        (item) => item.productCode === submitData.productCode
+        (item) =>
+          item.productCode === submitData.productCode &&
+          item.productUnit === submitData.productUnit
       );
 
       if (existingIndex !== -1) {
@@ -362,24 +363,45 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
         )}
 
         {/* Offer Tag - Right Top */}
-        {itemOfferPrice && (
-          <span
+        {itemOldPrice && (
+          <motion.div
+            initial={{ y: -50, rotate: -10, opacity: 0, skewY: -5 }}
+            animate={{ y: 0, rotate: 0, opacity: 1, skewY: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
             style={{
               position: "absolute",
-              top: "5px",
-              right: "5px",
-              background: "#FF4136",
+              top: "10px",
+              right: "10px",
+              display: "flex",
+              alignItems: "center",
+              gap: "4px",
+              background: "linear-gradient(to right, #3b82f6, #9333ea)",
               color: "#fff",
-              padding: "4px 8px",
-              fontSize: "10px",
-              fontWeight: "600",
-              borderRadius: "4px",
+              padding: "6px 10px",
+              fontSize: "14px",
+
+              borderRadius: "999px",
               textTransform: "uppercase",
-              zIndex: 10,
+              boxShadow: "0 6px 12px rgba(0, 0, 0, 0.15)",
+              zIndex: 50,
+              letterSpacing: "0.6px",
             }}
           >
+            <motion.span
+              animate={{
+                rotate: [0, -15, 15, -10, 10, -5, 5, 0],
+                x: [0, -1.5, 1.5, -1.5, 1.5, 0],
+              }}
+              transition={{
+                duration: 2,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            >
+              <LuAlarmClock size={20} fontWeight={900} />
+            </motion.span>
             Offer
-          </span>
+          </motion.div>
         )}
       </Link>
 
@@ -452,23 +474,23 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
           textAlign="center"
           fontWeight="bold"
           fontSize={["sm", "md"]}
-          color="gray.800"
+          color={itemOldPrice ? "red.500" : "#000"}
           display="flex"
           flexDirection="row"
           gap={3}
           justifyContent="center"
         >
-          {itemOfferPrice && (
+          {itemOldPrice && (
             <Box>
               <Text
                 as="span"
                 fontWeight="bold"
                 fontSize="sm"
-                color="red.500"
+                color="gray.500"
                 textDecoration="line-through"
                 mr="2"
               >
-                {"AED" + Number(itemBeforeOfferPrice)?.toFixed(2)}
+                {"AED" + Number(itemOldPrice)?.toFixed(2)}
               </Text>
             </Box>
           )}
@@ -521,13 +543,12 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
             const filteredPrice = priceNqty?.find(
               (item) => item.STKPRICE_UNIT_DOCNO === selectedQty
             );
-            const itemOfferPrice = filteredPrice?.STKPRICE_OFFER_PRICE;
+
+            const itemOldPrice = filteredPrice?.STKPRICE_OLD_PRICE;
             const itemPrice = filteredPrice?.STKPRICE_PRICE;
-            const displayPrice = itemOfferPrice || itemPrice;
             if (filteredPrice) {
-              setItemPrice(displayPrice);
-              setItemOfferPrice(itemOfferPrice);
-              setItemBeforeOfferPrice(itemPrice);
+              setItemPrice(itemPrice);
+              setItemOldPrice(itemOldPrice);
               setProductAvailableQty(filteredPrice.AvailableQty ?? 0);
             }
           }}

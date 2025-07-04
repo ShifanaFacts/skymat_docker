@@ -235,9 +235,9 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
                             orderType: "PUT",
                             productRate: Number(item.STKPRICE_PRICE),
                             customerID: user_id,
-                            productOnReq: item.ProductOnRequest,
+                            productOnReq: item.productOnRequest,
                             productCode: item?.STKMST_DOCNO,
-                            uniqueEntryId: item?.SCLS_NEW_ID,
+                            // uniqueEntryId: item?.SCLS_NEW_ID,
                           },
                           {
                             headers: {

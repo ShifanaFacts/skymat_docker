@@ -107,45 +107,29 @@ const Cart = () => {
     }
   };
 
-  // functions handle cart before loggin
-  const getGuestRequestDetails = async (ProductArray, userId = "") => {
-    const productIds = ProductArray?.map((item) => item.productCode) || [];
-
+  // functions handle guestrequest before loggin
+  const getGuestRequestDetails = async (ProductArray) => {
     try {
       const response = await axios.post("/api/open_gate", {
-        containerId: ["getProductDetails"],
-        loginId: userId ?? "",
-        productId: productIds,
+        containerId: ["getGuestCart"],
+        productData: ProductArray,
       });
 
       if (response) {
         setLoading(false);
-        const theData = response?.data?.[0]?.data?.productdetails?.Table;
-        const getProductCategory = Object.values(
-          theData?.reduce((acc, item) => {
-            const key = String(item?.STKMST_DOCNO).trim();
-            if (!acc[key]) {
-              acc[key] = item;
-            }
-            return acc;
-          }, {})
-        );
 
-        const guestCart = JSON.parse(
-          localStorage?.getItem("guest_cart") || "[]"
+        const theData = response?.data?.[0]?.data?.guestCart;
+        const theRequestedData = theData?.filter(
+          (items) => items.productOnRequest === 1
         );
-        const guestAndUserRequest = getProductCategory?.map((product) => {
-          const sameProduct = guestCart?.find(
-            (item) => item.productCode === product.STKMST_DOCNO
-          );
-          return {
-            ...product,
-            orderQuantity: sameProduct?.orderQuantity || 0,
-            STKPRICE_PRICE: sameProduct?.STKPRICE_PRICE || 0,
-          };
-        });
-        setRequestedProducts(guestAndUserRequest || []);
-        updateRequestCount(guestAndUserRequest?.length);
+        setRequestedProducts(theRequestedData || []);
+        const grandTotal = theRequestedData?.reduce((total, item) => {
+          const price = parseFloat(item.STKPRICE_PRICE) || 0;
+          const quantity = parseInt(item.orderQuantity) || 0;
+          return total + price * quantity;
+        }, 0);
+        updateRequestCount(theRequestedData?.length);
+        setGrandTotal(grandTotal);
         setQuantityRerender((prev) => !prev);
       } else {
         setLoading(false);
@@ -155,7 +139,6 @@ const Cart = () => {
       setLoading(false);
     }
   };
-
   //  sent mail to  request products
   const requestTheItems = async () => {
     if (hasToken && userId) {
