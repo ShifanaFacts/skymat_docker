@@ -37,13 +37,6 @@ const CartItems = ({
   const currentItems = isCart ? products : isRequest ? requestedProducts : [];
   const [cartItemUnit, setCartItemUnit] = useState("");
 
-  useEffect(() => {
-    const getGuestCartItems = localStorage.getItem("guest_cart") || "[]";
-    const guestCartItemToObject = JSON.parse(getGuestCartItems);
-    const guestCartItems = guestCartItemToObject[0];
-    setCartItemUnit(guestCartItems?.productUnit);
-  }, []);
-  console.log(currentItems, "currentItems");
   return (
     <styles.styledElements.FlexContainer
       shadow={styles.shadows.primary}
@@ -96,7 +89,6 @@ const CartItems = ({
         )}
         {currentItems?.length > 0 &&
           currentItems?.map((item, index) => {
-            const itemPriceBeforeLogin = item.STKPRICE_PRICE;
             return (
               <CartProductCard
                 key={index}
@@ -125,11 +117,11 @@ const CartItems = ({
                   (isCart ? item.SCLS_QTY || item.scls_qty : item.PRQST_QTY)
                 }
                 rate={
-                  itemPriceBeforeLogin ||
+                  item.STKPRICE_PRICE ||
                   (isCart ? item.SCLS_RATE || item.scls_rate : item.PRQST_RATE)
                 }
                 productUnit={
-                  cartItemUnit ||
+                  item.STKPRICE_UNIT ||
                   (isCart ? item.scls_unit_docno : item?.PRQST_UNIT_DOCNO)
                 }
                 refreshPage={refreshPage}
@@ -138,6 +130,7 @@ const CartItems = ({
                 itemUniqueId={item.SCLS_NEW_ID || item.PRQST_NEW_ID}
                 itemQuantityChange={itemQuantityChange}
                 setItemQuantityChange={setItemQuantityChange}
+                oldRate={item.STKPRICE_OLD_PRICE || ""}
               />
             );
           })}

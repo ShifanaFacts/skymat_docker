@@ -53,7 +53,6 @@ const Cart = () => {
   const isCart = pageType === "cart";
   const isRequest = pageType === "request";
   useEffect(() => {
-    console.log("ello");
     if (!isLoggedIn) {
       const guestCart = JSON.parse(localStorage.getItem("guest_cart"));
       const cartItems = guestCart?.filter(
@@ -86,7 +85,7 @@ const Cart = () => {
           }
         );
         const productsData = data?.[0]?.data?.cartItems?.Table;
-
+        console.log(productsData, "productsData");
         const cartOverview = data?.[0]?.data?.cartItems?.Table1;
         const requestProducts = data?.[0]?.data?.cartItems?.Table2;
         setProducts(productsData || []);
@@ -109,48 +108,26 @@ const Cart = () => {
   // functions handle cart before loggin
   const guestCartDetails = async (ProductArray, userId = "") => {
     const productIds = ProductArray?.map((item) => item.productCode) || [];
-    console.log(ProductArray, "ProductArray");
     try {
       const response = await axios.post("/api/open_gate", {
-        containerId: ["getProductDetails"],
-        loginId: userId ?? "",
-        productId: productIds,
+        containerId: ["getGuestCart"],
+        productData: ProductArray,
       });
 
       if (response) {
         setLoading(false);
-        const theData = response?.data?.[0]?.data?.productdetails?.Table;
 
-        const getProductCategory = Object?.values(
-          theData?.reduce((acc, item) => {
-            const key = String(item?.STKMST_DOCNO).trim();
-            if (!acc[key]) {
-              acc[key] = item;
-            }
-            return acc;
-          }, {})
+        const theData = response?.data?.[0]?.data?.guestCart;
+        const cartData = theData?.filter(
+          (items) => items.productOnRequest === 0
         );
-
-        const guestAndUserCart = getProductCategory?.map((product) => {
-          const sameProduct = ProductArray?.find(
-            (item) => item.productCode === product.STKMST_DOCNO
-          );
-          return {
-            ...product,
-            orderQuantity: sameProduct?.orderQuantity || 0,
-            STKPRICE_PRICE: sameProduct?.STKPRICE_PRICE || 0,
-          };
-        });
-
-        setProducts(guestAndUserCart || []);
-
-        const grandTotal = guestAndUserCart?.reduce((total, item) => {
+        setProducts(cartData || []);
+        const grandTotal = cartData?.reduce((total, item) => {
           const price = parseFloat(item.STKPRICE_PRICE) || 0;
           const quantity = parseInt(item.orderQuantity) || 0;
           return total + price * quantity;
         }, 0);
-
-        updateCartCount(guestAndUserCart?.length);
+        updateCartCount(cartData?.length);
         setGrandTotal(grandTotal);
         setQuantityRerender((prev) => !prev);
       } else {
