@@ -127,6 +127,7 @@ const Cart = () => {
           const quantity = parseInt(item.orderQuantity) || 0;
           return total + price * quantity;
         }, 0);
+
         updateCartCount(cartData?.length);
         setGrandTotal(grandTotal);
         setQuantityRerender((prev) => !prev);
