@@ -75,7 +75,6 @@ const CartProductCard = ({
     setPriceOptions(uniquePrices ?? []);
     setSelectedUnit(productUnit);
   }, [hasToken, isLoggedIn]);
-
   const updateProduct = async (
     qtyChange,
     action,
@@ -252,7 +251,7 @@ const CartProductCard = ({
       boxShadow="sm"
       position="relative"
     >
-      {rate < oldRate && (
+      {oldRate && (
         <Box
           position="absolute"
           top="0"
@@ -322,7 +321,7 @@ const CartProductCard = ({
             alignItems="center"
           >
             <Text fontWeight="semibold">
-              {rate < oldRate && (
+              {oldRate && (
                 <Text
                   fontWeight="semibold"
                   fontSize="sm"
@@ -336,7 +335,7 @@ const CartProductCard = ({
               <Text
                 fontWeight="semibold"
                 fontSize="sm"
-                color={rate < oldRate && "red.500"}
+                color={oldRate && "red.500"}
               >
                 AED {(rate * quantity).toFixed(2)}
               </Text>
