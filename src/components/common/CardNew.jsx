@@ -135,6 +135,8 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
           STKPRICE_PRICE: itemPrice,
         });
       }
+      console.log(submitData, "submitData");
+
       localStorage.setItem("guest_cart", JSON.stringify(guestCart));
 
       const availableCartItems = guestCart.filter(
