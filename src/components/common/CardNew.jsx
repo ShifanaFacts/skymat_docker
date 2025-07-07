@@ -84,7 +84,7 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
   useEffect(() => {
     // set default unit and price from first item
     const parsedPrice = JSON.parse(product?.prc);
-    if (parsedPrice.length > 0) {
+    if (parsedPrice?.length > 0) {
       const defaultUnit = parsedPrice[0]?.STKPRICE_UNIT_DOCNO;
       const itemPrice = parsedPrice?.[0]?.STKPRICE_PRICE;
       const itemOldPrice = parsedPrice?.[0]?.STKPRICE_OLD_PRICE;
