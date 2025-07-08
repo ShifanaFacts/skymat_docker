@@ -49,6 +49,7 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
   const [showProductQty, setShowProductQty] = useState(false);
   const [productAvailableQty, setProductAvailableQty] = useState("");
   const [selectedUnit, setSelectedUnit] = useState("");
+  const [offerPercentage, setOfferPercentage] = useState("");
 
   const { enqueueSnackbar } = useSnackbar();
   const toast = useToast();
@@ -91,6 +92,7 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
       setItemPrice(itemPrice);
       setItemOldPrice(itemOldPrice);
       setSelectedUnit(defaultUnit);
+      setOfferPercentage(parsedPrice?.[0]?.STKPRICE_DISCOUNT_PERCENT);
     }
   }, []);
   const resetQuantity = () => {
@@ -372,21 +374,22 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
             transition={{ duration: 0.8, ease: "easeOut" }}
             style={{
               position: "absolute",
-              top: "10px",
-              right: "10px",
+              top: "0px",
+              right: "5px",
               display: "flex",
               alignItems: "center",
-              gap: "4px",
-              background: "linear-gradient(to right, #3b82f6, #9333ea)",
+              gap: "6px",
+              background: "linear-gradient(135deg, #f43f5e, #8b5cf6)",
               color: "#fff",
-              padding: "6px 10px",
+              padding: "2px 5px",
               fontSize: "14px",
-
-              borderRadius: "999px",
+              fontWeight: "bold",
+              borderRadius: "20px",
               textTransform: "uppercase",
-              boxShadow: "0 6px 12px rgba(0, 0, 0, 0.15)",
+              boxShadow: "0 0 10px rgba(139, 92, 246, 0.7)",
               zIndex: 50,
-              letterSpacing: "0.6px",
+              letterSpacing: "0.7px",
+              animation: "pulseGlow 2s infinite",
             }}
           >
             <motion.span
@@ -402,7 +405,7 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
             >
               <LuAlarmClock size={20} fontWeight={900} />
             </motion.span>
-            Offer
+            {offerPercentage}% OFF
           </motion.div>
         )}
       </Link>
@@ -552,6 +555,7 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
               setItemPrice(itemPrice);
               setItemOldPrice(itemOldPrice);
               setProductAvailableQty(filteredPrice.AvailableQty ?? 0);
+              setOfferPercentage(filteredPrice?.STKPRICE_DISCOUNT_PERCENT);
             }
           }}
           value={selectedUnit}
