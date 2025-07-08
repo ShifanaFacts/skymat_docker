@@ -16,12 +16,17 @@ import {
   Flex,
   IconButton,
   Input,
+  useColorModeValue,
+  Badge,
+  ScaleFade,
+  Text,
 } from "@chakra-ui/react";
 import { AiOutlineMinusCircle, AiOutlinePlusCircle } from "react-icons/ai";
 import { useUserContext } from "@/contexts/UserContext";
 import { useCartContext } from "@/contexts/CartContext";
 import { useSnackbar } from "notistack";
 import { useRouter } from "next/navigation";
+import { FaTags } from "react-icons/fa";
 import Head from "next/head";
 
 const StyledButton = styled.button`
@@ -110,9 +115,13 @@ const page = () => {
     productUnit: null,
   });
   const [itemPrice, setItemPrice] = useState("");
+  const [itemOldPrice, setItemOldPrice] = useState("");
   const [priceNqty, setPriceNqty] = useState([]);
   const [quantity, setQuantity] = useState(1);
-
+  const [offerPercentage, setOfferPercentage] = useState("");
+  const [selectedUnit, setSelectedUnit] = useState("");
+  const [savedAmount, setSavedAmount] = useState("");
+  console.log(submitData, "submitData");
   //
   const { isLoggedIn, userId } = useUserContext();
   const { slug } = useParams();
@@ -163,11 +172,17 @@ const page = () => {
         );
         setProductVarientImage(theData?.Table?.[0]?.DED_FILE_NAME);
         const parsedPrice = JSON.parse(theData?.Table?.[0]?.prc);
-        setItemPrice(parsedPrice?.[0]?.STKPRICE_PRICE);
+        const ParsedJson = parsedPrice?.[0];
+        console.log(parsedPrice, "parsedPrice");
+        setItemPrice(ParsedJson?.STKPRICE_PRICE);
+        setItemOldPrice(ParsedJson?.STKPRICE_OLD_PRICE);
+        setOfferPercentage(ParsedJson?.STKPRICE_DISCOUNT_PERCENT);
+        setSavedAmount(ParsedJson?.STKPRICE_SAVED_AMOUNT);
+        setSelectedUnit(ParsedJson?.STKPRICE_UNIT_DOCNO);
         setSubmitData((prev) => {
           return {
             ...prev,
-            productUnit: parsedPrice?.[0]?.STKPRICE_UNIT,
+            productUnit: ParsedJson?.STKPRICE_UNIT_DOCNO,
           };
         });
         setPriceNqty(parsedPrice ?? []);
@@ -186,13 +201,19 @@ const page = () => {
 
       const guestCart = JSON.parse(localStorage.getItem("guest_cart") || "[]");
       const existingIndex = guestCart?.findIndex(
-        (item) => item.productCode === submitData.productCode
+        (item) =>
+          item.productCode === submitData.productCode &&
+          item.productUnit === submitData.productUnit
       );
 
       if (existingIndex !== -1) {
         guestCart[existingIndex].orderQuantity += submitData.orderQuantity;
       } else {
-        guestCart.push({ ...submitData, productOnRequest: productOnRequest });
+        guestCart.push({
+          ...submitData,
+          productOnRequest: productOnRequest,
+          STKPRICE_PRICE: itemPrice,
+        });
       }
       localStorage.setItem("guest_cart", JSON.stringify(guestCart));
 
@@ -481,7 +502,7 @@ const page = () => {
               {productDetails?.[0]?.STKMST_DETAILS ?? ""}
             </p>
           </styles.styledElements.FlexContainer>
-          <styles.styledElements.FlexContainer ai="center" gap="10px">
+          <styles.styledElements.FlexContainer gap="5px">
             <span
               style={{
                 fontSize: isLargerThan768 ? "22px" : "18px",
@@ -491,10 +512,64 @@ const page = () => {
               <PriceButton
                 style={{
                   fontSize: !isLargerThan480 && "14px",
+                  display: "flex",
+                  flexDirection: "row",
+                  gap: "5px",
+                  color: offerPercentage && "red",
                 }}
               >
-                PRICE : AED {Number(itemPrice)?.toFixed(2) ?? ""}
+                AED {Number(itemPrice)?.toFixed(2) ?? ""}
+                {offerPercentage && (
+                  <Text
+                    fontWeight="medium"
+                    textDecoration={offerPercentage && "line-through"}
+                    color="gray.500"
+                    fontSize={{ base: "xs", md: "md" }}
+                    opacity={0.8}
+                  >
+                    AED {itemOldPrice}
+                  </Text>
+                )}
               </PriceButton>
+              <ScaleFade
+                initialScale={0.8}
+                in={offerPercentage ? true : false}
+                unmountOnExit
+              >
+                <Badge
+                  bgGradient="linear(to-r, red.500, red.600)"
+                  color="white"
+                  px={3}
+                  py={1}
+                  borderRadius="full"
+                  fontWeight="bold"
+                  fontSize={{ base: "xs", md: "sm" }}
+                  boxShadow="md"
+                  userSelect="none"
+                  cursor="default"
+                  _hover={{ transform: "scale(1.1)", transition: "0.3s ease" }}
+                  transition="transform 0.3s ease"
+                >
+                  {offerPercentage}% OFF
+                </Badge>
+                <Badge
+                  colorScheme="green"
+                  variant="subtle"
+                  fontWeight="semibold"
+                  fontSize={{ base: "xs", md: "sm" }}
+                  px={2}
+                  py={1}
+                  borderRadius="md"
+                  display="inline-flex"
+                  alignItems="center"
+                  gap={1}
+                  m={1}
+                  userSelect="none"
+                >
+                  <FaTags />
+                  You Save AED {savedAmount}
+                </Badge>
+              </ScaleFade>
             </span>
 
             <Select
@@ -514,6 +589,7 @@ const page = () => {
               }}
               onChange={(e) => {
                 const selectedQty = e.target.value;
+                setSelectedUnit(selectedQty);
                 resetQuantity();
                 setSubmitData((prev) => {
                   return {
@@ -524,8 +600,13 @@ const page = () => {
                 const filteredPrice = priceNqty?.find(
                   (item) => item.STKPRICE_UNIT_DOCNO === selectedQty
                 );
+                const itemOldPrice = filteredPrice?.STKPRICE_OLD_PRICE;
+                const itemPrice = filteredPrice?.STKPRICE_PRICE;
                 if (filteredPrice) {
-                  setItemPrice(filteredPrice.STKPRICE_PRICE);
+                  setItemPrice(itemPrice);
+                  setItemOldPrice(itemOldPrice);
+                  setOfferPercentage(filteredPrice?.STKPRICE_DISCOUNT_PERCENT);
+                  setSavedAmount(filteredPrice?.STKPRICE_SAVED_AMOUNT);
                 }
               }}
             >
@@ -538,6 +619,7 @@ const page = () => {
                   {item.STKPRICE_UNIT_DOCNO}
                 </option>
               ))}
+              value={selectedUnit}
             </Select>
           </styles.styledElements.FlexContainer>
 

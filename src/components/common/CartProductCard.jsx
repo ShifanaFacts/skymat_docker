@@ -49,6 +49,7 @@ const CartProductCard = ({
   itemUniqueId,
   setItemQuantityChange,
   oldRate,
+  discountRate,
 }) => {
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
   const [quantity, setQuantity] = useState(orderQty);
@@ -57,6 +58,8 @@ const CartProductCard = ({
   const [productReturned, setProductReturned] = useState(false);
   const [popUpText, setPopUpText] = useState("");
   const [priceOptions, setPriceOptions] = useState([]);
+  const [offerPercentage, setOfferPercentage] = useState("");
+
   const pathname = usePathname();
   const routeType = pathname?.split("/")[2];
   const { enqueueSnackbar } = useSnackbar();
@@ -74,8 +77,8 @@ const CartProductCard = ({
     ];
     setPriceOptions(uniquePrices ?? []);
     setSelectedUnit(productUnit);
+    setOfferPercentage(discountRate);
   }, [hasToken, isLoggedIn]);
-
   const updateProduct = async (
     qtyChange,
     action,
@@ -252,23 +255,28 @@ const CartProductCard = ({
       boxShadow="sm"
       position="relative"
     >
-      {rate < oldRate && (
+      {oldRate > rate && (
         <Box
           position="absolute"
           top="0"
           left="0"
-          bgGradient="linear(to-r, blue.500, purple.500)"
+          bgGradient="linear(to-r, #3b82f6, #9333ea)" // Tailwind blue to violet
           color="white"
           fontSize="xs"
-          fontWeight="bold"
-          px={2}
-          py={4}
-          borderBottomRightRadius="md"
-          zIndex="1"
+          fontWeight="extrabold"
+          px={3}
+          py={2}
+          borderBottomRightRadius="lg"
+          boxShadow="lg"
+          zIndex="10"
+          letterSpacing="wide"
+          transform="rotate(-2deg)"
+          animation="pulse 2s infinite"
         >
-          OFFER
+          {offerPercentage}% OFF
         </Box>
       )}
+
       <Flex display="flex" justifyContent="center">
         <Link href={`/online/product-details/${productId}/${description}`}>
           <Image
@@ -322,7 +330,7 @@ const CartProductCard = ({
             alignItems="center"
           >
             <Text fontWeight="semibold">
-              {rate < oldRate && (
+              {oldRate > rate && (
                 <Text
                   fontWeight="semibold"
                   fontSize="sm"
@@ -336,7 +344,7 @@ const CartProductCard = ({
               <Text
                 fontWeight="semibold"
                 fontSize="sm"
-                color={rate < oldRate && "red.500"}
+                color={oldRate > rate && "red.500"}
               >
                 AED {(rate * quantity).toFixed(2)}
               </Text>
