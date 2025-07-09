@@ -476,7 +476,7 @@ const page = () => {
         <styles.styledElements.FlexContainer
           fldir="column"
           width={isLargerThan768 ? "60%" : "100%"}
-          gap={isLargerThan768 ? "40px" : "20px"}
+          gap={isLargerThan768 ? "20px" : "20px"}
           // shadow={styles.shadows.primary}
           p={isLargerThan768 ? styles.paddings.medium : styles.paddings.small}
         >
@@ -507,6 +507,9 @@ const page = () => {
               style={{
                 fontSize: isLargerThan768 ? "22px" : "18px",
                 fontWeight: "600",
+                display: "flex",
+                flexDirection: "row",
+                gap: isLargerThan768 && "5px",
               }}
             >
               <PriceButton
@@ -531,98 +534,101 @@ const page = () => {
                   </Text>
                 )}
               </PriceButton>
-              <ScaleFade
-                initialScale={0.8}
-                in={offerPercentage ? true : false}
-                unmountOnExit
+              <Select
+                backgroundColor="#fff"
+                border="2px solid #F1F5F9"
+                borderRadius="lg"
+                textAlign="start"
+                maxWidth={200}
+                fontWeight="500"
+                fontSize={["sm", "md"]}
+                color="gray.800"
+                variant="filled" //
+                _hover={{ backgroundColor: "#fff" }}
+                _focus={{
+                  borderColor: "blue.500",
+                  boxShadow: "0 0 0 1px blue.500",
+                }}
+                onChange={(e) => {
+                  const selectedQty = e.target.value;
+                  setSelectedUnit(selectedQty);
+                  resetQuantity();
+                  setSubmitData((prev) => {
+                    return {
+                      ...prev,
+                      productUnit: selectedQty,
+                    };
+                  });
+                  const filteredPrice = priceNqty?.find(
+                    (item) => item.STKPRICE_UNIT_DOCNO === selectedQty
+                  );
+                  const itemOldPrice = filteredPrice?.STKPRICE_OLD_PRICE;
+                  const itemPrice = filteredPrice?.STKPRICE_PRICE;
+                  if (filteredPrice) {
+                    setItemPrice(itemPrice);
+                    setItemOldPrice(itemOldPrice);
+                    setOfferPercentage(
+                      filteredPrice?.STKPRICE_DISCOUNT_PERCENT
+                    );
+                    setSavedAmount(filteredPrice?.STKPRICE_SAVED_AMOUNT);
+                  }
+                }}
               >
-                <Badge
-                  bgGradient="linear(to-r, red.500, red.600)"
-                  color="white"
-                  px={3}
-                  py={1}
-                  borderRadius="full"
-                  fontWeight="bold"
-                  fontSize={{ base: "xs", md: "sm" }}
-                  boxShadow="md"
-                  userSelect="none"
-                  cursor="default"
-                  _hover={{ transform: "scale(1.1)", transition: "0.3s ease" }}
-                  transition="transform 0.3s ease"
-                >
-                  {offerPercentage}% OFF
-                </Badge>
-                <Badge
-                  colorScheme="green"
-                  variant="subtle"
-                  fontWeight="semibold"
-                  fontSize={{ base: "xs", md: "sm" }}
-                  px={2}
-                  py={1}
-                  borderRadius="md"
-                  display="inline-flex"
-                  alignItems="center"
-                  gap={1}
-                  m={1}
-                  userSelect="none"
-                >
-                  <FaTags />
-                  You Save AED {savedAmount}
-                </Badge>
-              </ScaleFade>
+                {[
+                  ...new Map(
+                    priceNqty.map((item) => [item.STKPRICE_UNIT_DOCNO, item])
+                  ).values(),
+                ].map((item, i) => (
+                  <option key={i} value={item.STKPRICE_UNIT_DOCNO}>
+                    {item.STKPRICE_UNIT_DOCNO}
+                  </option>
+                ))}
+                value={selectedUnit}
+              </Select>
             </span>
-
-            <Select
-              backgroundColor="#fff"
-              border="2px solid #F1F5F9"
-              borderRadius="lg"
-              textAlign="start"
-              maxWidth={200}
-              fontWeight="500"
-              fontSize={["sm", "md"]}
-              color="gray.800"
-              variant="filled" //
-              _hover={{ backgroundColor: "#fff" }}
-              _focus={{
-                borderColor: "blue.500",
-                boxShadow: "0 0 0 1px blue.500",
-              }}
-              onChange={(e) => {
-                const selectedQty = e.target.value;
-                setSelectedUnit(selectedQty);
-                resetQuantity();
-                setSubmitData((prev) => {
-                  return {
-                    ...prev,
-                    productUnit: selectedQty,
-                  };
-                });
-                const filteredPrice = priceNqty?.find(
-                  (item) => item.STKPRICE_UNIT_DOCNO === selectedQty
-                );
-                const itemOldPrice = filteredPrice?.STKPRICE_OLD_PRICE;
-                const itemPrice = filteredPrice?.STKPRICE_PRICE;
-                if (filteredPrice) {
-                  setItemPrice(itemPrice);
-                  setItemOldPrice(itemOldPrice);
-                  setOfferPercentage(filteredPrice?.STKPRICE_DISCOUNT_PERCENT);
-                  setSavedAmount(filteredPrice?.STKPRICE_SAVED_AMOUNT);
-                }
-              }}
-            >
-              {[
-                ...new Map(
-                  priceNqty.map((item) => [item.STKPRICE_UNIT_DOCNO, item])
-                ).values(),
-              ].map((item, i) => (
-                <option key={i} value={item.STKPRICE_UNIT_DOCNO}>
-                  {item.STKPRICE_UNIT_DOCNO}
-                </option>
-              ))}
-              value={selectedUnit}
-            </Select>
           </styles.styledElements.FlexContainer>
-
+          <ScaleFade
+            initialScale={0.8}
+            in={offerPercentage ? true : false}
+            unmountOnExit
+            display="flex"
+            flexDirection="row"
+            width="100%"
+          >
+            <Badge
+              bgGradient="linear(to-r, red.500, red.600)"
+              color="white"
+              px={3}
+              py={1}
+              borderRadius="full"
+              fontWeight="bold"
+              fontSize={{ base: "xs", md: "sm" }}
+              boxShadow="md"
+              userSelect="none"
+              cursor="default"
+              _hover={{ transform: "scale(1.1)", transition: "0.3s ease" }}
+              transition="transform 0.3s ease"
+            >
+              {offerPercentage}% OFF
+            </Badge>
+            <Badge
+              colorScheme="green"
+              variant="subtle"
+              fontWeight="semibold"
+              fontSize={{ base: "xs", md: "sm" }}
+              px={2}
+              py={1}
+              borderRadius="md"
+              display="inline-flex"
+              alignItems="center"
+              gap={1}
+              m={1}
+              userSelect="none"
+            >
+              <FaTags />
+              You Save AED {savedAmount}
+            </Badge>
+          </ScaleFade>
           <Flex gap={3}>
             <Flex
               alignItems="center"

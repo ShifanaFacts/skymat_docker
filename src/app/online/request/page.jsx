@@ -16,6 +16,7 @@ import { useUserContext } from "@/contexts/UserContext";
 import GradientCard from "@/components/common/NewProductsCard";
 import { useSnackbar } from "notistack";
 import { useRouter, usePathname } from "next/navigation";
+import { motion } from "framer-motion";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
@@ -171,7 +172,7 @@ const Cart = () => {
         <LoadingSpinner />
       ) : (
         <div className="flex flex-col bg-white p-3 lg:p-8">
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3 justify-center items-center">
             <div className="md:w-full">
               <CartItems
                 title="Items To be Requested"
@@ -181,13 +182,16 @@ const Cart = () => {
                 ProductEmptyText="No Items To Request!"
               />
             </div>
-            {requestCount && (
-              <button
+            {requestCount ? (
+              <motion.button
                 onClick={() => requestTheItems()}
-                className="bg-gradient-to-br from-[#38a1db] to-violet-500 text-white font-semibold px-6 py-3 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 ease-in-out"
+                whileTap={{ scale: 0.9 }}
+                className="bg-gradient-to-br from-[#38a1db] to-violet-500 w-[20%] text-white font-semibold px-6 py-3 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 ease-in-out"
               >
-                Request Products
-              </button>
+                Request Items
+              </motion.button>
+            ) : (
+              <div></div>
             )}
           </div>
         </div>
