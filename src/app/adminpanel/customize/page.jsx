@@ -48,7 +48,15 @@ const availableComponents = [
       showCardOnTop: false,
     },
   },
-  { id: "3", title: "About Section" },
+  {
+    id: "3",
+    title: "About Section",
+    props: {
+      AboutImage: "",
+      AboutContent: "",
+      MainText: "",
+    },
+  },
   {
     id: "4",
     title: "Section Headings",
@@ -332,7 +340,7 @@ const AdminPanel = () => {
 
   const addNewComponentBelow = (index) => {
     if (newComponentId) {
-      const newComponentData = availableComponents.find(
+      const newComponentData = availableComponents?.find(
         (comp) => comp.title === newComponentId
       );
 
