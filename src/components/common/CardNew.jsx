@@ -73,28 +73,34 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
 
     const parsedPrice = JSON.parse(product?.prc);
     setProductAvailableQty(parsedPrice?.[0]?.AvailableQty);
-
+    const defaultUnit = parsedPrice[0]?.STKPRICE_UNIT_DOCNO;
+    const itemPrice = parsedPrice?.[0]?.STKPRICE_PRICE;
+    const itemOldPrice = parsedPrice?.[0]?.STKPRICE_OLD_PRICE;
+    setItemPrice(itemPrice);
+    setItemOldPrice(itemOldPrice);
+    setSelectedUnit(defaultUnit);
+    setOfferPercentage(parsedPrice?.[0]?.STKPRICE_DISCOUNT_PERCENT);
     setSubmitData((prev) => {
       return {
         ...prev,
-        productUnit: selectedUnit,
+        productUnit: defaultUnit,
       };
     });
     setPriceNqty(parsedPrice ?? []);
   }, [product]);
-  useEffect(() => {
-    // set default unit and price from first item
-    const parsedPrice = JSON.parse(product?.prc);
-    if (parsedPrice?.length > 0) {
-      const defaultUnit = parsedPrice[0]?.STKPRICE_UNIT_DOCNO;
-      const itemPrice = parsedPrice?.[0]?.STKPRICE_PRICE;
-      const itemOldPrice = parsedPrice?.[0]?.STKPRICE_OLD_PRICE;
-      setItemPrice(itemPrice);
-      setItemOldPrice(itemOldPrice);
-      setSelectedUnit(defaultUnit);
-      setOfferPercentage(parsedPrice?.[0]?.STKPRICE_DISCOUNT_PERCENT);
-    }
-  }, []);
+  // useEffect(() => {
+  //   // set default unit and price from first item
+  //   const parsedPrice = JSON.parse(product?.prc);
+  //   if (parsedPrice?.length > 0) {
+  //     const defaultUnit = parsedPrice[0]?.STKPRICE_UNIT_DOCNO;
+  //     const itemPrice = parsedPrice?.[0]?.STKPRICE_PRICE;
+  //     const itemOldPrice = parsedPrice?.[0]?.STKPRICE_OLD_PRICE;
+  //     setItemPrice(itemPrice);
+  //     setItemOldPrice(itemOldPrice);
+  //     setSelectedUnit(defaultUnit);
+  //     setOfferPercentage(parsedPrice?.[0]?.STKPRICE_DISCOUNT_PERCENT);
+  //   }
+  // }, []);
   const resetQuantity = () => {
     setSubmitData((prev) => {
       return {
@@ -350,18 +356,39 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
 
         {/* Color Circle - Left Top */}
         {product?.STK_GRP8_UD_LABEL1 && (
+          // <div
+          //   style={{
+          //     position: "absolute",
+          //     top: "5px",
+          //     left: "5px",
+          //     width: isLargerThan480 ? "30px" : "20px",
+          //     height: isLargerThan480 ? "30px" : "20px",
+          //     background: product?.STK_GRP8_UD_LABEL1,
+          //     borderRadius: "50%",
+          //     boxShadow:
+          //       "rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px",
+          //     zIndex: 10,
+          //   }}
+          // ></div>
           <div
             style={{
               position: "absolute",
-              top: "5px",
-              left: "5px",
-              width: "20px",
-              height: "20px",
-              background: product?.STK_GRP8_UD_LABEL1,
+              top: "0px",
+              left: "0px",
+              width: isLargerThan480 ? "25px" : "20px",
+              height: isLargerThan480 ? "25px" : "20px",
+              background: product?.STK_GRP8_UD_LABEL1 || "#ff5252", // fallback color
               borderRadius: "50%",
-              boxShadow:
-                "rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px",
+              border: "2px solid white",
+              boxShadow: `
+      0 0 0 3px rgba(255,255,255,0.5),
+      0 4px 12px rgba(0,0,0,0.3),
+      0 0 12px ${product?.STK_GRP8_UD_LABEL1 || "#ff5252"}
+    `,
+              transform: "scale(1)",
+              transition: "all 0.3s ease",
               zIndex: 10,
+              animation: "2s infinite ease-in-out",
             }}
           ></div>
         )}
@@ -405,7 +432,9 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
             >
               <LuAlarmClock size={20} fontWeight={900} />
             </motion.span>
-            {offerPercentage}% OFF
+            {isLargerThan480
+              ? `${offerPercentage}% OFF`
+              : `-${offerPercentage}%`}
           </motion.div>
         )}
       </Link>
