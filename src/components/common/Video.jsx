@@ -1,7 +1,7 @@
-'use client'
-import React from 'react';
-import styled from 'styled-components';
-import { useMediaQuery } from '@chakra-ui/react';
+"use client";
+import React from "react";
+import styled from "styled-components";
+import { useMediaQuery } from "@chakra-ui/react";
 
 const BannerContainer = styled.div`
   position: relative;
@@ -34,7 +34,12 @@ const BannerOverlay = styled.div`
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.3); /* Optional overlay for better text readability */
+  background: rgba(
+    0,
+    0,
+    0,
+    0.3
+  ); /* Optional overlay for better text readability */
   display: flex;
   justify-content: center;
   align-items: center;
@@ -48,17 +53,45 @@ const Title = styled.h1`
   margin: 0;
 `;
 
-const VideoBanner = ({ videoId = "A7iQUlAOEXU"}) => {
-  const videoSource = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}`;
+const VideoBanner = ({ videoSource }) => {
+  const getVideoEmbed = (videoSource) => {
+    if (
+      videoSource?.includes("youtube.com") ||
+      videoSource?.includes("youtu.be")
+    ) {
+      const videoId =
+        videoSource?.includes("youtu.be") &&
+        videoSource?.split("/").pop().split("?")[0];
+
+      return `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}`;
+    }
+
+    return null;
+  };
+
+  const isMP4 = videoSource?.endsWith(".mp4");
 
   return (
     <BannerContainer>
-      <Iframe 
-        src={videoSource}
-        allow="autoplay; encrypted-media" 
-        allowFullScreen 
-        title="skymat"
-      />
+      {isMP4 ? (
+        <video
+          src={videoSource}
+          autoPlay
+          muted
+          loop
+          controls
+          style={{ width: "100%", height: "auto" }}
+        />
+      ) : (
+        <iframe
+          src={getVideoEmbed(videoSource)}
+          allow="autoplay; encrypted-media"
+          style={{ width: "100%", height: "100%" }}
+          allowFullScreen
+          title="skymat"
+        />
+      )}
+      ;
       {/* <BannerOverlay>
         <Title>SKYMAT</Title>
       </BannerOverlay> */}

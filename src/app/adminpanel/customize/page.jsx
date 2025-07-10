@@ -44,7 +44,7 @@ const availableComponents = [
     id: "2",
     title: "Home Carousel",
     props: {
-      bannerImages: ["image.jpg","two.jpg"],
+      bannerImages: ["image.jpg", "two.jpg"],
       showCardOnTop: false,
     },
   },
@@ -69,7 +69,7 @@ const availableComponents = [
     props: {
       fldir: "column",
       jc: "space-between",
-      children: ['Blogs Section', 'Testimonial Section'],
+      children: ["Blogs Section", "Testimonial Section"],
     },
   },
 ];
@@ -82,12 +82,11 @@ const AdminPanel = () => {
   const [newItem, setnewItem] = useState("");
   const [btnText, setAddBtnText] = useState("Add");
 
-
   useEffect(() => {
     const getLayout = async () => {
       try {
         const homeLayout = await axios.post(
-          '/api/open_gate',
+          "/api/open_gate",
           {
             containerId: ["GetLayout"],
             layoutName: "homepage",
@@ -116,7 +115,7 @@ const AdminPanel = () => {
   const saveLayoutData = async () => {
     try {
       await axios.post(
-        '/api/open_gate',
+        "/api/open_gate",
         {
           containerId: ["CustomLayout"],
           layoutName: "homepage",
@@ -150,9 +149,10 @@ const AdminPanel = () => {
       [name]: type === "checkbox" ? checked : value,
     });
   };
+
   const applyPropsToComponent = () => {
     setComponents(
-      components.map((comp) =>
+      components?.map((comp) =>
         comp.id === selectedComponent.id
           ? { ...comp, props: { ...comp.props, ...updatedProps } }
           : comp
@@ -172,7 +172,7 @@ const AdminPanel = () => {
     });
   };
 
-  const addNewItem = (img, propKey,Arr) => {
+  const addNewItem = (img, propKey, Arr) => {
     setUpdatedProps({
       ...updatedProps,
       [propKey]: [...Arr, img],
@@ -234,7 +234,6 @@ const AdminPanel = () => {
     if (Array.isArray(propValue)) {
       return (
         <div style={{ marginBottom: "20px" }}>
-
           {propValue?.map((value, index) => {
             return (
               <div
@@ -298,7 +297,7 @@ const AdminPanel = () => {
             />
             <button
               onClick={() => {
-                addNewItem(newItem, propKey,propValue);
+                addNewItem(newItem, propKey, propValue);
               }}
               style={{
                 background: "#0070f3",
@@ -385,9 +384,9 @@ const AdminPanel = () => {
                 </span>
               </Text>
               {/* Dynamically show inputs for props */}
-              {Object.entries(
-                selectedComponent.props
-              ).map(([propKey, propValue]) => renderInput(propKey, propValue))}
+              {Object.entries(selectedComponent.props).map(
+                ([propKey, propValue]) => renderInput(propKey, propValue)
+              )}
 
               <Button colorScheme="blue" onClick={applyPropsToComponent}>
                 Apply Changes
