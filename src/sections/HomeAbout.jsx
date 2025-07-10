@@ -1,32 +1,38 @@
 "use client";
-import React from "react";
+import React, { useEffect } from "react";
 import styled from "styled-components";
 import styles from "@/styles/styles";
 import { useMediaQuery } from "@chakra-ui/react";
 
-const AboutSection = ({}) => {
+const AboutSection = ({ AboutImage, AboutContent, MainText }) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
+
+  useEffect(() => {
+    console.log(AboutImage, AboutContent, MainText, "sssssssssssssssss");
+  }, [AboutContent, AboutImage]);
 
   return (
     <styles.styledElements.FlexContainer
       ai="center"
       fldir={isLargerThan576 ? "row" : "column"}
     >
-      <styles.styledElements.FlexContainer
-        fldir="column"
-        p={styles.paddings.medium}
-        m="20px"
-        overflow="hidden"
-        ai={isLargerThan576 ? "" : "center"}
-      >
-      
-        <img
-        alt="logo"
-          src="/assets/images/logo/seal1.png"
-          width={isLargerThan576 ? "400px" : "200px"}
-          height="400px"
-        />
-      </styles.styledElements.FlexContainer>
+      {AboutImage && (
+        <styles.styledElements.FlexContainer
+          fldir="column"
+          p={styles.paddings.medium}
+          m="20px"
+          overflow="hidden"
+          ai={isLargerThan576 ? "" : "center"}
+        >
+          <img
+            alt="logo"
+            src={AboutImage}
+            width={isLargerThan576 ? "400px" : "200px"}
+            height="400px"
+          />
+        </styles.styledElements.FlexContainer>
+      )}
+
       <styles.styledElements.FlexContainer
         width="auto"
         overflow="hidden"
@@ -49,16 +55,8 @@ const AboutSection = ({}) => {
                 }
           }
         >
-       
-          <b>TRITOSIL W70 FR</b> is a low modulus, one-component, neutral
-          silicone sealant that forms a Fire & Smoke spread resistant elastic
-          sealing and is specially designed for weather sealing of expansion
-          joints where a Fire & smoke spread rating is required. TRITOSIL W70 FR
-          is fire rated for up to 4 hours and has excellent adhesion to a wide
-          range of porous substrates. It is used for facades, and curtain walls,
-          and it is also suitable for use in penetration, like cable or piping
-          passage, through fire-rated structures. It has been tested to EN
-          1366-4 Standard.
+          <b>{MainText}</b>
+          {AboutContent}
         </p>
       </styles.styledElements.FlexContainer>
     </styles.styledElements.FlexContainer>
