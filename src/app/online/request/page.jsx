@@ -185,8 +185,11 @@ const Cart = () => {
             {requestCount ? (
               <motion.button
                 onClick={() => requestTheItems()}
-                whileTap={{ scale: 0.9 }}
-                className="bg-gradient-to-br from-[#38a1db] to-violet-500 w-[20%] text-white font-semibold px-6 py-3 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 ease-in-out"
+                whileTap={{
+                  scale: 0.9,
+                  transition: { duration: 0.1, ease: "easeOut" },
+                }}
+                className="bg-gradient-to-br from-[#38a1db] to-violet-500 md:w-[20%] text-white font-semibold px-6 py-3 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 ease-in-out"
               >
                 Request Items
               </motion.button>

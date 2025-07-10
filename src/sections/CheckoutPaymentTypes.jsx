@@ -10,6 +10,7 @@ import { useSnackbar } from "notistack";
 import { useRouter } from "next/navigation";
 import { FaCreditCard } from "react-icons/fa";
 import { BsCash } from "react-icons/bs";
+import { motion } from "framer-motion";
 
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
@@ -65,7 +66,11 @@ const CheckoutPaymentTypes = ({
       >
         {paymentTypes?.length > 0 &&
           paymentTypes?.map((item, index) => (
-            <>
+            <motion.div
+              whileTap={{ scale: 0.95 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              style={{ width: "100%" }}
+            >
               <styles.styledElements.FlexContainer
                 style={{ cursor: "pointer" }}
                 bgc="#514295"
@@ -93,7 +98,7 @@ const CheckoutPaymentTypes = ({
                   </Text>
                 </Box>
               </styles.styledElements.FlexContainer>
-            </>
+            </motion.div>
           ))}
       </styles.styledElements.FlexContainer>
     </styles.styledElements.FlexContainer>
