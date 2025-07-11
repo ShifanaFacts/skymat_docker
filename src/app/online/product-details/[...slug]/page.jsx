@@ -251,7 +251,8 @@ const page = () => {
     // }
 
     if (token == "Admin") {
-      alert("Please login again to add item to cart");
+      // alert("Please login again to add item to cart");
+      localStorage.removeItem("token");
     }
     if (token && token !== "Admin") {
       try {
