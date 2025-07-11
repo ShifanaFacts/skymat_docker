@@ -1,9 +1,10 @@
 "use client";
 import React, { useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 
 const page = () => {
   const router = useRouter();
+
   useEffect(() => {
     router.push("/online");
   });

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import dynamic from 'next/dynamic';
+import dynamic from "next/dynamic";
 
 import GradientCard from "@/components/common/NewProductsCard";
 import AboutSection from "@/sections/HomeAbout";
@@ -15,19 +15,22 @@ import LoadingSpinner from "@/components/animated/Spinner";
 // import TestimonialSection from "@/sections/TestimonialSection";
 // import BlogsSection from "@/sections/BlogsSection";
 
-const TestimonialSection = dynamic(() => import('@/sections/TestimonialSection'), {
+const TestimonialSection = dynamic(
+  () => import("@/sections/TestimonialSection"),
+  {
+    suspense: true,
+    loading: () => <LoadingSpinner />,
+  }
+);
+const BlogsSection = dynamic(() => import("@/sections/BlogsSection"), {
   suspense: true,
-  loading: () => <LoadingSpinner />
-});
-const BlogsSection = dynamic(() => import('@/sections/BlogsSection'), {
-  suspense: true,
-  loading: () => <LoadingSpinner />
+  loading: () => <LoadingSpinner />,
 });
 
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
-
+import { useRouter, usePathname } from "next/navigation";
 // Map titles to actual components
 const componentMap = {
   "Video Banner": VideoBanner,
@@ -37,18 +40,19 @@ const componentMap = {
   "Gradient Card": GradientCard,
   "Blogs Section": BlogsSection,
   "Testimonial Section": TestimonialSection,
-  "Flex Container": FlexContainer
+  "Flex Container": FlexContainer,
 };
 
 export default function Home() {
   const [componentsArray, setComponentsArray] = useState([]);
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
-
+  const pathname = usePathname();
+  console.log(pathname, "pathname");
   useEffect(() => {
     const getLayout = async () => {
       try {
         const homeLayout = await axios.post(
-          '/api/open_gate',
+          "/api/open_gate",
           {
             containerId: ["GetLayout"],
             layoutName: "homepage",
@@ -72,10 +76,14 @@ export default function Home() {
     };
 
     getLayout();
+    const token = localStorage.getItem("token");
+    if (pathname.includes("online") && token === "Admin") {
+      localStorage.removeItem("token");
+    }
   }, []);
 
   if (componentsArray?.length === 0) {
-    return <LoadingSpinner />
+    return <LoadingSpinner />;
   }
   const renderComponent = (comp, i) => {
     const { title, props = {}, condition } = comp;
@@ -86,11 +94,7 @@ export default function Home() {
     }
 
     return Component ? <Component key={i} {...props} /> : null;
-  }
+  };
 
-  return (
-    <>
-      {componentsArray.map((comp, i) => renderComponent(comp, i))}
-    </>
-  );
+  return <>{componentsArray.map((comp, i) => renderComponent(comp, i))}</>;
 }
