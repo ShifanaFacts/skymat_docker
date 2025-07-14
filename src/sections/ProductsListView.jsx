@@ -24,7 +24,6 @@ const ProductsListView = ({ productsList, loading, appliedFilter }) => {
       }
     }
   }, [productsList]);
-
   return (
     <div>
       {/* Product cards and filter */}
@@ -82,8 +81,8 @@ const ProductsListView = ({ productsList, loading, appliedFilter }) => {
 
                 <ProductCard
                   product={product}
-                  key={product.STKMST_DOCNO}
-                  id={product.STKMST_DOCNO}
+                  key={product?.STKMST_DOCNO}
+                  id={product?.STKMST_DOCNO}
                 />
               ))}
             </Grid>

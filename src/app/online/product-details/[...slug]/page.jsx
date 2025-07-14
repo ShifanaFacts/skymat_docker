@@ -121,7 +121,6 @@ const page = () => {
   const [offerPercentage, setOfferPercentage] = useState("");
   const [selectedUnit, setSelectedUnit] = useState("");
   const [savedAmount, setSavedAmount] = useState("");
-  console.log(submitData, "submitData");
   //
   const { isLoggedIn, userId } = useUserContext();
   const { slug } = useParams();
@@ -173,7 +172,6 @@ const page = () => {
         setProductVarientImage(theData?.Table?.[0]?.DED_FILE_NAME);
         const parsedPrice = JSON.parse(theData?.Table?.[0]?.prc);
         const ParsedJson = parsedPrice?.[0];
-        console.log(parsedPrice, "parsedPrice");
         setItemPrice(ParsedJson?.STKPRICE_PRICE);
         setItemOldPrice(ParsedJson?.STKPRICE_OLD_PRICE);
         setOfferPercentage(ParsedJson?.STKPRICE_DISCOUNT_PERCENT);

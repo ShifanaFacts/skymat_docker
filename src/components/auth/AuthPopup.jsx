@@ -184,7 +184,6 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
   const handleLoginClick = async () => {
     const guestCartPresent = localStorage.getItem("guest_cart") || [];
     const cartAndRequestProduct = [...products, ...requestedProducts];
-    console.log(cartAndRequestProduct, "cartAndRequestProduct");
 
     try {
       setIsLoading(true);
@@ -294,8 +293,6 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
 
     try {
       setIsLoading(true);
-      console.log("hrllo");
-      console.log(signupData);
       const response = await axios.post("/api/open_gate", {
         containerId: ["webUserSignup"],
         signupEmail: signupData.signupEmail ?? "",
@@ -304,7 +301,6 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
         existingUser: existingUser,
       });
       if (response) {
-        console.log(response, "response");
         const message = response.data?.[0]?.data?.signup?.[0]?.Messages;
         const status = response.data?.[0]?.data?.signup?.[0]?.Status;
         if (message == "No Customer Found") {

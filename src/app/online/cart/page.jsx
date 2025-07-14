@@ -84,16 +84,22 @@ const Cart = () => {
             },
           }
         );
-        const productsData = data?.[0]?.data?.cartItems?.Table;
-        console.log(productsData, "productsData");
-        const cartOverview = data?.[0]?.data?.cartItems?.Table1;
-        const requestProducts = data?.[0]?.data?.cartItems?.Table2;
-        setProducts(productsData || []);
-        setRequestedProducts(requestProducts || []);
-        updateCartCount(productsData?.length);
-        updateRequestCount(requestProducts?.length);
-        setGrandTotal(cartOverview?.[0]?.CART_TOTAL);
-        setQuantityRerender((prev) => !prev);
+        if (data) {
+          const productsData = data?.[0]?.data?.cartItems?.Table;
+          const cartOverview = data?.[0]?.data?.cartItems?.Table1;
+          const requestProducts = data?.[0]?.data?.cartItems?.Table2;
+          setProducts(productsData || []);
+          setRequestedProducts(requestProducts || []);
+          updateCartCount(productsData?.length);
+          updateRequestCount(requestProducts?.length);
+          setGrandTotal(cartOverview?.[0]?.CART_TOTAL);
+          setQuantityRerender((prev) => !prev);
+          const lastProductDetails = productsData[productsData?.length - 1];
+          sessionStorage.setItem(
+            "scroll-to-product",
+            lastProductDetails?.STKMST_DOCNO
+          );
+        }
       } catch (err) {
         console.error("Error fetching products list: ", err);
       } finally {
@@ -122,15 +128,22 @@ const Cart = () => {
           (items) => items.productOnRequest === 0
         );
         setProducts(cartData || []);
-        const grandTotal = cartData?.reduce((total, item) => {
-          const price = parseFloat(item.STKPRICE_PRICE) || 0;
-          const quantity = parseInt(item.orderQuantity) || 0;
-          return total + price * quantity;
-        }, 0);
+        if (cartData) {
+          const grandTotal = cartData?.reduce((total, item) => {
+            const price = parseFloat(item.STKPRICE_PRICE) || 0;
+            const quantity = parseInt(item.orderQuantity) || 0;
+            return total + price * quantity;
+          }, 0);
 
-        updateCartCount(cartData?.length);
-        setGrandTotal(grandTotal);
-        setQuantityRerender((prev) => !prev);
+          updateCartCount(cartData?.length);
+          setGrandTotal(grandTotal);
+          setQuantityRerender((prev) => !prev);
+          const lastProductDetails = cartData[cartData?.length - 1];
+          sessionStorage.setItem(
+            "scroll-to-product",
+            lastProductDetails?.STKMST_DOCNO
+          );
+        }
       } else {
         setLoading(false);
       }

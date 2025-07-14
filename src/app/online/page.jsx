@@ -47,7 +47,6 @@ export default function Home() {
   const [componentsArray, setComponentsArray] = useState([]);
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   const pathname = usePathname();
-  console.log(pathname, "pathname");
   useEffect(() => {
     const getLayout = async () => {
       try {
