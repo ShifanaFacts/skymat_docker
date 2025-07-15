@@ -198,10 +198,11 @@ const CartProductCard = ({
   const handleQuantityChange = (e) => {
     const newQty = Math.round(Number(e.target.value));
     let changequnatity = newQty;
-    if (newQty < 0) {
-      changequnatity = 1;
-    } else if (newQty > AvailableQty) {
+
+    if (newQty > AvailableQty && AvailableQty !== 0) {
       changequnatity = Math.round(Number(AvailableQty));
+    } else if (AvailableQty === 0) {
+      changequnatity = newQty;
     }
     setQuantity(changequnatity);
     debouncedUpdate(changequnatity);
