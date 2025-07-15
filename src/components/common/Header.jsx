@@ -92,6 +92,7 @@ const ResponsiveHeader = () => {
   const { enqueueSnackbar } = useSnackbar();
   const [searchText, setSearchText] = useState("");
   const [productCategories, setProductCategories] = useState([]);
+  const [productBrands, setProductBrands] = useState([]);
   const [filterIconClicked, setFilterIconClicked] = useState(false);
   const [showDropDown, setShowDropDown] = useState(false);
   const [showCatDrop, setShowCatDrop] = useState(false);
@@ -142,6 +143,7 @@ const ResponsiveHeader = () => {
   useEffect(() => {
     setShowDropDown(false);
     getProductCategories();
+    getBrandCategories();
 
     if (hasToken) {
       getCartDetails();
@@ -224,6 +226,34 @@ const ResponsiveHeader = () => {
       console.error("Error fetching product categories: ", err);
     }
   };
+  // getting product categories from FEAPI
+  const getBrandCategories = async () => {
+    try {
+      const { data } = await axios.post(
+        "/api/open_gate",
+        {
+          containerId: ["GetBrands"],
+          loginId: userId || "", // Use empty string if userId is not available
+        },
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      if (data?.[0]?.data?.brands) {
+        const brandsData = data[0].data?.brands;
+        console.log(brandsData, "brandsData");
+        setProductBrands(brandsData);
+      } else {
+        setProductBrands([]); // Handle case where categories are not found
+      }
+    } catch (err) {
+      // setError("Error fetching product categories.");
+      console.error("Error fetching Brand categories: ", err);
+    }
+  };
 
   //
   const logoutIndicateFunction = () => {
@@ -248,7 +278,13 @@ const ResponsiveHeader = () => {
       dropItem: productCategories,
     },
     // { id: 3, header: "PRODUCTS (ON REQUEST)", link: "/online/products-on-request", media: "sm-md" },
-    { id: 4, header: "OUR BRANDS", link: "/online/our-brands", media: "sm-md" },
+    {
+      id: 4,
+      header: "OUR BRANDS",
+      link: "/online/our-brands",
+      media: "sm-md",
+      dropItem: productBrands,
+    },
     { id: 5, header: "ABOUT US", link: "/online/about-us", media: "sm-md" },
     { id: 6, header: "CONTACT US", link: "/online/contact-us", media: "sm-md" },
     { id: 7, header: "MY ACCOUNT", link: "/online/user-profile", media: "sm" },
@@ -571,9 +607,11 @@ const ResponsiveHeader = () => {
                                   e.preventDefault();
                                   e.stopPropagation();
                                   setIsHovered(item.header);
-                                  router.push(
-                                    `/online/shop/${cat?.STK_GRP1_DOCNO}/${cat?.STK_GRP1_DESC}`
-                                  );
+                                  const path = cat?.STK_GRP1_DOCNO
+                                    ? `/online/shop/${cat.STK_GRP1_DOCNO}/${cat.STK_GRP1_DESC}`
+                                    : `/online/our-brands/${cat?.STK_GRP3_DOCNO}/${cat?.STK_GRP3_DESC}`;
+
+                                  router.push(path);
                                 }}
                                 style={{
                                   padding: "8px 12px",
@@ -594,7 +632,9 @@ const ResponsiveHeader = () => {
                                   e.target.style.color = "#333";
                                 }}
                               >
-                                {cat?.STK_GRP1_DESC}
+                                {cat?.STK_GRP1_DESC
+                                  ? cat?.STK_GRP1_DESC
+                                  : cat?.STK_GRP3_DESC}
                               </p>
                             ))}
                           </div>

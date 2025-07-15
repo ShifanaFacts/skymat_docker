@@ -132,6 +132,7 @@ const CartItems = ({
                 setItemQuantityChange={setItemQuantityChange}
                 oldRate={item.STKPRICE_OLD_PRICE || ""}
                 discountRate={item?.STKPRICE_DISCOUNT_PERCENT || ""}
+                AvailableQty={item?.AvailableQty}
               />
             );
           })}

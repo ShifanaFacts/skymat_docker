@@ -50,6 +50,7 @@ const CartProductCard = ({
   setItemQuantityChange,
   oldRate,
   discountRate,
+  AvailableQty,
 }) => {
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
   const [quantity, setQuantity] = useState(orderQty);
@@ -196,14 +197,21 @@ const CartProductCard = ({
   }, 800);
 
   const handleQuantityChange = (e) => {
-    const newQty = Math.max(1, Number(e.target.value));
-    setQuantity(newQty);
-    debouncedUpdate(newQty);
+    const newQty = Math.round(Number(e.target.value));
+    let changequnatity = newQty;
+    if (newQty < 0) {
+      changequnatity = 1;
+    } else if (newQty > AvailableQty) {
+      changequnatity = Math.round(Number(AvailableQty));
+    }
+    setQuantity(changequnatity);
+    debouncedUpdate(changequnatity);
   };
-
   const handleIncrement = () => {
-    setQuantity((prev) => prev + 1);
-    updateProduct(1, "qty_incr");
+    if (AvailableQty > 0 && quantity < AvailableQty) {
+      setQuantity((prev) => prev + 1);
+      updateProduct(1, "qty_incr");
+    }
   };
 
   const handleDecrement = () => {
@@ -238,10 +246,12 @@ const CartProductCard = ({
       const selectedPrice = priceOptions.find(
         (item) => item.STKPRICE_UNIT_DOCNO === newUnit
       );
-      const price =
-        selectedPrice?.STKPRICE_OFFER_PRICE || selectedPrice?.STKPRICE_PRICE;
-
-      updateProduct(quantity, "unit_change", newUnit, price);
+      if (selectedPrice) {
+        const price =
+          selectedPrice?.STKPRICE_OFFER_PRICE || selectedPrice?.STKPRICE_PRICE;
+        setProductAvailableQty(selectedPrice?.AvailableQty ?? 0);
+        updateProduct(quantity, "unit_change", newUnit, price);
+      }
     }
   };
   return (

@@ -121,7 +121,7 @@ const page = () => {
   const [offerPercentage, setOfferPercentage] = useState("");
   const [selectedUnit, setSelectedUnit] = useState("");
   const [savedAmount, setSavedAmount] = useState("");
-  console.log(submitData, "submitData");
+  const [productAvailableQty, setProductAvailableQty] = useState(0);
   //
   const { isLoggedIn, userId } = useUserContext();
   const { slug } = useParams();
@@ -171,14 +171,18 @@ const page = () => {
           theData?.Table?.[0]?.ProductOnRequest === 1 ? true : false
         );
         setProductVarientImage(theData?.Table?.[0]?.DED_FILE_NAME);
+
         const parsedPrice = JSON.parse(theData?.Table?.[0]?.prc);
         const ParsedJson = parsedPrice?.[0];
-        console.log(parsedPrice, "parsedPrice");
-        setItemPrice(ParsedJson?.STKPRICE_PRICE);
-        setItemOldPrice(ParsedJson?.STKPRICE_OLD_PRICE);
-        setOfferPercentage(ParsedJson?.STKPRICE_DISCOUNT_PERCENT);
-        setSavedAmount(ParsedJson?.STKPRICE_SAVED_AMOUNT);
-        setSelectedUnit(ParsedJson?.STKPRICE_UNIT_DOCNO);
+        if (ParsedJson) {
+          setProductAvailableQty(ParsedJson?.AvailableQty ?? 0);
+          setItemPrice(ParsedJson?.STKPRICE_PRICE);
+          setItemOldPrice(ParsedJson?.STKPRICE_OLD_PRICE);
+          setOfferPercentage(ParsedJson?.STKPRICE_DISCOUNT_PERCENT);
+          setSavedAmount(ParsedJson?.STKPRICE_SAVED_AMOUNT);
+          setSelectedUnit(ParsedJson?.STKPRICE_UNIT_DOCNO);
+        }
+
         setSubmitData((prev) => {
           return {
             ...prev,
@@ -413,24 +417,40 @@ const page = () => {
     ? `Details about ${productDetails?.[0]?.STKMST_DESC}.`
     : "Details about product.";
 
-  //
   const handleQuantityChange = (e) => {
-    const value = Number(e.target.value);
-    setQuantity(value > 0 ? value : 1);
+    const raw = e.target.value;
+
+    // Remove all decimal points and leading zeroes
+    const selectedQunatity = Math.round(Number(raw));
+
+    let value = selectedQunatity;
+
+    if (!value || value <= 0) {
+      value = 1;
+    } else if (value > productAvailableQty) {
+      value = Math.round(Number(productAvailableQty));
+    }
+
+    setQuantity(value);
     setSubmitData((prev) => ({
       ...prev,
       orderQuantity: value,
     }));
   };
+
   // Increment and Decrement Handlers
   const handleIncrement = () => {
-    setQuantity((prev) => prev + 1);
-    setSubmitData((prev) => ({
-      ...prev,
-      orderQuantity: quantity + 1,
-    }));
+    if (
+      productAvailableQty > 0 &&
+      Math.round(quantity) < Math.round(productAvailableQty)
+    ) {
+      setQuantity((prev) => prev + 1);
+      setSubmitData((prev) => ({
+        ...prev,
+        orderQuantity: Math.round(quantity) + 1,
+      }));
+    }
   };
-
   const handleDecrement = () => {
     if (quantity > 0) {
       setQuantity((prev) => prev - 1);

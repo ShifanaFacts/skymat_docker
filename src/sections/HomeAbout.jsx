@@ -7,9 +7,7 @@ import { useMediaQuery } from "@chakra-ui/react";
 const AboutSection = ({ AboutImage, AboutContent, MainText }) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
 
-  useEffect(() => {
-    console.log(AboutImage, AboutContent, MainText, "sssssssssssssssss");
-  }, [AboutContent, AboutImage]);
+  useEffect(() => {}, [AboutContent, AboutImage]);
 
   return (
     <styles.styledElements.FlexContainer

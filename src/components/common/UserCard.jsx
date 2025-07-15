@@ -249,7 +249,6 @@ const UserCard = () => {
       });
     }
   };
-  console.log(userDetails, "userDetails");
   return (
     <>
       <Modal

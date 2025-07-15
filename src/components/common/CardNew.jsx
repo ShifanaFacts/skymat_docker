@@ -47,7 +47,7 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
   const [priceNqty, setPriceNqty] = useState([]);
   const [productOnRequest, setProductOnRequest] = useState(false);
   const [showProductQty, setShowProductQty] = useState(false);
-  const [productAvailableQty, setProductAvailableQty] = useState("");
+  const [productAvailableQty, setProductAvailableQty] = useState(0);
   const [selectedUnit, setSelectedUnit] = useState("");
   const [offerPercentage, setOfferPercentage] = useState("");
 
@@ -71,22 +71,24 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
       product?.ProductOnRequest == 0 ? "ADD TO CART" : "REQUEST TO ORDER"
     );
 
-    const parsedPrice = JSON.parse(product?.prc);
-    setProductAvailableQty(parsedPrice?.[0]?.AvailableQty);
-    const defaultUnit = parsedPrice[0]?.STKPRICE_UNIT_DOCNO;
-    const itemPrice = parsedPrice?.[0]?.STKPRICE_PRICE;
-    const itemOldPrice = parsedPrice?.[0]?.STKPRICE_OLD_PRICE;
-    setItemPrice(itemPrice);
-    setItemOldPrice(itemOldPrice);
-    setSelectedUnit(defaultUnit);
-    setOfferPercentage(parsedPrice?.[0]?.STKPRICE_DISCOUNT_PERCENT);
-    setSubmitData((prev) => {
-      return {
-        ...prev,
-        productUnit: defaultUnit,
-      };
-    });
-    setPriceNqty(parsedPrice ?? []);
+    const parsedPrice = JSON.parse(product?.prc || "[]");
+    if (parsedPrice) {
+      setProductAvailableQty(parsedPrice?.[0]?.AvailableQty ?? 0);
+      const defaultUnit = parsedPrice[0]?.STKPRICE_UNIT_DOCNO;
+      const itemPrice = parsedPrice?.[0]?.STKPRICE_PRICE;
+      const itemOldPrice = parsedPrice?.[0]?.STKPRICE_OLD_PRICE;
+      setItemPrice(itemPrice);
+      setItemOldPrice(itemOldPrice);
+      setSelectedUnit(defaultUnit);
+      setOfferPercentage(parsedPrice?.[0]?.STKPRICE_DISCOUNT_PERCENT);
+      setSubmitData((prev) => {
+        return {
+          ...prev,
+          productUnit: defaultUnit,
+        };
+      });
+      setPriceNqty(parsedPrice ?? []);
+    }
   }, [product]);
   // useEffect(() => {
   //   // set default unit and price from first item
@@ -112,13 +114,26 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
     setQuantity(1);
   };
   const handleQuantityChange = (e) => {
-    const value = Number(e.target.value);
-    setQuantity(value > 0 ? value : 1);
+    const raw = e.target.value;
+
+    // Remove all decimal points and leading zeroes
+    const selectedQunatity = Math.round(Number(raw));
+
+    let value = selectedQunatity;
+
+    if (!value || value <= 0) {
+      value = 1;
+    } else if (value > productAvailableQty) {
+      value = Math.round(Number(productAvailableQty));
+    }
+
+    setQuantity(value);
     setSubmitData((prev) => ({
       ...prev,
       orderQuantity: value,
     }));
   };
+
   // guest add to cart
   const handleAddClick = async () => {
     if (!isLoggedIn) {
@@ -143,14 +158,13 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
           STKPRICE_PRICE: itemPrice,
         });
       }
-      console.log(submitData, "submitData");
 
       localStorage.setItem("guest_cart", JSON.stringify(guestCart));
 
-      const availableCartItems = guestCart.filter(
+      const availableCartItems = guestCart?.filter(
         (item) => item.productOnRequest === false
       );
-      const availableRequestItems = guestCart.filter(
+      const availableRequestItems = guestCart?.filter(
         (item) => item.productOnRequest === true
       );
       updateCartCount(availableCartItems?.length);
@@ -243,11 +257,16 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
 
   // Increment and Decrement Handlers
   const handleIncrement = () => {
-    setQuantity((prev) => prev + 1);
-    setSubmitData((prev) => ({
-      ...prev,
-      orderQuantity: quantity + 1,
-    }));
+    if (
+      productAvailableQty > 0 &&
+      Math.round(quantity) < Math.round(productAvailableQty)
+    ) {
+      setQuantity((prev) => prev + 1);
+      setSubmitData((prev) => ({
+        ...prev,
+        orderQuantity: Math.round(quantity) + 1,
+      }));
+    }
   };
 
   const handleDecrement = () => {
@@ -549,7 +568,7 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
             }}
           >
             Available Quantity:{" "}
-            {productOnRequest ? "0" : Math.floor(productAvailableQty ?? 0) ?? 0}
+            {productOnRequest ? "0" : Math.round(productAvailableQty ?? 0) ?? 0}
           </p>
         )}
 
@@ -578,12 +597,12 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
               (item) => item.STKPRICE_UNIT_DOCNO === selectedQty
             );
 
-            const itemOldPrice = filteredPrice?.STKPRICE_OLD_PRICE;
-            const itemPrice = filteredPrice?.STKPRICE_PRICE;
             if (filteredPrice) {
+              const itemOldPrice = filteredPrice?.STKPRICE_OLD_PRICE;
+              const itemPrice = filteredPrice?.STKPRICE_PRICE;
               setItemPrice(itemPrice);
               setItemOldPrice(itemOldPrice);
-              setProductAvailableQty(filteredPrice.AvailableQty ?? 0);
+              setProductAvailableQty(filteredPrice?.AvailableQty ?? 0);
               setOfferPercentage(filteredPrice?.STKPRICE_DISCOUNT_PERCENT);
             }
           }}
