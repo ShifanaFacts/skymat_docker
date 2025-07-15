@@ -425,10 +425,10 @@ const page = () => {
 
     let value = selectedQunatity;
 
-    if (!value || value <= 0) {
-      value = 1;
-    } else if (value > productAvailableQty) {
+    if (value > productAvailableQty && productAvailableQty !== 0) {
       value = Math.round(Number(productAvailableQty));
+    } else if (productAvailableQty === 0) {
+      value = selectedQunatity;
     }
 
     setQuantity(value);
@@ -440,10 +440,7 @@ const page = () => {
 
   // Increment and Decrement Handlers
   const handleIncrement = () => {
-    if (
-      productAvailableQty > 0 &&
-      Math.round(quantity) < Math.round(productAvailableQty)
-    ) {
+    if (quantity < productAvailableQty || productAvailableQty === 0) {
       setQuantity((prev) => prev + 1);
       setSubmitData((prev) => ({
         ...prev,
