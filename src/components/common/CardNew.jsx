@@ -114,13 +114,26 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
     setQuantity(1);
   };
   const handleQuantityChange = (e) => {
-    const value = Number(e.target.value);
-    setQuantity(value > 0 ? value : 1);
+    const raw = e.target.value;
+
+    // Remove all decimal points and leading zeroes
+    const selectedQunatity = Math.round(Number(raw));
+
+    let value = selectedQunatity;
+
+    if (!value || value <= 0) {
+      value = 1;
+    } else if (value > productAvailableQty) {
+      value = Math.round(Number(productAvailableQty));
+    }
+
+    setQuantity(value);
     setSubmitData((prev) => ({
       ...prev,
       orderQuantity: value,
     }));
   };
+
   // guest add to cart
   const handleAddClick = async () => {
     if (!isLoggedIn) {
@@ -244,11 +257,14 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
 
   // Increment and Decrement Handlers
   const handleIncrement = () => {
-    if (productAvailableQty > 0 && quantity < productAvailableQty - 1) {
+    if (
+      productAvailableQty > 0 &&
+      Math.round(quantity) < Math.round(productAvailableQty)
+    ) {
       setQuantity((prev) => prev + 1);
       setSubmitData((prev) => ({
         ...prev,
-        orderQuantity: quantity + 1,
+        orderQuantity: Math.round(quantity) + 1,
       }));
     }
   };
@@ -552,7 +568,7 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
             }}
           >
             Available Quantity:{" "}
-            {productOnRequest ? "0" : Math.floor(productAvailableQty ?? 0) ?? 0}
+            {productOnRequest ? "0" : Math.round(productAvailableQty ?? 0) ?? 0}
           </p>
         )}
 
