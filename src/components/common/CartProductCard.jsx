@@ -60,7 +60,6 @@ const CartProductCard = ({
   const [popUpText, setPopUpText] = useState("");
   const [priceOptions, setPriceOptions] = useState([]);
   const [offerPercentage, setOfferPercentage] = useState("");
-
   const pathname = usePathname();
   const routeType = pathname?.split("/")[2];
   const { enqueueSnackbar } = useSnackbar();
@@ -208,7 +207,7 @@ const CartProductCard = ({
     debouncedUpdate(changequnatity);
   };
   const handleIncrement = () => {
-    if (quantity < AvailableQty) {
+    if (quantity < AvailableQty || AvailableQty === 0) {
       setQuantity((prev) => prev + 1);
       updateProduct(1, "qty_incr");
     }
@@ -249,7 +248,6 @@ const CartProductCard = ({
       if (selectedPrice) {
         const price =
           selectedPrice?.STKPRICE_OFFER_PRICE || selectedPrice?.STKPRICE_PRICE;
-        setProductAvailableQty(selectedPrice?.AvailableQty ?? 0);
         updateProduct(quantity, "unit_change", newUnit, price);
       }
     }
