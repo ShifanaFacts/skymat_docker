@@ -53,14 +53,14 @@ const Cart = () => {
   const isCart = pageType === "cart";
   const isRequest = pageType === "request";
   useEffect(() => {
-    if (!isLoggedIn && hasToken) {
+    if (isLoggedIn && hasToken) {
+      getCartDetails();
+    } else {
       const guestCart = JSON.parse(localStorage.getItem("guest_cart"));
       const cartItems = guestCart?.filter(
         (items) => items.productOnRequest === false
       );
       guestCartDetails(cartItems || []);
-    } else {
-      getCartDetails();
     }
   }, [pageType, itemQuantityChange, userId, refreshPage, cartCount]);
   //

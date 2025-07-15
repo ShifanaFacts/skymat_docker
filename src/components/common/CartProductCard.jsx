@@ -208,7 +208,7 @@ const CartProductCard = ({
     debouncedUpdate(changequnatity);
   };
   const handleIncrement = () => {
-    if (AvailableQty > 0 && quantity < AvailableQty) {
+    if (quantity < AvailableQty) {
       setQuantity((prev) => prev + 1);
       updateProduct(1, "qty_incr");
     }
