@@ -47,16 +47,9 @@ const page = () => {
         jc="center"
       />
       {/* <styles.styledElements.FlexContainer > */}
-      <div
-        style={{
-          display: "flex",
-          gap: "20px",
-          flexWrap: "wrap",
-          justifyContent: "center",
-        }}
-      >
-        <BrandCards brands={brands} />
-      </div>
+
+      <BrandCards brands={brands} />
+
       {/* </styles.styledElements.FlexContainer> */}
     </styles.styledElements.FlexContainer>
   );
