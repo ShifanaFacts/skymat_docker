@@ -87,7 +87,7 @@ const ResponsiveHeader = () => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
   const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
   //
-  const isDesktop = useBreakpointValue({ base: false, xl: true });
+  const isDesktop = useBreakpointValue({ base: false, md: true });
   const [isLargerThan1536] = useMediaQuery("(min-width: 1536px)");
   const { enqueueSnackbar } = useSnackbar();
   const [searchText, setSearchText] = useState("");
