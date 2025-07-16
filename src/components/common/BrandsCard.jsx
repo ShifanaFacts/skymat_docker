@@ -9,6 +9,7 @@ const CardContainer = styled.div`
   flex-wrap: wrap;
   gap: 20px;
   justify-content: center;
+  min-width: 100%;
 `;
 
 const Card = styled.div`

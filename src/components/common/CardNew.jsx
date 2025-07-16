@@ -50,6 +50,7 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
   const [productAvailableQty, setProductAvailableQty] = useState(0);
   const [selectedUnit, setSelectedUnit] = useState("");
   const [offerPercentage, setOfferPercentage] = useState("");
+  const [itemavailableQuantity, setItemavailableQuantity] = useState("");
 
   const { enqueueSnackbar } = useSnackbar();
   const toast = useToast();
@@ -77,6 +78,8 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
       const defaultUnit = parsedPrice[0]?.STKPRICE_UNIT_DOCNO;
       const itemPrice = parsedPrice?.[0]?.STKPRICE_PRICE;
       const itemOldPrice = parsedPrice?.[0]?.STKPRICE_OLD_PRICE;
+      const itemavailableQuantity = parsedPrice?.[0]?.AvailableQty;
+      setItemavailableQuantity(itemavailableQuantity);
       setItemPrice(itemPrice);
       setItemOldPrice(itemOldPrice);
       setSelectedUnit(defaultUnit);
@@ -121,9 +124,9 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
 
     let value = selectedQunatity;
 
-    if (value > productAvailableQty && productAvailableQty !== 0) {
+    if (!productOnRequest && value >= productAvailableQty) {
       value = Math.round(Number(productAvailableQty));
-    } else if (productAvailableQty === 0) {
+    } else {
       value = selectedQunatity;
     }
 
@@ -257,7 +260,9 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
 
   // Increment and Decrement Handlers
   const handleIncrement = () => {
-    if (quantity < productAvailableQty || productAvailableQty === 0) {
+    if (quantity >= productAvailableQty && !productOnRequest) {
+      return;
+    } else {
       setQuantity((prev) => prev + 1);
       setSubmitData((prev) => ({
         ...prev,

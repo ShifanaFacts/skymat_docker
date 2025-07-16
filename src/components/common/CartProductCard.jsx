@@ -51,6 +51,7 @@ const CartProductCard = ({
   oldRate,
   discountRate,
   AvailableQty,
+  ProductOnRequest,
 }) => {
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
   const [quantity, setQuantity] = useState(orderQty);
@@ -199,16 +200,19 @@ const CartProductCard = ({
     const newQty = Math.round(Number(e.target.value));
     let changequnatity = newQty;
 
-    if (newQty > AvailableQty && AvailableQty !== 0) {
+    if (newQty > AvailableQty && !ProductOnRequest) {
       changequnatity = Math.round(Number(AvailableQty));
-    } else if (AvailableQty === 0) {
+    } else {
       changequnatity = newQty;
     }
     setQuantity(changequnatity);
     debouncedUpdate(changequnatity);
   };
+
   const handleIncrement = () => {
-    if (quantity < AvailableQty || AvailableQty === 0) {
+    if (quantity >= AvailableQty && !ProductOnRequest) {
+      return;
+    } else {
       setQuantity((prev) => prev + 1);
       updateProduct(1, "qty_incr");
     }

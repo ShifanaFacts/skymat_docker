@@ -80,6 +80,21 @@ const UserCard = () => {
   // functions
   const toast = useToast();
 
+  const sendCustomEmail = async (subject, body) => {
+    try {
+      const response = await axios.post("/api/open_gate", {
+        containerId: ["SendCustomEmail"],
+        customerEmail: userId,
+        subject: subject,
+        body: body,
+      });
+      if (response) {
+        console.log(response);
+      }
+    } catch (err) {
+      console.error("Error occurred while sending email: ", err);
+    }
+  };
   const getUserDetails = async () => {
     try {
       const token = localStorage.getItem("token");
@@ -213,11 +228,18 @@ const UserCard = () => {
 </html>
 `;
         sendCustomEmail(
-          resetEmail,
           "SKYMAT - Password Reset Link",
           passwordResetTemplate,
           ""
         );
+        toast({
+          title: "Password reset link sent",
+          description: "Please check your registered email.",
+          status: "success",
+          duration: 5000,
+          isClosable: true,
+          position: "top",
+        });
         // await sendEmail(
         //   resetEmail,
         //   "SKYMAT - Password Reset Link",
@@ -242,7 +264,7 @@ const UserCard = () => {
     } catch (err) {
       toast({
         title: "Error",
-        description: "An error occurred while sending the reset email.",
+        description: `An error occurred while sending the reset email.${err}`,
         status: "error",
         duration: 5000,
         isClosable: true,
@@ -251,56 +273,6 @@ const UserCard = () => {
   };
   return (
     <>
-      <Modal
-        isOpen={showResetPassword}
-        onClose={() => setShowResetPassword(false)}
-      >
-        <ModalOverlay
-          bg="none"
-          backdropFilter="auto"
-          backdropInvert="20%"
-          backdropBlur="2px"
-        />
-        <ModalContent>
-          <ModalBody>
-            <Stack spacing={4} marginTop={5}>
-              <FormControl id="email">
-                <FormLabel style={styles.textStyles.paragraphStyles}>
-                  Enter your email
-                </FormLabel>
-                <Input
-                  type="email"
-                  placeholder="username@gmail.com"
-                  value={resetEmail}
-                  onChange={(e) => setResetEmail(e.target.value)}
-                />
-              </FormControl>
-              <Button
-                style={{
-                  ...styles.textStyles.gradientButtonStyle,
-                  fontWeight: 400,
-                }}
-                onClick={handleResetPassword}
-                marginTop={3}
-              >
-                {PWDresetLink ? "Check your email" : "Get Password Reset Link"}
-              </Button>
-              <Button
-                variant="link"
-                onClick={() => setShowResetPassword(false)}
-                style={{
-                  marginTop: "10px",
-                  color: styles.colors.green[600],
-                  fontWeight: 400,
-                }}
-              >
-                Back to Login
-              </Button>
-            </Stack>
-          </ModalBody>
-        </ModalContent>
-      </Modal>
-
       <styles.styledElements.FlexContainer
         br={styles.radius.medium}
         bgc={styles.colors.white[300]}
@@ -355,7 +327,7 @@ const UserCard = () => {
           </styles.styledElements.FlexContainer>
         </styles.styledElements.FlexContainer>
 
-        <StyledButton onClick={() => setShowResetPassword(true)}>
+        <StyledButton onClick={handleResetPassword}>
           Reset Password
         </StyledButton>
         {/* <StyledButton>
