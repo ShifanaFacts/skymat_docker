@@ -50,8 +50,6 @@ const Cart = () => {
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
   const pathname = usePathname();
   const pageType = pathname.split("/").pop();
-  const isCart = pageType === "cart";
-  const isRequest = pageType === "request";
   useEffect(() => {
     if (isLoggedIn && hasToken) {
       getCartDetails();

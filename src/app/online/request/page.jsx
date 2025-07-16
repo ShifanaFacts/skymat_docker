@@ -57,7 +57,7 @@ const Cart = () => {
   const isCart = pageType === "cart";
   const isRequest = pageType === "request";
   useEffect(() => {
-    if (isLoggedIn) {
+    if (isLoggedIn && hasToken) {
       getRequestDetails();
     } else {
       const guestCart = JSON.parse(localStorage.getItem("guest_cart"));
@@ -66,7 +66,14 @@ const Cart = () => {
       );
       getGuestRequestDetails(requestItems || []);
     }
-  }, [pageType, itemQuantityChange, userId, refreshPage, requestCount]);
+  }, [
+    pageType,
+    itemQuantityChange,
+    userId,
+    refreshPage,
+    requestCount,
+    hasToken,
+  ]);
   //
 
   const getRequestDetails = async () => {

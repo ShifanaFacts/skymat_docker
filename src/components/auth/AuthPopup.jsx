@@ -131,7 +131,6 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
   const [showPopup, setShowPopup] = useState(false);
   const [message, setMessage] = useState("");
   const [title, setTitle] = useState("");
-
   // context
   const { setUserId, setIsLoggedIn, setExpiry, setTriedLogin } =
     useUserContext();
