@@ -46,7 +46,7 @@ const StyledButton = styled.button`
   }
 `;
 
-const Filter = ({ priceDetails, appliedFilter, fromHeader = false }) => {
+const Filter = ({ priceDetails, fromHeader = false }) => {
   const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
   const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
   //
@@ -90,10 +90,9 @@ const Filter = ({ priceDetails, appliedFilter, fromHeader = false }) => {
     getFilterColors();
   }, [priceDetails, triggerRefresh]);
 
-
   useEffect(() => {
-    handleResetClick()
-  }, [params])
+    handleResetClick();
+  }, [params]);
 
   // function
   const handleCheckboxChange = (e) => {
@@ -152,7 +151,7 @@ const Filter = ({ priceDetails, appliedFilter, fromHeader = false }) => {
   //
   const handleApplyFilterClick = () => {
     updateFilter(selectedFilters);
-    appliedFilter();
+    // appliedFilter();
   };
 
   // const handleResetClick = () => {
@@ -175,10 +174,9 @@ const Filter = ({ priceDetails, appliedFilter, fromHeader = false }) => {
       min: priceDetails?.min,
       max: priceDetails?.max,
     }); // Reset price range
-    appliedFilter(); // Call the appliedFilter function
+    // appliedFilter(); // Call the appliedFilter function
     setTriggerRefresh((prev) => prev + 1); // Trigger refresh if needed
   };
-
 
   const clickEnterButton = (e) => {
     if (e?.code === "Enter") {
@@ -189,7 +187,7 @@ const Filter = ({ priceDetails, appliedFilter, fromHeader = false }) => {
 
   const getFilterColors = async () => {
     try {
-      const colors = await axios.post('/api/open_gate', {
+      const colors = await axios.post("/api/open_gate", {
         containerId: ["GetFilterColors"],
       });
 
@@ -270,7 +268,13 @@ const Filter = ({ priceDetails, appliedFilter, fromHeader = false }) => {
         }}
         gap="5px"
       >
-        <h4 style={{ ...styles.textStyles.paragraphStyles, marginTop: "5px",fontWeight:500 }}>
+        <h4
+          style={{
+            ...styles.textStyles.paragraphStyles,
+            marginTop: "5px",
+            fontWeight: 500,
+          }}
+        >
           COLOR
         </h4>
         <styles.styledElements.FlexContainer
@@ -288,12 +292,12 @@ const Filter = ({ priceDetails, appliedFilter, fromHeader = false }) => {
                     style={{
                       width: "15px",
                       height: "15px",
-                      border:"1px solid lightgrey",
+                      border: "1px solid lightgrey",
                       backgroundColor: item?.STK_GRP8_UD_LABEL1,
                       borderRadius: "0px",
                       margin: "8px",
                       cursor: "pointer",
-                    //  boxShadow: "rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px"
+                      //  boxShadow: "rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px"
                       // boxShadow: "5px 5px 15px #d9d9d9, -5px -5px 15px #ffffff",
                     }}
                   />
@@ -316,10 +320,11 @@ const Filter = ({ priceDetails, appliedFilter, fromHeader = false }) => {
                       style={{ marginRight: "10px" }}
                       name="color"
                       id={item?.STK_GRP8_DOCNO}
-                      isChecked={selectedFilters[2]?.color.includes(item?.STK_GRP8_DOCNO)} // Check if this color is selected
+                      isChecked={selectedFilters[2]?.color.includes(
+                        item?.STK_GRP8_DOCNO
+                      )} // Check if this color is selected
                       onChange={handleCheckboxChange}
                     />
-
                   </div>
                 </styles.styledElements.FlexContainer>
               );

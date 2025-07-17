@@ -291,7 +291,7 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
       minW={cardminWidth && cardminWidth}
       maxW={isLargerThan1024 ? "280px" : "100%"}
       w="100%"
-      h="100%"
+      // h="100%"
       overflow="hidden"
       style={{ position: "relative" }}
       // _hover={{ transform: "translateY(-2px)", boxShadow: "rgba(0, 0, 0, 0.12) 0px 8px 16px" }}
