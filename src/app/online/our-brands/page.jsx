@@ -35,23 +35,18 @@ const page = () => {
   };
 
   return (
-    <styles.styledElements.FlexContainer
-      fldir="column"
-      gap="20px"
-      p={styles.paddings.large}
-    >
+    <div className="flex flex-col gap-5 p-8">
       <SectionHeadings
         title="OUR BRANDS"
         showBBs={false}
         showBT={false}
         jc="center"
       />
-      {/* <styles.styledElements.FlexContainer > */}
-      <div style={{ display: "flex", justifyContent: "center" }}>
+
+      <div className="flex justify-center">
         <BrandCards brands={brands} />
       </div>
-      {/* </styles.styledElements.FlexContainer> */}
-    </styles.styledElements.FlexContainer>
+    </div>
   );
 };
 
