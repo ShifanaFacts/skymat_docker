@@ -19,11 +19,14 @@ const Searched = () => {
   const router = useRouter();
   const [productsList, setProductsList] = useState([]);
   const [error, setError] = useState(null);
-  const [searchParamsText, setSearchParamsText] = useState(params?.text[1] ?? params?.text[0]);
+  const [searchParamsText, setSearchParamsText] = useState(
+    params?.text[1] ?? params?.text[0]
+  );
   const [isLargerThan576] = useMediaQuery("(min-width: 1024px)");
   // context
-  const { setFilterLoading, filterloading ,setTheInlineLoading } = useFilterContext();
-const  theCategoryId = params?.text[1] ? params?.text[0] : null
+  const { setFilterLoading, filterloading, setTheInlineLoading } =
+    useFilterContext();
+  const theCategoryId = params?.text[1] ? params?.text[0] : null;
   // search
 
   useEffect(() => {
@@ -33,7 +36,7 @@ const  theCategoryId = params?.text[1] ? params?.text[0] : null
   const getProducts = async () => {
     try {
       const productsList = await axios.post(
-        '/api/open_gate',
+        "/api/open_gate",
         {
           containerId: ["GetProductsFromCategory"],
           loginId: "",
@@ -82,7 +85,11 @@ const  theCategoryId = params?.text[1] ? params?.text[0] : null
           flexDirection: "column",
         }}
       >
-        <img src="/assets/icons/empty.svg" style={{ width: "300px" }} alt="empty" />
+        <img
+          src="/assets/icons/empty.svg"
+          style={{ width: "300px" }}
+          alt="empty"
+        />
         <p style={styles.textStyles.paragraphStyles}>
           Nothing found!
           <span
@@ -109,36 +116,42 @@ const  theCategoryId = params?.text[1] ? params?.text[0] : null
         </div>
       )}
       {/* it changes with category searching and global searching */}
-         <div className="flex flex-row px-1   ">
-              {/* filter */}
-              {theCategoryId && <div className="flex w-3/12">
-                { isLargerThan576 && <Filter />}
-              </div>}
-              <div className={`flex ${theCategoryId?"w-8/12":"w-100%"} `}>
-        {/* productslist */}
-        {filterloading ? (
-          <div className="">
-            <SimpleGrid  spacing={6}>
-              <LoadingProductCards  />
-            </SimpleGrid>
-          </div>
-        ) : (
-          <div className="flex  px-8  ">
-            {isLargerThan576 ? (
-              <SimpleGrid columns={theCategoryId?[1, 2, 3]:[1, 2, 3, 4]} spacing="24px" display="flex"  flexFlow="wrap" gap={theCategoryId?"20px":"80px"}>
-                {productsList?.map((product, index) => (
-                  <ProductCard key={index} product={product} />
-                ))}
-              </SimpleGrid>
-            ) : (
-              <div className="flex justify-center gap-2 flex-wrap">
-                {productsList?.map((product, index) => (
-                  <ProductCard key={index} product={product} />
-                ))}
-              </div>
-            )}
-          </div>
+      <div className="flex flex-row px-1   ">
+        {/* filter */}
+        {theCategoryId && (
+          <div className="flex w-3/12">{isLargerThan576 && <Filter />}</div>
         )}
+        <div className={`flex ${theCategoryId ? "w-8/12" : "w-100%"} `}>
+          {/* productslist */}
+          {filterloading ? (
+            <div className="">
+              <SimpleGrid spacing={6}>
+                <LoadingProductCards />
+              </SimpleGrid>
+            </div>
+          ) : (
+            <div className="flex  px-8  ">
+              {isLargerThan576 ? (
+                <SimpleGrid
+                  columns={theCategoryId ? [1, 2, 3] : [1, 2, 3, 4]}
+                  spacing="24px"
+                  display="flex"
+                  flexFlow="wrap"
+                  gap={theCategoryId ? "20px" : "80px"}
+                >
+                  {productsList?.map((product, index) => (
+                    <ProductCard key={index} product={product} />
+                  ))}
+                </SimpleGrid>
+              ) : (
+                <div className="flex justify-center gap-2 flex-wrap">
+                  {productsList?.map((product, index) => (
+                    <ProductCard key={index} product={product} />
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </div>
