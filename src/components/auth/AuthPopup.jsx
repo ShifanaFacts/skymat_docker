@@ -130,6 +130,8 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
   const [showExtUserMsg, setShowNoExtUserMsg] = useState(false);
   const [showPopup, setShowPopup] = useState(false);
   const [message, setMessage] = useState("");
+  const [emailError, setEmailError] = useState("");
+
   const [title, setTitle] = useState("");
   // context
   const { setUserId, setIsLoggedIn, setExpiry, setTriedLogin } =
@@ -483,6 +485,9 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
 
       if (response?.data?.[0]?.data?.resetpassword) {
         const data = response?.data?.[0]?.data?.resetpassword?.[0]?.resetlink;
+        const validationMessage =
+          response?.data?.[0]?.data?.resetpassword?.[0]?.Message;
+        setMessage(validationMessage);
         setPWDresetLink(data);
         let passwordResetTemplate = `<!DOCTYPE html>
 <html lang="en">
@@ -617,6 +622,18 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     setExistingUser(e.target.checked);
   };
 
+  const emailValidation = (e) => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const val = e.target.value;
+    setResetEmail(val);
+
+    if (!emailRegex.test(val)) {
+      setEmailError("Invalid email format");
+    } else {
+      setEmailError("");
+    }
+  };
+
   return (
     <>
       {loginLoading && <LoadingSpinner />}
@@ -650,8 +667,11 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
                     type="email"
                     placeholder="username@gmail.com"
                     value={resetEmail}
-                    onChange={(e) => setResetEmail(e.target.value)}
+                    onChange={(e) => emailValidation(e)}
                   />
+                  {emailError && (
+                    <span className="text-red-500 text-xs">{emailError}</span>
+                  )}
                 </FormControl>
                 <Button
                   style={{
@@ -665,6 +685,10 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
                     ? "Check your email"
                     : "Get Password Reset Link"}
                 </Button>
+                <div className="items-center text-red-600 text-sm">
+                  <span>{message}</span>
+                </div>
+
                 <Button
                   variant="link"
                   onClick={() => setShowResetPassword(false)}
