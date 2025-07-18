@@ -51,7 +51,7 @@ const CartProductCard = ({
   oldRate,
   discountRate,
   AvailableQty,
-  ProductOnRequest,
+  ItemProductOnRequest,
 }) => {
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
   const [quantity, setQuantity] = useState(orderQty);
@@ -61,6 +61,9 @@ const CartProductCard = ({
   const [popUpText, setPopUpText] = useState("");
   const [priceOptions, setPriceOptions] = useState([]);
   const [offerPercentage, setOfferPercentage] = useState("");
+  const [ProductOnRequest, setProductOnRequest] =
+    useState(ItemProductOnRequest);
+
   const pathname = usePathname();
   const routeType = pathname?.split("/")[2];
   const { enqueueSnackbar } = useSnackbar();
@@ -79,6 +82,7 @@ const CartProductCard = ({
     setPriceOptions(uniquePrices ?? []);
     setSelectedUnit(productUnit);
     setOfferPercentage(discountRate);
+    setProductOnRequest(ItemProductOnRequest === 1);
   }, [hasToken, isLoggedIn]);
   const updateProduct = async (
     qtyChange,
@@ -153,7 +157,12 @@ const CartProductCard = ({
               case "manual_quantity_change":
                 return { ...item, orderQuantity: qtyChange };
               case "unit_change":
-                return { ...item, productUnit: unit, STKPRICE_PRICE: price };
+                return {
+                  ...item,
+                  productUnit: unit,
+                  STKPRICE_PRICE: price,
+                  orderQuantity: 1,
+                };
               default:
                 return item;
             }
@@ -163,7 +172,7 @@ const CartProductCard = ({
         });
         localStorage.setItem("guest_cart", JSON.stringify(updatedCart));
         if (action === "remove") {
-          const updatedCart = cart.filter(
+          const updatedCart = cart?.filter(
             (item) =>
               !(
                 item.productCode === productId &&
@@ -195,7 +204,7 @@ const CartProductCard = ({
   const debouncedUpdate = useDebounce((newQty) => {
     updateProduct(newQty, "manual_quantity_change");
   }, 800);
-
+  console.log(ProductOnRequest);
   const handleQuantityChange = (e) => {
     const newQty = Math.round(Number(e.target.value));
     let changequnatity = newQty;
@@ -227,36 +236,49 @@ const CartProductCard = ({
 
   const handleUnitChange = (e) => {
     const newUnit = e.target.value;
-
-    // Check for duplicates before changing
-    const guestCartArray = JSON.parse(
-      localStorage.getItem("guest_cart") || "[]"
+    const selectedItem = priceOptions.find(
+      (item) => item.STKPRICE_UNIT_DOCNO === newUnit
     );
 
-    const itemExistingCount = guestCartArray?.filter(
-      (item) => item.productCode === productId
-    );
+    if (!selectedItem) return;
 
-    if (itemExistingCount.length > 1) {
-      enqueueSnackbar(
-        "This product with selected unit already exists in your cart.",
-        {
-          autoHideDuration: 3000,
-          variant: "warning",
-        }
-      );
-    } else {
+    const price =
+      selectedItem?.STKPRICE_OFFER_PRICE || selectedItem?.STKPRICE_PRICE;
+
+    const applyUnitChange = () => {
       setSelectedUnit(newUnit);
-      const selectedPrice = priceOptions.find(
-        (item) => item.STKPRICE_UNIT_DOCNO === newUnit
+      const qty = ProductOnRequest ? quantity : 1;
+      if (!ProductOnRequest) setQuantity(1);
+      updateProduct(qty, "unit_change", newUnit, price);
+    };
+
+    if (isLoggedIn) {
+      if (productUnit !== newUnit) {
+        applyUnitChange();
+      }
+    } else {
+      const guestCartArray = JSON.parse(
+        localStorage.getItem("guest_cart") || "[]"
       );
-      if (selectedPrice) {
-        const price =
-          selectedPrice?.STKPRICE_OFFER_PRICE || selectedPrice?.STKPRICE_PRICE;
-        updateProduct(quantity, "unit_change", newUnit, price);
+
+      const isDuplicate =
+        guestCartArray.filter((item) => item.productCode === productId).length >
+        1;
+
+      if (isDuplicate) {
+        enqueueSnackbar(
+          "This product with selected unit already exists in your cart.",
+          {
+            autoHideDuration: 3000,
+            variant: "warning",
+          }
+        );
+      } else {
+        applyUnitChange();
       }
     }
   };
+
   return (
     <Flex
       direction={isLargerThan480 ? "row" : "column"}

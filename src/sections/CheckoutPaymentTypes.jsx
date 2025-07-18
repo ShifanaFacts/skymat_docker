@@ -67,8 +67,15 @@ const CheckoutPaymentTypes = ({
         {paymentTypes?.length > 0 &&
           paymentTypes?.map((item, index) => (
             <motion.div
-              whileTap={{ scale: 0.95 }}
-              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              whileTap={{ scale: 0.5 }}
+              animate={{ scale: [1, 1.01, 1] }}
+              whileHover={{ scale: 1 }}
+              transition={{
+                duration: 1.5,
+                repeat: Infinity,
+                repeatType: "loop",
+                ease: "easeInOut",
+              }}
               style={{ width: "100%" }}
             >
               <styles.styledElements.FlexContainer
