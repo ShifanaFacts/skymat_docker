@@ -687,14 +687,14 @@ const ResponsiveHeader = () => {
                         },
                       }}
                     >
-                      {pathname?.includes("shop") && (
-                        <FaSearch
-                          style={{
-                            ...styles.iconStyle.headerIconsStyle,
-                            fontSize: "22px",
-                          }}
-                        />
-                      )}
+                      {/* {pathname?.includes("shop") && ( */}
+                      <FaSearch
+                        style={{
+                          ...styles.iconStyle.headerIconsStyle,
+                          fontSize: "22px",
+                        }}
+                      />
+                      {/* )} */}
                     </Box>
                   )}
                 </Grid>
@@ -871,190 +871,250 @@ const ResponsiveHeader = () => {
                 variant="outline"
                 colorScheme="blue"
               />
-
               <Flex align="center" gap={1}>
-                {pathname?.includes("shop") && (
-                  <Box
-                    as="button"
-                    onClick={onRightOpen}
-                    sx={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      padding: "4px",
-                      borderRadius: "md",
-                      transition: "background-color 0.2s",
-                      _hover: {
-                        backgroundColor: "gray.200",
-                      },
-                    }}
-                  >
-                    <MdFilterListAlt
-                      style={{
-                        ...styles.iconStyle.headerIconsStyle,
-                        fontSize: "22px",
+                <Grid display="flex" justifyContent="right">
+                  {filterIconClicked && (
+                    <Box display="flex" animation="fadeIn 0.3s ease">
+                      <OnlineSearchBar
+                        setSearchText={setSearchText}
+                        searchText={searchText}
+                        enterClicked={enterClicked}
+                        filterloading={filterloading}
+                      />
+
+                      <Box
+                        onClick={handleClearSearch}
+                        as="button"
+                        sx={{
+                          display: "inline-flex",
+                          padding: "8px",
+                          borderRadius: "md",
+                          transition: "background-color 0.2s",
+                          _hover: {
+                            backgroundColor: "gray.200",
+                          },
+                        }}
+                      >
+                        <IoCloseOutline style={{ fontSize: "22px" }} />
+                      </Box>
+                    </Box>
+                  )}
+
+                  {!searchText && !filterIconClicked && (
+                    <Box
+                      onClick={() => setFilterIconClicked(true)}
+                      as="button"
+                      sx={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        padding: "8px",
+                        borderRadius: "md",
+                        transition: "background-color 0.2s",
+                        _hover: {
+                          backgroundColor: "gray.200",
+                        },
                       }}
-                    />
-                  </Box>
+                    >
+                      <FaSearch
+                        style={{
+                          ...styles.iconStyle.headerIconsStyle,
+                          fontSize: "18px",
+                        }}
+                      />
+                    </Box>
+                  )}
+                </Grid>
+                {!filterIconClicked && (
+                  <Flex align="center" gap={1}>
+                    {pathname?.includes("shop/") && (
+                      <Box
+                        as="button"
+                        onClick={onRightOpen}
+                        sx={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          padding: "4px",
+                          borderRadius: "md",
+                          transition: "background-color 0.2s",
+                          _hover: {
+                            backgroundColor: "gray.200",
+                          },
+                        }}
+                      >
+                        <MdFilterListAlt
+                          style={{
+                            ...styles.iconStyle.headerIconsStyle,
+                            fontSize: "22px",
+                          }}
+                        />
+                      </Box>
+                    )}
+
+                    <Link href="/online/request">
+                      <Box
+                        as="button"
+                        sx={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          padding: "8px",
+                          borderRadius: "md",
+                          transition: "background-color 0.2s",
+                          position: "relativae",
+                          _hover: {
+                            backgroundColor: "gray.200",
+                          },
+                        }}
+                      >
+                        <FaRegHourglassHalf
+                          style={{
+                            ...styles.iconStyle.headerIconsStyle,
+                            fontSize: "20px",
+                            color: isrequestActive ? "#38a1db" : "#000",
+                          }}
+                        />
+                        <span
+                          style={{
+                            marginLeft: "13px",
+                            position: "absolute",
+                            top: "18px",
+                            backgroundColor: "red",
+                            color: "white",
+                            borderRadius: "50%",
+                            padding: "3px 6px",
+                            fontSize: "12px",
+                            fontWeight: "bold",
+                            lineHeight: 1,
+                          }}
+                        >
+                          {requestCount}
+                        </span>
+                      </Box>
+                    </Link>
+                    <Link href="/online/cart">
+                      <Box
+                        as="button"
+                        sx={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          padding: "8px",
+                          borderRadius: "md",
+                          transition: "background-color 0.2s",
+                          position: "relativae",
+                          _hover: {
+                            backgroundColor: "gray.200",
+                          },
+                        }}
+                      >
+                        <IoMdCart
+                          style={{
+                            ...styles.iconStyle.headerIconsStyle,
+                            fontSize: "22px",
+                            color: iscartActive ? "#38a1db" : "#000",
+                          }}
+                        />
+                        <span
+                          style={{
+                            marginLeft: "13px",
+                            position: "absolute",
+                            top: "18px",
+                            backgroundColor: "red",
+                            color: "white",
+                            borderRadius: "50%",
+                            padding: "3px 6px",
+                            fontSize: "12px",
+                            fontWeight: "bold",
+                            lineHeight: 1,
+                          }}
+                        >
+                          {cartCount}
+                        </span>
+                      </Box>
+                    </Link>
+
+                    <Box
+                      ref={dropdownRef}
+                      as="button"
+                      sx={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        flexDirection: "row",
+                        padding: "8px",
+                        borderRadius: "md",
+                        transition: "background-color 0.2s",
+                        _hover: {
+                          backgroundColor: "gray.200",
+                        },
+                      }}
+                      onClick={() => setShowDropDown((show) => !show)}
+                    >
+                      <MdManageAccounts
+                        style={{
+                          ...styles.iconStyle.headerIconsStyle,
+                          fontSize: "22px",
+                        }}
+                      />
+                      <div className="flex flex-col relative">
+                        <RiArrowDropDownLine
+                          style={styles.iconStyle.headerIconsStyle}
+                        />
+                        <div
+                          className={`absolute z-50 top-10 right-0 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 ${
+                            showDropDown ? "block" : "hidden"
+                          }`}
+                        >
+                          <ul className="py-2 text-sm text-gray-700 dark:text-gray-200 text-left">
+                            {profileArray?.map((item, index) => {
+                              if (item?.header === "Log In") {
+                                return (
+                                  <li
+                                    key={index}
+                                    onClick={item?.onClickFunction}
+                                  >
+                                    <Link
+                                      href={item?.link}
+                                      className="block px-2 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white  text-left"
+                                    >
+                                      <div className="flex flex-row items-center gap-2 font-semibold text-md">
+                                        <div className="text-[20px]">
+                                          {item.icon}
+                                        </div>
+                                        <div>{item?.header}</div>
+                                      </div>
+                                    </Link>
+                                  </li>
+                                );
+                              } else if (hasToken) {
+                                return (
+                                  <li
+                                    key={index}
+                                    onClick={item?.onClickFunction}
+                                  >
+                                    <Link
+                                      href={item?.link}
+                                      className="block px-2 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white  text-left"
+                                    >
+                                      <div className="flex flex-row items-center gap-2 font-semibold text-md">
+                                        <div className="text-[20px]">
+                                          {item.icon}
+                                        </div>
+                                        <div>{item?.header}</div>
+                                      </div>
+                                    </Link>
+                                  </li>
+                                );
+                              }
+                            })}
+                          </ul>
+                        </div>
+                      </div>
+                    </Box>
+                  </Flex>
                 )}
-
-                <Link href="/online/request">
-                  <Box
-                    as="button"
-                    sx={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      padding: "8px",
-                      borderRadius: "md",
-                      transition: "background-color 0.2s",
-                      position: "relativae",
-                      _hover: {
-                        backgroundColor: "gray.200",
-                      },
-                    }}
-                  >
-                    <FaRegHourglassHalf
-                      style={{
-                        ...styles.iconStyle.headerIconsStyle,
-                        fontSize: "20px",
-                        color: isrequestActive ? "#38a1db" : "#000",
-                      }}
-                    />
-                    <span
-                      style={{
-                        marginLeft: "13px",
-                        position: "absolute",
-                        top: "18px",
-                        backgroundColor: "red",
-                        color: "white",
-                        borderRadius: "50%",
-                        padding: "3px 6px",
-                        fontSize: "12px",
-                        fontWeight: "bold",
-                        lineHeight: 1,
-                      }}
-                    >
-                      {requestCount}
-                    </span>
-                  </Box>
-                </Link>
-                <Link href="/online/cart">
-                  <Box
-                    as="button"
-                    sx={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      padding: "8px",
-                      borderRadius: "md",
-                      transition: "background-color 0.2s",
-                      position: "relativae",
-                      _hover: {
-                        backgroundColor: "gray.200",
-                      },
-                    }}
-                  >
-                    <IoMdCart
-                      style={{
-                        ...styles.iconStyle.headerIconsStyle,
-                        fontSize: "22px",
-                        color: iscartActive ? "#38a1db" : "#000",
-                      }}
-                    />
-                    <span
-                      style={{
-                        marginLeft: "13px",
-                        position: "absolute",
-                        top: "18px",
-                        backgroundColor: "red",
-                        color: "white",
-                        borderRadius: "50%",
-                        padding: "3px 6px",
-                        fontSize: "12px",
-                        fontWeight: "bold",
-                        lineHeight: 1,
-                      }}
-                    >
-                      {cartCount}
-                    </span>
-                  </Box>
-                </Link>
-
-                {/* account */}
-                <Box
-                  ref={dropdownRef}
-                  as="button"
-                  sx={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    flexDirection: "row",
-                    padding: "8px",
-                    borderRadius: "md",
-                    transition: "background-color 0.2s",
-                    _hover: {
-                      backgroundColor: "gray.200",
-                    },
-                  }}
-                  onClick={() => setShowDropDown((show) => !show)}
-                >
-                  <MdManageAccounts
-                    style={{
-                      ...styles.iconStyle.headerIconsStyle,
-                      fontSize: "22px",
-                    }}
-                  />
-                  <div className="flex flex-col relative">
-                    <RiArrowDropDownLine
-                      style={styles.iconStyle.headerIconsStyle}
-                    />
-                    <div
-                      //  -----------------dropdown----------------------
-                      className={`absolute z-50 top-10 right-0 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 ${
-                        showDropDown ? "block" : "hidden"
-                      }`}
-                    >
-                      <ul className="py-2 text-sm text-gray-700 dark:text-gray-200 text-left">
-                        {profileArray?.map((item, index) => {
-                          if (item?.header === "Log In") {
-                            return (
-                              <li key={index} onClick={item?.onClickFunction}>
-                                <Link
-                                  href={item?.link}
-                                  className="block px-2 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white  text-left"
-                                >
-                                  <div className="flex flex-row items-center gap-2 font-semibold text-md">
-                                    <div className="text-[20px]">
-                                      {item.icon}
-                                    </div>
-                                    <div>{item?.header}</div>
-                                  </div>
-                                </Link>
-                              </li>
-                            );
-                          } else if (hasToken) {
-                            return (
-                              <li key={index} onClick={item?.onClickFunction}>
-                                <Link
-                                  href={item?.link}
-                                  className="block px-2 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white  text-left"
-                                >
-                                  <div className="flex flex-row items-center gap-2 font-semibold text-md">
-                                    <div className="text-[20px]">
-                                      {item.icon}
-                                    </div>
-                                    <div>{item?.header}</div>
-                                  </div>
-                                </Link>
-                              </li>
-                            );
-                          }
-                        })}
-                      </ul>
-                    </div>
-                  </div>
-                </Box>
               </Flex>
               {/* ----------------------------- */}
               <Drawer

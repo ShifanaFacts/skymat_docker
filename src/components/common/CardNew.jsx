@@ -152,6 +152,29 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
           item.productUnit === submitData.productUnit
       );
 
+      const alreadyAddedQty =
+        existingIndex !== -1 ? guestCart[existingIndex].orderQuantity : 0;
+      const totalToAdd = alreadyAddedQty + submitData.orderQuantity;
+
+      if (totalToAdd > productAvailableQty && !productOnRequest) {
+        const adjustedQty =
+          Math.round(Number(productAvailableQty)) -
+          Math.round(Number(alreadyAddedQty));
+
+        if (adjustedQty <= 0) {
+          enqueueSnackbar(
+            "You've already added the maximum available quantity.",
+            {
+              autoHideDuration: 4000,
+              variant: "warning",
+              anchorOrigin: { vertical: "top", horizontal: "right" },
+            }
+          );
+          return;
+        }
+
+        submitData.orderQuantity = Math.round(Number(adjustedQty));
+      }
       if (existingIndex !== -1) {
         guestCart[existingIndex].orderQuantity += submitData.orderQuantity;
       } else {
