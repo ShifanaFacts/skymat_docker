@@ -22,9 +22,9 @@ const Products = () => {
   const params = useParams();
 
   // context
-  const { productFilter, updateFilter, setTriggerFilter, triggerFilter } = useFilterContext();
+  const { productFilter, updateFilter, setTriggerFilter, triggerFilter } =
+    useFilterContext();
   const { userId, isLoggedIn } = useUserContext();
-
   //   category id from URL
   const categoryId = params?.slug?.[0];
 
@@ -32,19 +32,22 @@ const Products = () => {
     if (categoryId) {
       getProducts(categoryId);
     }
-  }, [categoryId, userId, triggerFilter]);
+  }, [categoryId, userId, triggerFilter, productFilter]);
   // getting products from selected category from FEAPI
   const getProducts = async (categoryId) => {
     setLoading(true);
     try {
       const productsList = await axios.post(
-        '/api/open_gate',
+        "/api/open_gate",
         {
           containerId: ["GetProductsFromCategory"],
           loginId: userId,
           categoryId: Number(categoryId),
-          strSearchText: productFilter?.[0]?.search?.length > 0 ?productFilter?.[0]?.search : "",
-          filters: productFilter
+          strSearchText:
+            productFilter?.[0]?.search?.length > 0
+              ? productFilter?.[0]?.search
+              : "",
+          filters: productFilter,
         },
         {
           headers: {
@@ -65,15 +68,18 @@ const Products = () => {
     }
   };
 
-  // 
+  //
   const appliedFilter = () => {
-    setTriggerFilter((prev) => prev + 1)
-  }
-
+    setTriggerFilter((prev) => prev + 1);
+  };
 
   // SEO: Define meta tags based on category or dynamic product information
-  const pageTitle = categoryId ? `Products in Category ${categoryId}` : "Products List";
-  const pageDescription = categoryId ? `Browse products in the ${categoryId} category.` : "Discover a wide range of products.";
+  const pageTitle = categoryId
+    ? `Products in Category ${categoryId}`
+    : "Products List";
+  const pageDescription = categoryId
+    ? `Browse products in the ${categoryId} category.`
+    : "Discover a wide range of products.";
 
   return (
     <>
@@ -94,7 +100,11 @@ const Products = () => {
 
       </Head> */}
       {loading && <LoadingSpinner />}
-      <ProductsListView productsList={productsList} loading={loading} appliedFilter={appliedFilter} />
+      <ProductsListView
+        productsList={productsList}
+        loading={loading}
+        appliedFilter={appliedFilter}
+      />
     </>
   );
 };

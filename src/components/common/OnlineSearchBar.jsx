@@ -1,6 +1,6 @@
-'use client'
+"use client";
 
-import React, { useState,useRef,useEffect } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import {
   Input,
   InputGroup,
@@ -8,7 +8,7 @@ import {
   Box,
   List,
   ListItem,
-  Spinner,
+  useBreakpointValue,
   Grid,
   Image,
   Text,
@@ -28,14 +28,20 @@ const OnlineSearchBar = ({ setSearchText, enterClicked, searchText }) => {
   const [productsList, setProductsList] = useState([]);
   const [listFilterLoading, setListFilterLoading] = useState(false);
   const [isListVisible, setIsListVisible] = useState(true);
-  const { updateFilter, setFilterLoading, filterloading,setTheInlineLoading,
-    theInlineLoading } = useFilterContext();
+  const isDesktop = useBreakpointValue({ base: false, md: true });
+  const {
+    updateFilter,
+    setFilterLoading,
+    filterloading,
+    setTheInlineLoading,
+    theInlineLoading,
+  } = useFilterContext();
   const searchBarRef = useRef(null);
 
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (searchBarRef.current && !searchBarRef.current.contains(e.target)) {
-        setIsListVisible(false);  
+        setIsListVisible(false);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
@@ -46,10 +52,10 @@ const OnlineSearchBar = ({ setSearchText, enterClicked, searchText }) => {
   // Getting products
   const getProducts = async (theTextToSearch) => {
     setListFilterLoading(true);
-    if(theTextToSearch){
+    if (theTextToSearch) {
       try {
         const productsListResponse = await axios.post(
-          '/api/open_gate',
+          "/api/open_gate",
           {
             containerId: ["GetProductsFromCategory"],
             loginId: "",
@@ -62,7 +68,7 @@ const OnlineSearchBar = ({ setSearchText, enterClicked, searchText }) => {
             },
           }
         );
-  
+
         if (productsListResponse?.data?.[0]?.data?.products) {
           setProductsList(productsListResponse.data[0].data.products);
           setListFilterLoading(false);
@@ -75,7 +81,6 @@ const OnlineSearchBar = ({ setSearchText, enterClicked, searchText }) => {
         console.error("Error fetching products list: ", err);
       }
     }
-   
   };
 
   const handleClickEnter = (e) => {
@@ -89,16 +94,16 @@ const OnlineSearchBar = ({ setSearchText, enterClicked, searchText }) => {
 
   const handleOnChange = (e) => {
     setSearchText(e.target.value);
-    if(e.target.value===""){
+    if (e.target.value === "") {
       setListFilterLoading(false);
-    }else{
+    } else {
       getProducts(e.target.value);
       setIsListVisible(true);
     }
   };
 
   return (
-    <Box width="14rem"  ref={searchBarRef}>
+    <Box width="14rem" ref={searchBarRef}>
       <InputGroup>
         <InputLeftElement pointerEvents="none">
           {theInlineLoading ? (
@@ -112,7 +117,7 @@ const OnlineSearchBar = ({ setSearchText, enterClicked, searchText }) => {
         <Input
           placeholder="I am Looking for...."
           _hover={{ borderColor: "black" }}
-          _focus={{ borderColor: "black" ,outline:"none",boxShadow:"none"}}
+          _focus={{ borderColor: "black", outline: "none", boxShadow: "none" }}
           onChange={(e) => {
             handleOnChange(e);
           }}
@@ -124,7 +129,7 @@ const OnlineSearchBar = ({ setSearchText, enterClicked, searchText }) => {
           value={searchText}
         />
       </InputGroup>
-      
+
       {isListVisible && searchText && (
         <Box
           position="absolute"
@@ -132,13 +137,12 @@ const OnlineSearchBar = ({ setSearchText, enterClicked, searchText }) => {
           background="#ffffff"
           top="4rem"
           boxShadow="md"
-          width="25%"
           border="1px"
           borderColor="gray.200"
           borderRadius="md"
           maxHeight="22rem"
           overflow="auto"
-         
+          width={isDesktop && "25%"}
         >
           {productsList?.length > 0 ? (
             <List spacing={3} p={2}>
@@ -148,16 +152,13 @@ const OnlineSearchBar = ({ setSearchText, enterClicked, searchText }) => {
                   p={1}
                   borderBottom="1px"
                   gap="2px"
-                  borderColor="gray.100" 
-                 
+                  borderColor="gray.100"
                 >
                   <Link
                     href={`/online/product-details/${product.STKMST_DOCNO}/${product.STKMST_DESC}`}
                     onClick={() => setSearchText("")}
                   >
-                    <div 
-                     className="flex flex-row"
-                    >
+                    <div className="flex flex-row ">
                       <div className="w-2/12">
                         <Image
                           src={product?.DED_FILE_NAME}
@@ -167,13 +168,10 @@ const OnlineSearchBar = ({ setSearchText, enterClicked, searchText }) => {
                           // maxHeight="80px"
                         />
                       </div>
-                      <div className="w-8/12 text-[0.8em] items-left text-left ml-2" >
+                      <div className="w-8/12 text-[0.8em] items-left text-left ml-2">
                         {product?.STKMST_DESC}
                       </div>
-                      <div
-                       className="w-2/12 cursor-pointer text-[1.5em] text-gray-400  "
-                       
-                      >
+                      <div className="w-2/12 cursor-pointer text-[1.5em] text-gray-400  ">
                         <IoIosArrowDropright />
                       </div>
                     </div>
@@ -183,7 +181,7 @@ const OnlineSearchBar = ({ setSearchText, enterClicked, searchText }) => {
             </List>
           ) : (
             <Center p={4}>
-              <Box textAlign="center">
+              <Box alignItems="center">
                 <Image
                   src="/assets/images/notfound.avif"
                   alt="No items found"

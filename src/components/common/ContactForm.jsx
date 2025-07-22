@@ -65,7 +65,7 @@ const Button = styled.button`
   }
 `;
 
-export default function ContactForm() {
+export default function cContactForm() {
   const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
   const [isLargerThan1024] = useMediaQuery("(min-width: 1024px)");
   const [errors, setErrors] = useState({});

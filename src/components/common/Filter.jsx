@@ -57,7 +57,6 @@ const Filter = ({ priceDetails, fromHeader = false }) => {
 
   // context
   const { productFilter, updateFilter, setFilterLoading } = useFilterContext();
-
   const [filterText, setFilterText] = useState("");
   const [filterColors, setFilterColors] = useState([]);
   const [triggerRefresh, setTriggerRefresh] = useState(0);

@@ -54,7 +54,7 @@ const CartProductCard = ({
   ItemProductOnRequest,
 }) => {
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
-  const [quantity, setQuantity] = useState(orderQty);
+  const [quantity, setQuantity] = useState("1");
   const [selectedUnit, setSelectedUnit] = useState(productUnit);
   const [productCancelOpen, setProductCancelOpen] = useState(false);
   const [productReturned, setProductReturned] = useState(false);
@@ -83,7 +83,8 @@ const CartProductCard = ({
     setSelectedUnit(productUnit);
     setOfferPercentage(discountRate);
     setProductOnRequest(ItemProductOnRequest === 1);
-  }, [hasToken, isLoggedIn]);
+  }, [hasToken, isLoggedIn, orderQty]);
+
   const updateProduct = async (
     qtyChange,
     action,
@@ -204,11 +205,15 @@ const CartProductCard = ({
   const debouncedUpdate = useDebounce((newQty) => {
     updateProduct(newQty, "manual_quantity_change");
   }, 800);
-  console.log(ProductOnRequest);
   const handleQuantityChange = (e) => {
     const newQty = Math.round(Number(e.target.value));
     let changequnatity = newQty;
+    if (!newQty || newQty < 1) {
+      setQuantity(1);
 
+      debouncedUpdate(1);
+      return;
+    }
     if (newQty > AvailableQty && !ProductOnRequest) {
       changequnatity = Math.round(Number(AvailableQty));
     } else {
@@ -236,15 +241,15 @@ const CartProductCard = ({
 
   const handleUnitChange = (e) => {
     const newUnit = e.target.value;
+
     const selectedItem = priceOptions.find(
-      (item) => item.STKPRICE_UNIT_DOCNO === newUnit
+      (item) => item.STKPRICE_UNIT_DOCNO == newUnit
     );
 
     if (!selectedItem) return;
 
     const price =
       selectedItem?.STKPRICE_OFFER_PRICE || selectedItem?.STKPRICE_PRICE;
-
     const applyUnitChange = () => {
       setSelectedUnit(newUnit);
       const qty = ProductOnRequest ? quantity : 1;

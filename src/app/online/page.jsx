@@ -11,7 +11,7 @@ import SectionHeadings from "@/components/common/SectionHeadings";
 import { useMediaQuery } from "@chakra-ui/react";
 import axios from "axios";
 import LoadingSpinner from "@/components/animated/Spinner";
-
+import { useRouter, usePathname } from "next/navigation";
 // import TestimonialSection from "@/sections/TestimonialSection";
 // import BlogsSection from "@/sections/BlogsSection";
 
@@ -30,7 +30,7 @@ const BlogsSection = dynamic(() => import("@/sections/BlogsSection"), {
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
-import { useRouter, usePathname } from "next/navigation";
+
 // Map titles to actual components
 const componentMap = {
   "Video Banner": VideoBanner,

@@ -21,7 +21,7 @@ import { motion } from "framer-motion";
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
-const Cart = () => {
+const Request = () => {
   // const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [triggerRefresh, setTriggerRefresh] = useState(0);
@@ -224,4 +224,4 @@ const Cart = () => {
   );
 };
 
-export default Cart;
+export default Request;
