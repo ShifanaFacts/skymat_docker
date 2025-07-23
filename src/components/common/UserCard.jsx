@@ -69,7 +69,7 @@ const UserCard = () => {
   const [userDetails, setUserDetails] = useState([]);
   const [showResetPassword, setShowResetPassword] = useState(false);
   const [resetEmail, setResetEmail] = useState("");
-  const { userId, setUserEmail } = useUserContext();
+  const { userId, setUserEmail, userEmail } = useUserContext();
   const [PWDresetLink, setPWDresetLink] = useState(null);
 
   useEffect(() => {
@@ -84,7 +84,7 @@ const UserCard = () => {
     try {
       const response = await axios.post("/api/open_gate", {
         containerId: ["SendCustomEmail"],
-        customerEmail: userId,
+        customerEmail: userEmail,
         subject: subject,
         body: body,
       });
@@ -249,7 +249,6 @@ const UserCard = () => {
         setTimeout(() => {
           setShowResetPassword(false);
           setPWDresetLink(null);
-          setResetUsername("");
           setResetEmail("");
         }, 4000);
       } else {

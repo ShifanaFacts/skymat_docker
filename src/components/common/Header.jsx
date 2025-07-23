@@ -244,7 +244,6 @@ const ResponsiveHeader = () => {
 
       if (data?.[0]?.data?.brands) {
         const brandsData = data[0].data?.brands;
-        console.log(brandsData, "brandsData");
         setProductBrands(brandsData);
       } else {
         setProductBrands([]); // Handle case where categories are not found
