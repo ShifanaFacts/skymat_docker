@@ -154,6 +154,7 @@ const CardOverViewCheckout = ({
     }
     setLoading(true);
     if (paymentMethod === "Debit/Credit Card") {
+      console.log(PGAPI_URL, "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk");
       try {
         const paymentLinkResponse = await axios.post(
           `${PGAPI_URL}/api/payment`,
@@ -337,16 +338,12 @@ const CardOverViewCheckout = ({
               AED {((5 * grandTotal) / 100)?.toFixed(2)}
             </Text>
           </Box>
-          {
-            grandTotal > 0 && (
-              <Box display="flex" justifyContent="space-between" py={1}>
+          {grandTotal > 0 && (
+            <Box display="flex" justifyContent="space-between" py={1}>
               <Text fontSize="sm">Delivery Charge:</Text>
-              <Text fontSize="sm">
-                AED {Number("10")?.toFixed(2)}
-              </Text>
+              <Text fontSize="sm">AED {Number("10")?.toFixed(2)}</Text>
             </Box>
-            )
-          }
+          )}
           <Box display="flex" justifyContent="space-between" py={1}>
             <Text fontSize="sm" fontWeight="bold">
               Total (Incl.tax):
