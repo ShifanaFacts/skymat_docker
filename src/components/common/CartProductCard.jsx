@@ -10,6 +10,7 @@ import {
   IconButton,
   Input,
   Select,
+  useToast,
 } from "@chakra-ui/react";
 import { MdDelete } from "react-icons/md";
 import axios from "axios";
@@ -65,6 +66,7 @@ const CartProductCard = ({
     useState(ItemProductOnRequest);
 
   const pathname = usePathname();
+  const toast = useToast();
   const routeType = pathname?.split("/")[2];
   const { enqueueSnackbar } = useSnackbar();
   const { updateCartCount, updateRequestCount, setRefreshPage } =
@@ -129,17 +131,36 @@ const CartProductCard = ({
             ? updateRequestCount(requestData.length)
             : updateCartCount(cartData.length);
 
-          enqueueSnackbar(
-            action === "remove"
-              ? "Item removed from cart"
-              : "Item Quantity Updated",
-            { autoHideDuration: 3000, variant: "success" }
-          );
+          toast({
+            title: "",
+            description:
+              action === "remove"
+                ? "Item removed from cart"
+                : "Item Quantity Updated",
+            status: "success",
+            duration: 2000,
+            isClosable: true,
+            duration: 4000,
+            isClosable: true,
+            position: "top-right",
+            containerStyle: {
+              marginTop: `${window.scrollY + 50}px`, // Position toast at current scroll position
+            },
+          });
         }
       } catch (err) {
-        enqueueSnackbar("Something went wrong", {
-          autoHideDuration: 3000,
-          variant: "error",
+        toast({
+          title: "",
+          description: "Something went wrong",
+          status: "error",
+          duration: 2000,
+          isClosable: true,
+          duration: 4000,
+          isClosable: true,
+          position: "top-right",
+          containerStyle: {
+            marginTop: `${window.scrollY + 50}px`, // Position toast at current scroll position
+          },
         });
       }
     } else {
@@ -181,22 +202,48 @@ const CartProductCard = ({
               )
           );
           localStorage.setItem("guest_cart", JSON.stringify(updatedCart));
-          enqueueSnackbar("Item removed", {
-            autoHideDuration: 3000,
-            variant: "success",
+
+          toast({
+            title: "",
+            description: "Item removed",
+            status: "error",
+            duration: 2000,
+            isClosable: true,
+            position: "top-right",
+            containerStyle: {
+              marginTop: `${window.scrollY + 50}px`, // Position toast at current scroll position
+            },
           });
         } else {
-          enqueueSnackbar("Item updated", {
-            autoHideDuration: 3000,
-            variant: "success",
+          toast({
+            title: "",
+            description: "Item updated",
+            status: "success",
+            duration: 2000,
+            isClosable: true,
+            duration: 4000,
+            isClosable: true,
+            position: "top-right",
+            containerStyle: {
+              marginTop: `${window.scrollY + 50}px`, // Position toast at current scroll position
+            },
           });
         }
 
         setItemQuantityChange((prev) => !prev);
       } catch (error) {
-        enqueueSnackbar("Error updating cart", {
-          autoHideDuration: 3000,
-          variant: "warning",
+        toast({
+          title: "",
+          description: "Error updating cart",
+          status: "warning",
+          duration: 2000,
+          isClosable: true,
+          duration: 4000,
+          isClosable: true,
+          position: "top-right",
+          containerStyle: {
+            marginTop: `${window.scrollY + 50}px`, // Position toast at current scroll position
+          },
         });
       }
     }
@@ -227,7 +274,7 @@ const CartProductCard = ({
     if (quantity >= AvailableQty && !ProductOnRequest) {
       return;
     } else {
-      setQuantity((prev) => prev + 1);
+      setQuantity((prev) => Number(prev) + 1);
       updateProduct(1, "qty_incr");
     }
   };
@@ -271,13 +318,18 @@ const CartProductCard = ({
         1;
 
       if (isDuplicate) {
-        enqueueSnackbar(
-          "This product with selected unit already exists in your cart.",
-          {
-            autoHideDuration: 3000,
-            variant: "warning",
-          }
-        );
+        toast({
+          title: "",
+          description:
+            "This product with selected unit already exists in your cart.",
+          status: "error",
+          duration: 4000,
+          isClosable: true,
+          position: "top-right",
+          containerStyle: {
+            marginTop: `${window.scrollY + 50}px`, // Position toast at current scroll position
+          },
+        });
       } else {
         applyUnitChange();
       }

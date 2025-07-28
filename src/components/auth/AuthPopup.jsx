@@ -223,6 +223,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
               localStorage.setItem("lgd_un", user_id);
               if (guestCartPresent) {
                 if (cartAndRequestProduct) {
+                  console.log(cartAndRequestProduct, "cartAndRequestProduct");
                   try {
                     setLoginLoading(true);
                     const response = await Promise.all(
@@ -237,6 +238,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
                             customerID: user_id,
                             productOnReq: item.productOnRequest,
                             productCode: item?.STKMST_DOCNO,
+                            productUnit: item?.STKPRICE_UNIT,
                             // uniqueEntryId: item?.SCLS_NEW_ID,
                           },
                           {

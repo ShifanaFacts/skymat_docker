@@ -139,12 +139,86 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
 
   // guest add to cart
   const handleAddClick = async () => {
-    if (!isLoggedIn) {
-      if (quantity < 1) {
-        alert("Please enter the required quantity!");
-        return;
-      }
+    const token = localStorage.getItem("token");
+    if (quantity < 1) {
+      toast({
+        title: "Invalid Quantity",
+        description: "Quantity should be greater than zero",
+        status: "error",
+        duration: 2000,
+        isClosable: true,
+        duration: 4000,
+        isClosable: true,
+        position: "top-right",
+        containerStyle: {
+          marginTop: `${window.scrollY + 50}px`, // Position toast at current scroll position
+        },
+      });
+      return;
+    }
 
+    if (token == "Admin") {
+      toast({
+        title: "",
+        description: "Please login again to add item to cart",
+        status: "error",
+        duration: 2000,
+        isClosable: true,
+        duration: 4000,
+        isClosable: true,
+        position: "top-right",
+        containerStyle: {
+          marginTop: `${window.scrollY + 50}px`, // Position toast at current scroll position
+        },
+      });
+    }
+    if (token && userId) {
+      try {
+        const response = await axios.post(
+          "/api/secure_gate",
+          {
+            containerId: ["handleOrders"],
+            ...submitData,
+            productRate: Number(itemPrice),
+            customerID: userId,
+            productOnReq: productOnRequest ? 1 : 0,
+            uniqueEntryId: product?.SCLS_NEW_ID,
+          },
+          {
+            headers: {
+              Authorization: token ? `Bearer ${token}` : "",
+              "Content-Type": "application/json",
+            },
+          }
+        );
+        if (response?.data?.[0]?.data?.orders) {
+          const theData = response?.data?.[0]?.data?.orders;
+          const cartData = response?.data?.[0]?.data?.orders?.Table;
+          const requestedData = response?.data?.[0]?.data?.orders?.Table1;
+          const itemCountErrorMessage =
+            response?.data?.[0]?.data?.orders?.Table3;
+          updateCartCount(cartData?.length);
+          updateRequestCount(requestedData?.length);
+          toast({
+            title: "",
+            description: itemCountErrorMessage
+              ? "itemCountErrorMessage"
+              : productOnRequest
+              ? "item added to request"
+              : "Item added to cart",
+            status: itemCountErrorMessage ? "error" : "success",
+            duration: 4000,
+            isClosable: true,
+            position: "top-right",
+            containerStyle: {
+              marginTop: `${window.scrollY + 50}px`, // Position toast at current scroll position
+            },
+          });
+        }
+      } catch (err) {
+        console.error("Error occurred while placing order: ", err);
+      }
+    } else {
       const guestCart = JSON.parse(localStorage.getItem("guest_cart") || "[]");
       const existingIndex = guestCart?.findIndex(
         (item) =>
@@ -162,14 +236,17 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
           Math.round(Number(alreadyAddedQty));
 
         if (adjustedQty <= 0) {
-          enqueueSnackbar(
-            "You've already added the maximum available quantity.",
-            {
-              autoHideDuration: 4000,
-              variant: "warning",
-              anchorOrigin: { vertical: "top", horizontal: "right" },
-            }
-          );
+          toast({
+            title: "",
+            description: "You've already added the maximum available quantity.",
+            status: "error",
+            duration: 4000,
+            isClosable: true,
+            position: "top-right",
+            containerStyle: {
+              marginTop: `${window.scrollY + 50}px`, // Position toast at current scroll position
+            },
+          });
           return;
         }
 
@@ -195,90 +272,26 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
       );
       updateCartCount(availableCartItems?.length);
       updateRequestCount(availableRequestItems?.length);
-      enqueueSnackbar(
-        productOnRequest ? "item added to Request cart" : "Item added to cart",
-        {
-          autoHideDuration: 4000,
-          variant: "success",
-          anchorOrigin: { vertical: "bottom", horizontal: "right" },
-        }
-      );
-    }
 
-    const token = localStorage.getItem("token");
-    if (quantity < 1) {
-      alert("Please enter the required quantity!");
-      // toast({
-      //   title: "Invalid Quantity",
-      //   description: "Quantity should be greater than zero",
-      //   status: "error",
-      //   duration: 2000,
-      //   isClosable: true,
-      // });
-      return;
+      toast({
+        title: "",
+        description: productOnRequest
+          ? "item added to Request cart"
+          : "Item added to cart",
+        status: "success",
+        duration: 4000,
+        isClosable: true,
+        position: "top-right",
+        containerStyle: {
+          marginTop: `${window.scrollY + 50}px`, // Position toast at current scroll position
+        },
+      });
     }
 
     // if (!token) {
     //   alert("Please login to place your order.");
     //   setTriedLogin(true);
     // }
-    if (token == "Admin") {
-      alert("Please login again to add item to cart");
-    }
-    if (token && token !== "Admin") {
-      try {
-        const response = await axios.post(
-          "/api/secure_gate",
-          {
-            containerId: ["handleOrders"],
-            ...submitData,
-            productRate: Number(itemPrice),
-            customerID: userId,
-            productOnReq: productOnRequest ? 1 : 0,
-            uniqueEntryId: product?.SCLS_NEW_ID,
-          },
-          {
-            headers: {
-              Authorization: token ? `Bearer ${token}` : "",
-              "Content-Type": "application/json",
-            },
-          }
-        );
-        if (response?.data?.[0]?.data?.orders) {
-          const theData = response?.data?.[0]?.data?.orders;
-          const cartData = response?.data?.[0]?.data?.orders?.Table;
-          const requestedData = response?.data?.[0]?.data?.orders?.Table1;
-          updateCartCount(cartData?.length);
-          updateRequestCount(requestedData?.length);
-          // setRequestedProducts(requestedData);
-          // setProducts(cartData);
-          // setButtonText(productOnRequest ? "REQUESTED" : "ADDED TO CART");
-          // setTimeout(() => {
-          //   setButtonText(
-          //     productOnRequest ? "REQUEST EARLY" : "ADD TO CART"
-          //   );
-          // }, 3000);
-          // toast({
-          //   title: "Item added to cart.",
-          //   description: "Item added to cart.",
-          //   status: "success",
-          //   duration: 5000,
-          //   isClosable: true,
-          // });
-          enqueueSnackbar(
-            productOnRequest ? "item added to request" : "Item added to cart",
-            {
-              autoHideDuration: 4000,
-              variant: "success",
-            }
-          );
-        }
-      } catch (err) {
-        console.error("Error occurred while placing order: ", err);
-      }
-    } else {
-      // setTriedLogin(true);
-    }
   };
 
   // Increment and Decrement Handlers
