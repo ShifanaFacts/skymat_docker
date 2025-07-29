@@ -411,7 +411,7 @@ const ProductDetails = () => {
         >
           <IoArrowBackSharp className="text-xl" />
           <span className="text-sm md:text-base font-semibold tracking-wide">
-            Back to Products
+            Back
           </span>
         </motion.button>
       )}
