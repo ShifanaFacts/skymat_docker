@@ -22,7 +22,7 @@ const CardWrapper = styled.div`
   border-radius: 10px;
   background: #ffffff;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
-cursor:pointer;
+  cursor: pointer;
   &:hover {
     transform: scale(1.02);
     box-shadow: rgba(149, 157, 165, 0.3) 0px 8px 16px;
@@ -72,7 +72,7 @@ const CheckoutProductCart = ({
   rate,
   orderQty,
   refreshPage,
-
+  itemUnit,
   showRemoveButton = true,
 }) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
@@ -83,24 +83,26 @@ const CheckoutProductCart = ({
   const { updateCartCount } = useCartContext();
   const { userId } = useUserContext();
 
-
-
   return (
     <CardWrapper>
       <styles.styledElements.FlexContainer
         width={isLargerThan576 ? "fit-content" : "fit-content"}
       >
-        <Link prefetch={true} href={`/online/product-details/${productId}/${description}`}>
-        <Image
-          src={imageUrl}
-          alt={title}
-          // boxSize={{ base: "100%", md: "150px" }}
-          boxSize={isLargerThan576 ? "120px" : "80px"}
-          objectFit="contain"
-          borderRadius="md"
-          mr={{ base: 0, md: 4 }}
-          mb={{ base: 4, md: 0 }}
-        /></Link>
+        <Link
+          prefetch={true}
+          href={`/online/product-details/${productId}/${description}`}
+        >
+          <Image
+            src={imageUrl}
+            alt={title}
+            // boxSize={{ base: "100%", md: "150px" }}
+            boxSize={isLargerThan576 ? "120px" : "80px"}
+            objectFit="contain"
+            borderRadius="md"
+            mr={{ base: 0, md: 4 }}
+            mb={{ base: 4, md: 0 }}
+          />
+        </Link>
       </styles.styledElements.FlexContainer>
 
       <DescriptionContainer>
@@ -118,6 +120,9 @@ const CheckoutProductCart = ({
           <FlexRow>
             <Text fontWeight="bold" fontSize="sm">
               Subtotal: AED {rate}
+            </Text>
+            <Text fontWeight="bold" fontSize="sm">
+              {itemUnit}
             </Text>
             <Text fontSize="sm" color="gray.600">
               ({quantity} Item)

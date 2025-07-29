@@ -134,9 +134,7 @@ const CartProductCard = ({
           toast({
             title: "",
             description:
-              action === "remove"
-                ? "Item removed from cart"
-                : "Item Quantity Updated",
+              action === "remove" ? "Item removed " : "Item Quantity Updated",
             status: "success",
             duration: 2000,
             isClosable: true,
@@ -272,6 +270,17 @@ const CartProductCard = ({
 
   const handleIncrement = () => {
     if (quantity >= AvailableQty && !ProductOnRequest) {
+      toast({
+        title: "",
+        description: "Maximum available quantity reached",
+        status: "error",
+        duration: 4000,
+        isClosable: true,
+        position: "top-right",
+        containerStyle: {
+          marginTop: `${window.scrollY + 50}px`,
+        },
+      });
       return;
     } else {
       setQuantity((prev) => Number(prev) + 1);
