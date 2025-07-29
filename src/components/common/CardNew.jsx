@@ -202,7 +202,7 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
           toast({
             title: "",
             description: itemCountErrorMessage
-              ? "itemCountErrorMessage"
+              ? itemCountErrorMessage?.[0]?.ErrorMessage
               : productOnRequest
               ? "item added to request"
               : "Item added to cart",

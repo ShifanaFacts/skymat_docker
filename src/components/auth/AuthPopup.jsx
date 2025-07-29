@@ -131,6 +131,8 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
   const [showPopup, setShowPopup] = useState(false);
   const [message, setMessage] = useState("");
   const [emailError, setEmailError] = useState("");
+  const [guestCartPresent, setGuestCartPresent] = useState([]);
+  const [guestCartItems, setGuestCartItems] = useState([]);
 
   const [title, setTitle] = useState("");
   // context
@@ -146,6 +148,13 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     setProducts,
   } = useCartContext();
   useEffect(() => {
+    const CartRequestPresent = JSON.parse(
+      localStorage.getItem("guest_cart") || "[]"
+    );
+    setGuestCartPresent(CartRequestPresent);
+    if (CartRequestPresent?.length > 0) {
+      getGuestItemAddedDetails(CartRequestPresent);
+    }
     window.addEventListener("keypress", handleKeyPress);
     return () => {
       window.removeEventListener("keypress", handleKeyPress);
@@ -182,8 +191,26 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
       [dataFor]: value,
     }));
   };
+  const getGuestItemAddedDetails = async (ProductArray) => {
+    try {
+      const response = await axios.post("/api/open_gate", {
+        containerId: ["getGuestCart"],
+        productData: ProductArray,
+      });
+
+      if (response) {
+        const theData = response?.data?.[0]?.data?.guestCart;
+        if (theData) {
+          setGuestCartItems(theData || []);
+        }
+      } else {
+      }
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
   const handleLoginClick = async () => {
-    const guestCartPresent = localStorage.getItem("guest_cart") || [];
     const cartAndRequestProduct = [...products, ...requestedProducts];
 
     try {
@@ -222,12 +249,12 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
               setUserId(user_id);
               localStorage.setItem("lgd_un", user_id);
               if (guestCartPresent) {
-                if (cartAndRequestProduct) {
-                  console.log(cartAndRequestProduct, "cartAndRequestProduct");
+                if (guestCartItems) {
+                  console.log(guestCartItems, "guestCartItems");
                   try {
                     setLoginLoading(true);
                     const response = await Promise.all(
-                      cartAndRequestProduct?.map((item) =>
+                      guestCartItems?.map((item) =>
                         axios.post(
                           "/api/secure_gate",
                           {
@@ -253,6 +280,32 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
                       )
                     );
                     if (response) {
+                      if (response?.data?.[0]?.data?.orders) {
+                        const theData = response?.data?.[0]?.data?.orders;
+                        const cartData = theData?.Table;
+                        const requestedData = theData?.Table1;
+                        updateCartCount(cartData?.length);
+                        updateRequestCount(requestedData?.length);
+                        const itemCountErrorMessage =
+                          response?.data?.[0]?.data?.orders?.Table3;
+                        updateCartCount(cartData?.length);
+                        updateRequestCount(requestedData?.length);
+                        if (itemCountErrorMessage) {
+                          toast({
+                            title: "",
+                            description:
+                              itemCountErrorMessage?.[0]?.ErrorMessage,
+
+                            status: itemCountErrorMessage ? "error" : "success",
+                            duration: 4000,
+                            isClosable: true,
+                            position: "top-right",
+                            containerStyle: {
+                              marginTop: `${window.scrollY + 50}px`,
+                            },
+                          });
+                        }
+                      }
                       setIsLoading(true);
                       setLoginLoading(false);
                     }
