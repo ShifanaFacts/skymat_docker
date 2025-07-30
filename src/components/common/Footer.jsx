@@ -7,6 +7,7 @@ import {
   FaWhatsapp,
   FaLinkedin,
 } from "react-icons/fa";
+import { IoLogoInstagram } from "react-icons/io5";
 import { TfiEmail } from "react-icons/tfi";
 import { IoLocationOutline } from "react-icons/io5";
 import { MdLocalPhone } from "react-icons/md";
@@ -138,7 +139,7 @@ const Footer = () => {
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-gray-600 hover:text-pink-500 transition-colors"
               >
-                <FaInstagram className="text-pink-500 p-0.5 rounded-sm bg-gradient-to-r from-yellow-400 via-red-500 to-purple-600" />
+                <FaInstagram className="text-pink-500  rounded-sm text-[15px]" />
                 Instagram
               </a>
             </motion.li>
