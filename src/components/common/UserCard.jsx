@@ -129,7 +129,7 @@ const UserCard = () => {
     try {
       const response = await axios.post("/api/open_gate", {
         containerId: ["passwordResetLink"],
-        email: resetEmail,
+        email: userEmail,
       });
 
       if (response?.data?.[0]?.data?.resetpassword) {
