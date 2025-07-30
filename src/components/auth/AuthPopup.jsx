@@ -535,7 +535,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
     try {
       const response = await axios.post("/api/open_gate", {
         containerId: ["passwordResetLink"],
-        email: userEmail,
+        email: resetEmail,
       });
 
       if (response?.data?.[0]?.data?.resetpassword) {
