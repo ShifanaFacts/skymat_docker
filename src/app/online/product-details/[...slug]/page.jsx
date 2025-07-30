@@ -153,7 +153,32 @@ const ProductDetails = () => {
           item.productCode === submitData.productCode &&
           item.productUnit === submitData.productUnit
       );
+      const alreadyAddedQty =
+        existingIndex !== -1 ? guestCart[existingIndex].orderQuantity : 0;
+      const totalToAdd = alreadyAddedQty + submitData.orderQuantity;
 
+      if (totalToAdd > productAvailableQty && !productOnRequest) {
+        const adjustedQty =
+          Math.round(Number(productAvailableQty)) -
+          Math.round(Number(alreadyAddedQty));
+
+        if (adjustedQty <= 0) {
+          toast({
+            title: "",
+            description: "You've already added the maximum available quantity.",
+            status: "error",
+            duration: 4000,
+            isClosable: true,
+            position: "top-right",
+            containerStyle: {
+              marginTop: `${window.scrollY + 50}px`, // Position toast at current scroll position
+            },
+          });
+          return;
+        }
+
+        submitData.orderQuantity = Math.round(Number(adjustedQty));
+      }
       if (existingIndex !== -1) {
         guestCart[existingIndex].orderQuantity += submitData.orderQuantity;
       } else {

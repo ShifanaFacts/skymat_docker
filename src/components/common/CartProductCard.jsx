@@ -204,7 +204,7 @@ const CartProductCard = ({
           toast({
             title: "",
             description: "Item removed",
-            status: "error",
+            status: "success",
             duration: 2000,
             isClosable: true,
             position: "top-right",
