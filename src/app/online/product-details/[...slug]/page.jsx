@@ -632,18 +632,20 @@ const ProductDetails = () => {
                 </div>
               </div>
             )}
-            {isLoading ? (
-              <div className="h-4 w-32 bg-gray-200 animate-pulse rounded" />
-            ) : (
-              <motion.p
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3, duration: 0.5, ease: "easeOut" }}
-                className="text-sm font-semibold  bg-clip-text "
-              >
-                🧮 Available Quantity: {productAvailableQty ?? "N/A"}
-              </motion.p>
-            )}
+            {!productOnRequest &&
+              (isLoading ? (
+                <div className="h-4 w-32 bg-gray-200 animate-pulse rounded" />
+              ) : (
+                <motion.p
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.3, duration: 0.5, ease: "easeOut" }}
+                  className="text-sm font-semibold  bg-clip-text "
+                >
+                  🧮 Available Quantity: {productAvailableQty ?? "N/A"}
+                </motion.p>
+              ))}
+
             <AnimatePresence>
               {isLoading ? (
                 <div className="flex flex-wrap gap-2">
