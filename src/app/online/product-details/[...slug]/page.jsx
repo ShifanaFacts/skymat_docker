@@ -200,7 +200,9 @@ const ProductDetails = () => {
       updateRequestCount(availableRequestItems?.length);
       toast({
         title: "",
-        description: "Item added to cart",
+        description: productOnRequest
+          ? "Item added to Request"
+          : "Item added to Cart",
         status: "success",
         duration: 4000,
         isClosable: true,

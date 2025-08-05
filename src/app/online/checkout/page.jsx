@@ -30,13 +30,8 @@ const Checkout = () => {
   const [isAddressSelected, setIsAddressSelected] = useState(false);
 
   // context
-  const {
-    cartCount,
-    updateCartCount,
-    cartSubTotal,
-    tax,
-    grandTotal,
-  } = useCartContext();
+  const { cartCount, updateCartCount, cartSubTotal, tax, grandTotal } =
+    useCartContext();
   const { userId } = useUserContext();
   const [cartIsEmptyPopUp, setCartIsEmptyPopUp] = useState(false);
 

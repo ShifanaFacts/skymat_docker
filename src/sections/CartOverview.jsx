@@ -24,7 +24,7 @@ const CartOverview = ({}) => {
 
   // context
 
-  const { cartCount, cartSubTotal, tax, grandTotal, refreshPage } =
+  const { cartCount, cartSubTotal, tax, grandTotal, deliveryCharge } =
     useCartContext();
   const { isLoggedIn, userId, setTriedLogin } = useUserContext();
 
@@ -63,7 +63,7 @@ const CartOverview = ({}) => {
         {Number(grandTotal) > 0 && (
           <Box display="flex" justifyContent="space-between">
             <Text fontSize="sm">Delivery Charge:</Text>
-            <Text fontSize="sm">AED 10.00</Text>
+            <Text fontSize="sm">AED {Number(deliveryCharge)?.toFixed(2)}</Text>
           </Box>
         )}
 
@@ -74,7 +74,7 @@ const CartOverview = ({}) => {
           <Text fontSize="sm" fontWeight="bold">
             AED{" "}
             {Number(grandTotal) > 0
-              ? Number(grandTotal + 10)?.toFixed(2)
+              ? (Number(grandTotal) + Number(deliveryCharge))?.toFixed(2)
               : Number(grandTotal)?.toFixed(2)}
           </Text>
         </Box>
