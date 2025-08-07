@@ -38,6 +38,7 @@ const Cart = () => {
     setRequestedProducts,
     products,
     refreshPage,
+    setDeliveryCharge,
   } = useCartContext();
   const {
     userId,
@@ -91,6 +92,7 @@ const Cart = () => {
           updateCartCount(productsData?.length);
           updateRequestCount(requestProducts?.length);
           setGrandTotal(cartOverview?.[0]?.CART_TOTAL);
+          setDeliveryCharge(cartOverview?.[0]?.DELIVERY_CHARGE || 0);
           setQuantityRerender((prev) => !prev);
           const lastProductDetails = productsData[productsData?.length - 1];
           sessionStorage.setItem(

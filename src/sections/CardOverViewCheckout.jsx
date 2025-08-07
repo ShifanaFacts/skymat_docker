@@ -142,6 +142,7 @@ const CardOverViewCheckout = ({
     the_addr_UID,
     setAddressValid,
     addressValid,
+    deliveryCharge,
   } = useCartContext();
   const { isLoggedIn, userId, hasValidAddress } = useUserContext();
 
@@ -340,7 +341,9 @@ const CardOverViewCheckout = ({
           {grandTotal > 0 && (
             <Box display="flex" justifyContent="space-between" py={1}>
               <Text fontSize="sm">Delivery Charge:</Text>
-              <Text fontSize="sm">AED {Number("10")?.toFixed(2)}</Text>
+              <Text fontSize="sm">
+                AED {Number(deliveryCharge)?.toFixed(2)}
+              </Text>
             </Box>
           )}
           <Box display="flex" justifyContent="space-between" py={1}>
@@ -348,7 +351,7 @@ const CardOverViewCheckout = ({
               Total (Incl.tax):
             </Text>
             <Text fontSize="sm" fontWeight="bold">
-              AED {Number(grandTotal + 10)?.toFixed(2)}
+              AED {(Number(grandTotal) + Number(deliveryCharge))?.toFixed(2)}
             </Text>
           </Box>
         </SummarySection>

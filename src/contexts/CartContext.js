@@ -1,6 +1,7 @@
 "use client";
 import { createContext, useContext, useState, useEffect } from "react";
 import { useUserContext } from "@/contexts/UserContext";
+import { set } from "date-fns";
 
 const CartContext = createContext();
 
@@ -10,6 +11,7 @@ export const CartProvider = ({ children }) => {
   const [cartSubTotal, setCartSubTotal] = useState(0);
   const [tax, setTax] = useState(0);
   const [grandTotal, setGrandTotal] = useState(0);
+  const [deliveryCharge, setDeliveryCharge] = useState(0);
   const [delry_loc_type, setDelryLocType] = useState("");
   const [the_addr_UID, setTheAddressUID] = useState("");
   const [addressValid, setAddressValid] = useState(true);
@@ -56,6 +58,8 @@ export const CartProvider = ({ children }) => {
         setTax,
         grandTotal,
         setGrandTotal,
+        deliveryCharge,
+        setDeliveryCharge,
         setDelryLocType,
         setTheAddressUID,
         delry_loc_type,
