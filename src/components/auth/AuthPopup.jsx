@@ -14,6 +14,7 @@ import {
   Checkbox,
   Button,
   useToast,
+  FormErrorMessage,
 } from "@chakra-ui/react";
 import { useEffect, useState } from "react";
 import { BiHide, BiShow } from "react-icons/bi";
@@ -133,6 +134,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
   const [emailError, setEmailError] = useState("");
   const [guestCartPresent, setGuestCartPresent] = useState([]);
   const [guestCartItems, setGuestCartItems] = useState([]);
+  const [signupErrors, setSignupErrors] = useState({});
 
   const [title, setTitle] = useState("");
   // context
@@ -183,14 +185,28 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
   };
 
   const handleSignupDetailsChange = (e) => {
-    const dataFor = e.target.name;
-    const value = e.target.value;
+    const { name, value } = e.target;
+
+    if (name === "contact") {
+      const uaePhoneRegex = /^((\+971)?5[0-9]{8}|05[0-9]{8})$/;
+
+      if (value && !uaePhoneRegex.test(value)) {
+        // Show error or disable submit if needed
+        setSignupErrors((prev) => ({
+          ...prev,
+          contact: "Please enter a valid  mobile number ",
+        }));
+      } else {
+        setSignupErrors((prev) => ({ ...prev, contact: "" }));
+      }
+    }
 
     setSignpData((prev) => ({
       ...prev,
-      [dataFor]: value,
+      [name]: value,
     }));
   };
+
   const getGuestItemAddedDetails = async (ProductArray) => {
     try {
       const response = await axios.post("/api/open_gate", {
@@ -354,6 +370,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
         signupEmail: signupData.signupEmail ?? "",
         signupPassword: signupData.signupPassword ?? "",
         name: signupData.name ?? "",
+        contact: signupData.contact ?? "",
         existingUser: existingUser,
       });
       if (response) {
@@ -384,6 +401,8 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
           setShowPopup(true);
           setShowSignup(false);
         } else {
+          setMessage("User Created Successfully");
+          setShowPopup(true);
         }
       }
     } catch (err) {
@@ -895,6 +914,40 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
                             />
                           </styles.styledElements.FlexContainer>
                         </FormControl>
+                        <FormControl
+                          id="contact"
+                          isInvalid={signupErrors.contact}
+                        >
+                          <FormLabel style={styles.textStyles.paragraphStyles}>
+                            Contact
+                          </FormLabel>
+                          <styles.styledElements.FlexContainer
+                            ai="center"
+                            p={styles.paddings.small}
+                            br={styles.radius.small}
+                            style={{
+                              border: `1px solid ${styles.colors.black[200]}`,
+                            }}
+                          >
+                            <Input
+                              type="number"
+                              name="contact"
+                              value={signupData?.contact}
+                              onChange={handleSignupDetailsChange}
+                              variant="unstyled"
+                              padding="0"
+                              border="none"
+                              outline="none"
+                              _focus={{ boxShadow: "none" }}
+                            />
+                          </styles.styledElements.FlexContainer>
+                          {signupErrors.contact && (
+                            <FormErrorMessage>
+                              {signupErrors.contact}
+                            </FormErrorMessage>
+                          )}
+                        </FormControl>
+
                         <FormControl id="password">
                           <FormLabel style={styles.textStyles.paragraphStyles}>
                             Password

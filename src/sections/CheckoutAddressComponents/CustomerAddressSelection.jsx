@@ -165,7 +165,7 @@ function CustomerAddressSelection({
                 ? customerAddress.ACCONDET_MOBILE.replace(/^\+971/, "")
                 : "",
               ACCONDET_EMAIL: customerAddress.ACCONDET_EMAIL,
-              ACCONDET_ADDRESS: customerAddress.ACCONDET_ADDRESS.includes("/")
+              ACCONDET_ADDRESS: customerAddress?.ACCONDET_ADDRESS?.includes("/")
                 ? customerAddress.ACCONDET_ADDRESS.split("/")[0]
                 : customerAddress.ACCONDET_ADDRESS,
               ACCONDET_COUNTRY: customerAddress.ACCONDET_COUNTRY,
@@ -181,7 +181,7 @@ function CustomerAddressSelection({
           }
         }
       } catch (err) {
-        enqueueSnackbar(`Something went wrong ${err}`, {
+        enqueueSnackbar(`Something went wrong.......... ${err}`, {
           autoHideDuration: 3000,
           variant: "error",
           // anchorOrigin: { vertical: "bottom", horizontal: "center" },
@@ -303,7 +303,7 @@ function CustomerAddressSelection({
         return;
       } else {
         adrAddress?.address_components?.forEach((addr) => {
-          const types = addr.types;
+          const types = addr?.types || "";
           const longName = addr.long_name;
           // assiging  result values from location selction
           if (types?.includes("street_number")) {
@@ -317,21 +317,21 @@ function CustomerAddressSelection({
               adrAddress?.name ?? adrAddress?.formatted_address;
           }
 
-          if (types.includes("route")) {
+          if (types?.includes("route")) {
             updatedFormData.ACCONDET_STREET = longName;
           }
-          if (types.includes("sublocality_level_1")) {
+          if (types?.includes("sublocality_level_1")) {
             updatedFormData.ACCONDET_STREET = longName + " ";
           }
 
-          if (types.includes("locality")) {
+          if (types?.includes("locality")) {
             updatedFormData.ACCONDET_STATE = longName;
           }
-          if (types.includes("administrative_area_level_1")) {
+          if (types?.includes("administrative_area_level_1")) {
             updatedFormData.ACCONDET_STATE = longName;
           }
 
-          if (types.includes("country")) {
+          if (types?.includes("country")) {
             updatedFormData.ACCONDET_COUNTRY = longName;
           }
 
