@@ -306,10 +306,10 @@ const ResponsiveHeader = () => {
     // },
     {
       id: 4,
-      header: hasToken ? "Log Out" : "Log In",
+      header: hasToken && userId ? "Log Out" : "Log In",
       link: "",
       onClickFunction: () => {
-        hasToken ? logoutIndicateFunction() : setTriedLogin(true);
+        hasToken && userId ? logoutIndicateFunction() : setTriedLogin(true);
       },
       icon: <AiOutlineLogout />,
     },
@@ -1087,7 +1087,7 @@ const ResponsiveHeader = () => {
                                     </Link>
                                   </li>
                                 );
-                              } else if (hasToken) {
+                              } else if (hasToken && userId) {
                                 return (
                                   <li
                                     key={index}

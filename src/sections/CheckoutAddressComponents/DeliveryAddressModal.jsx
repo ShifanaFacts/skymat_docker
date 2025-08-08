@@ -73,7 +73,7 @@ const DeliveryAddressModal = ({
   tempSelectedAddress,
   setTempSelectedAddress,
   pickupPointAddress,
-  setIsAddressValid
+  setIsAddressValid,
 }) => {
   // constants
 
@@ -93,17 +93,17 @@ const DeliveryAddressModal = ({
   const customerAddressDelete = async () => {
     if (userId) {
       try {
-        const token = localStorage.getItem('token'); 
+        const token = localStorage.getItem("token");
 
         const response = await axios.post(
-          '/api/secure_gate',
+          "/api/secure_gate",
           {
             containerId: ["DeleteContactDetails"],
             acc_uid: theSelectedAddress,
           },
           {
             headers: {
-              Authorization: token ? `Bearer ${token}` : '',
+              Authorization: token ? `Bearer ${token}` : "",
               "Content-Type": "application/json",
             },
           }
@@ -153,7 +153,15 @@ const DeliveryAddressModal = ({
       <Modal
         isOpen={isOpenAddress}
         onClose={onCloseAddress}
-        size={isLargerThan1024 ? "6xl":isLargerThan768 ? "3xl" :isLargerThan480 ? "lg": "sm"}
+        size={
+          isLargerThan1024
+            ? "6xl"
+            : isLargerThan768
+            ? "3xl"
+            : isLargerThan480
+            ? "lg"
+            : "sm"
+        }
         scrollBehavior={scrollBehavior}
         finalFocusRef={finalFocusRef}
       >
@@ -166,7 +174,7 @@ const DeliveryAddressModal = ({
                 flexDirection: isLargerThan768 ? "row" : "column",
                 justifyContent: "space-between",
                 alignItems: isLargerThan768 ? "center" : "flex-start",
-                gap: "1rem"
+                gap: "1rem",
               }}
             >
               <Text>Select Delivery Address</Text>
@@ -180,8 +188,12 @@ const DeliveryAddressModal = ({
                     isSelected={
                       tempSelectedAddress?.ACCONDET_UID === item.ACCONDET_UID
                     }
+                    // onClick={() => {
+                    //   setTempSelectedAddress(item);
+                    // }}
                     onClick={() => {
-                      setTempSelectedAddress(item);
+                      setModalView("PARTY");
+                      setTheSeletedAddress(item.ACCONDET_UID);
                     }}
                   >
                     <Box
@@ -311,13 +323,7 @@ const DeliveryAddressModal = ({
                           </Box>
                         </Box>
                       </Box>
-                      <RiArrowRightSLine
-                        fontSize="1.5em"
-                        onClick={() => {
-                          setModalView("PARTY");
-                          setTheSeletedAddress(item.ACCONDET_UID);
-                        }}
-                      />
+                      <RiArrowRightSLine fontSize="3em" />
                     </Box>
                   </StyledBox>
                 ))}
