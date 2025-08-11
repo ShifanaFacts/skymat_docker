@@ -1,7 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { useMediaQuery, Box, Button, Text } from "@chakra-ui/react";
-import CardOverViewCheckout from "@/sections/CardOverViewCheckout";
 import CartItemsCheckout from "@/sections/CartItemsCheckout";
 import CheckoutAddress from "@/sections/CheckoutAddress";
 import CheckoutPaymentTypes from "@/sections/CheckoutPaymentTypes";
@@ -11,7 +10,7 @@ import axios from "axios";
 import { useCartContext } from "@/contexts/CartContext";
 import { useUserContext } from "@/contexts/UserContext";
 
-// 
+//
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
 const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
@@ -26,10 +25,11 @@ const Address = () => {
   const [theOrderNumber, setTheOrderNumber] = useState(null);
   const [paymentMethod, setPaymentMethod] = useState(null);
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
-  const [addressSelected,setAddressSelected] = useState(false);
+  const [addressSelected, setAddressSelected] = useState(false);
 
   // context
-  const { cartCount, updateCartCount, cartSubTotal, tax, grandTotal } = useCartContext();
+  const { cartCount, updateCartCount, cartSubTotal, tax, grandTotal } =
+    useCartContext();
   const { userId } = useUserContext();
   const [cartIsEmptyPopUp, setCartIsEmptyPopUp] = useState(false);
 
@@ -45,7 +45,7 @@ const Address = () => {
   //   setLoading(true);
   //   if (userId) {
   //     try {
-  //       const token = localStorage.getItem('token'); 
+  //       const token = localStorage.getItem('token');
 
   //       const productsList = await axios.post(
   //         '/api/secure_gate',
@@ -83,34 +83,43 @@ const Address = () => {
   //   setTheOrderNumber(theCheckoutItem?.Table3[0]?.Order_Number);
   // }, [orderPlacedStatus]);
 
+  const AddressSelected = (stat) => {
+    setAddressSelected(stat);
+  };
 
-  const AddressSelected = (stat)=>{
-    setAddressSelected(stat)
-  }
-
-  const refreshPage = ()=>{
-    window.location.reload()
-  }
+  const refreshPage = () => {
+    window.location.reload();
+  };
 
   return (
     <>
       {loading && <LoadingSpinner />}
-      {(orderPlacedStatus === false && cartCount > 0) && (
-        <div className={`flex flex-col ${isLargerThan576 ? "p-8" : "p-4"} bg-white shadow-lg ${isLargerThan576&& "m-8"}m-2`}>
+      {orderPlacedStatus === false && cartCount > 0 && (
+        <div
+          className={`flex flex-col ${
+            isLargerThan576 ? "p-8" : "p-4"
+          } bg-white shadow-lg ${isLargerThan576 && "m-8"}m-2`}
+        >
           <div className={`${isLargerThan576 && "px-4"} mb-8`}>
-
-            <div className={`flex ${isLargerThan576 ? "flex-row" : "flex-col"} gap-4`}>
-              <div className={`flex flex-col gap-4 ${isLargerThan576 ? "w-full" : "w-full"}`}>
-                <CheckoutAddress refreshPage={refreshPage} isAddressSelected={AddressSelected} />
+            <div
+              className={`flex ${
+                isLargerThan576 ? "flex-row" : "flex-col"
+              } gap-4`}
+            >
+              <div
+                className={`flex flex-col gap-4 ${
+                  isLargerThan576 ? "w-full" : "w-full"
+                }`}
+              >
+                <CheckoutAddress
+                  refreshPage={refreshPage}
+                  isAddressSelected={AddressSelected}
+                />
               </div>
-           
             </div>
           </div>
         </div>
-      )
-      
-      }
-
+      )}
     </>
   );
 };

@@ -272,7 +272,6 @@ const ProductDetails = () => {
         updateRequestCount(requestedData?.length);
 
         const itemCountErrorMessage = response?.data?.[0]?.data?.orders?.Table3;
-        updateCartCount(cartData?.length);
         updateRequestCount(requestedData?.length);
         toast({
           title: "",

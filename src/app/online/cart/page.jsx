@@ -122,8 +122,10 @@ const Cart = () => {
 
       if (response) {
         setLoading(false);
-
-        const theData = response?.data?.[0]?.data?.guestCart;
+        console.log(response, "response");
+        const theData = response?.data?.[0]?.data?.guestCart?.Table;
+        const deliveryCharge =
+          response?.data?.[0]?.data?.guestCart?.Table1?.[0];
         const cartData = theData?.filter(
           (items) => items.productOnRequest === 0
         );
@@ -137,6 +139,7 @@ const Cart = () => {
 
           updateCartCount(cartData?.length);
           setGrandTotal(grandTotal);
+          setDeliveryCharge(deliveryCharge?.DELIVERY_CHARGE);
           setQuantityRerender((prev) => !prev);
           const lastProductDetails = cartData[cartData?.length - 1];
           sessionStorage.setItem(

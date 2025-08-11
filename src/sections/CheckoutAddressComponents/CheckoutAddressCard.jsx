@@ -90,7 +90,7 @@ const FlexRow = styled.div`
   align-items: center;
 `;
 
-const CheckoutAddressCard = ({ IstheAddressValid, isAddressSelected }) => {
+const CheckoutAddressCard = () => {
   // constants
   const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
   const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
@@ -103,17 +103,14 @@ const CheckoutAddressCard = ({ IstheAddressValid, isAddressSelected }) => {
     delry_loc_type,
     the_addr_UID,
     setAddressValid,
-    addressValid
   } = useCartContext();
-
   // hooks
   const { enqueueSnackbar } = useSnackbar();
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
-  const [defaultAddress, setDefaultAddress] = useState(null);
+  const [defaultAddress, setDefaultAddress] = useState([]);
   const [pickupPointAddress, setPickupPointAddress] = useState([]);
   const [tempSelectedAddress, setTempSelectedAddress] = useState(null);
-
-  const [isAddressValid, setIsAddressValid] = useState(false);
+  const [theSelectedAddress, setTheSeletedAddress] = useState("");
 
   // modal open
   const { isOpen, onOpen, onClose } = useDisclosure();
@@ -123,14 +120,13 @@ const CheckoutAddressCard = ({ IstheAddressValid, isAddressSelected }) => {
   // state
   const [customerAddressList, setCustomerAddressList] = useState([]);
   const [listRefresh, setListRefresh] = useState(false);
-
-  useEffect(()=>{
-    if(defaultAddress && defaultAddress?.ACCONDET_ADDRESS){
-      setAddressValid(true)
-    }else{
-      setAddressValid(false)
+  useEffect(() => {
+    if (defaultAddress.ACCONDET_MOBILE && defaultAddress.ACCONDET_ADDRESS) {
+      setAddressValid(true);
+    } else {
+      setAddressValid(false);
     }
-  },[defaultAddress])
+  }, [defaultAddress]);
 
   // fetch customer address list
   const GetCustomerAddress = async () => {
@@ -162,8 +158,14 @@ const CheckoutAddressCard = ({ IstheAddressValid, isAddressSelected }) => {
             (addr) => addr?.ACCONDET_DEFAULT == 1
           );
 
-          setDefaultAddress(theDefault ?? customerList?.[0] );
+          setDefaultAddress(theDefault ?? customerList?.[0]);
           setTempSelectedAddress(theDefault ?? null); // set temp address to default
+          // Open modal if address or mobile is missing
+          if (!theDefault?.ACCONDET_ADDRESS && !theDefault?.ACCONDET_MOBILE) {
+            onOpen();
+            setModalView("PARTY");
+            setTheSeletedAddress(theDefault?.ACCONDET_UID);
+          }
         }
       } catch (err) {
         enqueueSnackbar(`Something went wrong ${err}`, {
@@ -173,6 +175,16 @@ const CheckoutAddressCard = ({ IstheAddressValid, isAddressSelected }) => {
       }
     } else {
       enqueueSnackbar("Please login again", {
+        autoHideDuration: 3000,
+        variant: "warning",
+      });
+    }
+  };
+  const handleCloseAddress = () => {
+    if (defaultAddress?.ACCONDET_MOBILE && defaultAddress?.ACCONDET_ADDRESS) {
+      onClose();
+    } else {
+      enqueueSnackbar("Complete shipping address.", {
         autoHideDuration: 3000,
         variant: "warning",
       });
@@ -196,133 +208,137 @@ const CheckoutAddressCard = ({ IstheAddressValid, isAddressSelected }) => {
 
   //
   return (
-    <CardWrapper>
-      {the_addr_UID ? (
-        <>
-          <FlexRow>
-            {/* <Text fontSize="sm" color="gray.600" fontWeight="600">
+    <styles.styledElements.FlexContainer fldir="column">
+      <h2 style={styles.textStyles.subHeadingStyles}>Shipping Address</h2>
+      <CardWrapper>
+        {the_addr_UID ? (
+          <>
+            <FlexRow>
+              {/* <Text fontSize="sm" color="gray.600" fontWeight="600">
           {defaultAddress?.ACCONDET_DOCTYPE?.includes('@')? "PickUp Point": "Address"}
         </Text> */}
-          </FlexRow>
-          <Divider orientation="horizontal" />
-          <DescriptionContainer>
-            {/* <IconWrapper>
+            </FlexRow>
+            <Divider orientation="horizontal" />
+            <DescriptionContainer>
+              {/* <IconWrapper>
           {defaultAddress?.ACCONDET_DOCTYPE?.includes('@')? <FaShop/>: <HiOutlineLocationMarker fontSize="1.5em" />}
         </IconWrapper> */}
-            <AddressSection>
-              {/* <Divider orientation="horizontal" /> */}
-              <div
-                style={{ display: "flex", gap: "10px", alignItems: "center" }}
-              >
-                <IoIosPerson />
-                <Text fontSize="sm" fontWeight="500" color="black.600">
-                  {defaultAddress?.ACCONDET_NAME}
-                </Text>
-              </div>
-              <div
-                style={{ display: "flex", gap: "10px", alignItems: "center" }}
-              >
-                <BiSolidLandmark />
-                <Text fontSize="sm" fontWeight="500" color="gray.600">
-                  {[
-                    defaultAddress?.ACCONDET_ADDRESS?.includes("/")
-                      ? defaultAddress.ACCONDET_ADDRESS.split("/")[0]
-                      : defaultAddress?.ACCONDET_ADDRESS,
-                    defaultAddress?.ACCONDET_COUNTRY,
-                    defaultAddress?.ACCONDET_STATE,
-                    defaultAddress?.ACCONDET_STREET,
-                  ]
-                    .filter(Boolean)
-                    .join(", ")}
-                </Text>
-              </div>
-              <div
-                style={{ display: "flex", gap: "10px", alignItems: "center" }}
-              >
-                <IoIosCall />
-
-                <Text
-                  fontWeight="500"
-                  fontSize={isLargerThan576 ? "14px" : "16px"}
-                  mb="2"
+              <AddressSection>
+                {/* <Divider orientation="horizontal" /> */}
+                <div
+                  style={{ display: "flex", gap: "10px", alignItems: "center" }}
                 >
-                  {defaultAddress?.ACCONDET_MOBILE ?? ""}
-                </Text>
-              </div>
-            </AddressSection>
-            <IconWrapper>
-              <RiArrowRightWideLine
-                cursor="pointer"
-                onClick={() => {
-                  onOpen();
-                  setModalView("list");
-                }}
-                ref={btnRef}
-              />
-            </IconWrapper>
-          </DescriptionContainer>
-          <Button
-            onClick={() => {
-              onOpen();
-              setModalView("list");
-              setTempSelectedAddress(defaultAddress);
-            }}
-            ref={btnRef}
-          >
-            Select Delivery Address
-          </Button>
-          {/* - */}
-        </>
-      ) : (
-        <Box
-          width="100%"
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            alignItems: "center",
-          }}
-          gap={2}
-        >
-          <Image
-            src="/assets/images/shipping.png"
-            alt=""
-            // boxSize={{ base: "100%", md: "150px" }}
-            boxSize={isLargerThan576 ? "120px" : "80px"}
-            objectFit="contain"
-            borderRadius="md"
-            mr={{ base: 0, md: 4 }}
-            mb={{ base: 4, md: 0 }}
-          />
-          <Button
-            onClick={() => {
-              onOpen();
-              setModalView("PARTY");
-            }}
-            ref={btnRef}
+                  <IoIosPerson />
+                  <Text fontSize="sm" fontWeight="500" color="black.600">
+                    {defaultAddress?.ACCONDET_NAME}
+                  </Text>
+                </div>
+                <div
+                  style={{ display: "flex", gap: "10px", alignItems: "center" }}
+                >
+                  <BiSolidLandmark />
+                  <Text fontSize="sm" fontWeight="500" color="gray.600">
+                    {[
+                      defaultAddress?.ACCONDET_ADDRESS?.includes("/")
+                        ? defaultAddress.ACCONDET_ADDRESS.split("/")[0]
+                        : defaultAddress?.ACCONDET_ADDRESS,
+                      defaultAddress?.ACCONDET_COUNTRY,
+                      defaultAddress?.ACCONDET_STATE,
+                      defaultAddress?.ACCONDET_STREET,
+                    ]
+                      .filter(Boolean)
+                      .join(", ")}
+                  </Text>
+                </div>
+                <div
+                  style={{ display: "flex", gap: "10px", alignItems: "center" }}
+                >
+                  <IoIosCall />
+
+                  <Text
+                    fontWeight="500"
+                    fontSize={isLargerThan576 ? "14px" : "16px"}
+                    mb="2"
+                  >
+                    {defaultAddress?.ACCONDET_MOBILE ?? ""}
+                  </Text>
+                </div>
+              </AddressSection>
+              <IconWrapper>
+                <RiArrowRightWideLine
+                  cursor="pointer"
+                  onClick={() => {
+                    onOpen();
+                    setModalView("list");
+                  }}
+                  ref={btnRef}
+                />
+              </IconWrapper>
+            </DescriptionContainer>
+            <Button
+              onClick={() => {
+                onOpen();
+                setModalView("list");
+                setTempSelectedAddress(defaultAddress);
+              }}
+              ref={btnRef}
+            >
+              Select Delivery Address
+            </Button>
+            {/* - */}
+          </>
+        ) : (
+          <Box
             width="100%"
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+            gap={2}
           >
-            Select Delivery Address
-          </Button>
-        </Box>
-      )}
-      {/* Address Modal */}
-      <DeliveryAddressModal
-        isOpenAddress={isOpen}
-        onCloseAddress={onClose}
-        modalView={modalView}
-        setModalView={setModalView}
-        customerAddressList={customerAddressList}
-        setListRefresh={setListRefresh}
-        finalFocusRef={btnRef}
-        scrollBehavior="inside"
-        tempSelectedAddress={tempSelectedAddress}
-        setTempSelectedAddress={setTempSelectedAddress}
-        setDefaultAddress={setDefaultAddress}
-        pickupPointAddress={pickupPointAddress}
-        setIsAddressValid={setIsAddressValid}
-      />
-    </CardWrapper>
+            <Image
+              src="/assets/images/shipping.png"
+              alt=""
+              // boxSize={{ base: "100%", md: "150px" }}
+              boxSize={isLargerThan576 ? "120px" : "80px"}
+              objectFit="contain"
+              borderRadius="md"
+              mr={{ base: 0, md: 4 }}
+              mb={{ base: 4, md: 0 }}
+            />
+            <Button
+              onClick={() => {
+                onOpen();
+                setModalView("PARTY");
+              }}
+              ref={btnRef}
+              width="100%"
+            >
+              New Delivery Address
+            </Button>
+          </Box>
+        )}
+        {/* Address Modal */}
+        <DeliveryAddressModal
+          isOpenAddress={isOpen}
+          onCloseAddress={handleCloseAddress}
+          modalView={modalView}
+          setModalView={setModalView}
+          customerAddressList={customerAddressList}
+          setListRefresh={setListRefresh}
+          finalFocusRef={btnRef}
+          scrollBehavior="inside"
+          tempSelectedAddress={tempSelectedAddress}
+          setTempSelectedAddress={setTempSelectedAddress}
+          setDefaultAddress={setDefaultAddress}
+          pickupPointAddress={pickupPointAddress}
+          setTheSeletedAddress={setTheSeletedAddress}
+          theSelectedAddress={theSelectedAddress}
+        />
+      </CardWrapper>
+    </styles.styledElements.FlexContainer>
   );
 };
 
