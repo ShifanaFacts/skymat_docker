@@ -194,7 +194,6 @@ const ResponsiveHeader = () => {
           updateRequestCount(RequestedData?.length);
           setGrandTotal(cartOverview?.[0]?.CART_TOTAL);
           setDeliveryCharge(cartOverview?.[0]?.DELIVERY_CHARGE || 0);
-          console.log(cartOverview, "cartOverview");
         }
       } catch (err) {
         console.error("Error fetching products list: ", err);

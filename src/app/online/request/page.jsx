@@ -132,7 +132,8 @@ const Request = () => {
       if (response) {
         setLoading(false);
 
-        const theData = response?.data?.[0]?.data?.guestCart;
+        const theData = response?.data?.[0]?.data?.guestCart?.Table;
+        console.log(theData, response);
         if (theData) {
           const theRequestedData = theData?.filter(
             (items) => items.productOnRequest === 1

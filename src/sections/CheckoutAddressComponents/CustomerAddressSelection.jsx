@@ -104,7 +104,6 @@ function CustomerAddressSelection({
     ACCONDET_GEO_LAT: "",
     ACCONDET_GEO_LONG: "",
   });
-  console.log(addressValid, "addressValid");
   // email validation
   const validateEmail = (email) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

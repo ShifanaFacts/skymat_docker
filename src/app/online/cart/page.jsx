@@ -122,7 +122,6 @@ const Cart = () => {
 
       if (response) {
         setLoading(false);
-        console.log(response, "response");
         const theData = response?.data?.[0]?.data?.guestCart?.Table;
         const deliveryCharge =
           response?.data?.[0]?.data?.guestCart?.Table1?.[0];

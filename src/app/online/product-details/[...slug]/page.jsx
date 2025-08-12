@@ -53,7 +53,7 @@ const ProductDetails = () => {
   const [zoomPosition, setZoomPosition] = useState({ x: 0, y: 0 });
   const [isZooming, setIsZooming] = useState(false);
   const imageRef = useRef(null);
-  console.log(productAvailableQty, "productAvailableQty");
+
   const { isLoggedIn, userId } = useUserContext();
   const { slug } = useParams();
   const router = useRouter();
@@ -308,11 +308,12 @@ const ProductDetails = () => {
 
   const handleQuantityChange = (e) => {
     const raw = e.target.value;
-    const selectedQuantity = Math.round(Number(raw));
-    let value = selectedQuantity;
 
-    if (value >= productAvailableQty && !productOnRequest) {
-      value = Math.round(Number(productAvailableQty));
+    let selectedQunatity = raw.replace(/^0+(?=\d)/, "");
+
+    let value = selectedQunatity;
+    if (!productOnRequest && value >= productAvailableQty) {
+      value = productAvailableQty;
     }
 
     setQuantity(value);
@@ -406,7 +407,6 @@ const ProductDetails = () => {
   const pageDescription = productDetails?.[0]?.STKMST_DETAILS
     ? `Details about ${productDetails?.[0]?.STKMST_DESC}.`
     : "Explore detailed information about this product.";
-
   return (
     <div className="md:px-8  px-4 md:mt-3  min-h-screen">
       <Head>
@@ -479,9 +479,10 @@ const ProductDetails = () => {
                       style={{
                         top: "8px",
                         right: "8px",
-                        backgroundImage: `url(${
+                        backgroundImage: `url('${
                           productVarientImage || "/assets/icons/no-image.png"
-                        })`,
+                        }')`,
+
                         backgroundSize: "300%",
                         backgroundPosition: `${zoomPosition.x}% ${zoomPosition.y}%`,
                         backgroundRepeat: "no-repeat",

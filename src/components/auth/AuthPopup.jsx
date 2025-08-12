@@ -266,7 +266,6 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
               localStorage.setItem("lgd_un", user_id);
               if (guestCartPresent) {
                 if (guestCartItems) {
-                  console.log(guestCartItems, "guestCartItems");
                   try {
                     setLoginLoading(true);
                     const response = await Promise.all(
