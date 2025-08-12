@@ -119,15 +119,11 @@ const ProductCard = ({ product, cardminWidth = null, id }) => {
   const handleQuantityChange = (e) => {
     const raw = e.target.value;
 
-    // Remove all decimal points and leading zeroes
-    const selectedQunatity = Math.round(Number(raw));
+    let selectedQunatity = raw.replace(/^0+(?=\d)/, "");
 
     let value = selectedQunatity;
-
     if (!productOnRequest && value >= productAvailableQty) {
-      value = Math.round(Number(productAvailableQty));
-    } else {
-      value = selectedQunatity;
+      value = productAvailableQty;
     }
 
     setQuantity(value);

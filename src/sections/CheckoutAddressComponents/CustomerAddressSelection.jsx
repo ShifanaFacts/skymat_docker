@@ -22,6 +22,7 @@ import { useUserContext } from "@/contexts/UserContext";
 import { useSnackbar } from "notistack";
 import axios from "axios";
 import GeoMapAddress from "@/components/common/GeoMap/GeoMapAddress";
+import { useCartContext } from "@/contexts/CartContext";
 // styles
 const AddressInput = styled.div`
   display: flex;
@@ -71,7 +72,6 @@ function CustomerAddressSelection({
   setTheSeletedAddress,
   setListRefresh,
   customerAddressList,
-  setIsAddressValid,
 }) {
   // constants
   const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
@@ -79,12 +79,13 @@ function CustomerAddressSelection({
 
   const modalBodyRef = useRef(null); // body scroll
   const { userId, hasValidAddress, setHasValidAddress } = useUserContext();
+  const { addressValid } = useCartContext();
   const { enqueueSnackbar } = useSnackbar();
   const [address, setAddress] = useState([]);
   const [warning, setWarning] = useState("");
   const [emailWarining, setEmailWarning] = useState("");
   const [mobileWarning, setMobileWarning] = useState("");
-  const [missingFieldWarning, setMissingFieldWarning] = useState(false);
+  const [missingFieldWarning, setMissingFieldWarning] = useState("");
   const [isLargerThan768] = useMediaQuery("(min-width: 768px)");
   const [formData, setFormData] = useState({
     ACCONDET_DOCTYPE: "",
@@ -103,7 +104,6 @@ function CustomerAddressSelection({
     ACCONDET_GEO_LAT: "",
     ACCONDET_GEO_LONG: "",
   });
-
   // email validation
   const validateEmail = (email) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -188,7 +188,7 @@ function CustomerAddressSelection({
         });
       }
     } else {
-      enqueueSnackbar("Please login again to remove item from cart ", {
+      enqueueSnackbar("Please login again ", {
         autoHideDuration: 3000,
         variant: "warning",
         // anchorOrigin: { vertical: "bottom", horizontal: "center" },
@@ -371,9 +371,24 @@ function CustomerAddressSelection({
         }}
       >
         <Text>Add New Address </Text>
-        {warning && !isLargerThan768 && <WarningText>{warning}</WarningText>}
-        {missingFieldWarning && !isLargerThan768 && (
-          <WarningText>{missingFieldWarning}</WarningText>
+        {/* {warning && <WarningText>{warning}</WarningText>} */}
+        {missingFieldWarning && (
+          <WarningText
+            style={{
+              fontSize: "15px",
+            }}
+          >
+            {missingFieldWarning}
+          </WarningText>
+        )}
+        {!addressValid && !missingFieldWarning && (
+          <WarningText
+            style={{
+              fontSize: "15px",
+            }}
+          >
+            *Complete the shipping address details
+          </WarningText>
         )}
 
         <FormControl display="flex" alignItems="center" width="12rem">
@@ -420,10 +435,10 @@ function CustomerAddressSelection({
             padding: "10px 0px",
           }}
         >
-          {warning && isLargerThan768 && <WarningText>{warning}</WarningText>}
+          {/* {warning && isLargerThan768 && <WarningText>{warning}</WarningText>}
           {missingFieldWarning && isLargerThan768 && (
             <WarningText>{missingFieldWarning}</WarningText>
-          )}
+          )} */}
           <AddressInput>
             <LabelText isLargerThan768={isLargerThan768}>Name</LabelText>
             <AddrInput

@@ -1,7 +1,14 @@
 "use client";
 import React, { useState } from "react";
 import styled from "styled-components";
-import { useMediaQuery, Text, Box, Button, Tooltip } from "@chakra-ui/react";
+import {
+  useMediaQuery,
+  Text,
+  Box,
+  Button,
+  Tooltip,
+  useDisclosure,
+} from "@chakra-ui/react";
 import styles from "@/styles/styles";
 import { useCartContext } from "@/contexts/CartContext";
 import { useUserContext } from "@/contexts/UserContext";
@@ -9,6 +16,7 @@ import axios from "axios";
 import { useSnackbar } from "notistack";
 import { useRouter } from "next/navigation";
 import { VscDebugReverseContinue } from "react-icons/vsc";
+import DeliveryAddressModal from "@/sections/CheckoutAddressComponents/DeliveryAddressModal";
 import Link from "next/link";
 
 // Styled components
@@ -126,7 +134,6 @@ const CardOverViewCheckout = ({
   paymentMethod,
   setOrderPlacedStatus,
   setOrderPlacedDetails,
-  isAddressSelected,
 }) => {
   const [isLargerThan576] = useMediaQuery("(min-width: 576px)");
   const [loading, setLoading] = useState(false);
@@ -147,12 +154,9 @@ const CardOverViewCheckout = ({
   const { isLoggedIn, userId, hasValidAddress } = useUserContext();
 
   const { enqueueSnackbar } = useSnackbar();
+  const { isOpen, onOpen, onClose } = useDisclosure();
   // functions
   const checkoutCart = async () => {
-    if (the_addr_UID == "" || !addressValid) {
-      alert("Please provide a valid delivery address.");
-      return;
-    }
     setLoading(true);
     if (paymentMethod === "Debit/Credit Card") {
       try {

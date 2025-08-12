@@ -112,7 +112,8 @@ const ResponsiveHeader = () => {
     updateCartCount,
     updateRequestCount,
     requestCount,
-    productOnRequest,
+    setGrandTotal,
+    setDeliveryCharge,
   } = useCartContext();
   const {
     setIsLoggedIn,
@@ -149,17 +150,15 @@ const ResponsiveHeader = () => {
       getCartDetails();
     } else {
       const guestCart = localStorage.getItem("guest_cart" || "[]");
-      const cartItems = JSON.parse(guestCart);
-      const availableCartItems = cartItems?.filter(
-        (item) => item.productOnRequest === false
-      );
-      const availableReqItems = cartItems?.filter(
-        (item) => item.productOnRequest === true
-      );
-
-      updateCartCount(availableCartItems ? availableCartItems?.length : 0);
-      updateRequestCount(availableReqItems ? availableReqItems?.length : 0);
-      // updateCartCount(cartCount ? cartCount : 0);
+      if (guestCart) {
+        const cartItems = JSON.parse(guestCart);
+        const availableCartItems = cartItems?.filter(
+          (item) => item.productOnRequest === false
+        );
+        const availableReqItems = cartItems?.filter(
+          (item) => item.productOnRequest === true
+        );
+      }
     }
   }, [hasToken, params, pathname, userId]);
 
@@ -188,17 +187,58 @@ const ResponsiveHeader = () => {
 
         if (productsList?.data?.[0]?.data?.cartItems) {
           const productsData = productsList?.data?.[0]?.data?.cartItems?.Table;
+          const cartOverview = productsList?.data?.[0]?.data?.cartItems?.Table1;
           const RequestedData =
             productsList?.data?.[0]?.data?.cartItems?.Table2;
           updateCartCount(productsData?.length);
           updateRequestCount(RequestedData?.length);
+          setGrandTotal(cartOverview?.[0]?.CART_TOTAL);
+          setDeliveryCharge(cartOverview?.[0]?.DELIVERY_CHARGE || 0);
         }
       } catch (err) {
         console.error("Error fetching products list: ", err);
       }
     }
   };
+  const guestCartDetails = async (ProductArray, userId = "") => {
+    const productIds = ProductArray?.map((item) => item.productCode) || [];
+    try {
+      const response = await axios.post("/api/open_gate", {
+        containerId: ["getGuestCart"],
+        productData: ProductArray,
+      });
 
+      if (response) {
+        setLoading(false);
+
+        const theData = response?.data?.[0]?.data?.guestCart?.Table;
+        const deliveryCharge =
+          response?.data?.[0]?.data?.guestCart?.Table1?.[0];
+        const cartData = theData?.filter(
+          (items) => items.productOnRequest === 0
+        );
+        setProducts(cartData || []);
+        if (cartData) {
+          const grandTotal = cartData?.reduce((total, item) => {
+            const price = parseFloat(item.STKPRICE_PRICE) || 0;
+            const quantity = parseInt(item.orderQuantity) || 0;
+            return total + price * quantity;
+          }, 0);
+
+          updateCartCount(cartData?.length);
+          setGrandTotal(grandTotal);
+          setQuantityRerender((prev) => !prev);
+          setDeliveryCharge(deliveryCharge.DELIVERY_CHARGE);
+          const lastProductDetails = cartData[cartData?.length - 1];
+        }
+      } else {
+        setLoading(false);
+      }
+    } catch (err) {
+      console.log(err);
+      setLoading(false);
+    }
+  };
   // getting product categories from FEAPI
   const getProductCategories = async () => {
     try {

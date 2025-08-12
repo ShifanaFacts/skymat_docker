@@ -17,6 +17,7 @@ import styled from "styled-components";
 import axios from "axios";
 import { useSnackbar } from "notistack";
 import { useUserContext } from "@/contexts/UserContext";
+import { useCartContext } from "@/contexts/CartContext";
 import {
   HiOutlineLocationMarker,
   HiOutlinePencil,
@@ -73,21 +74,23 @@ const DeliveryAddressModal = ({
   tempSelectedAddress,
   setTempSelectedAddress,
   pickupPointAddress,
-  setIsAddressValid,
+  setTheSeletedAddress,
+  theSelectedAddress,
 }) => {
   // constants
-
   const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
   const feAPI_opensection = `${API_BASE_URL}/Page/getopensection`;
 
   // context
   const { userId } = useUserContext();
   const { enqueueSnackbar } = useSnackbar();
+  // context
+  const { setAddressValid, addressValid } = useCartContext();
   // hooks
   const [isLargerThan480] = useMediaQuery("(min-width: 480px)");
   const [isLargerThan768] = useMediaQuery("(min-width: 768px)");
   const [isLargerThan1024] = useMediaQuery("(min-width: 1024px)");
-  const [theSelectedAddress, setTheSeletedAddress] = useState(null);
+
   const [openDeleteDialogue, setOpenDeleteDialogue] = useState(false);
   // function
   const customerAddressDelete = async () => {
@@ -100,6 +103,7 @@ const DeliveryAddressModal = ({
           {
             containerId: ["DeleteContactDetails"],
             acc_uid: theSelectedAddress,
+            userloginid: userId,
           },
           {
             headers: {
@@ -148,6 +152,16 @@ const DeliveryAddressModal = ({
       });
     }
   };
+  const handleCloseAddress = () => {
+    if (defaultAddress?.ACCONDET_MOBILE && defaultAddress?.ACCONDET_ADDRESS) {
+      onClose();
+    } else {
+      enqueueSnackbar("Provide complete delivery address.", {
+        autoHideDuration: 3000,
+        variant: "warning",
+      });
+    }
+  };
   return (
     <>
       <Modal
@@ -191,10 +205,6 @@ const DeliveryAddressModal = ({
                     // onClick={() => {
                     //   setTempSelectedAddress(item);
                     // }}
-                    onClick={() => {
-                      setModalView("PARTY");
-                      setTheSeletedAddress(item.ACCONDET_UID);
-                    }}
                   >
                     <Box
                       ml={2}
@@ -323,7 +333,13 @@ const DeliveryAddressModal = ({
                           </Box>
                         </Box>
                       </Box>
-                      <RiArrowRightSLine fontSize="3em" />
+                      <RiArrowRightSLine
+                        fontSize="3em"
+                        onClick={() => {
+                          setModalView("PARTY");
+                          setTheSeletedAddress(item.ACCONDET_UID);
+                        }}
+                      />
                     </Box>
                   </StyledBox>
                 ))}
@@ -394,7 +410,6 @@ const DeliveryAddressModal = ({
             setListRefresh={setListRefresh}
             customerAddressList={customerAddressList}
             onCloseAddress={onCloseAddress}
-            setIsAddressValid={setIsAddressValid}
           />
         )}
         {modalView == "PPM" && (
