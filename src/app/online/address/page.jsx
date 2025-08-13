@@ -2,7 +2,6 @@
 import React, { useEffect, useState } from "react";
 import { useMediaQuery, Box, Button, Text } from "@chakra-ui/react";
 import CartItemsCheckout from "@/sections/CartItemsCheckout";
-import CheckoutAddress from "@/sections/CheckoutAddress";
 import CheckoutPaymentTypes from "@/sections/CheckoutPaymentTypes";
 import OrderPlaced from "@/sections/OrderPlaced";
 import LoadingSpinner from "@/components/animated/Spinner";
