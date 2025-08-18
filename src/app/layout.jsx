@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 
 import { Inter } from "next/font/google";
 import { Poppins } from "next/font/google";
-import Script from "next/script";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { usePathname, useSearchParams } from "next/navigation";
 
 import "./globals.css";
@@ -58,16 +58,7 @@ export default function RootLayout({ children }) {
         src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
         strategy="afterInteractive"
       />
-      <Script id="google-analytics" strategy="afterInteractive">
-        {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${GA_MEASUREMENT_ID}', {
-              page_path: window.location.pathname,
-            });
-          `}
-      </Script>
+
       <body className={poppins.className}>
         <NextTopLoader
           color={loaderColor}
@@ -79,6 +70,7 @@ export default function RootLayout({ children }) {
         />
         {children}
       </body>
+      <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID ?? ""} />
     </html>
   );
 }
