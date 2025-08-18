@@ -41,12 +41,6 @@ export default function RootLayout({ children }) {
 
   return (
     <html lang="en">
-      {/* Load Google Analytics */}
-      <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-        strategy="afterInteractive"
-      />
-
       <body className={poppins.className}>
         <NextTopLoader
           color={loaderColor}
