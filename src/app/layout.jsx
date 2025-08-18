@@ -49,8 +49,7 @@ export default function RootLayout({ children }) {
           showSpinner={false}
         />
         {children}
-        <GoogleAnalytics gaId="G-1ME7M1Z59B" />
-        {/* <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} /> */}
+        <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
       </body>
     </html>
   );
