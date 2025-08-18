@@ -6,7 +6,6 @@ import { Poppins } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
 import "./globals.css";
-import { useRouter } from "next/navigation";
 import NextTopLoader from "nextjs-toploader";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -20,7 +19,6 @@ const poppins = Poppins({
 const GA_MEASUREMENT_ID = "G-77KYCBXVPN";
 
 export default function RootLayout({ children }) {
-  const router = useRouter();
   const [loaderColor, setLoaderColor] = useState("#ffffff");
 
   useEffect(() => {
@@ -51,8 +49,8 @@ export default function RootLayout({ children }) {
           showSpinner={false}
         />
         {children}
+        <GoogleAnalytics gaId={GA_MEASUREMENT_ID ?? ""} />
       </body>
-      <GoogleAnalytics gaId={GA_MEASUREMENT_ID ?? ""} />
     </html>
   );
 }
