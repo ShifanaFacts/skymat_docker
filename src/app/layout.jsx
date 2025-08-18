@@ -4,7 +4,6 @@ import React, { useEffect, useState } from "react";
 import { Inter } from "next/font/google";
 import { Poppins } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { usePathname, useSearchParams } from "next/navigation";
 
 import "./globals.css";
 import { useRouter } from "next/navigation";
@@ -24,17 +23,6 @@ export default function RootLayout({ children }) {
   const router = useRouter();
   const [loaderColor, setLoaderColor] = useState("#ffffff");
 
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  // Track route changes
-  useEffect(() => {
-    if (!pathname) return;
-
-    const url = pathname + searchParams.toString();
-    window.gtag?.("config", GA_MEASUREMENT_ID, {
-      page_path: url,
-    });
-  }, [pathname, searchParams]);
   useEffect(() => {
     const handleScoller = () => {
       if (window.scrollY > 0) {
@@ -70,7 +58,7 @@ export default function RootLayout({ children }) {
         />
         {children}
       </body>
-      <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID ?? ""} />
+      <GoogleAnalytics gaId={GA_MEASUREMENT_ID ?? ""} />
     </html>
   );
 }
