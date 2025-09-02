@@ -22,6 +22,7 @@ import TestimonialSection from "@/sections/TestimonialSection";
 import { DndProvider } from "react-dnd";
 import { HTML5Backend } from "react-dnd-html5-backend";
 import axios from "axios";
+import { v4 as uuidv4 } from "uuid";
 
 // constants
 const API_BASE_URL = process.env.NEXT_PUBLIC_FEPAI_PATH;
@@ -140,7 +141,7 @@ const AdminPanel = () => {
       console.error("Error saving layout: ", err);
     }
   };
-
+  console.log(components, "components");
   const moveItem = (fromIndex, toIndex) => {
     const updatedComponents = [...components];
     const [movedItem] = updatedComponents.splice(fromIndex, 1);
@@ -345,14 +346,16 @@ const AdminPanel = () => {
       );
 
       const newComponent = {
-        id: newComponentData.id,
-        component: componentMap[newComponentData.id],
+        id: uuidv4(),
+        componentid: components[index]?.id,
+        component: newComponentId,
         props: newComponentData?.props ?? {},
         title: newComponentData.title,
       };
 
       const updatedComponents = [...components];
       updatedComponents.splice(index + 1, 0, newComponent);
+      console.log(updatedComponents, "updatedComponents..........");
       setComponents(updatedComponents);
 
       // Reset after adding the component
