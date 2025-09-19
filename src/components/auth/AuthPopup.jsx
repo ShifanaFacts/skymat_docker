@@ -240,6 +240,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
 
       if (res?.data) {
         const { token: theToken, expiration: expiry, un: userId } = res.data;
+        console.log(res, "res");
         setIsLoggedIn(true);
         setExpiry(expiry);
         localStorage.setItem("token", theToken);
@@ -249,7 +250,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
             const response = await axios.post(
               "/api/open_gate",
               {
-                containerId: ["getUserID"],
+                containerId: ["getUse rID"],
                 useremail: userId,
               },
               {
