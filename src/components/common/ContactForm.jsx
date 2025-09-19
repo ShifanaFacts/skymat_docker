@@ -144,6 +144,10 @@ export default function ContactForm() {
                   <div class="message-box">
                       ${contactData?.message}
                   </div>
+                  <p><strong>Mobile:</strong></p>
+                  <div class="message-box">
+                      ${contactData?.mobile}
+                  </div>
                   <p><strong>Requested timestamp:</strong></p>
                   <div class="info-box">
                        ${formattedDateTime}
