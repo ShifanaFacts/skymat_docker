@@ -250,7 +250,7 @@ const AuthPopups = ({ isLoginOpen, onCloseLogin }) => {
             const response = await axios.post(
               "/api/open_gate",
               {
-                containerId: ["getUse rID"],
+                containerId: ["getUserID"],
                 useremail: userId,
               },
               {
